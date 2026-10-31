@@ -1,17 +1,17 @@
 # 历史译文缺口诊断
 
-生成时间：2026-10-31T18:58:31.627Z
+生成时间：2026-10-31T22:15:12.670Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：192
-- 缓存条目数：2115
-- Release 总数：9384
-- 符合检查条件的 Release：5503
-- 有效缓存：1961
-- 缺失译文：3535
+- 缓存条目数：2117
+- Release 总数：9386
+- 符合检查条件的 Release：5505
+- 有效缓存：1962
+- 缺失译文：3536
 - 哈希过期：7
 - 无效译文：0
 - 跳过（作者已提供中文）：163
@@ -19,12 +19,11 @@
 
 ## 缺口分类
 
-- missing：3535
+- missing：3536
 - stale_hash：7
 
 ## 缺失译文条目（最多 100 条）
 
-- [Monica-Pass/Monica — Monica 1.0.323b补丁｜备份与恢复流程优化](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.323b) — `rel:429987912`（missing）
 - [Monica-Pass/Monica — V1.0.299](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.299) — `rel:366362320`（missing）
 - [Monica-Pass/Monica — V1.0.298](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.298) — `rel:363431268`（missing）
 - [Monica-Pass/Monica — V1.0.288b](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.288b) — `rel:329400576`（missing）
@@ -124,5 +123,6 @@
 - [rootSunc/CNEquity — v0.1.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.1.0) — `rel:360147523`（missing）
 - [felinics/Memoh — v0.18.0](https://github.com/felinics/Memoh/releases/tag/v0.18.0) — `rel:371942860`（missing）
 - [felinics/Memoh — v0.17.0](https://github.com/felinics/Memoh/releases/tag/v0.17.0) — `rel:361716395`（missing）
+- [felinics/Memoh — v0.16.0](https://github.com/felinics/Memoh/releases/tag/v0.16.0) — `rel:352564362`（missing）
 
-其余 3442 条详见 Actions 工件 `translation-gaps`。
+其余 3443 条详见 Actions 工件 `translation-gaps`。

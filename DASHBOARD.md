@@ -1,159 +1,83 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-10-31 18:57:52 UTC ｜ 共 191 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-10-31 22:14:32 UTC ｜ 共 191 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（9）
+## 🆕 本次新增（3）
 
-### [paipiange/nvzhuang](https://github.com/paipiange/nvzhuang) `📝 提交` `0a25541`
+### [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) `📝 提交` `fe4bb21`
 
-发布时间：2026-10-31（1 小时前）｜ [查看提交](https://github.com/paipiange/nvzhuang/commit/0a25541a51dcd838ede7871b3782224e9c562374)
-
-*（原文，翻译暂不可用）*
-
-docs: 更新 README Star 增长趋势为动态 Star History 图表
-
----
-
-### [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) `✅ 正式版` `v1.6.6`
-
-发布时间：2026-10-31（37 分钟前）｜ [查看 Release](https://github.com/1zumiii/AppOpsNext/releases/tag/v1.6.6)
-
-## 简体中文
-
-1.6.6 新增设置守护、备份与迁移，以及新装应用默认模板的后台自动套用，并改进多用户支持、界面布局和新版 Android 兼容性。可直接从 1.6.5 覆盖安装升级。
-
-### 新增
-
-- 新增“设置守护”（实验性功能）。修改权限时可勾选“守护此设置”，检测到设置与目标模式不一致时发出通知。检查方式可选“每小时检查”或“实时监听”，实时监听需要常驻通知。每条规则可单独开启“自动恢复”，在 24 小时内最多尝试恢复 3 次。
-- 新增“备份与迁移”。可将模板、部分偏好设置、访问监测配置，以及设置守护的规则和检查方式导出为文件。导入前显示变更预览，确认后应用。备份不包含已保存的历史记录。
-- 新增“安装后立即套用”。启用“自动套用到新装应用”和此选项后，Shizuku 中的常驻进程会监听应用安装并触发默认模板套用，无需手动打开 AppOpsNext。功能保持开启且 Shizuku 授权有效时，监听进程会在 Shizuku 重新启动后恢复。
-- 新增主题设置，可选择跟随系统、浅色或深色。
-- 新增应用列表排序，支持按名称、安装时间或更新时间排序（#19）。
-- 加入对不同用户应用权限管理的支持。
-- 设置守护开启时，批量套用模板可勾选“应用后守护这些设置”，为成功应用的设置添加守护规则。此选项仅适用于当前用户。
-
-### 改进
-
-- 改进了部分 UI 设计。
-- 自动套用开启时，后台会定期检查并补处理新装应用。检查间隔设为 15 分钟，实际执行时间受系统调度影响，套用时需要 Shizuku 正在运行。允许通知后，处理结果发生变化时会发送通知。
-- 在兼容的设备上，优先通过系统接口读取权限状态，读取失败时回退到文本解析。启用前会抽样比对两种方式的结果，通过比对后才启用对应的读取能力。诊断报告显示各项数据当前使用的读取方式。
-- 支持从设备读取权限列表。“按权限”页面会补充显示设备上可识别、但 AppOpsNext 内置列表尚未收录的权限项，并使用系统名称显示。
-- 改进权限修改失败时的提示。对于不关联运行时权限的权限项，若系统未保留所选模式，提示会说明此次修改可能受到系统或厂商策略限制。
-
-### 修复
-
-- 修复 Android 16 QPR2 及以上版本中“按权限”页面提示“Unexpected AppOps dump”、无法加载的问题（#13）。
-- 修复 Android 16 QPR2 及以上版本中访问监测无法确认监听是否注册成功的问题。
-- 修复 Android 17 中权限历史无法读取逐条访问记录的问题。Android 17 在当前使用的历史输出中不再包含汇总统计，因此依赖汇总数据的权限项（例如读取剪贴板）暂时无法显示历史记录。
-- 修复 GitHub API 达到访问频率上限时检查更新失败的问题。遇到限流时，改用 GitHub 最新发布页面查询最新正式版。
-
-<details><summary>查看原文</summary>
-
-## English
-
-1.6.6 adds Setting guard, Backup and migration, and background application of new app defaults. It also improves multi-user support, the interface, and compatibility with newer Android versions. It can be installed directly over 1.6.5.
-
-### New
-
-- Added “Setting guard” (experimental). Select “Guard this setting” when changing a permission to receive a notification if its mode differs from the target. Choose “Hourly check” or “Realtime” checking. Realtime checking requires a persistent notification. Each rule can optionally restore its target mode automatically, with at most three restore attempts per rule within 24 hours.
-- Added “Backup and migration.” Export templates, selected preferences, Access monitor configuration, and Setting guard rules and check mode to a file. Imports show a preview of the changes before confirmation. Backups do not include saved history records.
-- Added “Apply right after install.” When both “Automatically apply to new apps” and this option are enabled, a persistent Shizuku process watches for app installations and triggers application of the default template. There is no need to open AppOpsNext manually. The watcher resumes after Shizuku restarts, provided the feature remains enabled and Shizuku authorization is still valid.
-- Added a theme selector with “Follow system,” “Light,” and “Dark” options.
-- Added app list sorting by name, installation time, or update time (#19).
-- Added support for managing app permissions across different users.
-- When Setting guard is enabled, selecting “Guard these settings after applying” during a batch template operation adds guard rules for settings that were applied successfully. This option is available only for the current user.
-
-### Improved
-
-- Improved parts of the UI design.
-- When automatic application is enabled, periodic background checks handle new apps that have not yet been processed. The interval is set to 15 minutes, but actual timing depends on system scheduling. S
-
-</details>
-
----
-
-### [Monica-Pass/Monica](https://github.com/Monica-Pass/Monica) `✅ 正式版` `V1.0.323b`
-
-发布时间：2026-10-31（4 小时前）｜ [查看 Release](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.323b)
+发布时间：2026-10-31（2 小时前）｜ [查看提交](https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/fe4bb21652ac19dc4df192888bf510492eea689c)
 
 *（原文，翻译暂不可用）*
 
-改进备份与恢复流程的临时文件管理，完善取消和异常中断处理，提升运行稳定性。建议更新至最新版本。
-
-Improved temporary-file management in backup and restore operations, including cancellation and interruption handling.
-
-### 更新方式说明
-
-本次为 **1.0.323b 补丁**，沿用 **1.0.323** 的数字版本号。现有应用内“检查更新”按数字版本比较，因此已安装 **1.0.323** 的用户不会收到本次补丁提示。请从本页面下载适合设备架构的 APK 并直接覆盖安装，**无须先卸载原应用**。
-
-本次安装包的完整版本号为 **1.0.323-26103112-99**；安装后显示这个版本号即为本次补丁包。
-
-### Update notice
-
-This is the **1.0.323b patch**, which keeps the numeric version **1.0.323**. The existing in-app update check compares numeric versions, so users already on **1.0.323** will not receive an update prompt for this patch. Download the APK for your device architecture from this release and install it over the existing app, **without uninstalling first**.
-
-The APK's full version is **1.0.323-26103112-99**, which identifies this patch build.
+chore(rules): auto generate derived rule files
 
 ---
 
-### [Inginnng/EditHere](https://github.com/Inginnng/EditHere) `✅ 正式版` `v0.12.4`
+### [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) `🧪 测试版` `draft`
 
-发布时间：2026-10-31（2 小时前）｜ [查看 Release](https://github.com/Inginnng/EditHere/releases/tag/v0.12.4)
-
-**简体中文** · English
-
-- **修复 macOS 长截图闪退**：在 macOS 上框选区域点「长截图」后，程序会在读取第一帧画面时直接退出（#39）。现在改为整屏读取画面后在本地裁出选区，系统采集接口出错时给出提示，不再让程序退出；采集过程分阶段记入诊断日志，万一仍然失败，可以直接看出停在哪一步。
-- **修复 macOS 保存位置错误**：在 macOS 上保存项目、带批注图片、调整效果或原图时，保存对话框曾打开在磁盘根目录，保存必然失败。现在默认落在「文稿」或「图片」文件夹。
-
----
-
-<details><summary>查看原文</summary>
-
-## English
-
-- **Fix a macOS long-capture crash**: on macOS, starting a scrolling capture and reading the first frame could close the app (#39). The frame is now read for the whole display and the selection is cropped locally, and an error from the system capture interface is reported instead of ending the process. Each stage of the capture is written to the diagnostics log, so a remaining failure shows exactly where it stopped.
-- **Fix macOS save locations**: saving a project, an annotated image, a layout preview or the original image opened the dialog at the root of the file system, where the write always failed. Suggestions now start in Documents or Pictures.
-
-* fix: 长截图改为整屏采集后本地裁剪，修复读第一帧时闪退（#39）并发布 0.12.4
-
-</details>
-
----
-
-### [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) `✅ 正式版` `v0.21.0`
-
-发布时间：2026-10-31（2 小时前）｜ [查看 Release](https://github.com/rootSunc/CNEquity/releases/tag/v0.21.0)
-
-**修订改为硬链接并默认只留 5 代，验收只看核心数据集**
-
-CNEquity 0.21.0 已发布至 PyPI。开源 A 股本地数据湖，用于量化研究、回测与 AI Agent。
-
-```bash
-python -m pip install --upgrade cnequity==0.21.0
-```
-
-- **升级步骤：** `pip install -U cnequity` 后重启 `cne serve` 和已在运行的 `cne mcp`。`share_structure` 升到 schema 版本 2，新增可空列 `float_a_shares`（见下文）；已有行为空，按窗口 `cne backfill share_structure` 补，不为这一列做迁移。`economic_calendar` 也升到 schema 版本 2：历史从“只能积累快照”改为可以回补，并新增可空列 `indicator_code`、`withdrawn`；已有行不用改写，缺的日子用 `cne backfill economic_calendar` 补，说明见 `contracts/migrations/0.21.0/economic_calendar.md`。旧湖运行 `cne migrate` 预览、再 `cne migrate --apply`，补齐本版三步：`delist-dates`、`bar-listing-window`、`financial-comparatives`。升级后第一次 `cne backfill` 或 `cne run daily` 会删掉每个数据集第 5 代以前、没有 hold 的代目录；要留住更老的代，先 `cne storage hold`，或把 `[storage.retention].keep_generations` 设为 `0`。`extends = "builtin"` 的配置里，尽力而为档默认不再调度，要继续采集就在 `[datasets] best_effort` 列出，或写 `["all"]`；完整展开的旧配置行为不变。`financial_statement_items` 和 `share_structure` 进入默认 core 组，完整展开的旧配置运行 `cne config upgrade`。自定义了 `corporate_actions` 主备源的配置，把通达信改为主源、东财改为备源。读取收据里 `coverage.gaps` 整份列表的脚本改读 `sample` 或数据集状态。`list_datasets()` 多了 `support` 和 `enabled` 两列。
-- 通达信除权除息记录里的金额和比例不再带着单精度浮点尾巴：这些数是 float32，转成双精度后会多出不超过 4e-8 的误差（0.42 变成 0.41999998688697815，3.348 变成 3.3480000495910645）。写入前按四舍五入收到 6 位小数，每 10 股的分红、送转、配股再除以 10；配股价和份额折算比例同样收到 6 位小数。下次日更和每周复扫会把因此变化的行重写一次。
-- 每次发布新版本不再整份复制未变化的分区：新一代与上一代以硬链接共享这些文件，并沿用已记录的校验和，只有本次变化的分区写入新文件。此前在 Linux（ext4 等不支持写时复制的文件系统）上，`daily_bars` 每补一批就新增一份约 87MB 的完整副本（#54）。文件系统不支持硬链接时照旧复制。快照和增量包仍把这些文件复制成独立副本，不把硬链接带出数据湖。
-- `cne run clean` 在交互终端里预览之后分两次询问，默认都不删。第一次只删超出保留数的历史版本，第二次只删已经合并且不在使用中的 staging。正在使用的一代、hold、收据不能用的代、正在运行或被锁住的 staging、orphan、未合并的 run、来源快照和日志都不删。回补和日更不会删 staging，也不会删当前正在使用的一代。`--dry-run`、管道和定时任务不提问。`cne storage apply --phase purge` 仍然不能绕过网页确认。
-- 磁盘放不下这次发布时，回补会说明缺多少空间，而不是只退出 1：发布前按“这次要新写的文件 + 1MB 收据余量”和磁盘剩余比较，不够就报 `DiskSpaceError`，并删掉写了一半的代。硬链接沿用的文件不计入需要的空间。写入中途空间耗尽同样报这个错，并清掉未发布的代。`cne storage inspect` 的每一代增加 `exclusive_bytes`，表示删掉这一代能腾出的字节，和其他代共享的硬链接不计（#54）。
-- 回补和日更之后只保留每个数
-
----
-
-### [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) `📝 提交` `b376cb0`
-
-发布时间：2026-10-31（3 小时前）｜ [查看提交](https://github.com/1c7/chinese-independent-developer/commit/b376cb0f6a1ad79faf61bf733a1347f32f92c906)
+发布时间：2026-10-31（24 分钟前）｜ [查看 Release](https://github.com/hiddify/hiddify-app/releases/tag/draft)
 
 *（原文，翻译暂不可用）*
 
-添加 jev-subtitle-translator：开源 LLM SRT 字幕翻译与质检工具 (#1714)
+**Download based on your OS:**
+
+**بر اساس سیستم عامل خود دانلود کنید:**
+
+## Downloads
+
+OS
+Download
+Downloads
+VirusTotal
+
+Android
+
+APK Universal 
+
+APK ARMv8 
+
+APK ARMv7 
+
+APK x64 
+
+Windows
+
+MSIX x64 
+
+Setup x64 
+
+Portable x64 
+
+macOS (v10.15+)
+
+DMG Universal 
+
+PKG Universal 
+
+App Store DMG Universal 
+
+App Store PKG Universal 
+
+iOS
+
+IPA iOS 
+
+Linux
+
+AppImage x64 
+
+AppImage x64 (tar.gz) 
+
+DebPackage x64 
+
+**List of all changes:** ChangeLog
 
 ---
 
-### [adysec/tracker](https://github.com/adysec/tracker) `📝 提交` `afff2ed`
+### [adysec/tracker](https://github.com/adysec/tracker) `📝 提交` `8740ceb`
 
-发布时间：2026-10-31（4 小时前）｜ [查看提交](https://github.com/adysec/tracker/commit/afff2ed51a87556adad309c4eb35182d1db4a6a8)
+发布时间：2026-10-31（2 小时前）｜ [查看提交](https://github.com/adysec/tracker/commit/8740ceb32d2ec9c3feccc52400a06cbe2472d738)
 
 *（原文，翻译暂不可用）*
 
@@ -161,70 +85,38 @@ python -m pip install --upgrade cnequity==0.21.0
 
 ---
 
-### [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) `✅ 正式版` `v2026.10.31-8514.3afc108`
-
-发布时间：2026-10-31（1 小时前）｜ [查看 Release](https://github.com/DIYgod/RSSHub/releases/tag/v2026.10.31-8514.3afc108)
-
-*（原文，翻译暂不可用）*
-
-Source commit: 3afc108d0bf486930037d615a4cd29f16a98e9d4
-
----
-
-### [gkd-kit/gkd](https://github.com/gkd-kit/gkd) `🧪 测试版` `v1.13.0-beta-4`
-
-发布时间：2026-10-31（2 小时前）｜ [查看 Release](https://github.com/gkd-kit/gkd/releases/tag/v1.13.0-beta-4)
-
-# 更新内容
-
-- 支持在规则组弹窗中查看最近一次触发的精确时间
-- 完善匹配诊断中的无障碍事件与节点摘要关联，方便追踪节点来源
-- 调整工作模式切换时机，切换应用后再交接服务
-- 修复部分仅产生内容变化事件的窗口识别问题
-- 完善无障碍服务启用流程与开机恢复
-- 修复透明悬浮窗保活因窗口令牌失效而无法添加的问题
-- 修复可编辑排序列表的数据同步问题
-- 统一页面加载提示，保留加载失败的具体错误信息
-
-## 更新方式
-
-- GKD - 设置 - 关于 - 检测更新
-- 下列方式之一
-
----
-
 ## 📋 全部项目（按最近更新排序）
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
-| [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) | `v1.6.6` | 正式版 | 2026-10-31 | 37 分钟前 |
-| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.10.31-8514.3afc108` | 正式版 | 2026-10-31 | 1 小时前 |
-| [paipiange/nvzhuang](https://github.com/paipiange/nvzhuang) | — | 提交 | 2026-10-31 | 1 小时前 |
-| [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) | `v0.21.0` | 正式版 | 2026-10-31 | 2 小时前 |
-| [gkd-kit/gkd](https://github.com/gkd-kit/gkd) | `v1.13.0-beta-4` | 测试版 | 2026-10-31 | 2 小时前 |
-| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.12.4` | 正式版 | 2026-10-31 | 2 小时前 |
-| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-10-31 | 3 小时前 |
-| [Monica-Pass/Monica](https://github.com/Monica-Pass/Monica) | `V1.0.323b` | 正式版 | 2026-10-31 | 4 小时前 |
-| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-10-31 | 4 小时前 |
-| [yigenhuobah/quietbox](https://github.com/yigenhuobah/quietbox) | `v0.9.1` | 正式版 | 2026-10-31 | 5 小时前 |
-| [XTLS/Xray-core](https://github.com/XTLS/Xray-core) | `v26.10.31` | 正式版 | 2026-10-31 | 5 小时前 |
-| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.2-beta.6` | 测试版 | 2026-10-31 | 5 小时前 |
-| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.11` | 正式版 | 2026-10-31 | 6 小时前 |
-| [DUNHKpcc/Claude-Guardian](https://github.com/DUNHKpcc/Claude-Guardian) | — | 提交 | 2026-10-31 | 6 小时前 |
-| [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | `v4.29.4` | 正式版 | 2026-10-31 | 6 小时前 |
-| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-10-31 | 7 小时前 |
-| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-10-31 | 12 小时前 |
-| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-10-31 | 12 小时前 |
-| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.10.31.1-release` | 正式版 | 2026-10-31 | 13 小时前 |
-| [Xposed-Modules-Repo/com.tianqianguai.xtq](https://github.com/Xposed-Modules-Repo/com.tianqianguai.xtq) | `72-12.39.0-prod.01` | 正式版 | 2026-10-31 | 14 小时前 |
-| [Jasonzhu1207/ZenConverter](https://github.com/Jasonzhu1207/ZenConverter) | `pre-release` | 测试版 | 2026-10-31 | 15 小时前 |
-| [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | `draft` | 测试版 | 2026-10-31 | 17 小时前 |
-| [z-mio/ParseHub](https://github.com/z-mio/ParseHub) | `v2.3.17` | 正式版 | 2026-10-31 | 18 小时前 |
-| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-10-31 | 18 小时前 |
-| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-10-30 | 19 小时前 |
-| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | `202610302234` | 正式版 | 2026-10-30 | 20 小时前 |
-| [GravityPoet/ChordVox](https://github.com/GravityPoet/ChordVox) | `v1.5.145` | 正式版 | 2026-10-30 | 21 小时前 |
-| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.6.1` | 正式版 | 2026-10-30 | 23 小时前 |
+| [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | `draft` | 测试版 | 2026-10-31 | 24 分钟前 |
+| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-10-31 | 2 小时前 |
+| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-10-31 | 2 小时前 |
+| [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) | `v1.6.6` | 正式版 | 2026-10-31 | 3 小时前 |
+| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.10.31-8514.3afc108` | 正式版 | 2026-10-31 | 4 小时前 |
+| [paipiange/nvzhuang](https://github.com/paipiange/nvzhuang) | — | 提交 | 2026-10-31 | 5 小时前 |
+| [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) | `v0.21.0` | 正式版 | 2026-10-31 | 5 小时前 |
+| [gkd-kit/gkd](https://github.com/gkd-kit/gkd) | `v1.13.0-beta-4` | 测试版 | 2026-10-31 | 5 小时前 |
+| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.12.4` | 正式版 | 2026-10-31 | 5 小时前 |
+| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-10-31 | 7 小时前 |
+| [Monica-Pass/Monica](https://github.com/Monica-Pass/Monica) | `V1.0.323b` | 正式版 | 2026-10-31 | 7 小时前 |
+| [yigenhuobah/quietbox](https://github.com/yigenhuobah/quietbox) | `v0.9.1` | 正式版 | 2026-10-31 | 8 小时前 |
+| [XTLS/Xray-core](https://github.com/XTLS/Xray-core) | `v26.10.31` | 正式版 | 2026-10-31 | 8 小时前 |
+| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.2-beta.6` | 测试版 | 2026-10-31 | 8 小时前 |
+| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.11` | 正式版 | 2026-10-31 | 9 小时前 |
+| [DUNHKpcc/Claude-Guardian](https://github.com/DUNHKpcc/Claude-Guardian) | — | 提交 | 2026-10-31 | 9 小时前 |
+| [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | `v4.29.4` | 正式版 | 2026-10-31 | 10 小时前 |
+| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-10-31 | 10 小时前 |
+| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-10-31 | 15 小时前 |
+| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.10.31.1-release` | 正式版 | 2026-10-31 | 16 小时前 |
+| [Xposed-Modules-Repo/com.tianqianguai.xtq](https://github.com/Xposed-Modules-Repo/com.tianqianguai.xtq) | `72-12.39.0-prod.01` | 正式版 | 2026-10-31 | 17 小时前 |
+| [Jasonzhu1207/ZenConverter](https://github.com/Jasonzhu1207/ZenConverter) | `pre-release` | 测试版 | 2026-10-31 | 19 小时前 |
+| [z-mio/ParseHub](https://github.com/z-mio/ParseHub) | `v2.3.17` | 正式版 | 2026-10-31 | 21 小时前 |
+| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-10-31 | 22 小时前 |
+| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-10-30 | 23 小时前 |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | `202610302234` | 正式版 | 2026-10-30 | 23 小时前 |
+| [GravityPoet/ChordVox](https://github.com/GravityPoet/ChordVox) | `v1.5.145` | 正式版 | 2026-10-30 | 1 天前 |
+| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.6.1` | 正式版 | 2026-10-30 | 1 天前 |
 | [nerkeler/exam2pdf](https://github.com/nerkeler/exam2pdf) | `v0.1.5-preview.1` | 测试版 | 2026-10-30 | 1 天前 |
 | [x554960766/wechat-mp-tools](https://github.com/x554960766/wechat-mp-tools) | `v2.3.6` | 正式版 | 2026-10-30 | 1 天前 |
 | [xgit01/sgkrank](https://github.com/xgit01/sgkrank) | — | 提交 | 2026-10-30 | 1 天前 |
@@ -250,7 +142,7 @@ Source commit: 3afc108d0bf486930037d615a4cd29f16a98e9d4
 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | `v0.7.1` | 正式版 | 2026-10-27 | 4 天前 |
 | [z-mio/parse_hub_bot](https://github.com/z-mio/parse_hub_bot) | `v2.2.7` | 正式版 | 2026-10-27 | 4 天前 |
 | [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.0-beta.1` | 测试版 | 2026-10-27 | 4 天前 |
-| [T8RIN/ImageToolbox](https://github.com/T8RIN/ImageToolbox) | `4.3.0-beta03` | 测试版 | 2026-10-26 | 4 天前 |
+| [T8RIN/ImageToolbox](https://github.com/T8RIN/ImageToolbox) | `4.3.0-beta03` | 测试版 | 2026-10-26 | 5 天前 |
 | [pgntgz/ClipBait](https://github.com/pgntgz/ClipBait) | `3-1.1.1` | 正式版 | 2026-10-26 | 5 天前 |
 | [sunisup666/TikTools](https://github.com/sunisup666/TikTools) | `6-0.4.1` | 正式版 | 2026-10-26 | 5 天前 |
 | [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) | `v1.4.3` | 正式版 | 2026-10-26 | 5 天前 |
@@ -258,8 +150,8 @@ Source commit: 3afc108d0bf486930037d615a4cd29f16a98e9d4
 | [bilibili/Index-Translate](https://github.com/bilibili/Index-Translate) | — | 提交 | 2026-10-26 | 5 天前 |
 | [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `v1.5.0` | 正式版 | 2026-10-26 | 5 天前 |
 | [fankes/TSBattery](https://github.com/fankes/TSBattery) | `5.0.1` | 正式版 | 2026-10-26 | 5 天前 |
-| [yagay/ListCleaner](https://github.com/yagay/ListCleaner) | `v1.6.46` | 正式版 | 2026-10-25 | 5 天前 |
-| [Lotuszn/piggyhand-fish](https://github.com/Lotuszn/piggyhand-fish) | `v1.1.10` | 正式版 | 2026-10-25 | 5 天前 |
+| [yagay/ListCleaner](https://github.com/yagay/ListCleaner) | `v1.6.46` | 正式版 | 2026-10-25 | 6 天前 |
+| [Lotuszn/piggyhand-fish](https://github.com/Lotuszn/piggyhand-fish) | `v1.1.10` | 正式版 | 2026-10-25 | 6 天前 |
 | [crimera/piko](https://github.com/crimera/piko) | `v3.11.0-dev.3` | 测试版 | 2026-10-25 | 6 天前 |
 | [johamwon/wechrss](https://github.com/johamwon/wechrss) | — | 提交 | 2026-10-25 | 6 天前 |
 | [morluto/rea](https://github.com/morluto/rea) | `rea-agents-6.8.0` | 正式版 | 2026-10-25 | 6 天前 |
