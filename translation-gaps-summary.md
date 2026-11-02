@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-02T00:06:21.204Z
+生成时间：2026-11-02T07:02:46.314Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
-- 仓库数：195
-- 缓存条目数：2146
-- Release 总数：9419
-- 符合检查条件的 Release：5532
-- 有效缓存：1989
-- 缺失译文：3536
-- 哈希过期：7
+- 仓库数：196
+- 缓存条目数：2154
+- Release 总数：9427
+- 符合检查条件的 Release：5539
+- 有效缓存：1996
+- 缺失译文：3535
+- 哈希过期：8
 - 无效译文：0
-- 跳过（作者已提供中文）：164
+- 跳过（作者已提供中文）：165
 - 跳过（原文过短或中文占比过高）：3723
 
 ## 缺口分类
 
-- missing：3536
-- stale_hash：7
+- missing：3535
+- stale_hash：8
 
 ## 缺失译文条目（最多 100 条）
 
@@ -88,6 +88,7 @@
 - [Teamper/JHS — JHS 4.7.0](https://github.com/Teamper/JHS/releases/tag/v4.7.0) — `rel:332888469`（missing）
 - [Teamper/JHS — JHS 4.5.0](https://github.com/Teamper/JHS/releases/tag/v4.5.0) — `rel:331899917`（missing）
 - [Teamper/JHS — JHS 4.4.1](https://github.com/Teamper/JHS/releases/tag/v4.4.1) — `rel:331893094`（missing）
+- [liuran001/mihomo — Mihomo Alpha with Smart Group](https://github.com/liuran001/mihomo/releases/tag/Prerelease-Alpha) — `rel:373897180`（stale_hash）
 - [eternity4719/HowToLiveBetter — 电子书（EPUB / PDF / 离线 HTML / Anki，自动更新）](https://github.com/eternity4719/HowToLiveBetter/releases/tag/epub-latest) — `rel:391356253`（stale_hash）
 - [kenischu/ReSource — 2.0.8](https://github.com/kenischu/ReSource/releases/tag/2.0.8) — `rel:307880275`（missing）
 - [kenischu/ReSource — 1.8.23](https://github.com/kenischu/ReSource/releases/tag/1.8.23) — `rel:284477468`（missing）
@@ -121,7 +122,6 @@
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 - [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
 - [rootSunc/CNEquity — v0.1.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.1.0) — `rel:360147523`（missing）
-- [felinics/Memoh — v1.0.1](https://github.com/felinics/Memoh/releases/tag/v1.0.1) — `rel:430927145`（missing）
 - [felinics/Memoh — v0.18.0](https://github.com/felinics/Memoh/releases/tag/v0.18.0) — `rel:371942860`（missing）
 - [felinics/Memoh — v0.17.0](https://github.com/felinics/Memoh/releases/tag/v0.17.0) — `rel:361716395`（missing）
 
