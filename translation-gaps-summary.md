@@ -1,25 +1,25 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-01T20:02:57.059Z
+生成时间：2026-11-02T00:06:21.204Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：195
-- 缓存条目数：2145
-- Release 总数：9415
-- 符合检查条件的 Release：5529
-- 有效缓存：1988
-- 缺失译文：3534
+- 缓存条目数：2146
+- Release 总数：9419
+- 符合检查条件的 Release：5532
+- 有效缓存：1989
+- 缺失译文：3536
 - 哈希过期：7
 - 无效译文：0
 - 跳过（作者已提供中文）：164
-- 跳过（原文过短或中文占比过高）：3722
+- 跳过（原文过短或中文占比过高）：3723
 
 ## 缺口分类
 
-- missing：3534
+- missing：3536
 - stale_hash：7
 
 ## 缺失译文条目（最多 100 条）
@@ -121,8 +121,8 @@
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 - [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
 - [rootSunc/CNEquity — v0.1.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.1.0) — `rel:360147523`（missing）
+- [felinics/Memoh — v1.0.1](https://github.com/felinics/Memoh/releases/tag/v1.0.1) — `rel:430927145`（missing）
 - [felinics/Memoh — v0.18.0](https://github.com/felinics/Memoh/releases/tag/v0.18.0) — `rel:371942860`（missing）
 - [felinics/Memoh — v0.17.0](https://github.com/felinics/Memoh/releases/tag/v0.17.0) — `rel:361716395`（missing）
-- [felinics/Memoh — v0.16.0](https://github.com/felinics/Memoh/releases/tag/v0.16.0) — `rel:352564362`（missing）
 
-其余 3441 条详见 Actions 工件 `translation-gaps`。
+其余 3443 条详见 Actions 工件 `translation-gaps`。
