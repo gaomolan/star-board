@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-02T17:40:31.008Z
+生成时间：2026-11-03T00:17:48.209Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：198
-- 缓存条目数：2160
-- Release 总数：9444
-- 符合检查条件的 Release：5555
-- 有效缓存：2002
-- 缺失译文：3545
-- 哈希过期：8
+- 缓存条目数：2170
+- Release 总数：9450
+- 符合检查条件的 Release：5560
+- 有效缓存：2012
+- 缺失译文：3541
+- 哈希过期：7
 - 无效译文：0
 - 跳过（作者已提供中文）：165
-- 跳过（原文过短或中文占比过高）：3724
+- 跳过（原文过短或中文占比过高）：3725
 
 ## 缺口分类
 
-- missing：3545
-- stale_hash：8
+- missing：3541
+- stale_hash：7
 
 ## 缺失译文条目（最多 100 条）
 
@@ -88,7 +88,6 @@
 - [Teamper/JHS — JHS 4.7.0](https://github.com/Teamper/JHS/releases/tag/v4.7.0) — `rel:332888469`（missing）
 - [Teamper/JHS — JHS 4.5.0](https://github.com/Teamper/JHS/releases/tag/v4.5.0) — `rel:331899917`（missing）
 - [Teamper/JHS — JHS 4.4.1](https://github.com/Teamper/JHS/releases/tag/v4.4.1) — `rel:331893094`（missing）
-- [liuran001/mihomo — Mihomo Alpha with Smart Group](https://github.com/liuran001/mihomo/releases/tag/Prerelease-Alpha) — `rel:373897180`（stale_hash）
 - [eternity4719/HowToLiveBetter — 电子书（EPUB / PDF / 离线 HTML / Anki，自动更新）](https://github.com/eternity4719/HowToLiveBetter/releases/tag/epub-latest) — `rel:391356253`（stale_hash）
 - [kenischu/ReSource — 2.0.8](https://github.com/kenischu/ReSource/releases/tag/2.0.8) — `rel:307880275`（missing）
 - [kenischu/ReSource — 1.8.23](https://github.com/kenischu/ReSource/releases/tag/1.8.23) — `rel:284477468`（missing）
@@ -102,6 +101,7 @@
 - [guangxiangdebizi/FinanceMCP — v4.7.1](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v4.7.1) — `rel:292798976`（missing）
 - [guangxiangdebizi/FinanceMCP — v1.0.0](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v1.0.0) — `rel:228671707`（missing）
 - [wink-wink-wink555/MarkiNote — 🚀 MarkiNote v3.0.0 - The AI Agent Update](https://github.com/wink-wink-wink555/MarkiNote/releases/tag/v3.0.0) — `rel:307597085`（missing）
+- [rootSunc/CNEquity — 0.22.0 · Linux 日更不再卡死，回补和日更只写改动的数据](https://github.com/rootSunc/CNEquity/releases/tag/v0.22.0) — `rel:431949979`（missing）
 - [rootSunc/CNEquity — 0.21.0 · 修订改为硬链接并默认只留 5 代，验收只看核心数据集](https://github.com/rootSunc/CNEquity/releases/tag/v0.21.0) — `rel:430055793`（missing）
 - [rootSunc/CNEquity — 0.20.0 · 新增行业层级、支持原始财务报表解析](https://github.com/rootSunc/CNEquity/releases/tag/v0.20.0) — `rel:423628932`（missing）
 - [rootSunc/CNEquity — 0.19.0 · 强化数据的准确性，提供数据迁移入口](https://github.com/rootSunc/CNEquity/releases/tag/v0.19.0) — `rel:423301250`（missing）
@@ -125,4 +125,4 @@
 - [felinics/Memoh — v0.18.0](https://github.com/felinics/Memoh/releases/tag/v0.18.0) — `rel:371942860`（missing）
 - [felinics/Memoh — v0.17.0](https://github.com/felinics/Memoh/releases/tag/v0.17.0) — `rel:361716395`（missing）
 
-其余 3453 条详见 Actions 工件 `translation-gaps`。
+其余 3448 条详见 Actions 工件 `translation-gaps`。
