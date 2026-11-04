@@ -8,7 +8,7 @@
       "url": "https://github.com/zhanghai/MaterialFiles",
       "lang": "Kotlin",
       "desc": "Material Design file manager for Android",
-      "releasesEtag": "W/\"b6d78a79aaf1012b30c57a6215da028baae3073fd3e73206ba349b056ff1d410\"",
+      "releasesEtag": "W/\"ec2ef87b0fdf51f92d5186977e7f01213b36593ee3e3f3c1eb169879ea2743dd\"",
       "cachedLatest": {
         "id": 392329662,
         "tag": "v1.7.5",
@@ -405,7 +405,7 @@
       "url": "https://github.com/1zumiii/AppOpsNext",
       "lang": "Kotlin",
       "desc": "Modern Android 15+ AppOps manager powered by Shizuku.",
-      "releasesEtag": "W/\"8083f748bd8003042a5af1d1e419792964d36366cfc311f41cba2dd0028782d6\"",
+      "releasesEtag": "W/\"9ad8bf357354e0b4ff3e6380e44aae1f4a270bbb00519d4172f2b03c05896854\"",
       "cachedLatest": {
         "id": 430104901,
         "tag": "v1.6.6",
@@ -662,7 +662,7 @@
       "url": "https://github.com/Monica-Pass/Monica",
       "lang": "Kotlin",
       "desc": " Monica Pass，Password Management, 2FA Generator",
-      "releasesEtag": "W/\"8fcb8102125714e20969c09f4727859385ef05fb5a0e97a997d784a1bff6fcab\"",
+      "releasesEtag": "W/\"a3499d6bc8d1a946b85138f7432b85020e27776f31aef56d93f4d8f256b25813\"",
       "cachedLatest": {
         "id": 432255143,
         "tag": "V1.0.324",
@@ -1708,7 +1708,7 @@
       "url": "https://github.com/komi-store/komi-store",
       "lang": "Kotlin",
       "desc": "🩵 A free, open-source app store for developers' releases on GitHub, Codeberg & Forgejo — browse, discover, and install apps with one click. Formerly GitHub Store.",
-      "releasesEtag": "W/\"3ca0be5a90946c3bb821a68303f343be8f80b3ad71b0b0d3322e75c43a88cb09\"",
+      "releasesEtag": "W/\"71a0ed1f966951b9fee26048eff5832e5b3405adc006527fab81dd680a8b3a32\"",
       "cachedLatest": {
         "id": 422549800,
         "tag": "v1.9.4",
@@ -1984,7 +1984,7 @@
       "url": "https://github.com/Inginnng/EditHere",
       "lang": "C++",
       "desc": "EditHere — 截图、写下意见、直接调整布局，把修改意图一次交给 AI。",
-      "releasesEtag": "W/\"102b75489d5f511529c6d32eec668762bf229c55fe77e5deaf955b7340a467d3\"",
+      "releasesEtag": "W/\"54e15b91f9c4f6e0e0d660e14b56761d0ca04480385435b4d7e10dd1968b24a3\"",
       "cachedLatest": {
         "id": 432584681,
         "tag": "v0.12.5",
@@ -2296,7 +2296,7 @@
       "url": "https://github.com/exteraless/exteraless",
       "lang": "Java",
       "desc": "",
-      "releasesEtag": "W/\"860b16f223d346206cda0a9886852d62fc4e9b2d0934c72474aceb8ee3a7f296\"",
+      "releasesEtag": "W/\"b6f3c85b3fda3c816dafac6c39bd76d9c90d920f46ecf5cc48a6625a420dab23\"",
       "cachedLatest": {
         "id": 433217259,
         "tag": "v13.1.1-beta15",
@@ -2458,21 +2458,21 @@
       "topicsFetched": true
     },
     "bilibili/Index-Translate": {
-      "key": "commit:912e86c",
+      "key": "commit:87885a1",
       "tag": null,
       "prerelease": false,
-      "published_at": "2026-10-26T05:14:28Z",
+      "published_at": "2026-11-04T20:37:21Z",
       "url": "https://github.com/bilibili/Index-Translate",
       "lang": "Python",
       "desc": "A Multilingual, Multimodal Translation Model Family",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"517501c9382c59033b7254beeb52591297f7336288d743ce3c58fb5da463ed85\"",
+      "commitsEtag": "W/\"1854c284d17297ce20e11d7dbe0fde644fa1d8c15084d8b04c8856d537752140\"",
       "cachedCommit": {
-        "sha": "912e86c",
-        "date": "2026-10-26T05:14:28Z",
-        "message": "feat(inference): add SGLang serving script, MTP speculative decoding support and benchmark docs",
-        "url": "https://github.com/bilibili/Index-Translate/commit/912e86c8325d6c7c29a6a0b09c5f53482c6602f6"
+        "sha": "87885a1",
+        "date": "2026-11-04T20:37:21Z",
+        "message": "docs: pin Index-Translate-Omni release and benchmarks",
+        "url": "https://github.com/bilibili/Index-Translate/commit/87885a17d66b4c77293e5d5f9bebc362f3800857"
       },
       "cachedReleases": []
     },
@@ -2484,7 +2484,7 @@
       "url": "https://github.com/privacy-protection-tools/anti-AD",
       "lang": "—",
       "desc": "致力于成为中文区命中率最高的广告过滤列表，实现精确的广告屏蔽和隐私保护。anti-AD 现已支持 AdGuardHome，dnsmasq，Surge，Pi-Hole，Clash, mihomo，smartdns，sing-box 等网络组件。完全兼容常见的广告过滤工具所支持的各种广告过滤列表格式",
-      "releasesEtag": "W/\"c5a328897e2511f3611850d79d86c6eeab7c91bcb0a6d99ae8eecb590f2b02e8\"",
+      "releasesEtag": "W/\"e72b4b3e60e5423e9aabc25cc7431993c8e3541a16a07dbf2c178fb03fac75e3\"",
       "cachedLatest": {
         "id": 23366538,
         "tag": "v4.3",
@@ -2595,7 +2595,7 @@
       "url": "https://github.com/AstrBotDevs/AstrBot",
       "lang": "Python",
       "desc": "AI Agent Assistant & development framework that integrates lots of IM platforms, LLMs, plugins and AI feature, and can be your openclaw alternative. ✨",
-      "releasesEtag": "W/\"c60f89fb20b5d65ce9abe71a9be186a13b9ae699d5486780ca4e0115b278d5b7\"",
+      "releasesEtag": "W/\"2fe59f82f0a4d8e8c2cdc839d9eb30acfc68709a5dfc77c2252bde9345fa92e3\"",
       "cachedLatest": {
         "id": 429908317,
         "tag": "v4.29.4",
@@ -5500,9 +5500,9 @@
       "url": "https://github.com/dukangalex/HiClash",
       "lang": "JavaScript",
       "desc": "Mihomo（Clash Meta）覆写脚本和配置文件，无DNS泄露，内置多项分流策略、地区策略，实现全局排除节点、自动识别节点倍率功能，解决机场使用私有DNS导致无法解析节点域名的问题，支持多项自定义配置",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"69850bd94e42e41a1283a08683172487097c39322dd03db94e1f3ce7dab3b210\"",
+      "commitsEtag": "W/\"411e9501fbe1c5b36610a978c81f68c40060be04304743460dbf92ca2fe41bd4\"",
       "cachedCommit": {
         "sha": "5692bd3",
         "date": "2026-10-29T10:32:24Z",
@@ -5522,9 +5522,9 @@
       "url": "https://github.com/QuantFans/quantdigger",
       "lang": "Python",
       "desc": "基于python的量化交易平台",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"5a8287acd65456bb67192f1d4f42039f576da381fb564a14fe79d01c49a495cf\"",
+      "commitsEtag": "W/\"3e5ae52a84bcbad6ebcda5e43995ec0e676146e1a28d523f49a01abdf2dc0ade\"",
       "cachedCommit": {
         "sha": "8b6c436",
         "date": "2020-05-02T09:52:05Z",
@@ -5544,9 +5544,9 @@
       "url": "https://github.com/jm199504/Financial-Time-Series",
       "lang": "Jupyter Notebook",
       "desc": "金融时间序列（预测分析 / 相似度 / 数据处理）",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"77a371b14fca9cef2c308a1d2aafac60d7a12adb805f516ea50912d56d8e68dc\"",
+      "commitsEtag": "W/\"965dc41d780e63884d89222e294f91ceed5883a53729edc8156330f4a3e95872\"",
       "cachedCommit": {
         "sha": "c9ffc54",
         "date": "2024-07-10T13:46:47Z",
@@ -5563,7 +5563,7 @@
       "url": "https://github.com/sunnyswag/StockRL",
       "lang": "Jupyter Notebook",
       "desc": "在A股(股票)市场上训练强化学习交易智能体",
-      "releasesEtag": "W/\"c516351d4e95d99eb7b0e05b4bb6e07039b499f291c212b9dfbdb0d98892f863\"",
+      "releasesEtag": "W/\"3e53d3ffcbcc1ee4aa1cddebf5073fbd42761034f8d45dc667902b98e9524f0b\"",
       "cachedLatest": {
         "id": 43121949,
         "tag": "1.0",
@@ -5597,7 +5597,7 @@
       "url": "https://github.com/Kindness-Kismet/AstraGram-Desktop",
       "lang": "C++",
       "desc": "An enhanced version of a modern and aesthetically pleasing Telegram client.",
-      "releasesEtag": "W/\"f4a7472756503fc1e9849e8c1ec1ff3061a70336707d48080d8c96b672c5d4f9\"",
+      "releasesEtag": "W/\"58b3b0fd9faa16275cc45a7bdab00260f1f496452c8360b73c7352aa975132f6\"",
       "cachedLatest": {
         "id": 430377965,
         "tag": "v7.3.3.5",
@@ -6063,7 +6063,7 @@
       "url": "https://github.com/mason173/aira-browser",
       "lang": "JavaScript",
       "desc": "Aira Browser · 鸿蒙原生浏览器",
-      "releasesEtag": "W/\"fde987a41fce5b8f6d4018d88b70f7aa4c2a310d9c477f5435f1283a5ac90062\"",
+      "releasesEtag": "W/\"aeb98ebb015a33572f4b33ab81a5d498dec4c04652b9ceada920713c3154adbe\"",
       "cachedLatest": {
         "id": 425231101,
         "tag": "v3.9.1",
@@ -6298,7 +6298,7 @@
       "url": "https://github.com/echs-top/proxy",
       "lang": "JavaScript",
       "desc": "自用 mihomo/mihomo_smart 模板/规则",
-      "releasesEtag": "W/\"5168dc5768f7c3adaabca19ff8fb54e0eb346206d91220e1f26fd240ef183456\"",
+      "releasesEtag": "W/\"ed892de08383eaf15254ee80289c408b950fae4e40ad422e9b9f5a539b467658\"",
       "cachedLatest": {
         "id": 339579516,
         "tag": "zashboard",
@@ -6335,9 +6335,9 @@
       "url": "https://github.com/pengchujin/livecanvas",
       "lang": "Python",
       "desc": "一句话，做成有封面、有动画的 Live 图。Turn a sentence into a Live Photo with a designed cover and animation.",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"5475e534d4d2d73c44e9fbdc98ed3005ca9a452114268301855a479c57f71f09\"",
+      "commitsEtag": "W/\"c6f2c39bbac24c71d5323df47ce5f85470efdb0dc3f7d67ca05ba517dfd4be5e\"",
       "cachedCommit": {
         "sha": "168e146",
         "date": "2026-10-10T04:47:12Z",
@@ -6354,7 +6354,7 @@
       "url": "https://github.com/pengchujin/jzsub",
       "lang": "Python",
       "desc": "JZSub — 一条视频链接，自动交付最高画质、封面和 GPT 双语字幕 MP4。",
-      "releasesEtag": "W/\"b9ccfddd250a5442995d33b4334b6d1036e7e6424b564c76f62e68b0b22c84c0\"",
+      "releasesEtag": "W/\"8c07aa995682e8c0d37d7cae5131749a4e5f55ada79ccd873d6469a30732ec80\"",
       "cachedLatest": {
         "id": 353006873,
         "tag": "v1.8.1",
@@ -6487,7 +6487,7 @@
       "url": "https://github.com/Teamper/JHS",
       "lang": "JavaScript",
       "desc": "JAV Helper Suite — JavDB / JavBus 浏览、收藏、筛选、新作追踪、资源检索、媒体预览与数据备份增强用户脚本",
-      "releasesEtag": "W/\"b9815e181b6ecac9488991e13c8dd6bd16995a3331ad5c3b9eef984887d7381a\"",
+      "releasesEtag": "W/\"54c1e5244690db99226ce5d3adc97639702df325ae454301ebe6c08c13d2ee45\"",
       "cachedLatest": {
         "id": 430596446,
         "tag": "v7.0.0-rc.1",
@@ -7181,7 +7181,7 @@
       "url": "https://github.com/liuran001/mihomo",
       "lang": "Go",
       "desc": "A simple LLM for Genshin Impact parsed data from the Kurogame API.",
-      "releasesEtag": "W/\"a9aa198005fe64d0736b652f297e48df67e6f0d53593e2021e55eb3855e42c62\"",
+      "releasesEtag": "W/\"f54acb2121a4f798e56b26e9333e67ca33612a897f004af0d8ea1199224cc326\"",
       "cachedLatest": {
         "id": 373897180,
         "tag": "Prerelease-Alpha",
@@ -7218,7 +7218,7 @@
       "url": "https://github.com/eternity4719/HowToLiveBetter",
       "lang": "HTML",
       "desc": "高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
-      "releasesEtag": "W/\"e7d39b526ec149399f383ccd5d23e5837768e835fa5324973eebc38fbfbabbc6\"",
+      "releasesEtag": "W/\"2f34ef66b08e55a81cb61b1acd764a4ec1e9f376991d3d35346e867980ba396b\"",
       "cachedLatest": {
         "id": 391356253,
         "tag": "epub-latest",
@@ -7255,9 +7255,9 @@
       "url": "https://github.com/op7418/Humanizer-zh",
       "lang": "Python",
       "desc": "Humanizer 的汉化版本，Claude Code Skills，旨在消除文本中 AI 生成的痕迹。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"0b0866fdfc1baf2bb801d4ade8f71046317a2677f0317c0307715b33ae58980d\"",
+      "commitsEtag": "W/\"7d16234fb3e3c6728fc5b14c3f3a9cdc9a7e4390434465dbbada698fc6e9c3da\"",
       "cachedCommit": {
         "sha": "f4518a8",
         "date": "2026-09-23T02:24:26Z",
@@ -7277,7 +7277,7 @@
       "url": "https://github.com/kenischu/ReSource",
       "lang": "—",
       "desc": "",
-      "releasesEtag": "W/\"b612bd9ec933bb377dc40977d1c2f3fe55e0efc0938d832a4f3714a60a1bdbc9\"",
+      "releasesEtag": "W/\"fcadb59fa9ac8aa44bb271fbc5876e96d38e88e63cf3d640d4436903eb9ae37a\"",
       "cachedLatest": {
         "id": 416170713,
         "tag": "3.0.8",
@@ -7831,7 +7831,7 @@
       "url": "https://github.com/daimiaopeng/coolapk-desktop",
       "lang": "Vue",
       "desc": "酷安跨平台桌面版",
-      "releasesEtag": "W/\"fc4d46634f1a1563d4a07874725bc118a4a059ea0b2a2cf2eb0cebcc71af4be1\"",
+      "releasesEtag": "W/\"734740df7003116067b2d3b993ad5c6fe85950c9bb906f7a70cc063b002fa6ee\"",
       "cachedLatest": {
         "id": 413400828,
         "tag": "v1.35.0",
@@ -8616,7 +8616,7 @@
       "url": "https://github.com/linesoft2/TaskMonitor",
       "lang": "C#",
       "desc": "通过常驻的任务栏视图或悬浮窗，从进程维度实时监测系统负载情况。",
-      "releasesEtag": "W/\"040a39d991b2d5a1fcc483db4e827a3fb35d20e648b17ada42124a195c5bf425\"",
+      "releasesEtag": "W/\"b92d610ffc17bfe282b991af44a1d032d9e4172862bb2d05ad6b4f5bf8d491a2\"",
       "cachedLatest": {
         "id": 400077274,
         "tag": "v2026.9.30.1",
@@ -8664,7 +8664,7 @@
       "url": "https://github.com/Conquerer-yinn/Kakaaaa-quant",
       "lang": "Python",
       "desc": "面向 A 股研究工作流的轻量量化研究工作台 · 情绪指标 / Excel 历史主表 / 飞书卡片 / FastAPI / React",
-      "releasesEtag": "W/\"9c2b2bb5958765ee785be23be397eb6ba8e2d68ca8f2e6c9a3e6efcf844b3d2e\"",
+      "releasesEtag": "W/\"40ae97ea7bd796cea61f4e32da264b784a2ea32794b06b613797dfb3e6e6ccb0\"",
       "cachedLatest": {
         "id": 375626289,
         "tag": "v1.0.0",
@@ -8808,7 +8808,7 @@
       "url": "https://github.com/guangxiangdebizi/FinanceMCP",
       "lang": "TypeScript",
       "desc": "这是一个金融领域相关的mcp,本项目通过集成 Tushare API 和 Binance API 为语言模型（如Claude）提供全面的实时金融数据访问能力，支持股票、基金、债券、宏观经济指标、稳定币、虚拟货币等多维度金融数据分析。其中也包含了金融数据查询、财经新闻查询、国家统计局数据查询等",
-      "releasesEtag": "W/\"69ea738ac5e26b961bee8faf48a9f4613bed0dd5f03b11bbcb6db7c62551fc48\"",
+      "releasesEtag": "W/\"43cdb301de017f407771448bf9f501595a7aca00787fe7f2be03759fe3394d13\"",
       "cachedLatest": {
         "id": 382524559,
         "tag": "v4.11.2",
@@ -8985,9 +8985,9 @@
       "url": "https://github.com/moyuweiqing/A-stock-prediction-algorithm-based-on-machine-learning",
       "lang": "HTML",
       "desc": "（陆续更新）重新整理过的基于机器学习的股票价格预测算法，里面包含了基本的回测系统以及各种不同的机器学习算法的股票价格预测，包含：LSTM算法、Prophet算法、AutoARIMA、朴素贝叶斯、SVM、随机森林等",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"59df0c24745342385c128a59d740af51a64857fe0fa7c2f8fe75b6b0330027c6\"",
+      "commitsEtag": "W/\"ffe8a470762232ddaf70c0b8ef3c05f7f1dfd3eae1bb5e813cdc6ebac171b01c\"",
       "cachedCommit": {
         "sha": "f6a1a4f",
         "date": "2023-03-30T07:54:35Z",
@@ -9004,7 +9004,7 @@
       "url": "https://github.com/wink-wink-wink555/MarkiNote",
       "lang": "Python",
       "desc": "An AI Agent-powered Markdown Document Management & Reading System. The AI Agent understands your intent and autonomously invokes 11 different tools to read, create, edit, delete, move files, and even search the web or fetch webpage content.",
-      "releasesEtag": "W/\"2091c3f7a346806fca38224e7b1830a62cebf67bdcb47d005c6e7ea36f37923a\"",
+      "releasesEtag": "W/\"882bec12d4e5bde5ba130229ec1aea0e456931e9ad0c77a46f95e00fe8daceb6\"",
       "cachedLatest": {
         "id": 307999785,
         "tag": "v3.0.1",
@@ -9104,7 +9104,7 @@
       "url": "https://github.com/rootSunc/CNEquity",
       "lang": "Python",
       "desc": "开源中国股市（A股）本地数据湖：沪深股票行情、A股股票数据与金融数据，面向量化研究、量化交易与回测，含财务数据、期货数据、资金流向、公告、指数行业与宏观。55 个日更数据集，复权与历史成分内置，行级溯源、PIT，MCP 原生。免注册、免 Token，自托管。Open-source China stock market data lake for quant research, backtesting and AI agents.",
-      "releasesEtag": "W/\"63d371c731e0633ac8fd72cabd4559dc4e9a43de9c93f70087f5d541e7dde2e9\"",
+      "releasesEtag": "W/\"d85eab0601c12f59bb1a5bc30e641aece8b31544dceec115ec2f3938d9d53491\"",
       "cachedLatest": {
         "id": 431949979,
         "tag": "v0.22.0",
@@ -9435,9 +9435,9 @@
       "url": "https://github.com/mpquant/Ashare",
       "lang": "Python",
       "desc": "股票行情实时数据接口-A股,完全免费的沪深证券股票数据-中国股市,python最简封装的API接口,包含日线,历史K线,分时线,分钟线,全部实时采集，系统包括新浪腾讯双数据核心采集获取，自动故障切换，STOCK数据格式成DataFrame格式,可用来查询研究量化分析，股票程序自动化交易系统.为量化研究者在数据获取方面极大地减轻工作量，更加专注于策略和模型的研究与实现。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"4051d8f61bf7aef2e5983067940b917739fb96095d0b018c6dd5474c636fb0c9\"",
+      "commitsEtag": "W/\"bcd814e690d97dedd95c609f078da06e8dfea629bd0447bd36763daacd598c7d\"",
       "cachedCommit": {
         "sha": "7ef1ce0",
         "date": "2025-12-24T02:41:09Z",
@@ -9454,9 +9454,9 @@
       "url": "https://github.com/freestylefly/awesome-gpt-image-2",
       "lang": "JavaScript",
       "desc": "Prompt as Code | GPT Image 2 / 2.5 提示词与案例库，530+ 个案例、20+ 套工业级模板与可复用 Skills，新增 2.5 同提示词对比专区，附完整提示词与生成记录，持续更新。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"a430c6fa1020fb6d18fbb151386ecb757ba8e856ab9cd1c8c1c6ad6b93e64414\"",
+      "commitsEtag": "W/\"41bbea3cc8def970b3a1d0f5cb341a6a50ba3d9b35212daf51ac84871ca33037\"",
       "cachedCommit": {
         "sha": "63e6176",
         "date": "2026-10-14T08:48:13Z",
@@ -9473,9 +9473,9 @@
       "url": "https://github.com/create-codeless/spider2023",
       "lang": "Python",
       "desc": "爬虫逆向破解心得记录，包含网易易盾、极验验证码、数美验证码、顶象验证码、同盾验证码、腾讯验证码、拼多多验证码，瑞数4 5 6代，包含验证码识别、滑块、点选、空间推理。已更新电商/工商/航空/抖音/小红书/文书采集系统。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"e19c576713339693c3bd3422bc381f611709f92b50aa12731c4605906a1d407f\"",
+      "commitsEtag": "W/\"8360a915347b9c2f784a8d7f1b02801264ccd2c0360414b88ea201e745933b17\"",
       "cachedCommit": {
         "sha": "b9d51ca",
         "date": "2023-08-16T07:04:21Z",
@@ -9492,7 +9492,7 @@
       "url": "https://github.com/quant-king299/EasyXT",
       "lang": "Python",
       "desc": "EasyXT是基于miniqmt中xtquant的二次开发封装库，旨在简化xtquant的使用，提供更友好的API接口。通过统一的接口设计、智能参数处理和完善的错误处理，让量化交易开发变得更加简单高效。",
-      "releasesEtag": "W/\"fecf8b341f3f7826fdcefa415f82cd7a885fd08857b75542c50b085682bb34a2\"",
+      "releasesEtag": "W/\"5514f62f35d29f24384157acba72f49483bfc15d9a3260a54835799f69f13248\"",
       "cachedLatest": {
         "id": 296210895,
         "tag": "v1.0.0",
@@ -9529,7 +9529,7 @@
       "url": "https://github.com/appshubcc/bett-rules",
       "lang": "Go",
       "desc": "Custom Rules for Mihomo, Bettbox, and More",
-      "releasesEtag": "W/\"0a98153fcf305bd6961ad710396739d751ee96253f94b867f78926dcacd7bc52\"",
+      "releasesEtag": "W/\"23dbb70e32ef5e5969c9fab248fbdfa51f6f3ef21cf9777e72a69a11e2320498\"",
       "cachedLatest": {
         "id": 433505195,
         "tag": "latest",
@@ -9566,7 +9566,7 @@
       "url": "https://github.com/waditu/tushare",
       "lang": "Python",
       "desc": "TuShare is a utility for crawling historical data of China stocks",
-      "releasesEtag": "W/\"286cc79a9ca078a8408cc94288ad24496dd14641cc42e92a67ea2d2bf51149fe\"",
+      "releasesEtag": "W/\"3c2d485a89d7ceaa68e3d746081bfc7515a9b9e29d77f7c6c5acae0369913d1e\"",
       "cachedLatest": {
         "id": 1078520,
         "tag": "0.2.0",
@@ -9600,7 +9600,7 @@
       "url": "https://github.com/felinics/Memoh",
       "lang": "Go",
       "desc": "✨ The open-source multi-agent platform. Every agent gets its own computer, desktop, network, and long-term memory.  You can bring your own key, or host your coding agent like Claude Code, Codex and so on.",
-      "releasesEtag": "W/\"6ea3f322d11047b7d51375b74f2c3450179605a7a283c1bf1cf2d764db9488b2\"",
+      "releasesEtag": "W/\"6c6ffba94f57345fd712fe1e64a6fdf619c5ac2ff15a02b759d6758a5d6b38dd\"",
       "cachedLatest": {
         "id": 430927145,
         "tag": "v1.0.1",
@@ -10316,7 +10316,7 @@
       "url": "https://github.com/crimera/piko-newx",
       "lang": "Python",
       "desc": "New X on Android compatible piko builds",
-      "releasesEtag": "W/\"6ee792f373e38aee4a52fc00aada1179014fcd45f726967e22b6cbb195994c45\"",
+      "releasesEtag": "W/\"a70ed6a5d29426c8e958a3d2489dd85689d941480e3418f1d20a82b563f67598\"",
       "cachedLatest": {
         "id": 430505409,
         "tag": "v3.73.0",
@@ -11739,7 +11739,7 @@
       "url": "https://github.com/crimera/piko",
       "lang": "Java",
       "desc": "morphe patches for twitter and instagram",
-      "releasesEtag": "W/\"8406bd7d01b791a8d9df07961ad802638a9564da6cac4f586774a3e022d17781\"",
+      "releasesEtag": "W/\"59f2e8eb8892a26bce17320eaefdca127725f58a178410cb38d9ed834783b382\"",
       "cachedLatest": {
         "id": 430602084,
         "tag": "v3.11.0-dev.4",
@@ -16316,9 +16316,9 @@
       "url": "https://github.com/tradingeconomics/notebooks",
       "lang": "Jupyter Notebook",
       "desc": "Trading Economics Python Jupyter Notebooks showcase how everyone can make insights and data science. Trading Economics has more than 20 million indicators from 196 countries plus historical, delayed and live quotes for exchange rates, stocks, indexes, bonds and commodity prices",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"90c41a0b16d2a215e95814a236e246523ac248253eca66f94d4f2eafe2ed0637\"",
+      "commitsEtag": "W/\"7d8508541afb5bd7763ddd382009e0ce163d885e293f8ae4ed4248037a989714\"",
       "cachedCommit": {
         "sha": "764a328",
         "date": "2026-04-23T21:39:04Z",
@@ -16338,9 +16338,9 @@
       "url": "https://github.com/tradingeconomics/tradingeconomics",
       "lang": "JavaScript",
       "desc": "TRADING ECONOMICS - API Code Examples",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"5a602657539b67c11847d2f321d35f53c14c15c762d8962857afbb3595437b74\"",
+      "commitsEtag": "W/\"dc74aa5f89160aff57d3a4dfbad6ee29c3b940f3b3a0be681fd1056f149c4384\"",
       "cachedCommit": {
         "sha": "6ddee61",
         "date": "2026-10-30T07:17:36Z",
@@ -16360,9 +16360,9 @@
       "url": "https://github.com/Niklaus88/Clash-Config",
       "lang": "JavaScript",
       "desc": "Clash 系代理配置 （解决手机端/桌面端 DNS/WebRTC 泄露问题）",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"c10eba4ec0922667120e809ab159cef54bd31d8b072e7a1d748851d14b916683\"",
+      "commitsEtag": "W/\"d311ec3c234b86503b544e8a4c6a9ebb8539bf2f37afae78a5f7cecb9c63ec94\"",
       "cachedCommit": {
         "sha": "afcae37",
         "date": "2026-10-29T17:38:23Z",
@@ -16379,7 +16379,7 @@
       "url": "https://github.com/jiji262/douyin-downloader",
       "lang": "Python",
       "desc": "A practical Douyin downloader for both single-item and profile batch downloads, with progress display, retries, SQLite deduplication, and browser fallback support. 抖音批量下载工具，去水印，支持视频、图集、合集、音乐(原声)。",
-      "releasesEtag": "W/\"28b3a4cbc4c53250b7773fb60be98706b9638c7ca3d75b4323bd73483eb217fa\"",
+      "releasesEtag": "W/\"d1c20dd4539fa7ae4c5ff9772f08a0fdd137d64c2022905a8ef6351cb93ebcfe\"",
       "cachedLatest": {
         "id": 406365288,
         "tag": "desktop-v0.12.5",
@@ -16427,9 +16427,9 @@
       "url": "https://github.com/JushiZen/Nimbus.Player",
       "lang": "—",
       "desc": "云幕 Nimbus Player: 产品介绍与问题反馈",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"e215a1446d6955a8786fba1be8eabeab28afb7c39705bf9d87797e668c0c0988\"",
+      "commitsEtag": "W/\"bdbd4ca5594fee0544c092dca37a960948e97bb67c1798fc3bf1dd694041aeb8\"",
       "cachedCommit": {
         "sha": "bce4882",
         "date": "2026-11-03T11:16:14Z",
@@ -16446,7 +16446,7 @@
       "url": "https://github.com/TG-Twilight/AWAvenue-Ads-Rule",
       "lang": "Adblock Filter List",
       "desc": "众多优秀广告规则的上游、开源社区中最棒的广告过滤器之一。适配AdGuard/Home/DNS、AdAway、hosts、Mosdns、ClashMeta、QuantumultX等主流广告拦截工具/代理工具。",
-      "releasesEtag": "W/\"986be3c0410b7e3abaafe08cb7ca4bec8bb2907f5616155c73c800a52056b5e6\"",
+      "releasesEtag": "W/\"1e14ef9b93602f92c22697e48532f9ddefedf47aa637030eef5c7f1930e42742\"",
       "cachedLatest": {
         "id": 393007265,
         "tag": "1.7.8-release",
@@ -16821,7 +16821,7 @@
       "url": "https://github.com/UniClipboard/UniClipboard",
       "lang": "TypeScript",
       "desc": "Real-time clipboard sync across all your devices — local-first, peer-to-peer, and end-to-end encrypted. No account. No cloud dependency. No central server.",
-      "releasesEtag": "W/\"1c98bba6232108b12ca06d540f4781db9940bdc4c03a92b111f722a049484910\"",
+      "releasesEtag": "W/\"d3821901299281997a4ee5b24a63a678fce7fa4ae3ab62c74cdce435e3e727e4\"",
       "cachedLatest": {
         "id": 432237071,
         "tag": "v1.6.1",
@@ -19066,9 +19066,9 @@
       "url": "https://github.com/loc567/loc567",
       "lang": "C",
       "desc": "loc567 是一款完全开源免费的纯网页端iOS模拟定位工具。在线体验地址：https://loc567.com",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"3281386a0ea9d7e5dc172a5d696391cd20b9e8827f99b65edc5dfce11531d831\"",
+      "commitsEtag": "W/\"09e5f220d9630895a7f4a12cbca45159aa3ec54d20b999c5327d6d62aecc1ff9\"",
       "cachedCommit": {
         "sha": "7199937",
         "date": "2026-06-19T04:13:24Z",
@@ -19088,9 +19088,9 @@
       "url": "https://github.com/johamwon/wechrss",
       "lang": "Python",
       "desc": "将微信公众号文章转换为 RSS 的自托管工具",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"a9552a0e475824a6f7ba9e7b94ecc5f0e989d71ea7ead72f35302cb70203efe7\"",
+      "commitsEtag": "W/\"f0ba9ec4b610f7cec038d33388ac7d5cd3abd5b1045a847d6abc3d1859719f7d\"",
       "cachedCommit": {
         "sha": "23e01d9",
         "date": "2026-10-25T13:59:57Z",
@@ -19107,9 +19107,9 @@
       "url": "https://github.com/AIsouler/MyClash",
       "lang": "JavaScript",
       "desc": "Mihomo（Clash Meta）覆写脚本与配置文件，无DNS泄露，内置分流与地区策略，支持节点自动识别、倍率分类、全局排除及多项自定义配置，解决机场私有 DNS 导致的节点域名解析问题。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"b91718af7ca3a41208ca377c718798ce51567f04762759eaf22da43f7efa5ef4\"",
+      "commitsEtag": "W/\"5862f72e4e05505acf56ac0313b9efdb5f5ab8d64bad61a37d601b3003070b49\"",
       "cachedCommit": {
         "sha": "43e4cdb",
         "date": "2026-11-04T06:07:40Z",
@@ -19126,7 +19126,7 @@
       "url": "https://github.com/LifeArchiveProject/WeChatDataAnalysis",
       "lang": "Python",
       "desc": "微信 4.x 数据库解密与分析，支持实时更新、聊天记录与朋友圈导出、年度总结。",
-      "releasesEtag": "W/\"c13a469d4918001384e3fcc40eaacdbd76fd8976d24948bbb59e5e38d5ea2a1a\"",
+      "releasesEtag": "W/\"7c45ca2970eec8021505b8634a90cb818bf9eb52452f7f1e6db8351806c1030a\"",
       "cachedLatest": {
         "id": 431530151,
         "tag": "v2.10.1",
@@ -19724,7 +19724,7 @@
       "url": "https://github.com/joeytoday/obsidian-canvas-enhance",
       "lang": "TypeScript",
       "desc": "⚡ Turn Obsidian Canvas into your visual workspace: build mind maps with keyboard shortcuts, tidy layouts in one click, customize cards and connections, open files in the sidebar, and export your ideas as PNG/SVG. Independently maintained.",
-      "releasesEtag": "W/\"abd038b1cf056a586c8580254191a2204e5cd21de08bae8b893fddc6e839ddcd\"",
+      "releasesEtag": "W/\"df283c920c7b21ccc303c219beaa4b9485edbda51eb688e0fa4eb696a8df959f\"",
       "cachedLatest": {
         "id": 420548243,
         "tag": "1.0.11",
@@ -20014,7 +20014,7 @@
       "url": "https://github.com/black-ant/Ant-Browser",
       "lang": "Go",
       "desc": "指纹浏览器",
-      "releasesEtag": "W/\"b333e71842b8b1c0d83a5df0715e8e2bb0be98d7d9ac97f221e2f9741c08e154\"",
+      "releasesEtag": "W/\"f9c2dbd66faa3cb3033c77545b25895a3799dd3d6c8041bb14d19f7f66df6783\"",
       "cachedLatest": {
         "id": 392106224,
         "tag": "V1.8.0",
@@ -20117,7 +20117,7 @@
       "url": "https://github.com/LibChecker/LibChecker",
       "lang": "Kotlin",
       "desc": "An app to view libraries used in apps in your device.",
-      "releasesEtag": "W/\"6296089e015d8d8bb91f40abce62b5aa6af72c55e092173c60848e23c76d58a6\"",
+      "releasesEtag": "W/\"6dbc3c3a54533feb943b6721cc7c59e1e712e5498cc3e3a4fa107f37b5bcbd41\"",
       "cachedLatest": {
         "id": 340502819,
         "tag": "2.5.4",
@@ -20767,7 +20767,7 @@
       "url": "https://github.com/HuangZhuoRui/LocationSpoofer",
       "lang": "—",
       "desc": "AwesomeDroid（原 LocationSpoofer）：基于 Android 17 的开发测试模拟器，提供定位、路线、传感器及无线环境模拟能力，面向自有或已授权应用的开发与调试。",
-      "releasesEtag": "W/\"fadcc615b0618a992e5dee0ad5e927c2cd2f04c54fb34a024c42c71cf646da6d\"",
+      "releasesEtag": "W/\"8bd73cd8d28ae23d9d933620d4c9d9c9df0d4cca111b90082329c13d40e5a2be\"",
       "cachedLatest": {
         "id": 431312167,
         "tag": "v3.1.5",
@@ -21893,9 +21893,9 @@
       "url": "https://github.com/tingaicompass/AI-Compass",
       "lang": "Python",
       "desc": "“AI-Compass”将为社区指引在 AI 技术海洋中航行的方向，无论你是初学者还是进阶开发者，都能在这里找到通往 AI 各大方向的路径。旨在帮助开发者系统性地了解 AI 的核心概念、主流技术、前沿趋势，并通过实践掌握从理论到落地的全过程。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"6fca5e2b7c8f42a08d96ea5dc3e6b9966244cc60d83063b5c9b72493a913ff0b\"",
+      "commitsEtag": "W/\"18ace725ca7f6b5951f30aa5d39a7a49cee3c0b20306ce0622fdd184840e14d8\"",
       "cachedCommit": {
         "sha": "f189c93",
         "date": "2026-10-30T02:16:29Z",
@@ -21912,7 +21912,7 @@
       "url": "https://github.com/XIaodou0416/Beans-Music",
       "lang": "Swift",
       "desc": "Beans Music - iOS 26 液态玻璃风格第三方音乐播放器（仅供学习）",
-      "releasesEtag": "W/\"7a864658a39263f230bacc3e9ddc5cc823d61dfb3b49b52b48ad511db603efb4\"",
+      "releasesEtag": "W/\"146e40c897755c1a5ec4878154cabb1e9f2db26b76efb71fa2c1774701b83856\"",
       "cachedLatest": {
         "id": 383579437,
         "tag": "v1.6.6",
@@ -21949,7 +21949,7 @@
       "url": "https://github.com/ZGMFX01A/OrigRead",
       "lang": "Kotlin",
       "desc": "Modern Android RSS reader for phones & tablets, featuring full-text reading, multi-source discovery, and bi-directional AI citation back to source.",
-      "releasesEtag": "W/\"43c2f5687b72cc850c977294b8bd7577b8abd96b8b1b551edda664e03a969b18\"",
+      "releasesEtag": "W/\"9bdaa99bf431b731119ca23f901fc471d73910a50a3f36800e1ed2da13228e43\"",
       "cachedLatest": {
         "id": 431098521,
         "tag": "v1.8.0",
@@ -22126,7 +22126,7 @@
       "url": "https://github.com/yeximm/Access_wechat_article",
       "lang": "Python",
       "desc": "微信文章爬虫，用于采集、整理和归档微信公众号公开文章元数据，欢迎一起学习讨论。A Windows research workbench for collecting, organizing, and archiving public WeChat article metadata.",
-      "releasesEtag": "W/\"ebb8c21be4541aed2bdde329c14485681f27889236de3d16406dbcf2a16b49cf\"",
+      "releasesEtag": "W/\"46ce6a57300ec2490d86ac2f31c01303d35ef6cb26c392589530b2b4f72acc4e\"",
       "cachedLatest": {
         "id": 375147520,
         "tag": "v2.2.0",
@@ -22270,7 +22270,7 @@
       "url": "https://github.com/Ajaxc/WeChatList",
       "lang": "HTML",
       "desc": "微信文章导出",
-      "releasesEtag": "W/\"b30278b056370ff961159fd623284b83c2568c620a5a9d4c4fd96653bc8ad119\"",
+      "releasesEtag": "W/\"8bdcd0e57d975c5660dd00c12bb120f39161add5b4970d492503d72be0239ffb\"",
       "cachedLatest": {
         "id": 423961345,
         "tag": "2.5.4",
@@ -22329,7 +22329,7 @@
       "url": "https://github.com/x554960766/wechat-mp-tools",
       "lang": "Python",
       "desc": "微信公众号采集、视频号高清视频解析、抖音全能下载、小红书下载、快手、B站批量下载",
-      "releasesEtag": "W/\"64c19ebfa79c65a6aba27d96a81a1dd764f97ca6ee7f6042893ec2921f29fc2f\"",
+      "releasesEtag": "W/\"b7dcd2ebf9125d5e2a4f36ae7c5d089fcfd45e487d2ac6cdd7aaf59e542fd4a0\"",
       "cachedLatest": {
         "id": 429126641,
         "tag": "v2.3.6",
@@ -22905,9 +22905,9 @@
       "url": "https://github.com/shufflewzc/faker3",
       "lang": "JavaScript",
       "desc": "",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"0d58a2ac91babb53b6f08604bb180db926c86f4f6389da4522d2978b0ca834ed\"",
+      "commitsEtag": "W/\"0455f118c899189e37db219d3468dc3a170dfd845f2fd78be0ae86df2a623fc7\"",
       "cachedCommit": {
         "sha": "c309ef7",
         "date": "2026-09-14T06:49:54Z",
@@ -22927,7 +22927,7 @@
       "url": "https://github.com/zhangxiangliang/stock-api",
       "lang": "TypeScript",
       "desc": "查询 A 股、美股、港股与场内基金行情，并通过 Node.js、浏览器、CLI 或 MCP 快速接入。",
-      "releasesEtag": "W/\"ef018000f001e35d1b666c2f0c0b5482aaccd885a53d843f22c2cc18b61d45eb\"",
+      "releasesEtag": "W/\"54786529eb3973f6930a0c418e3d197d382246524095bc5ee43b7df62f37523a\"",
       "cachedLatest": {
         "id": 393033832,
         "tag": "v2.7.5",
@@ -23126,9 +23126,9 @@
       "url": "https://github.com/yijixiuxin/chanlun-pro",
       "lang": "Python",
       "desc": "基于缠中说禅所讲缠论理论，以便量化分析市场行情的工具",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"8701b66fc1a61abbd1402d44cc051534cccc47a10bba8efe0919adffdaf8c67e\"",
+      "commitsEtag": "W/\"4b1e52a450d6ff6ae77c2889361a8805aee79e6c21219809fd5d1b9326524406\"",
       "cachedCommit": {
         "sha": "42f7adc",
         "date": "2026-11-04T13:25:07Z",
@@ -23145,7 +23145,7 @@
       "url": "https://github.com/imharryzhu/AndroidControl",
       "lang": "JavaScript",
       "desc": "超强群控，可以实时查看和控制安卓手机的安卓远程控制软件，致力于完成一个高端的安卓群控软件 可以群控，录制运行脚本等等功能...... ",
-      "releasesEtag": "W/\"8a11476dd030e5e8b808aee24a0e5bf0eb1b26e1383fdd87783b8f284df491c2\"",
+      "releasesEtag": "W/\"4499dfcaebc480835558b0c10c703ba58afb12c8cfb5eabe52c606f6c3b0df0b\"",
       "cachedLatest": {
         "id": 9363763,
         "tag": "1.0.1",
@@ -23201,7 +23201,7 @@
       "url": "https://github.com/Panniantong/Agent-Reach",
       "lang": "Python",
       "desc": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
-      "releasesEtag": "W/\"603a1ce454e7166fc2766bf1795bb7fa56c746493d3dbd1009e841fc5fce1fea\"",
+      "releasesEtag": "W/\"8379777b1bff43bd3e411f08e7ec7af656bbcf33a56036f8f5348e7cafe895f4\"",
       "cachedLatest": {
         "id": 430424004,
         "tag": "v1.6.1",
@@ -23323,9 +23323,9 @@
       "url": "https://github.com/cq0206/wechat2rss",
       "lang": "—",
       "desc": "🤗更优雅的微信公众号订阅方式，支持私有化部署、微信公众号RSS生成（基于微信读书）",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"f77bd366e0170c7c28625c902c1199a155b7a42090f6051b8c73e307857acc72\"",
+      "commitsEtag": "W/\"1985b3ea876b2a8a02ab54a5ab8d57a8362669dc32377f4a95cce23558a8195a\"",
       "cachedCommit": {
         "sha": "e751c64",
         "date": "2026-03-20T00:22:36Z",
@@ -23345,7 +23345,7 @@
       "url": "https://github.com/7723mod/NPatch",
       "lang": "Kotlin",
       "desc": "NPatch是一个复刻自LSPatch，以LSPosed为基础的免root的Xposed框架",
-      "releasesEtag": "W/\"46a93e7b7aed1978666ad9d42f562e59ad8aebb39a5ed2dad6b7c040664689d7\"",
+      "releasesEtag": "W/\"ecb8ad49506dc4d51ac7622487bcba5de4cc6d22c0d4a6ac42c4ec30798ed557\"",
       "cachedLatest": {
         "id": 430651751,
         "tag": "v1.1.0",
@@ -23533,7 +23533,7 @@
       "url": "https://github.com/opendatalab/MinerU",
       "lang": "Python",
       "desc": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
-      "releasesEtag": "W/\"fb4ebe2201d54c2a8035dccf869ce0ff2fc751167c4fca419e3500f1f700cc13\"",
+      "releasesEtag": "W/\"9cf78f4ab57d5d7f802782990c357cfe0a1f47c38fe597d58215585d35662a5b\"",
       "cachedLatest": {
         "id": 433901302,
         "tag": "mineru-4.1.7-released",
@@ -25833,7 +25833,7 @@
       "url": "https://github.com/reeden-org/reeden-app",
       "lang": "—",
       "desc": "Reeden 是一款功能强大的纯本地电子书阅读器，支持多种格式，提供丰富的阅读体验和个性化设置。  支持 Windows、Mac、Linux、iOS、Android 平台。",
-      "releasesEtag": "W/\"8e98a480267c0e44847c700d016182c71df3ca8ec99b28fe7d4f2df9d9d9cfa1\"",
+      "releasesEtag": "W/\"3b7279f425130585d6baa9bbd25cf0e29648778b79d55a0b43f5b797d4e97546\"",
       "cachedLatest": {
         "id": 432945873,
         "tag": "v2.0.0-beta",
@@ -26769,7 +26769,7 @@
       "url": "https://github.com/yyyyymmmmm/InkRoot",
       "lang": "Dart",
       "desc": "InkRoot-墨鸣笔记-基于memos开发的第三方APP（支持安卓iOS平板等设备）接入AI，webdav同步等功能，   专为追求高效记录与深度积累的用户设计。它帮助你默默书写、静心沉淀，让每一次落笔都成为未来思想生根发芽的力量。      完美对接 Memos 服务器，保障数据安全与私密，适合个人及团队的知识管理需求。      无论是快速捕捉灵感，还是系统性整理思考，墨鸣都助你沉淀积累，厚积薄发。",
-      "releasesEtag": "W/\"be3f0b452407a29083660d8649ed455dd711db5cadff3a7146276b46d81d39c1\"",
+      "releasesEtag": "W/\"893c616829fd3d21652c92357bbb1f1b6aa38b986909f5d92ddbaf5f406f871d\"",
       "cachedLatest": {
         "id": 342780048,
         "tag": "v1.1.13",
@@ -26843,26 +26843,37 @@
       "topicsFetched": true
     },
     "T8RIN/ImageToolbox": {
-      "key": "rel:432106341",
-      "tag": "4.3.0-beta04",
+      "key": "rel:434325211",
+      "tag": "4.3.0-beta05",
       "prerelease": true,
-      "published_at": "2026-11-03T08:10:56Z",
+      "published_at": "2026-11-04T19:49:10Z",
       "url": "https://github.com/T8RIN/ImageToolbox",
       "lang": "Kotlin",
       "desc": "🖼️ Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to filters, OCR, and a wide range of image processing options",
-      "releasesEtag": "W/\"4d07c9c2a7931e886b4cad04fc4aad171b583b293a0507e46144a778e765dcbd\"",
+      "releasesEtag": "W/\"78cf3cec232c4bd828992fef37341ef0d928304c0221a41346d30f93aa411f2b\"",
       "cachedLatest": {
-        "id": 432106341,
-        "tag": "4.3.0-beta04",
-        "name": "4.3.0-beta04",
+        "id": 434325211,
+        "tag": "4.3.0-beta05",
+        "name": "4.3.0-beta05",
         "prerelease": true,
-        "published_at": "2026-11-03T08:10:56Z",
-        "url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.3.0-beta04",
-        "body": "* Added ability to search through media library in assistant if semantic search is enabled\r\n* Added ability to enable opaque background in image viewer and improved image viewer layout by #3270\r\n* Added ability to enable extended AMOLED theming by #3271\r\n* Added Short and Long side anchors for flexible resize type by #3279\r\n* Added ability to reorder favorite tools by #3285\r\n* Added ability to retain zoom in image preview by #3282\r\n* Added setting to remember last used image preview state\r\n* Added ability to create full backup in settings by #3286\r\n* Added favorites and recycle bin for media by #3278\r\n* Fixed filename numbering and incorrect deleted count after batch processing by #3274\r\n* Updated AVIF and JXL coders by #3273\r\n* Improved eyedropper in draw tool by #3288\r\n* Improved UI in scrolling lists with hideable elements by #3281\r\n* Improved assistant flexibility and stability\r\n* Fixed various possible issues",
+        "published_at": "2026-11-04T19:49:10Z",
+        "url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.3.0-beta05",
+        "body": "* Added Emoji Kitchen tool to create emoji combinations\r\n* Added Jhm17 JPEG compression type\r\n* Added ability to save and reuse styles in screenshot framing and code preview tools\r\n* Improved native layer to respect interruptions\r\n* Added 92 new filters:\r\n  - PAL Composite\r\n  - SECAM\r\n  - RF Reception\r\n  - SSTV Reception\r\n  - LCD Subpixels\r\n  - Physical Film Grain\r\n  - Film Negative Development\r\n  - AgX Tone Mapping\r\n  - Wavelet Denoise\r\n  - Daltonization\r\n  - Retro Hardware\r\n  - Risograph\r\n  - CMYK Press\r\n  - Thermal Receipt\r\n  - Photo Cross-Stitch\r\n  - Autostereogram\r\n  - Custom Palette Remap\r\n  - Contrast-Preserving Grayscale\r\n  - Guided Filter\r\n  - Rolling Guidance\r\n  - Non-Local Means Denoise\r\n  - Adaptive Binarization\r\n  - RGB Channel Registration\r\n  - Domain Transform Smoothing\r\n  - Film Halation\r\n  - Anamorphic Streaks\r\n  - Diffraction PSF\r\n  - Bayer Sensor Round-trip\r\n  - L0 Gradient Smoothing\r\n  - Wiener PSF Deconvolution\r\n  - Spectral Notch Filter\r\n  - DCT Coefficient Glitch\r\n  - Fourier Phase Scramble\r\n  - Capillary Ink Bleed\r\n  - Layered Paper Cut\r\n  - Anisotropic Kuwahara\r\n  - XDoG\r\n  - Contour Hatching\r\n  - Signed Distance Field\r\n  - Directional Embroidery\r\n  - TSP Single-line Drawing\r\n  - Riemersma\r\n  - Ostromoukhov\r\n  - Shiau–Fan\r\n  - Serpentine Floyd–Steinberg\r\n  - Serpentine Atkinson\r\n  - Serpentine Burkes\r\n  - Bayer 16×16\r\n  - Blue Noise\r\n  - Interleaved Gradient Noise\r\n  - Spiral Halftone\r\n  - Hexagonal Dot\r\n  - Wave Lines\r\n  - Clustered Dot\r\n  - Diamond\r\n  - Horizontal Lines\r\n  - Vertical Lines\r\n  - Diagonal Lines\r\n  - Crosshatch Matrix\r\n  - Height Ambient Occlusion\r\n  - Height Cast Shadows\r\n  - Refractive Caustics\r\n  - Thin Film Iridescence\r\n  - Diffraction Grating\r\n  - Flow Texture\r\n  - Hilbert Ribbon\r\n  - Maze Portrait\r\n  - Knitted Fabric\r\n  - Origami Relief\r\n  - Page Curl\r\n  - Curl Advection\r\n  - Histogram Mosaic\r\n  - Local Binary Pattern\r\n  - Local Entropy Map\r\n  - Fourier Spectrum\r\n  - Phase Only Reconstruction\r\n  - Spectral Saliency\r\n  -",
         "authorZh": "",
-        "zh": "* 如果启用了语义搜索，则添加了在助手中搜索媒体库的功能\r\n* 添加了在图像查看器中启用不透明背景的功能，并通过 #3270 改进了图像查看器布局\r\n* 添加了启用扩展 AMOLED 主题的功能 #3271\r\n* 添加了短边和长边锚，用于灵活调整大小类型 #3279\r\n* 添加了对喜爱的工具重新排序的功能 #3285\r\n* 添加了在图像预览中保留缩放的功能#3282\r\n* 添加了记住上次使用的图像预览状态的设置\r\n* 添加了在设置中创建完整备份的功能#3286\r\n* 添加了媒体收藏夹和回收站 #3278\r\n* 修复了批处理后的文件名编号和错误删除计数#3274\r\n* #3273 更新了 AVIF 和 JXL 编码器\r\n* 改进了绘图工具中的滴管#3288\r\n* 改进了带有可隐藏元素的滚动列表中的 UI #3281\r\n* 提高助手的灵活性和稳定性\r\n* 修复了各种可能出现的问题"
+        "zh": "* 添加了 Emoji Kitchen 工具来创建表情符号组合\r\n* 添加了 Jhm17 JPEG 压缩类型\r\n* 增加了在屏幕截图框架和代码预览工具中保存和重用样式的功能\r\n* 改进了本机层以尊重中断\r\n* 添加了 92 个新过滤器：\r\n  - PAL复合材料\r\n  - 赛卡姆\r\n  - 射频接收\r\n  - SSTV 接待处\r\n  - LCD 子像素\r\n  - 物理胶片颗粒\r\n  - 胶片负片冲洗\r\n  - AgX 色调映射\r\n  - 小波去噪\r\n  - 道尔顿化\r\n  - 复古硬件\r\n  - 立体图\r\n  - CMYK 印刷机\r\n  - 热敏收据\r\n  - 照片十字绣\r\n  - 自动立体图\r\n  - 自定义调色板重新映射\r\n  - 保持对比度的灰度\r\n  - 引导过滤器\r\n  - 滚动引导\r\n  - 非局部均值去噪\r\n  - 自适应二值化\r\n  - RGB 通道注册\r\n  - 域变换平滑\r\n  - 电影光晕\r\n  - 变形条纹\r\n  - 衍射PSF\r\n  - 拜耳传感器往返\r\n  - L0 梯度平滑\r\n  - 维纳 PSF 反卷积\r\n  - 光谱陷波滤波器\r\n  - DCT系数毛刺\r\n  - 傅里叶相位扰乱\r\n  - 毛细管墨水渗色\r\n  - 分层剪纸\r\n  - 各向异性桑原\r\n  -XDoG\r\n  - 轮廓孵化\r\n  - 有符号距离场\r\n  - 定向刺绣\r\n  - TSP单线图\r\n  - 里默斯玛\r\n  ——奥斯特罗穆霍夫\r\n  - 肖-范\r\n  ——蛇形弗洛伊德-斯坦伯格\r\n  - 蛇形阿特金森\r\n  - 蛇纹石伯克斯\r\n  - 拜耳 16×16\r\n  - 蓝色噪音\r\n  - 交错梯度噪声\r\n  - 螺旋半色调\r\n  - 六角点\r\n  - 波浪线\r\n  - 簇状点\r\n  - 钻石\r\n  - 水平线\r\n  - 垂直线\r\n  - 对角线\r\n  - 剖面线矩阵\r\n  - 高度环境遮挡\r\n  - 高度投射阴影\r\n  - 折射焦散\r\n  - 薄膜虹彩\r\n  - 衍射光栅\r\n  - 流动纹理\r\n  - 希尔伯特丝带\r\n  - 迷宫肖像\r\n  - 针织面料\r\n  - 折纸浮雕\r\n  - 卷页\r\n  - 卷曲平流\r\n  - 直方图马赛克\r\n  - 本地二进制模式\r\n  - 局部熵图\r\n  - 傅里叶谱\r\n  - 仅阶段重建\r\n  - 光谱显着性\r\n  -"
       },
       "cachedReleases": [
+        {
+          "id": 434325211,
+          "tag": "4.3.0-beta05",
+          "name": "4.3.0-beta05",
+          "prerelease": true,
+          "published_at": "2026-11-04T19:49:10Z",
+          "url": "https://github.com/T8RIN/ImageToolbox/releases/tag/4.3.0-beta05",
+          "body": "* Added Emoji Kitchen tool to create emoji combinations\r\n* Added Jhm17 JPEG compression type\r\n* Added ability to save and reuse styles in screenshot framing and code preview tools\r\n* Improved native layer to respect interruptions\r\n* Added 92 new filters:\r\n  - PAL Composite\r\n  - SECAM\r\n  - RF Reception\r\n  - SSTV Reception\r\n  - LCD Subpixels\r\n  - Physical Film Grain\r\n  - Film Negative Development\r\n  - AgX Tone Mapping\r\n  - Wavelet Denoise\r\n  - Daltonization\r\n  - Retro Hardware\r\n  - Risograph\r\n  - CMYK Press\r\n  - Thermal Receipt\r\n  - Photo Cross-Stitch\r\n  - Autostereogram\r\n  - Custom Palette Remap\r\n  - Contrast-Preserving Grayscale\r\n  - Guided Filter\r\n  - Rolling Guidance\r\n  - Non-Local Means Denoise\r\n  - Adaptive Binarization\r\n  - RGB Channel Registration\r\n  - Domain Transform Smoothing\r\n  - Film Halation\r\n  - Anamorphic Streaks\r\n  - Diffraction PSF\r\n  - Bayer Sensor Round-trip\r\n  - L0 Gradient Smoothing\r\n  - Wiener PSF Deconvolution\r\n  - Spectral Notch Filter\r\n  - DCT Coefficient Glitch\r\n  - Fourier Phase Scramble\r\n  - Capillary Ink Bleed\r\n  - Layered Paper Cut\r\n  - Anisotropic Kuwahara\r\n  - XDoG\r\n  - Contour Hatching\r\n  - Signed Distance Field\r\n  - Directional Embroidery\r\n  - TSP Single-line Drawing\r\n  - Riemersma\r\n  - Ostromoukhov\r\n  - Shiau–Fan\r\n  - Serpentine Floyd–Steinberg\r\n  - Serpentine Atkinson\r\n  - Serpentine Burkes\r\n  - Bayer 16×16\r\n  - Blue Noise\r\n  - Interleaved Gradient Noise\r\n  - Spiral Halftone\r\n  - Hexagonal Dot\r\n  - Wave Lines\r\n  - Clustered Dot\r\n  - Diamond\r\n  - Horizontal Lines\r\n  - Vertical Lines\r\n  - Diagonal Lines\r\n  - Crosshatch Matrix\r\n  - Height Ambient Occlusion\r\n  - Height Cast Shadows\r\n  - Refractive Caustics\r\n  - Thin Film Iridescence\r\n  - Diffraction Grating\r\n  - Flow Texture\r\n  - Hilbert Ribbon\r\n  - Maze Portrait\r\n  - Knitted Fabric\r\n  - Origami Relief\r\n  - Page Curl\r\n  - Curl Advection\r\n  - Histogram Mosaic\r\n  - Local Binary Pattern\r\n  - Local Entropy Map\r\n  - Fourier Spectrum\r\n  - Phase Only Reconstruction\r\n  - Spectral Saliency\r\n  -",
+          "authorZh": "",
+          "zh": "* 添加了 Emoji Kitchen 工具来创建表情符号组合\r\n* 添加了 Jhm17 JPEG 压缩类型\r\n* 增加了在屏幕截图框架和代码预览工具中保存和重用样式的功能\r\n* 改进了本机层以尊重中断\r\n* 添加了 92 个新过滤器：\r\n  - PAL复合材料\r\n  - 赛卡姆\r\n  - 射频接收\r\n  - SSTV 接待处\r\n  - LCD 子像素\r\n  - 物理胶片颗粒\r\n  - 胶片负片冲洗\r\n  - AgX 色调映射\r\n  - 小波去噪\r\n  - 道尔顿化\r\n  - 复古硬件\r\n  - 立体图\r\n  - CMYK 印刷机\r\n  - 热敏收据\r\n  - 照片十字绣\r\n  - 自动立体图\r\n  - 自定义调色板重新映射\r\n  - 保持对比度的灰度\r\n  - 引导过滤器\r\n  - 滚动引导\r\n  - 非局部均值去噪\r\n  - 自适应二值化\r\n  - RGB 通道注册\r\n  - 域变换平滑\r\n  - 电影光晕\r\n  - 变形条纹\r\n  - 衍射PSF\r\n  - 拜耳传感器往返\r\n  - L0 梯度平滑\r\n  - 维纳 PSF 反卷积\r\n  - 光谱陷波滤波器\r\n  - DCT系数毛刺\r\n  - 傅里叶相位扰乱\r\n  - 毛细管墨水渗色\r\n  - 分层剪纸\r\n  - 各向异性桑原\r\n  -XDoG\r\n  - 轮廓孵化\r\n  - 有符号距离场\r\n  - 定向刺绣\r\n  - TSP单线图\r\n  - 里默斯玛\r\n  ——奥斯特罗穆霍夫\r\n  - 肖-范\r\n  ——蛇形弗洛伊德-斯坦伯格\r\n  - 蛇形阿特金森\r\n  - 蛇纹石伯克斯\r\n  - 拜耳 16×16\r\n  - 蓝色噪音\r\n  - 交错梯度噪声\r\n  - 螺旋半色调\r\n  - 六角点\r\n  - 波浪线\r\n  - 簇状点\r\n  - 钻石\r\n  - 水平线\r\n  - 垂直线\r\n  - 对角线\r\n  - 剖面线矩阵\r\n  - 高度环境遮挡\r\n  - 高度投射阴影\r\n  - 折射焦散\r\n  - 薄膜虹彩\r\n  - 衍射光栅\r\n  - 流动纹理\r\n  - 希尔伯特丝带\r\n  - 迷宫肖像\r\n  - 针织面料\r\n  - 折纸浮雕\r\n  - 卷页\r\n  - 卷曲平流\r\n  - 直方图马赛克\r\n  - 本地二进制模式\r\n  - 局部熵图\r\n  - 傅里叶谱\r\n  - 仅阶段重建\r\n  - 光谱显着性\r\n  -"
+        },
         {
           "id": 432106341,
           "tag": "4.3.0-beta04",
@@ -29436,7 +29447,7 @@
       "url": "https://github.com/ShareX/ShareX",
       "lang": "C#",
       "desc": "ShareX is a free and open-source application that enables users to capture or record any area of their screen with a single keystroke. It also supports uploading images, text, and various file types to a wide range of destinations.",
-      "releasesEtag": "W/\"ddbf255622db603c4eb89e54a55f025a8f6974cf300904c8ea5dc7c018ea17f1\"",
+      "releasesEtag": "W/\"b4df79bdf1f85fc2bf24035221d56a4d5c0379aaee9a719eccee47bd6b0fa8d4\"",
       "cachedLatest": {
         "id": 431476340,
         "tag": "v22.1.0",
@@ -30471,7 +30482,7 @@
       "url": "https://github.com/appshubcc/Bettbox",
       "lang": "Dart",
       "desc": "Another Better Network Toolbox",
-      "releasesEtag": "W/\"2b6b29787c7bb213ef2e32de6cc86a1d0061402618438e8f31ec253f7d645365\"",
+      "releasesEtag": "W/\"1bced02ce5f756591e9ddf2a7bdd35f34a8764dd42b882e1300481c876fdda5b\"",
       "cachedLatest": {
         "id": 420372490,
         "tag": "v1.19.7",
@@ -31968,7 +31979,7 @@
       "url": "https://github.com/t59688/newsnook",
       "lang": "TypeScript",
       "desc": "你的开箱即用，唯一资讯，RSS，LinuxDO  新闻，知乎APP",
-      "releasesEtag": "W/\"4570c86b86264a405070d8bd74a8d239cdea2e5f03068b58b6d21838709b4593\"",
+      "releasesEtag": "W/\"50850a994ce6aef7840248f0132ffdd1a71e785fbd16d5f4571bdf61683eebfb\"",
       "cachedLatest": {
         "id": 433500587,
         "tag": "v1.9.2-beta.10",
@@ -33377,7 +33388,7 @@
       "url": "https://github.com/Kyant0/AndroidLiquidGlass",
       "lang": "Kotlin",
       "desc": "Compose Multiplatform Liquid Glass effect",
-      "releasesEtag": "W/\"efcc74cef83096b4d2a8a19591b2495b56c124ff9bc65e534908d49f857315d1\"",
+      "releasesEtag": "W/\"62328924f4b015d272b48fd42297131363d86912d29959c75608bfe9f3f2ac18\"",
       "cachedLatest": {
         "id": 376872168,
         "tag": "2.0.1",
@@ -33752,7 +33763,7 @@
       "url": "https://github.com/liaoliao666/v2ex",
       "lang": "TypeScript",
       "desc": "V2EX 好看的第三方客户端，原生 App，支持夜间模式。",
-      "releasesEtag": "W/\"a150c79bd919e79e39b71d3793c7d382181001e3331b62141298cf7146a92faf\"",
+      "releasesEtag": "W/\"73a75307612b56210f60f541cafe68972cbb63c8b546dfb3f2f964e288ecd04f\"",
       "cachedLatest": {
         "id": 391916732,
         "tag": "1.9.6",
@@ -34765,9 +34776,9 @@
       "url": "https://github.com/wcq-glhf/prex-quant",
       "lang": "—",
       "desc": "Hosted quantitative backtest API contract and client examples for PREX Quant.",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"acd851f461e9ad57c2e7c6c17475df72176ea33cc216be57227a6b6d8915bbcf\"",
+      "commitsEtag": "W/\"b2ad083dac5e3818bb760ac073de92464ceb409ac89c74953038b28386aec6e6\"",
       "cachedCommit": {
         "sha": "5a8155d",
         "date": "2026-09-13T20:59:35Z",
@@ -34787,9 +34798,9 @@
       "url": "https://github.com/Tongyi-MAI/Z-Image",
       "lang": "Python",
       "desc": "",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"2ac563fcbd48e4ea812b6c98fe646e5aeccda3858e82bb97f978da3fd3c5329d\"",
+      "commitsEtag": "W/\"ea84b7ac1ccd095eaee4902f9d63263c636a070930d8a0939020d90ab2ab64bf\"",
       "cachedCommit": {
         "sha": "26f23ed",
         "date": "2026-02-09T12:49:08Z",
@@ -34809,7 +34820,7 @@
       "url": "https://github.com/foru17/make-x-great-again",
       "lang": "TypeScript",
       "desc": "Make X Great Again — passive ambient browser extension that makes X usable: spam shield, KOL signal score, profile digest, social graph hints. Public-good, open source.",
-      "releasesEtag": "W/\"44f25bff86e0a18d8db33d0b98e02a5a531d38135a7cc84995dfdadfaa3412e4\"",
+      "releasesEtag": "W/\"80eaff4a83b4a7624e8bd5f33ec40c44fd928e9b9cd6422c5214bd5d10cb8a01\"",
       "cachedLatest": {
         "id": 330895492,
         "tag": "v0.4.0",
@@ -34868,7 +34879,7 @@
       "url": "https://github.com/ChatGPTNextWeb/NextChat",
       "lang": "TypeScript",
       "desc": "✨ Zero-config AI chat assistant. No API key needed — sign up and instantly chat with GPT-5, Claude 4, Gemini 2.5, DeepSeek & 100+ top models. Pay-as-you-go saves you more. Available on Web, iOS, macOS, Android, Linux, Windows.",
-      "releasesEtag": "W/\"23bfb31269c1499ca8d3f22821aed1f25c5233a286a5654bf73d27b61953e265\"",
+      "releasesEtag": "W/\"a178a3191f325a40a1ff7ed46f57197cced75e1b92a95efd571657f1994801c3\"",
       "cachedLatest": {
         "id": 224764863,
         "tag": "v2.16.1",
@@ -35738,9 +35749,9 @@
       "url": "https://github.com/codeman008/Financial_freedom",
       "lang": "—",
       "desc": "Technical guide to making money and investing（最全赚钱投资指南）",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"d29b3ebfb022c68371740e7ecec36098d9ed91a56ddd425c940559578fdfadf1\"",
+      "commitsEtag": "W/\"1fdb3fadd98f969da63c163db5ea6d2e4dba3adfb8e9cd28fa12437b3e24b735\"",
       "cachedCommit": {
         "sha": "322f1bc",
         "date": "2026-08-06T12:46:02Z",
@@ -35760,9 +35771,9 @@
       "url": "https://github.com/ka-pi-ba-la/awesome-ai-tools",
       "lang": "—",
       "desc": "好用好玩的AI工具导航站，手工筛选，持续更新",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"773e993a8eec6e4e8fcccb959c3a75ed16f4eabb0d08d99c7d9029b74c32101e\"",
+      "commitsEtag": "W/\"02a50af9570caa5c1aef971f4add97578b5a1d5addc476ce0ceb21b43d81f986\"",
       "cachedCommit": {
         "sha": "dc94622",
         "date": "2026-08-08T23:51:43Z",
@@ -35782,7 +35793,7 @@
       "url": "https://github.com/bojieli/ai-agent-book",
       "lang": "Python",
       "desc": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
-      "releasesEtag": "W/\"749dd39588b3e62b71034e538ddbd695e3652daeb94c40ec5b2288d98ca694ac\"",
+      "releasesEtag": "W/\"8708c47284af743d89d671369172b31fbd78efcf21ba64d8ac41f4ee2fca06c7\"",
       "cachedLatest": {
         "id": 357097654,
         "tag": "latest",
@@ -35816,7 +35827,7 @@
       "url": "https://github.com/hifengzy/ima-sync",
       "lang": "TypeScript",
       "desc": "Import Tencent IMA knowledge base and notes, automatically convert to Markdown.",
-      "releasesEtag": "W/\"56842b7b067014c3c590414b9691238cb25c75c553093885767533d9b84b5b40\"",
+      "releasesEtag": "W/\"5a6c40a5ce16626f4e692ad8fb0d5caac9a9a8ee484266373745b452bfa5909a\"",
       "cachedLatest": {
         "id": 379017926,
         "tag": "0.3.1",
@@ -35952,7 +35963,7 @@
       "url": "https://github.com/SMNETSTUDIO/WeChat-AI",
       "lang": "TypeScript",
       "desc": "WeChat AI - 自托管微信角色扮演对话服务",
-      "releasesEtag": "W/\"95e8c37cb711daa853a259d50d6b6fa41bad54197924fbdc32ea2dd3e34687e8\"",
+      "releasesEtag": "W/\"39ef2796b03cec8920b9831b445ed3261402e206c151e68942c19b8382a4981c\"",
       "cachedLatest": {
         "id": 369770378,
         "tag": "v0.12.0",
@@ -35989,7 +36000,7 @@
       "url": "https://github.com/xweiba/location-spoofer",
       "lang": "Swift",
       "desc": "面向 iOS 定位服务行为研究和开发测试的虚拟定位工具，支持地图选点、本地与第三方代理、WGS-84 / GCJ-02 双坐标、环境检测和问题诊断。",
-      "releasesEtag": "W/\"bd0591252985bf9086f1651e93e2efcdb0bf950766173002af8c7750bdb70fc3\"",
+      "releasesEtag": "W/\"0599b9a5de16ada90e67809f55cb9f1765f1fcebf9b6736b6257fd9a79f80731\"",
       "cachedLatest": {
         "id": 412550813,
         "tag": "v1.0.9",
@@ -36114,7 +36125,7 @@
       "url": "https://github.com/z-mio/ParseHub",
       "lang": "Python",
       "desc": "轻量、异步、开箱即用的社交媒体聚合解析库",
-      "releasesEtag": "W/\"bf87c39596e281de38dc5a7d3fb978f9ece062cf3518a31373b6f05f4c9638fe\"",
+      "releasesEtag": "W/\"1edeb397c58edc900acb1e02ff435dd0c02ee9a0fa3a65bf26ad69123b865a3b\"",
       "cachedLatest": {
         "id": 431642988,
         "tag": "v2.4.0",
@@ -37864,7 +37875,7 @@
       "url": "https://github.com/z-mio/parse_hub_bot",
       "lang": "Python",
       "desc": "Telegram 多平台聚合解析机器人",
-      "releasesEtag": "W/\"b97f7c3160f390ae008902e167de57691342acb51c877f71fe36d1dce92ea96b\"",
+      "releasesEtag": "W/\"3a7199b7a1d243fc4aa5b203a2ca363242b2b851c2fc9554938737ce539feb7c\"",
       "cachedLatest": {
         "id": 425070077,
         "tag": "v2.2.7",
@@ -38701,7 +38712,7 @@
       "url": "https://github.com/waditu/czsc",
       "lang": "Rust",
       "desc": "缠中说禅技术分析工具；缠论；股票；期货；Quant；量化交易",
-      "releasesEtag": "W/\"d6a098f4112797bf7b17def317eed69b72cd73d392018b2adac2c477d08ad90e\"",
+      "releasesEtag": "W/\"e40c3350f48c809fcc4074f076197d919e394fa2d17d39c4724cce15039ebf62\"",
       "cachedLatest": {
         "id": 414545467,
         "tag": "v1.0.2",
@@ -40341,9 +40352,9 @@
       "url": "https://github.com/jbiaojerry/ebook-treasure-chest",
       "lang": "Python",
       "desc": "欢迎来到电子书下载宝库，一个汇聚了各类电子书下载链接的地方。无论你是喜欢阅读经典文学、经管励志、终身学习、职场创业、技术手册还是其他类型的书籍，这里都能满足你的需求。 该库涵盖了帆书app(原樊登读书)、微信读书、京东读书、喜马拉雅等读书app的大部分电子书。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"127ee0ba5b7c3ee0bccfcedaf3acaba51262ee0e7f9d47a5a68caf5147b49471\"",
+      "commitsEtag": "W/\"46b96d2dd694e274d7b31d40f8695838f5785d20b38239c6fed184855c54fab6\"",
       "cachedCommit": {
         "sha": "93cf3ff",
         "date": "2026-01-13T00:59:11Z",
@@ -40363,9 +40374,9 @@
       "url": "https://github.com/gedoor/legado",
       "lang": "Kotlin",
       "desc": "Legado 3.0 Book Reader with powerful controls & full functions❤️阅读3.0, 阅读是一款可以自定义来源阅读网络内容的工具，为广大网络文学爱好者提供一种方便、快捷舒适的试读体验。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"c63dd93f879105b9df854d7ceaec01475a1b3b970f4d9abee7c48fab9795f9e8\"",
+      "commitsEtag": "W/\"e8bf65058c25b3ec25e1b8a2cb1f0a9f542782f29604a56de4b3dad4964aa93c\"",
       "cachedCommit": {
         "sha": "9bb0569",
         "date": "2026-05-27T08:30:57Z",
@@ -40385,7 +40396,7 @@
       "url": "https://github.com/zjssun/TradeMirror",
       "lang": "Python",
       "desc": "Connect with MT5, transform trading data, and turn it into AI-powered trading insights.",
-      "releasesEtag": "W/\"b067b6016e5df5a67cab8ea14afe2b9c333d0fff56ac0da7a2c4f3f473ab529a\"",
+      "releasesEtag": "W/\"eff13872e5d755318fde364700bb69aa84490ec29606ad799d5f937fa09744f6\"",
       "cachedLatest": {
         "id": 364764552,
         "tag": "v1.2",
@@ -40444,9 +40455,9 @@
       "url": "https://github.com/xykt/IPQuality",
       "lang": "Shell",
       "desc": "IP质量检测脚本 - IP Quality Check Script",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"0df7fc80c29e28a43cdaa01368ca8eaaed1cbe5198642d790c6cbbbdff918a2c\"",
+      "commitsEtag": "W/\"8b47be809aff0e98a4a7c3d2d9e3a44c8ba19f28d16b5babbd165421fc1b79a1\"",
       "cachedCommit": {
         "sha": "b4f5c99",
         "date": "2026-11-03T16:02:53Z",
@@ -40466,9 +40477,9 @@
       "url": "https://github.com/xykt/NetQuality",
       "lang": "Shell",
       "desc": "网络质量检测脚本 - Network Quality Check Script",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"e7b43b760bd5b5d6f4218f9573ff3e9fef5796dd92788b549a76a9510a89dfed\"",
+      "commitsEtag": "W/\"c79a18b328a7b7eca6f63de5f2378f70ebb26af05d0cbe1a7fc591c98811fb4d\"",
       "cachedCommit": {
         "sha": "e91cd49",
         "date": "2026-11-03T16:03:58Z",
@@ -40488,9 +40499,9 @@
       "url": "https://github.com/myikuns/jichangtz-tuijian",
       "lang": "—",
       "desc": "2026最新机场推荐、机场推荐，梯子推荐，翻墙推荐，低价机场，专线机场，平价机场，性价比机场，高速机场，便宜机场，稳定机场，翻墙机场，付费机场，收费机场，冷门机场，优质机场，廉价机场。机场评测，中国翻墙，科学上网，梯子。永久VPN，永久梯子，翻墙梯子，翻墙APP，VPN。按量计费机场，按量付费机场，不限时机场。机场节点订阅，节点分享，Clash节点，V2ray节点，非免费节点。适用ClashForWindows，V2rayN，ClashVerge，Clashparty，karing，singbox，nekobox，shadowrocket小火箭，Loon等代理软件",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"4c5457b36d9e56261adc97ddd6a2f729f9a7d306cff407c11004f7193190b1ab\"",
+      "commitsEtag": "W/\"6227c386fce6c25fea99a99802fbaccdf9aa8d23fd6f0dfa02b4d4af4550fed8\"",
       "cachedCommit": {
         "sha": "8562131",
         "date": "2026-10-28T07:05:22Z",
@@ -40507,7 +40518,7 @@
       "url": "https://github.com/huiyadanli/RevokeMsgPatcher",
       "lang": "C#",
       "desc": ":trollface: A hex editor for WeChat/QQ/TIM - PC版微信/QQ/TIM防撤回补丁（我已经看到了，撤回也没用了）",
-      "releasesEtag": "W/\"be9db5d38b9cc95a5d1e523b7ee8c3055f0ef0a5d65dd76a7310b6cd759c8e73\"",
+      "releasesEtag": "W/\"dd38e51d3bb5ecd7293b49e596fa37e5059608a360eda8d4352278b974853f2d\"",
       "cachedLatest": {
         "id": 237180847,
         "tag": "2.1",
@@ -40761,9 +40772,9 @@
       "url": "https://github.com/hicccc77/WeFlow",
       "lang": "TypeScript",
       "desc": "WeFlow - 一个本地的微信聊天记录导出和年度报告应用",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"5a604d45541ee82965f3afd228278c944f6fb29a2003d3c2e707da2d61bcc2ce\"",
+      "commitsEtag": "W/\"796cf56d983c2c52105093bde888980eb899a12513caa158a28a41ec24e7f664\"",
       "cachedCommit": {
         "sha": "91adcfd",
         "date": "2026-11-02T08:45:21Z",
@@ -40780,7 +40791,7 @@
       "url": "https://github.com/j4Uq/TVBoxOSC",
       "lang": "—",
       "desc": "",
-      "releasesEtag": "W/\"c6cc31bc96d891429d37a9afe08493352eff569f7da6755f5a5e3c52c59c24eb\"",
+      "releasesEtag": "W/\"f2757c7c449f879d74aaf40f5752ae7170cb18ed3e0c24270ddd431e87e30d0a\"",
       "cachedLatest": {
         "id": 388446099,
         "tag": "20260914-1520",
@@ -45789,7 +45800,7 @@
       "url": "https://github.com/Lingyan000/fluxdo",
       "lang": "Dart",
       "desc": "一个 Linux.do 第三方客户端",
-      "releasesEtag": "W/\"74243a21cc05f63575422f4d7a4288435bd090e6c80a957b9be6f7196e62dd5b\"",
+      "releasesEtag": "W/\"a6704f37e31cad15e4cf7f1e5b28f5d3b49ab41c56a35c6d9119f5b6af6bd904\"",
       "cachedLatest": {
         "id": 418182930,
         "tag": "v0.2.29",
@@ -46728,7 +46739,7 @@
       "url": "https://github.com/nicejade/wealth-tracker",
       "lang": "Svelte",
       "desc": "💰生财有迹（Wealth Tracker）是一款专注于个人资产分析的应用程序。其核心功能是：全面记录并展示用户的资产状况，帮助用户轻松了解财务现状；运用 AI 能力，结合每种资产的特性和当前环境，提供适宜的财务建议。",
-      "releasesEtag": "W/\"b02cf178c69e05640c0dafcc91f01a69dcc27f78cc4e8820d273d77a066c7a22\"",
+      "releasesEtag": "W/\"ada648f67c6c642604edcde0dd05e31b8c4a2ed56b748261d25ea7785a5ed8dc\"",
       "cachedLatest": {
         "id": 338990478,
         "tag": "v5.0.0",
@@ -46865,21 +46876,21 @@
       ]
     },
     "1c7/chinese-independent-developer": {
-      "key": "commit:5aa9f9c",
+      "key": "commit:a5b2eb5",
       "tag": null,
       "prerelease": false,
-      "published_at": "2026-11-04T12:17:29Z",
+      "published_at": "2026-11-04T19:03:39Z",
       "url": "https://github.com/1c7/chinese-independent-developer",
       "lang": "—",
       "desc": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"f2b3ecbbc377905e7a19dd7d2e478bb6cf25dc5e5255bc258d840bfbe260bc54\"",
+      "commitsEtag": "W/\"b4efa12a06167f30bebfe5ab2bf4e99a2a2cfa3a250122630c21114223b7c52c\"",
       "cachedCommit": {
-        "sha": "5aa9f9c",
-        "date": "2026-11-04T12:17:29Z",
-        "message": "容量搬迁：2025 年 6 月 22~25 号区块移入分册",
-        "url": "https://github.com/1c7/chinese-independent-developer/commit/5aa9f9cb898bb901fdea242fcfa49a2ecedf2919"
+        "sha": "a5b2eb5",
+        "date": "2026-11-04T19:03:39Z",
+        "message": "收录 Mandarin Recall、券到卡包、题伴",
+        "url": "https://github.com/1c7/chinese-independent-developer/commit/a5b2eb5b3b8e3a5ea050f11c8cb899df98fab83e"
       },
       "cachedReleases": []
     },
@@ -46891,7 +46902,7 @@
       "url": "https://github.com/thedjchi/Shizuku",
       "lang": "Kotlin",
       "desc": "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
-      "releasesEtag": "W/\"73234f29b1295e0e9515e811a40287cd13e10d4bd52e508b3da2cfa950bd6602\"",
+      "releasesEtag": "W/\"14625dd6426638fab8d0f08801d472f8e69970a87a5c81eb64bd075e2d63274f\"",
       "cachedLatest": {
         "id": 348113237,
         "tag": "v13.7.0-thedjchi",
@@ -47258,7 +47269,7 @@
       "url": "https://github.com/KaringX/clashmi",
       "lang": "Dart",
       "desc": "Clash Mihomo for iOS/MacOS/Android/Windows/Linux",
-      "releasesEtag": "W/\"ab9d0695bc5ba785a37cbdd9e743414c20f135c9f909b81b479d115804ec9765\"",
+      "releasesEtag": "W/\"167ff0b1beb5666685ee5ef3b37916678d0d196ffc3d42f188dc1cb85f31c62b\"",
       "cachedLatest": {
         "id": 432225807,
         "tag": "v1.0.32.1803",
@@ -47589,7 +47600,7 @@
       "url": "https://github.com/RikkaApps/Shizuku",
       "lang": "Kotlin",
       "desc": "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
-      "releasesEtag": "W/\"d3d182d331d1b538d0fa8643e9ccd5eda7fab317350732d04ac0806321806d1d\"",
+      "releasesEtag": "W/\"8fcb610afc4b44a8965082fc4e9c167562f46c005e66795817c1c31270d93f05\"",
       "cachedLatest": {
         "id": 220853980,
         "tag": "v13.6.0",
@@ -48264,7 +48275,7 @@
       "url": "https://github.com/EKKOLearnAI/ekko-studio",
       "lang": "TypeScript",
       "desc": "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and visual workflows, available on desktop and the web.",
-      "releasesEtag": "W/\"ebcc9d6f62a74386a497e4fb040bd67a68c62572d96fa7a4f8deacf3a46b9a66\"",
+      "releasesEtag": "W/\"48de97cb9f61c97f5c4331ffc3825526607fa0fa9bedef424f48e368e9e6be89\"",
       "cachedLatest": {
         "id": 433339939,
         "tag": "v0.8.15",
@@ -50168,9 +50179,9 @@
       "url": "https://github.com/bozhouDev/codex-orange-book",
       "lang": "HTML",
       "desc": "Codex 橙皮书：从安装到实战案例的全链路 Codex 使用指南（非官方开源，含可下载 PDF）",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"a37300c3e114350b12ff1418ce52abe29af830135b89f354d1698352bd7a7505\"",
+      "commitsEtag": "W/\"5d4cd33977cc6acab00c612d536e0d3ac5c343bbd09266d657fee8cb8930c6e7\"",
       "cachedCommit": {
         "sha": "6c72add",
         "date": "2026-08-14T15:37:15Z",
@@ -50190,7 +50201,7 @@
       "url": "https://github.com/microsoft/PowerToys",
       "lang": "C",
       "desc": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
-      "releasesEtag": "W/\"69cd4a3acc8a300dcda29df3057ac1ec0c7e80bd7e9a5c44cf10caa02bc39999\"",
+      "releasesEtag": "W/\"c0ee2f3c352e142e7146837a5795efa18d9d5d4e7ea4f7e1364f82cf06ef393b\"",
       "cachedLatest": {
         "id": 432517068,
         "tag": "v0.103.3062",
@@ -51896,7 +51907,7 @@
       "url": "https://github.com/AyuGram/AyuGramDesktop",
       "lang": "C++",
       "desc": "Desktop Telegram client with good customization and Ghost mode.",
-      "releasesEtag": "W/\"182e2e6b7dfedb344ea6e8d02c78556202779aac71fca71cdbd4a271f2da9eef\"",
+      "releasesEtag": "W/\"27418c08bb0155ec9515f6e76e26c7639dd76e4a2ebf38591d67feaf3e0fa8cf\"",
       "cachedLatest": {
         "id": 403400227,
         "tag": "v7.2.9",
@@ -52271,9 +52282,9 @@
       "url": "https://github.com/zjp1997720/wechat-radar",
       "lang": "—",
       "desc": "微信聊天情报看板：聚合群聊信号、话题、链接和趋势",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"90c90d185c71a0fefd5f630e29cce9fdb62f2bdf30c9899890d9457ce8f2a78d\"",
+      "commitsEtag": "W/\"e250cb265cc10bd9c1b5c29a58e8dda1bcf35a94c7a9d6593073552f11ccd49f\"",
       "cachedCommit": {
         "sha": "de7ec99",
         "date": "2026-05-26T01:10:04Z",
@@ -52293,9 +52304,9 @@
       "url": "https://github.com/therealXiaomanChu/ex-skill",
       "lang": "Python",
       "desc": "把前任蒸馏成 AI Skill，用ta的方式跟你说话。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"a9ff78daae9b55efe715d4b6069a87d334c7a12e49f91361dce8f36171ef1860\"",
+      "commitsEtag": "W/\"b90e363c6e2bb9a0b569a5a947e14ab3793a0014f4d50cc8caddbf3f1f0566a1\"",
       "cachedCommit": {
         "sha": "a7c0638",
         "date": "2026-04-08T16:46:35Z",
@@ -52315,7 +52326,7 @@
       "url": "https://github.com/clash-verge-rev/clash-verge-rev",
       "lang": "Rust",
       "desc": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
-      "releasesEtag": "W/\"6013eaf4124799adfbd4b590cb159e740ff19c23c48818202bf075f09a3251ac\"",
+      "releasesEtag": "W/\"2f4ce1de4ebc81d54402f481be75bd17beccca1719a7c640d87df9c029741974\"",
       "cachedLatest": {
         "id": 432493733,
         "tag": "v2.5.10",
@@ -53163,9 +53174,9 @@
       "url": "https://github.com/xgit01/sgkrank",
       "lang": "—",
       "desc": "2026最新免费社工库排行",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"d4afe7a62657354d065416e7fe625545d7888e197085fad3c30820d709ea3d55\"",
+      "commitsEtag": "W/\"bb9faff2a6a93160854fae1b16aaf32f0245c08c955de8c27033e33c9808f7e5\"",
       "cachedCommit": {
         "sha": "7f7b10f",
         "date": "2026-11-01T11:21:57Z",
@@ -53175,21 +53186,21 @@
       "cachedReleases": []
     },
     "Aethersailor/Custom_OpenClash_Rules": {
-      "key": "commit:3f3e527",
+      "key": "commit:03fd78f",
       "tag": null,
       "prerelease": false,
-      "published_at": "2026-11-04T13:49:38Z",
+      "published_at": "2026-11-04T19:40:53Z",
       "url": "https://github.com/Aethersailor/Custom_OpenClash_Rules",
       "lang": "Shell",
       "desc": "面向 OpenClash 用户的配置、订阅转换模板、YAML、规则、覆写模块、脚本与中文教程。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"016b8fd41fab3eae51df457d59d4ac88db31f515c40c4534764bfa85df951229\"",
+      "commitsEtag": "W/\"e7462a2aa80794c33922e8b68476af702cd90319c6e1eba501dfc5b502d9acdd\"",
       "cachedCommit": {
-        "sha": "3f3e527",
-        "date": "2026-11-04T13:49:38Z",
-        "message": "feat(rules): generate Tailscale STUN address providers",
-        "url": "https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/3f3e527525638c0bea53f2b823285ed3580fe176"
+        "sha": "03fd78f",
+        "date": "2026-11-04T19:40:53Z",
+        "message": "chore(rules): auto generate derived rule files",
+        "url": "https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/03fd78f2caf6d217637cbae04c644e4459d6b3c9"
       },
       "cachedReleases": []
     },
@@ -53201,7 +53212,7 @@
       "url": "https://github.com/Loyalsoldier/clash-rules",
       "lang": "—",
       "desc": "🦄️ 🎃 👻 Clash Premium 规则集(RULE-SET)，兼容 ClashX Pro、Clash for Windows 等基于 Clash Premium 内核的客户端。",
-      "releasesEtag": "W/\"46ca70ec021ee57efd2fc16bb8779b5e4b4863b6f99297efddb820ab73631216\"",
+      "releasesEtag": "W/\"8926dac522690a5d42cc109b95289dfa53bf2e86f3277a9932bd417ca2340240\"",
       "cachedLatest": {
         "id": 433291682,
         "tag": "202611032234",
@@ -79063,9 +79074,9 @@
       "url": "https://github.com/cmliu/edgetunnel",
       "lang": "JavaScript",
       "desc": "edgetunnel2 VLESS/Trojan/SS 多功能面板",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"d89996240a7c2784fee17960211dbd9173afa0a68474afbb736348575b8349da\"",
+      "commitsEtag": "W/\"1fedf2070f5aeb50f234c377debd512daeac4da1e804813696e2a77d6b22a6e0\"",
       "cachedCommit": {
         "sha": "a8ab111",
         "date": "2026-10-08T18:29:19Z",
@@ -79082,9 +79093,9 @@
       "url": "https://github.com/Hackl0us/GeoIP2-CN",
       "lang": "Go",
       "desc": "小巧精悍、准确、实用 GeoIP2 数据库",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"969686ecb68f0497cebefe70fb15d5a1c4b41f14bdcacc76d44a5d23620d811f\"",
+      "commitsEtag": "W/\"6ce0d4429010c49e9ff874963e3111ea45da23d24bacf1de38ea8fc5901c8129\"",
       "cachedCommit": {
         "sha": "4eb80da",
         "date": "2024-05-13T07:37:10Z",
@@ -79101,7 +79112,7 @@
       "url": "https://github.com/lfnovo/open-notebook",
       "lang": "TypeScript",
       "desc": "An Open Source implementation of Notebook LM with more flexibility and features",
-      "releasesEtag": "W/\"c7115dc8bf7fb776dfcf6ccb101abf0bf84a01d30a0e1cd9a20644ef48f19e31\"",
+      "releasesEtag": "W/\"2a9a3802d1b7ddaf92866f2371f998ed6ab67dda25991300930010cf7dc73a2d\"",
       "cachedLatest": {
         "id": 434022604,
         "tag": "v1.15.1",
@@ -79608,7 +79619,7 @@
       "url": "https://github.com/HsukqiLee/MediaUnlockTest",
       "lang": "Go",
       "desc": "MediaUnlockTest with golang",
-      "releasesEtag": "W/\"29dd1497ed30bb5a86f4b577b65f93434bd493d805262864da6844a32ff5da0c\"",
+      "releasesEtag": "W/\"04baf125f297b80f891d1d63e7c31f5d5a9121093ce1854fe8c0381a7c2a50e2\"",
       "cachedLatest": {
         "id": 385444916,
         "tag": "v1.9.10-1788951725",
@@ -80151,7 +80162,7 @@
       "url": "https://github.com/SagerNet/sing-box",
       "lang": "Go",
       "desc": "The universal proxy platform",
-      "releasesEtag": "W/\"11e8d7ebfb73d40bca25b5981261077a4bdf6bec08b4827c6017ade5d41b6c5b\"",
+      "releasesEtag": "W/\"c53e894f3cdd9b3410b5abd3800aaa441354c70eda9e0da12cff7de038f362d7\"",
       "cachedLatest": {
         "id": 421995547,
         "tag": "v1.15.0-alpha.13",
@@ -86865,7 +86876,7 @@
       "url": "https://github.com/XTLS/Xray-core",
       "lang": "Go",
       "desc": "Xray, Penetrates Everything. Also the best v2ray-core. Where the magic happens. An open platform for various uses.",
-      "releasesEtag": "W/\"355ad0ae9ddce150aff5de3a2db92d534f63b5877fa440f6cf5e544274e9d93a\"",
+      "releasesEtag": "W/\"66e337b232eb2d9f04fc1bbccea45b5cc51ea1432f899749b437b66dbded42fa\"",
       "cachedLatest": {
         "id": 429959490,
         "tag": "v26.10.31",
@@ -88285,7 +88296,7 @@
       "url": "https://github.com/HyNetworks/hysteria",
       "lang": "Go",
       "desc": "Hysteria is powerful, lightning-fast, and censorship-resistant open-source proxy software",
-      "releasesEtag": "W/\"34f81fc13635ba84f4d28db85b0e917c0d5526c0c78129d4558ac3fd5156bfc3\"",
+      "releasesEtag": "W/\"b6c588946209e464f8507d19b02a1ff6d23a8396baabb0e7016aaaf203d2f783\"",
       "cachedLatest": {
         "id": 403367789,
         "tag": "app/v2.13.0",
@@ -89298,7 +89309,7 @@
       "url": "https://github.com/zzzgydi/clash-verge",
       "lang": "TypeScript",
       "desc": "A Clash GUI based on tauri. Supports Windows, macOS and Linux.",
-      "releasesEtag": "W/\"7ce8d0e8014a8290b3cd280c7ef151882d344ceb0d7248a622e255d5a80688c9\"",
+      "releasesEtag": "W/\"5e44291901462bd1e0fcb4ccc89c51656eb2af387946201f409d3f8bc09ac344\"",
       "cachedLatest": {
         "id": 127230375,
         "tag": "v1.3.8",
@@ -89915,7 +89926,7 @@
       "url": "https://github.com/MetaCubeX/mihomo",
       "lang": "Python",
       "desc": "A simple Python Pydantic model for Honkai: Star Rail parsed data from the Mihomo API.",
-      "releasesEtag": "W/\"e1c3efb06eb29979f98bc3d3feed88b62a1113b33fbe156b6e9cd85db79a67e5\"",
+      "releasesEtag": "W/\"466d2a10ba0ac93e19809374439528c13d38e3ebe19bea2f67e32efdaaa2f0c7\"",
       "cachedLatest": {
         "id": 419818179,
         "tag": "v1.19.33",
@@ -90653,9 +90664,9 @@
       "url": "https://github.com/bbstom/TelegramGroup",
       "lang": "—",
       "desc": "全网精选！2025年最新整理的90,000+ Telegram群组合集，包含最独特、有趣、实用的机器人BOT🤖，覆盖社交、学习、娱乐、技术等各个领域！无论你是想提升效率、拓展人脉，还是寻找放松娱乐的好去处，这里应有尽有。赶紧加入，探索更多奇趣内容，享受Telegram的无限可能！",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"51f759605047d4022d97ca6764b853ef91189a6f52040cdc3f3ce9492f169a56\"",
+      "commitsEtag": "W/\"4e187705343d617e238ee07eb2f2315c39e309a58db789a7d7cacdfb0516dfc7\"",
       "cachedCommit": {
         "sha": "af9f7d7",
         "date": "2026-08-10T04:44:46Z",
@@ -90672,7 +90683,7 @@
       "url": "https://github.com/cooderl/wewe-rss",
       "lang": "TypeScript",
       "desc": "🤗更优雅的微信公众号订阅方式，支持私有化部署、微信公众号RSS生成（基于微信读书）",
-      "releasesEtag": "W/\"4bf3a00d85d66355870edaae59271dbbc80fc53de80f3fef7e130de3fac47e9a\"",
+      "releasesEtag": "W/\"9229dcb6ec5e17c5eb72f03205e07ab042c21d41a27fc80263ec6a5fdd9d1a95\"",
       "cachedLatest": {
         "id": 190819715,
         "tag": "release-20241215130232",
@@ -90926,9 +90937,9 @@
       "url": "https://github.com/Max-Tortoise/DouyinLiveRecorder",
       "lang": "Python",
       "desc": "可循环值守和多人录制的直播录制软件，支持抖音、TikTok、快手、虎牙、斗鱼、B站、小红书、pandatv、afreecatv、flextv、popkontv、twitcasting、winktv、百度、微博、酷狗、花椒、流星、Twitch等平台直播录制",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"192bfa203cb69c1237aac9b30f60ca36545c155aca91c0f2025734a2c0488a2d\"",
+      "commitsEtag": "W/\"0295000b714ab8c159ca99a0cfbe2ffe3ce92bb773bb9b8789f34d56eb6a1e6b\"",
       "cachedCommit": {
         "sha": "dbd854f",
         "date": "2024-07-13T10:19:59Z",
@@ -90948,9 +90959,9 @@
       "url": "https://github.com/jiangrui1994/CloudSaver",
       "lang": "Vue",
       "desc": "一个基于 Vue 3 + Express 的网盘资源搜索与转存工具。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"3d479d8775f4e243b7d340463a331990e3f0f498d172a2541b31f759e5b8feee\"",
+      "commitsEtag": "W/\"53bc8df7e55d65d63d1281803ca65b25997a74c91c654d0b2f22392656c4716f\"",
       "cachedCommit": {
         "sha": "672cc48",
         "date": "2026-10-15T07:32:15Z",
@@ -90970,7 +90981,7 @@
       "url": "https://github.com/Xposed-Modules-Repo/com.skyhand.sinahelper",
       "lang": "—",
       "desc": "微博猪手",
-      "releasesEtag": "W/\"3528fd59dd9d78cd94a4c82c4573bc72e0c853aa583d6fabe7176a5562d9f5eb\"",
+      "releasesEtag": "W/\"464653aa368dd4612edafcb52fee21229abd56e3465c9a1969a549c5802a7d77\"",
       "cachedLatest": {
         "id": 226987074,
         "tag": "331-2.5.1",
@@ -91194,7 +91205,7 @@
       "url": "https://github.com/Yu-Core/SwashbucklerDiary",
       "lang": "C#",
       "desc": "侠客日记是一个开源、跨平台的本地日记app，使用Blazor开发，支持Android，Windows，macOS，Web，Linux。\"SwashbucklerDiary\" is an open source cross-platform local diary app using Blazor , support Android，Windows，macOS，Web，Linux.",
-      "releasesEtag": "W/\"b4fe1ec8f96d26aa404ad22a8569e7908f69781e62831e30b2d31fa1d2b0d5bd\"",
+      "releasesEtag": "W/\"fc609a970f44b5cb2f93acebaf21f0859e5bfac90b528cdc2e9c879cb62b2408\"",
       "cachedLatest": {
         "id": 269151943,
         "tag": "v1.31.5",
@@ -91635,7 +91646,7 @@
       "url": "https://github.com/TauricResearch/TradingAgents",
       "lang": "Python",
       "desc": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
-      "releasesEtag": "W/\"4822f0427dcff9e9c6e9ed7b46483f763afd5df51e8d717d6bfc94151d254f4c\"",
+      "releasesEtag": "W/\"db8a18564241b51206e197bb0d3eba7165ce1aeb355d32daae7e843a0ba810f5\"",
       "cachedLatest": {
         "id": 425205096,
         "tag": "v0.7.1",
@@ -91823,9 +91834,9 @@
       "url": "https://github.com/hsliuping/TradingAgents-CN",
       "lang": "Python",
       "desc": "基于多智能体LLM的中文金融交易框架 - TradingAgents中文增强版",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"9e7f2233a14105a0c517e4aaeb962cd13415af56075e55fa5f96dd7f300cd1a0\"",
+      "commitsEtag": "W/\"f10afcc636286bf8355a6e7e4353269077942a5fdc0d78f5a47dea581a2b7da9\"",
       "cachedCommit": {
         "sha": "51060a7",
         "date": "2026-09-22T12:10:31Z",
@@ -91838,26 +91849,48 @@
       "topicsFetched": true
     },
     "hiddify/hiddify-app": {
-      "key": "rel:433049611",
+      "key": "rel:434455823",
       "tag": "draft",
       "prerelease": true,
-      "published_at": "2026-11-03T18:06:16Z",
+      "published_at": "2026-11-04T21:07:51Z",
       "url": "https://github.com/hiddify/hiddify-app",
       "lang": "Dart",
       "desc": "Multi-platform auto-proxy client, supporting Sing-box, X-ray, TUIC, Hysteria, Reality, Trojan, SSH etc. It’s an open-source, secure and ad-free.",
-      "releasesEtag": "W/\"123213026363a4686c98a10d2e84815a764ad55231224c42bd25048ae481ac9c\"",
+      "releasesEtag": "W/\"55c6d060101a2a27b29fd4af4a4bf4901510fd86e6c2b458b5f95d6de56dd050\"",
       "cachedLatest": {
-        "id": 433049611,
+        "id": 434455823,
         "tag": "draft",
         "name": "draft",
         "prerelease": true,
-        "published_at": "2026-11-03T18:06:16Z",
+        "published_at": "2026-11-04T21:07:51Z",
         "url": "https://github.com/hiddify/hiddify-app/releases/tag/draft",
-        "body": "**Download based on your OS:**\n\n**بر اساس سیستم عامل خود دانلود کنید:**\n\n## Downloads\n\nOS\nDownload\nDownloads\nVirusTotal\n\nAndroid\n\nAPK Universal \n\nAPK ARMv8 \n\nAPK ARMv7 \n\nAPK x64 \n\nWindows\n\nMSIX x64 \n\nSetup x64 \n\nPortable x64 \n\nmacOS (v10.15+)\n\nDMG Universal \n\nPKG Universal \n\nApp Store DMG Universal \n\nApp Store PKG Universal \n\niOS\n\nIPA iOS \n\nLinux\n\nAppImage x64 \n\nAppImage x64 (tar.gz) \n\nDebPackage x64 \n\n**List of all changes:** ChangeLog",
+        "body": "**Download based on your OS:**\n\n**بر اساس سیستم عامل خود دانلود کنید:**\n\n## Downloads\n\nOS\nDownload\nDownloads\nVirusTotal\n\nAndroid\n\nAPK Universal \n\nAPK ARMv8 \n\nAPK ARMv7 \n\nAPK x64 \n\nWindows\n\nMSIX x64 \n\nSetup x64 \n\nPortable x64 \n\nmacOS (v10.15+)\n\nDMG Universal \n\nPKG Universal \n\nApp Store DMG Universal \n\nApp Store PKG Universal \n\niOS\n\nIPA iOS \n\n-\n\nLinux\n\nAppImage x64 \n\nAppImage x64 (tar.gz) \n\nDebPackage x64 \n\n**List of all changes:** ChangeLog",
         "authorZh": "",
-        "zh": "**根据您的操作系统下载：**\n\n**根据您的操作系统下载：**\n\n## 下载\n\n操作系统\n下载\n下载\n病毒总数\n\n安卓\n\n通用APK \n\nAPK ARMv8 \n\nAPK ARMv7 \n\n64位APK \n\n窗户\n\nMSIX x64 \n\n设置x64 \n\n便携式 x64 \n\nmacOS（v10.15+）\n\nDMG 通用 \n\n包装通用 \n\nDMG 通用应用商店 \n\n应用商店 PKG 通用 \n\niOS系统\n\n国际音标 iOS \n\nLinux\n\n应用程序图像 x64 \n\nAppImage x64 (tar.gz) \n\nDeb 包 x64 \n\n**所有更改列表：** 更改日志"
+        "zh": "**根据您的操作系统下载：**\n\n**根据您的操作系统下载：**\n\n## 下载\n\n操作系统\n下载\n下载\n病毒总数\n\n安卓\n\n通用APK \n\nAPK ARMv8 \n\nAPK ARMv7 \n\n64位APK \n\n窗户\n\nMSIX x64 \n\n设置x64 \n\n便携式 x64 \n\nmacOS（v10.15+）\n\nDMG 通用 \n\nPKG 通用 \n\nDMG 通用应用商店 \n\n应用商店 PKG 通用 \n\niOS系统\n\n国际音标 iOS \n\n-\n\nLinux\n\n应用程序图像 x64 \n\nAppImage x64 (tar.gz) \n\nDeb 包 x64 \n\n**所有更改列表：** 更改日志"
       },
       "cachedReleases": [
+        {
+          "id": 434455823,
+          "tag": "draft",
+          "name": "draft",
+          "prerelease": true,
+          "published_at": "2026-11-04T21:07:51Z",
+          "url": "https://github.com/hiddify/hiddify-app/releases/tag/draft",
+          "body": "**Download based on your OS:**\n\n**بر اساس سیستم عامل خود دانلود کنید:**\n\n## Downloads\n\nOS\nDownload\nDownloads\nVirusTotal\n\nAndroid\n\nAPK Universal \n\nAPK ARMv8 \n\nAPK ARMv7 \n\nAPK x64 \n\nWindows\n\nMSIX x64 \n\nSetup x64 \n\nPortable x64 \n\nmacOS (v10.15+)\n\nDMG Universal \n\nPKG Universal \n\nApp Store DMG Universal \n\nApp Store PKG Universal \n\niOS\n\nIPA iOS \n\n-\n\nLinux\n\nAppImage x64 \n\nAppImage x64 (tar.gz) \n\nDebPackage x64 \n\n**List of all changes:** ChangeLog",
+          "authorZh": "",
+          "zh": "**根据您的操作系统下载：**\n\n**根据您的操作系统下载：**\n\n## 下载\n\n操作系统\n下载\n下载\n病毒总数\n\n安卓\n\n通用APK \n\nAPK ARMv8 \n\nAPK ARMv7 \n\n64位APK \n\n窗户\n\nMSIX x64 \n\n设置x64 \n\n便携式 x64 \n\nmacOS（v10.15+）\n\nDMG 通用 \n\nPKG 通用 \n\nDMG 通用应用商店 \n\n应用商店 PKG 通用 \n\niOS系统\n\n国际音标 iOS \n\n-\n\nLinux\n\n应用程序图像 x64 \n\nAppImage x64 (tar.gz) \n\nDeb 包 x64 \n\n**所有更改列表：** 更改日志"
+        },
+        {
+          "id": 434454291,
+          "tag": "v5.5.5",
+          "name": "v5.5.5",
+          "prerelease": true,
+          "published_at": "2026-11-04T21:06:14Z",
+          "url": "https://github.com/hiddify/hiddify-app/releases/tag/v5.5.5",
+          "body": "**Download based on your OS:**\n\n**بر اساس سیستم عامل خود دانلود کنید:**\n\n## Downloads\n\nOS\nDownload\nDownloads\nVirusTotal\n\nAndroid\n\nAPK Universal \n\nAPK ARMv8 \n\nAPK ARMv7 \n\nAPK x64 \n\nWindows\n\nMSIX x64 \n\nSetup x64 \n\nPortable x64 \n\nmacOS (v10.15+)\n\nDMG Universal \n\nPKG Universal \n\nApp Store DMG Universal \n\nApp Store PKG Universal \n\niOS\n\nIPA iOS \n\n-\n\nLinux\n\nAppImage x64 \n\nAppImage x64 (tar.gz) \n\nDebPackage x64 \n\n**List of all changes:** ChangeLog\n\nThe biggest update of Hiddify App, with a revised core.\n\n New ways through censorship: DNS tunnels (DNSTT, MasterDNS, Soar), Psiphon, GooseRelay, XHTTP, mKCP, XDRIVE, FinalMask, Mirage, AmneziaWG, VLESS encryption, Mieru, Sudoku and more.\n\n WARP, rebuilt: WireGuard, AmneziaWG or MASQUE, an Auto mode that picks the fastest, a smart endpoint scanner, and noise that mimics DNS, QUIC and SIP.\n\n Extra Security & Unblocker: WARP or Psiphon to secure your proxy or to unblock your proxy.\n\n Big subscriptions, fast: keep only the fastest proxies, choose which ones run, and test upload and download speed per proxy.\n\n New home screen and proxy list: live status for every proxy, signal-style pings, and the whole connection shown step by step.\n\n New macOS VPN (system extension) and a Mac App Store build.\n Android TV: add a subscription by scanning a QR code with your phone.\n Built-in updates on Android, Windows, Linux and macOS.\n Know why: a proxy's details now say why it failed.\n Safer: encrypted app-to-core channel, and crash reports without private data.\n\n Docs for every new feature (English & فارسی): https://hiddify.com/fa/core/",
+          "authorZh": "",
+          "zh": "**根据您的操作系统下载：**\n\n** 与其他人的关系：**\n\n## 下载\n\n操作系统\n下载\n下载\n病毒总数\n\n安卓\n\nAPK 通用 \n\nAPK ARMv8 \n\nAPK ARMv7 \n\n64位APK \n\n窗户\n\nMSIX x64 \n\n设置x64 \n\n便携式 x64 \n\nmacOS（v10.15+）\n\nDMG 通用 \n\nPKG 通用 \n\n应用商店 DMG 通用 \n\n应用商店 PKG 通用 \n\niOS系统\n\n国际音标 iOS \n\n-\n\nLinux\n\n应用程序图像 x64 \n\nAppImage x64 (tar.gz) \n\nDeb 包 x64 \n\n**所有更改列表：** 更改日志\n\nHiddify App 的最大更新，修改了核心。\n\n 通过审查的新方式：DNS 隧道（DNSTT、MasterDNS、Soar）、Psiphon、GooseRelay、XHTTP、mKCP、XDRIVE、FinalMask、Mirage、AmneziaWG、VLESS 加密、Mieru、Sudoku 等。\n\n WARP，重建：WireGuard、AmneziaWG 或 MASQUE、选择最快的自动模式、智能端点扫描仪以及模仿 DNS、QUIC 和 SIP 的噪音。\n\n 额外的安全性和解锁器：WARP 或 Psiphon 可以保护您的代理或解锁您的代理。\n\n 大订阅，快速：仅保留最快的代理，选择运行的代理，并测试每个代理的上传和下载速度。\n\n 新的主屏幕和代理列表：每个代理的实时状态、信号式 ping 以及逐步显示的整个连接。\n\n 新的 macOS VPN（系统扩展）和 Mac App Store 版本。\n Android TV：通过用手机扫描二维码来添加订阅。\n Android、Windows、Linux 和 macOS 上的内置更新。\n 了解原因：代理的详细信息现在说明了失败的原因。\n 更安全：加密的应用程序到核心通道，以及没有私人数据的崩溃报告。\n\n 每个新功能的文档（英语和波斯语）：https://hiddify.com/fa/core/"
+        },
         {
           "id": 433049611,
           "tag": "draft",
@@ -93012,7 +93045,7 @@
       "url": "https://github.com/shufflewzc/faker2",
       "lang": "JavaScript",
       "desc": "不破楼兰终不还",
-      "releasesEtag": "W/\"9c8aca13ddad6b1da65da86cf6e315d4fd7b702012a31a3b5d56c6aca1af01e4\"",
+      "releasesEtag": "W/\"839fac463a27bd9ef48fa03936232b4fc1dde2494766fe2f0d12f4f7336a347d\"",
       "cachedLatest": {
         "id": 75873445,
         "tag": "publish",
@@ -93046,9 +93079,9 @@
       "url": "https://github.com/hoothin/UserScripts",
       "lang": "JavaScript",
       "desc": "Greasemonkey scripts ( Pagetual / Picviewer CE+ / DownloadAllContent ) 油猴腳本集 ユーザースクリプト集",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"5bf2c6955cb967b8261e28f327e8937dc88ad882480f06b6e4a14ffd9634b602\"",
+      "commitsEtag": "W/\"405c208ce9b31d4e4813555c42974e542850b6055fc481bf7d1bb78466e4883e\"",
       "cachedCommit": {
         "sha": "75eab20",
         "date": "2026-10-07T22:48:24Z",
@@ -93058,21 +93091,21 @@
       "cachedReleases": []
     },
     "adysec/tracker": {
-      "key": "commit:f884419",
+      "key": "commit:88fa6c3",
       "tag": null,
       "prerelease": false,
-      "published_at": "2026-11-04T12:06:14Z",
+      "published_at": "2026-11-04T19:47:22Z",
       "url": "https://github.com/adysec/tracker",
       "lang": "Rust",
       "desc": "BT tracker 服务器列表，提供全网最全的 tracker 列表，每日聚合并测试存活服务器，trackers_all.txt 为全量列表（2902 行），trackers_best.txt 为可用列表（1137 行）",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"fc877568b2a61b91e8ca1110c0912584dd38a9f11cd69d5f0107139fcf83c347\"",
+      "commitsEtag": "W/\"1186a0550f1196b0b8f480e3e2ce781f94d68ec6ee57b90a6683f962e59852fe\"",
       "cachedCommit": {
-        "sha": "f884419",
-        "date": "2026-11-04T12:06:14Z",
+        "sha": "88fa6c3",
+        "date": "2026-11-04T19:47:22Z",
         "message": "20261104",
-        "url": "https://github.com/adysec/tracker/commit/f884419b17ca797a626455a64846a2ec9f3ee3f2"
+        "url": "https://github.com/adysec/tracker/commit/88fa6c3ec132ccbe19a0209ca69a60f6fc67ec04"
       },
       "cachedReleases": []
     },
@@ -93084,9 +93117,9 @@
       "url": "https://github.com/ngosang/trackerslist",
       "lang": "—",
       "desc": "Updated list of public BitTorrent trackers",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"fccde9bf08de1c49b403d65a97339df91f3be7dc3f612689ae8f2db8554d153d\"",
+      "commitsEtag": "W/\"78301c854746817faa9893f0b2a7f548d75e6e2172fe743f62e0e20af9d764a4\"",
       "cachedCommit": {
         "sha": "9ca0078",
         "date": "2026-11-03T23:09:37Z",
@@ -93103,9 +93136,9 @@
       "url": "https://github.com/XIU2/TrackersListCollection",
       "lang": "—",
       "desc": "🎈 Updated daily! A list of popular BitTorrent Trackers! / 每天更新！全网热门 BT Tracker 列表！",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"6d34a4b5e5305a489a79cb5bf4980df71c0abba63fa549eba4a796aa3fdf9709\"",
+      "commitsEtag": "W/\"6cccf99b20239e0eb6bc69c6de3d15fd3237b9c72d9b9e8f5cb62454600f4c8b\"",
       "cachedCommit": {
         "sha": "df18508",
         "date": "2026-11-04T00:11:43Z",
@@ -93122,7 +93155,7 @@
       "url": "https://github.com/Significant-Gravitas/AutoGPT",
       "lang": "Python",
       "desc": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
-      "releasesEtag": "W/\"e9a9f617b6aa72d951f63fdb4d93112631e37a0bb7a5fc2901050e2231fa6ffa\"",
+      "releasesEtag": "W/\"7a4a42435093fe7318a4e3042774098bce77626b9ba89d6f22034c5af7dc60f1\"",
       "cachedLatest": {
         "id": 433558176,
         "tag": "autogpt-platform-beta-v0.11.0",
@@ -93274,7 +93307,7 @@
           "prerelease": true,
           "published_at": "2026-08-06T04:50:42Z",
           "url": "https://github.com/Significant-Gravitas/AutoGPT/releases/tag/preview-seed-fixture",
-          "body": "Rolling, fully SYNTHETIC preview-database seed fixture baked from dev@984b73408379 (migration head: 20261104120000_store_creator_counts_visible_listings). Preview environments restore fixture.dump.gz (custom-format, gzipped, platform schema only, including _prisma_migrations) BEFORE running a PR's own migrations, so schema changes run against populated tables. RESTORE: apply restore-preamble.sql to the target database first (it creates the platform schema and installs the vector + pg_trgm extensions into it, which pg_dump --schema=platform omits), then run 'gunzip -c fixture.dump.gz | pg_restore -d <db> --no-owner' WITHOUT --exit-on-error (the dump's own CREATE SCHEMA collides benignly with the preamble's). SECURITY INVARIANT: this bake holds no cloud credentials and has no read path to any real database — it runs entirely against a throwaway Postgres container and contains only synthetic rows (Faker-generated, plus the hand-written preview marketplace) and the already-public marketplace agent exports checked into autogpt_platform/backend/agents/. This asset is regenerated on every eligible dev push and weekly; treat it as disposable.",
+          "body": "Rolling, fully SYNTHETIC preview-database seed fixture baked from dev@add817416328 (migration head: 20261104120000_store_creator_counts_visible_listings). Preview environments restore fixture.dump.gz (custom-format, gzipped, platform schema only, including _prisma_migrations) BEFORE running a PR's own migrations, so schema changes run against populated tables. RESTORE: apply restore-preamble.sql to the target database first (it creates the platform schema and installs the vector + pg_trgm extensions into it, which pg_dump --schema=platform omits), then run 'gunzip -c fixture.dump.gz | pg_restore -d <db> --no-owner' WITHOUT --exit-on-error (the dump's own CREATE SCHEMA collides benignly with the preamble's). SECURITY INVARIANT: this bake holds no cloud credentials and has no read path to any real database — it runs entirely against a throwaway Postgres container and contains only synthetic rows (Faker-generated, plus the hand-written preview marketplace) and the already-public marketplace agent exports checked into autogpt_platform/backend/agents/. This asset is regenerated on every eligible dev push and weekly; treat it as disposable.",
           "authorZh": "",
           "zh": null
         },
@@ -94553,7 +94586,7 @@
       "url": "https://github.com/ArvinLovegood/go-stock",
       "lang": "Go",
       "desc": "🦄🦄🦄AI赋能股票分析：AI加持的股票分析/选股工具。股票行情获取，AI热点资讯分析，AI资金/财务分析，涨跌报警推送。支持A股，港股，美股。支持市场整体/个股情绪分析，AI辅助选股等。数据全部保留在本地。支持DeepSeek，OpenAI， Ollama，LMStudio，AnythingLLM，硅基流动，火山方舟，阿里云百炼等平台或模型。",
-      "releasesEtag": "W/\"0ea9cef31abae117ad7e7610b2206e703778ed8e155bd65dd28d8e823756d140\"",
+      "releasesEtag": "W/\"a0195e37d910e9b68e1b723896e564344cde0232ae9733501035609affc4144e\"",
       "cachedLatest": {
         "id": 429745831,
         "tag": "v2026.10.31.1-release",
@@ -99889,7 +99922,7 @@
       "url": "https://github.com/NAStool/nas-tools",
       "lang": "—",
       "desc": "NAS媒体库管理工具",
-      "releasesEtag": "W/\"7a01058536c2b36ce9db99a36c1179b84357cd0431669bf756e8c8fbbd5e2b6d\"",
+      "releasesEtag": "W/\"70bb364c4d6d818e4e96ee027e336eea23a8a5587837b4d624d4e56635038e68\"",
       "cachedLatest": {
         "id": 102926142,
         "tag": "v3.2.3",
@@ -99923,9 +99956,9 @@
       "url": "https://github.com/hamibot/hamibot",
       "lang": "Java",
       "desc": "安卓平台自动化工具，无需 root。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"241ac07cca275b723421ce35f193ae8959b4be1a729371291f9019e80fb092cf\"",
+      "commitsEtag": "W/\"2549e5e27742b1112ec9e0ce917d04d0234417cfdec558ba4be1b31834f5152e\"",
       "cachedCommit": {
         "sha": "628aa9e",
         "date": "2023-11-01T08:14:44Z",
@@ -99935,26 +99968,37 @@
       "cachedReleases": []
     },
     "DIYgod/RSSHub": {
-      "key": "rel:434092817",
-      "tag": "v2026.11.04-8572.30aacfa",
+      "key": "rel:434223641",
+      "tag": "v2026.11.04-8573.8f4fd43",
       "prerelease": false,
-      "published_at": "2026-11-04T15:17:31Z",
+      "published_at": "2026-11-04T17:17:56Z",
       "url": "https://github.com/DIYgod/RSSHub",
       "lang": "TypeScript",
       "desc": "🧡 Everything is RSSible",
-      "releasesEtag": "W/\"416d643ddb2a8a06272c30c83ef919376d6da50ba8c82d7f782149aca4484b17\"",
+      "releasesEtag": "W/\"8195b92f7e7e845fe93f7942b57f9db153a1041c33ed729588adcb1bbfd1e9fd\"",
       "cachedLatest": {
-        "id": 434092817,
-        "tag": "v2026.11.04-8572.30aacfa",
-        "name": "v2026.11.04-8572.30aacfa",
+        "id": 434223641,
+        "tag": "v2026.11.04-8573.8f4fd43",
+        "name": "v2026.11.04-8573.8f4fd43",
         "prerelease": false,
-        "published_at": "2026-11-04T15:17:31Z",
-        "url": "https://github.com/DIYgod/RSSHub/releases/tag/v2026.11.04-8572.30aacfa",
-        "body": "Source commit: 30aacfaa355e45896c4de3ded4f0f1da148565ea",
+        "published_at": "2026-11-04T17:17:56Z",
+        "url": "https://github.com/DIYgod/RSSHub/releases/tag/v2026.11.04-8573.8f4fd43",
+        "body": "Source commit: 8f4fd435601c7f5048ce65284405f276f70fb918",
         "authorZh": "",
-        "zh": "源提交：30aacfaa355e45896c4de3ded4f0f1da148565ea"
+        "zh": "源提交：8f4fd435601c7f5048ce65284405f276f70fb918"
       },
       "cachedReleases": [
+        {
+          "id": 434223641,
+          "tag": "v2026.11.04-8573.8f4fd43",
+          "name": "v2026.11.04-8573.8f4fd43",
+          "prerelease": false,
+          "published_at": "2026-11-04T17:17:56Z",
+          "url": "https://github.com/DIYgod/RSSHub/releases/tag/v2026.11.04-8573.8f4fd43",
+          "body": "Source commit: 8f4fd435601c7f5048ce65284405f276f70fb918",
+          "authorZh": "",
+          "zh": "源提交：8f4fd435601c7f5048ce65284405f276f70fb918"
+        },
         {
           "id": 434092817,
           "tag": "v2026.11.04-8572.30aacfa",
@@ -101318,7 +101362,7 @@
       "url": "https://github.com/DIYgod/RSSHub-Radar",
       "lang": "TypeScript",
       "desc": "🧡 Browser extension that simplifies finding and subscribing RSS and RSSHub",
-      "releasesEtag": "W/\"1bf645aee821f83475e3fcc1f0bcdd4ec3475057b7591abd127b00c594f1330a\"",
+      "releasesEtag": "W/\"7a8cb2ca90d4f0acc13b7975f71acc52c99d50d4de8df7bb92f39eec7c0de327\"",
       "cachedLatest": {
         "id": 430730438,
         "tag": "v2.3.0",
@@ -101814,7 +101858,7 @@
       "url": "https://github.com/chen08209/FlClash",
       "lang": "Dart",
       "desc": "A multi-platform proxy client based on ClashMeta,simple and easy to use, open-source and ad-free.",
-      "releasesEtag": "W/\"2f7fe26cc9b4101d53344ce5a00c1940648a73364356c6498d9ec1c0c031c59d\"",
+      "releasesEtag": "W/\"88c94b24642e10c39361d23d13ae6efd7f809923b130f80c468d481bac518d51\"",
       "cachedLatest": {
         "id": 433643195,
         "tag": "v0.9.3",
@@ -103080,9 +103124,9 @@
       "url": "https://github.com/clearw5/Auto.js",
       "lang": "—",
       "desc": "Automation&Workflow JavaScript IDE on Android(安卓平台上的JavaScript编程IDE)",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"a75ec7af9aec55abab6b7b1d20be4bca8c760d4d8da6a202f66f6ab5b089b321\"",
+      "commitsEtag": "W/\"a95934c820e43300e06455efb078bcddd6f37c08446b7a94bedce8e5c7749020\"",
       "cachedCommit": {
         "sha": "1d60aeb",
         "date": "2023-02-11T02:52:26Z",
@@ -103099,9 +103143,9 @@
       "url": "https://github.com/PlexPt/awesome-chatgpt-prompts-zh",
       "lang": "—",
       "desc": "ChatGPT 中文调教指南。各种场景使用指南。学习怎么让它听你的话。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"49d857556eb2c5bd1ddc4fc8db57f2336e735e3162095065cf2bf4fecedcfb5e\"",
+      "commitsEtag": "W/\"a3baf2739e90b9342e68168b30b80083f1c06a365680655af7aed9a0cddbf0a3\"",
       "cachedCommit": {
         "sha": "a708531",
         "date": "2026-04-28T10:52:14Z",
@@ -103118,9 +103162,9 @@
       "url": "https://github.com/dongyubin/IPTV",
       "lang": "—",
       "desc": "2026年11月更新直播源，体育直播源、F1直播源，IPTV电视直播源、APTV电视直播源、IPTV直播软件、中国IPTV直播源M3U、TV观看工具，iptv最新可用直播源iptv4/iptv6，TVBox接口，福利节目源，IPTV检查工具、电视家替代APP",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"c3031b6647bf620fa547e4727e5aeb8fc0c82a676ad6bce24c2217012c2add7d\"",
+      "commitsEtag": "W/\"f0d44aa893ccd0e674bca67524c8209dac8ef9516218506a1d8e0488a189c218\"",
       "cachedCommit": {
         "sha": "abe552f",
         "date": "2026-11-03T02:33:49Z",
@@ -103137,9 +103181,9 @@
       "url": "https://github.com/yuanzl77/IPTV",
       "lang": "Python",
       "desc": "每天自动更新IPTV直播源，支持IPV4/IPV6双栈访问！自定义频道，高质量直播源，❌不含有广告。Automatically update IPTV live streaming sources every day, supporting IPV4/IPV6 dual stack access! Custom channels, high-quality live streaming sources, ❌ Does not contain advertisements.",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"3f40d4bcf224d9babb74d2dfe14ef1e4a42a3dc05b130d12d6af52864d0d7e99\"",
+      "commitsEtag": "W/\"5b7b16b6bf928f05ddf7ee8554803088704dd54b9fe9f5e5b97c1a7619431ab0\"",
       "cachedCommit": {
         "sha": "c164c9c",
         "date": "2026-09-21T11:03:05Z",
@@ -103156,9 +103200,9 @@
       "url": "https://github.com/clashproxy/clash-download",
       "lang": "—",
       "desc": "Clash下载 | 各种Clash版本集合",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"f3586d6903627013ed9cc7ddb6df5c8de5908beff447a42ab8202df385ed9770\"",
+      "commitsEtag": "W/\"f6a4decee0dc236918d98a0c5b0a069fd998c6c2e62ea388179f44f1594f40cc\"",
       "cachedCommit": {
         "sha": "cf74bf1",
         "date": "2026-08-07T08:39:17Z",
@@ -103175,7 +103219,7 @@
       "url": "https://github.com/ZCShou/GoGoGo",
       "lang": "Java",
       "desc": "一个基于 Android 调试 API + 百度地图实现的虚拟定位工具，并且同时实现了一个可以自由移动的摇杆",
-      "releasesEtag": "W/\"5889c21136178305ead51c8de23d2ab7a8f059dbfa78c984ce7b6597761a8170\"",
+      "releasesEtag": "W/\"ebd4bf5110eb64b040381d8884ff24c560a080163fe166cedabc61e93046efc8\"",
       "cachedLatest": {
         "id": 423140676,
         "tag": "v2.5.2",
@@ -103297,7 +103341,7 @@
       "url": "https://github.com/gkd-kit/gkd",
       "lang": "Kotlin",
       "desc": "基于无障碍，高级选择器，订阅规则的自定义屏幕点击安卓应用 | An Android APP with custom screen tapping based on Accessibility, Advanced Selectors, and Subscription Rules",
-      "releasesEtag": "W/\"6bbd140c2ed93044c259cdd05dba3ff6d4a5c2bf3abc18bac64d347142b4cadf\"",
+      "releasesEtag": "W/\"b2fa9da21a3a732a7222b314bd658986a083bd1cc3b6e43cbcfd11b5b5431c46\"",
       "cachedLatest": {
         "id": 432926046,
         "tag": "v1.13.0-beta-7",
@@ -104222,9 +104266,9 @@
       "url": "https://github.com/xaoyaoo/PyWxDump",
       "lang": "—",
       "desc": "删库",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"280d080239c4bc605584df709199254e25505281cf25cb23abceb18f6b787632\"",
+      "commitsEtag": "W/\"ee8ffe67882d6c0b396e3cfb33dba734b21c788ce680a29011cde9dd47b7efbe\"",
       "cachedCommit": {
         "sha": "7f635fb",
         "date": "2025-10-20T09:58:47Z",
@@ -104241,9 +104285,9 @@
       "url": "https://github.com/likeflyme/cloudbak",
       "lang": "—",
       "desc": "微信云备份，备份到服务器、Docker、NAS，Web访问。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"016aec2b49140fa95b9d50cffdcf4761477ecbbc4ef33a3837b1637212b797a9\"",
+      "commitsEtag": "W/\"ca2e0d209a5a035b9241fb64af3cacf76113500c0066f67490f947cb39a4fbf7\"",
       "cachedCommit": {
         "sha": "47ed189",
         "date": "2025-10-24T08:58:27Z",
@@ -104260,7 +104304,7 @@
       "url": "https://github.com/TonyJiangWJ/Unify-Sign",
       "lang": "JavaScript",
       "desc": "聚合签到-薅羊毛-AutoJS",
-      "releasesEtag": "W/\"d729f5ee04e8f3644815690aa07e23f982cc5779e8bcfebe01a9b524c0638a70\"",
+      "releasesEtag": "W/\"34ff098289a44cc0d42373babde6a80c4c99e6634e29e6c00e84e79c29261344\"",
       "cachedLatest": {
         "id": 210080722,
         "tag": "v2.4.2.2",
@@ -104418,7 +104462,7 @@
       "url": "https://github.com/TonyJiangWJ/Ant-Forest",
       "lang": "JavaScript",
       "desc": "基于AutoJS的蚂蚁森林收能量脚本",
-      "releasesEtag": "W/\"e7731d4e73397a93bf58497abadb4704ee9f07cf7b2d16f9fb11edd8b5843a2d\"",
+      "releasesEtag": "W/\"6df17d6c0cfe0e7d915a39671d53bf8a06922b9e2ea38ccebb6c6bae7ea10631\"",
       "cachedLatest": {
         "id": 243691127,
         "tag": "v1.5.5.4",
@@ -104870,9 +104914,9 @@
       "url": "https://github.com/xiaoyaDev/xiaoya-alist",
       "lang": "Shell",
       "desc": "小雅Alist的相关周边",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"2d9ab49c989b22b2ac51b115c13a0a4cab0e171095466c7eab414512555771b7\"",
+      "commitsEtag": "W/\"fed40721b1e915fc7ade976e4bb5f0f51446d02bb7fbecc0cd7e7621671c369e\"",
       "cachedCommit": {
         "sha": "6af4feb",
         "date": "2026-10-31T06:49:34Z",
@@ -104892,9 +104936,9 @@
       "url": "https://github.com/Momo707577045/m3u8-downloader",
       "lang": "JavaScript",
       "desc": "m3u8 视频在线提取工具",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"6a3936415c3141eabe6204cc8b56c482e472729e861bfa1f33b91906445dd51e\"",
+      "commitsEtag": "W/\"e02e1649599e4204de18cee4277e74a39490758bb610959f3f4eb70c98760c45\"",
       "cachedCommit": {
         "sha": "0043470",
         "date": "2025-04-22T02:30:23Z",
@@ -104911,9 +104955,9 @@
       "url": "https://github.com/zmqcherish/proxy-script",
       "lang": "JavaScript",
       "desc": "Quantumult X / Surge 微博和其他一些脚本",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"659b5d53dc757402e5427d6d749ce20d6bd1b6ad1c7ce0b35abed8e3a2cdc992\"",
+      "commitsEtag": "W/\"4a9162790bc68a4c96e101100b16a9624a461c5e1a08c7d530baa0793e7b06b8\"",
       "cachedCommit": {
         "sha": "1d9f51b",
         "date": "2024-05-15T04:59:15Z",
@@ -104930,7 +104974,7 @@
       "url": "https://github.com/Openwrt-Passwall/openwrt-passwall",
       "lang": "Lua",
       "desc": "",
-      "releasesEtag": "W/\"81536b2121f28c9ae46502be814d949dce25f2c2e27e3b48daf360430f052ad9\"",
+      "releasesEtag": "W/\"75f739b05b6844fe38be13d63d647cd67936ce0829e865b8399accd05f7c7a19\"",
       "cachedLatest": {
         "id": 432876652,
         "tag": "26.11.3-1",
@@ -105396,7 +105440,7 @@
       "url": "https://github.com/fw876/helloworld",
       "lang": "C",
       "desc": "",
-      "releasesEtag": "W/\"70b5d0efcace29effcb7ebbf781ee45dabc1b911679cdd6ea0cd85a11dbce588\"",
+      "releasesEtag": "W/\"c82ab38b7ace24220fc6fea276fa9615f053efd9c1ffb05e15ed08808543b665\"",
       "cachedLatest": {
         "id": 433803579,
         "tag": "v198.3",
@@ -105642,7 +105686,7 @@
       "url": "https://github.com/Qv2ray/Qv2ray",
       "lang": "C++",
       "desc": ":star: Linux / Windows / macOS 跨平台 V2Ray 客户端 | 支持 VMess / VLESS / SSR / Trojan / Trojan-Go / NaiveProxy / HTTP / HTTPS / SOCKS5 | 使用 C++ / Qt 开发 | 可拓展插件式设计 :star:",
-      "releasesEtag": "W/\"0e2914b56f803f7e725cb16531277f32970daa2bd3fc58621a2c8e271244bc0b\"",
+      "releasesEtag": "W/\"bee2b1102cf6ed612d6b1f004f9e049cfc579f92fab74cb361178bcd84ca377b\"",
       "cachedLatest": {
         "id": 47946619,
         "tag": "v2.7.0",
@@ -106204,7 +106248,7 @@
       "url": "https://github.com/ritz078/moose",
       "lang": "TypeScript",
       "desc": "🦌  An application to stream, cast and download torrents. ",
-      "releasesEtag": "W/\"e5776af2107825372d5d4db9130d3dc65295ac5cd14e35f12cd293027a85f53d\"",
+      "releasesEtag": "W/\"afc101ef5fb6ade6ca0c003d82279bc5f194537ae373f705b0b84cb5554f74c1\"",
       "cachedLatest": {
         "id": 27892816,
         "tag": "v0.6.2",
@@ -106392,7 +106436,7 @@
       "url": "https://github.com/YaoZeyuan/stablog",
       "lang": "JavaScript",
       "desc": "稳部落. 专业备份导出微博记录, 稳!",
-      "releasesEtag": "W/\"cb17c77891c38689097bae716710f12beb40f7b9da5119295df2745dbcf9a5de\"",
+      "releasesEtag": "W/\"b947ce9c82f110d8c498bcb0e3672e76a93dd5ab2e669ced9afc3611c3024404\"",
       "cachedLatest": {
         "id": 73490786,
         "tag": "mac-3.3.7",
@@ -106484,9 +106528,9 @@
       "url": "https://github.com/ZainCheung/helper-618",
       "lang": "JavaScript",
       "desc": "🚀基于Autojs的淘宝/京东618以及淘宝双11活动自动刷任务项目。",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"42cdbec789a0a4635eccdeba31636654a5a6a554abb9f2b7c162b3427bc26a17\"",
+      "commitsEtag": "W/\"965e266acccf4dc4c7167fd955f99c07b9ec2d260998b44e806534ec794891b1\"",
       "cachedCommit": {
         "sha": "cdba3f7",
         "date": "2022-10-10T08:28:36Z",
@@ -106506,9 +106550,9 @@
       "url": "https://github.com/zarkin404/sweater",
       "lang": "JavaScript",
       "desc": "薅 🐑 毛，做衬衫",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"4019671e4667c13b36ffee03a20cb073d5d54b090419fc8df2574080bbdb8256\"",
+      "commitsEtag": "W/\"e9ea40bd3873f632b7afaea19300b9beb3720f940bc571e8f4856aba38213a9b\"",
       "cachedCommit": {
         "sha": "51054ce",
         "date": "2020-10-27T09:01:06Z",
@@ -106528,9 +106572,9 @@
       "url": "https://github.com/hzlzh/Best-App",
       "lang": "—",
       "desc": "收集&推荐优秀的 Apps/硬件/技巧/周边等",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"956c45642fa3872486ce55060643cc51d85c3b9d9778512739f961fcd1077036\"",
+      "commitsEtag": "W/\"60f8243cab24b194515a419b7f469b3cae481ed1f0b58c2feb9d61df6b3c4a61\"",
       "cachedCommit": {
         "sha": "32b92a2",
         "date": "2026-03-17T04:55:46Z",
@@ -106547,7 +106591,7 @@
       "url": "https://github.com/MustangYM/WeChatExtension-ForMac",
       "lang": "Objective-C",
       "desc": "A plugin for Mac WeChat",
-      "releasesEtag": "W/\"3b1bf661df3e0985d7a434a66dcb7322a45855900953ba1e3b2095648b936078\"",
+      "releasesEtag": "W/\"4e4993a7c0e495f00549d2fa1f0bf1132a1692d57c6b6a849a9686fbb22d84de\"",
       "cachedLatest": {
         "id": 112645357,
         "tag": "v3.8.2.1",
@@ -107109,9 +107153,9 @@
       "url": "https://github.com/koolshare/koolshare.github.io",
       "lang": "Classic ASP",
       "desc": "网站切换到：https://www.asusgo.com",
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedLatest": null,
-      "commitsEtag": "W/\"685cbba3df43dfb9365d75cf83a83b1e09aae80a29b8a6f88b9750d3f54266ed\"",
+      "commitsEtag": "W/\"9b4ef283c8ffdc58ab080b63c0a9983686a3b17772651449c6d38199fd41ddfb\"",
       "cachedCommit": {
         "sha": "21e9357",
         "date": "2026-01-27T09:15:02Z",
@@ -107128,7 +107172,7 @@
       "url": "https://github.com/shadowsocks/shadowsocks-iOS",
       "lang": "Objective-C",
       "desc": "Removed according to regulations.",
-      "releasesEtag": "W/\"d4fdabb398fe71f68789c790d0b21a154885d9a87603f888478ea31df3debed5\"",
+      "releasesEtag": "W/\"84ff0050ba57e649ed8df26a3ee2a91bd083d31e58b1e57bca07b5c329bfcab5\"",
       "cachedLatest": {
         "id": 1469663,
         "tag": "2.6.3",
@@ -107165,7 +107209,7 @@
       "url": "https://github.com/qinyuhang/ShadowsocksX-NG-R",
       "lang": "—",
       "desc": "Next Generation of ShadowsocksX",
-      "releasesEtag": "W/\"fc64f5623aaf534ac92f2d7f3744574622803a056ad898f68aec07b3460c3b36\"",
+      "releasesEtag": "W/\"da88d8701e38c408786927712ad00de92e412ac6a321dd58771562b40465152c\"",
       "cachedLatest": {
         "id": 14633121,
         "tag": "1.4.4-r8-resigning",
@@ -107261,7 +107305,7 @@
       "topicsFetched": true
     },
     "DuarteSantos8/openGym": {
-      "releasesEtag": "W/\"ea7b28e1f3e95397bc814b8197907bc6ca6a1c6c177548debdff468982d8acb1\"",
+      "releasesEtag": "W/\"19b7cd01b8ccd5ef6767787091eb1f6551f779149493f620ea9f6938997f9155\"",
       "cachedReleases": [
         {
           "id": 432568841,
@@ -107661,10 +107705,10 @@
       "repoMetaEtag": "W/\"37da48e19074d4dc69f50559ff6c280e6c8dac9fac3e4f097ad1b4fdf5d99d6f\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedReleases": [],
       "cachedLatest": null,
-      "commitsEtag": "W/\"5d17428a5027d9aa9ca5683a5c60766aa14b3f5a1fd7789f6fc61eff1f5f9d08\"",
+      "commitsEtag": "W/\"116df2501acaf319264d5740c3fc9923735fb026ae1ac1e0e6705e30eece90cc\"",
       "cachedCommit": {
         "sha": "7c289af",
         "date": "2026-06-25T18:29:29Z",
@@ -107683,7 +107727,7 @@
       "repoMetaEtag": "W/\"16e32df7cd3ed1d8977e72ce533b68e3955ef659471bb859810797644df5f3c2\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"55e4935ef625ccc2ab728b29c3e53114a919d826930eb1e4a9bea8ea04befc10\"",
+      "releasesEtag": "W/\"df3716b7e62de0dd8738352e1d60bead8ebb3a4d3a26f2933387f1f73c870998\"",
       "cachedReleases": [
         {
           "id": 414459440,
@@ -107742,10 +107786,10 @@
       "repoMetaEtag": "W/\"1dfe2182b290b76368e45c3ff5072caebcecdca1b98d6ff8a45bee35e14dedcf\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedReleases": [],
       "cachedLatest": null,
-      "commitsEtag": "W/\"5320dd4c111b5830202ff85da52f4b520f0a1d2cc03da5f86ed6e5b58983ab49\"",
+      "commitsEtag": "W/\"c8bb99f914adf7a048bd867d650dd620925278fe5c04df2b2ea8029b92f5d548\"",
       "cachedCommit": {
         "sha": "c381b94",
         "date": "2026-08-03T21:35:00Z",
@@ -107764,7 +107808,7 @@
       "repoMetaEtag": "W/\"ddfe3685defb53f911a86deeebaa8a8ec338fdf5a3d0901bf2f22ce4e07996e0\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"0591b193375dcec6d9c43fc2dcc804a3152d397d3a2b4552513358086ee7ab57\"",
+      "releasesEtag": "W/\"839c6bfe38d0b78feabb62d2cc0bd435bb204587aee76cab72daae731933698f\"",
       "cachedReleases": [
         {
           "id": 423628395,
@@ -107820,7 +107864,7 @@
       "desc": ""
     },
     "GravityPoet/ChordVox": {
-      "releasesEtag": "W/\"3e48543552cf37a11e9244f53ab5628ccabfdf35d99d76f96c7edf53f80db2d2\"",
+      "releasesEtag": "W/\"78566e5917d3b4e049a870ad6f204aed2329251cd54f80b6106524f1783aa170\"",
       "cachedReleases": [
         {
           "id": 430255455,
@@ -107876,7 +107920,7 @@
       "desc": "Your voice is the fastest keyboard. Speak freely, let AI polish, and paste right at your cursor. Free forever offline speech-to-text for macOS, Windows & Linux."
     },
     "fankes/TSBattery": {
-      "releasesEtag": "W/\"8fbd605019342cda27eb0f95035722c85dded704ba327360d2c8e3c68aa78a25\"",
+      "releasesEtag": "W/\"ed99907747c26d487c09a0021b7554115f2355b84cbfc7b4d18eae61081f700f\"",
       "cachedReleases": [
         {
           "id": 423757478,
@@ -107935,7 +107979,7 @@
       "repoMetaEtag": "W/\"7e169f66fc69e14b3ef691db28cb42f7575efd2a6bdf7eb32e7ea2ec9ab41919\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"6f94a019a2ca20ce05ddf2e067282f4b6ba0fce5ba903e534b902efb46712caf\"",
+      "releasesEtag": "W/\"900a7cf6f3a3dfd0c04050cf031d3622f5f9a981f9f6466b32f3d727d5ef3fa1\"",
       "cachedReleases": [
         {
           "id": 432795508,
@@ -107994,7 +108038,7 @@
       "repoMetaEtag": "W/\"6671ef0074c4ea2300410a70e40b60962da147bfa3b0ef079a82ece142406627\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"22b5fb76927eeaeff93908583f6575a70836325cbb42099ee1bf08e2df9771ee\"",
+      "releasesEtag": "W/\"3e647d6775c7d039d6b6fad3a0ef951c163a794213207ef2f03b33fb7a2f884a\"",
       "cachedReleases": [
         {
           "id": 424347188,
@@ -108042,7 +108086,7 @@
       "repoMetaEtag": "W/\"999c8de857b11155fc6e9f96d7d5d20fbdfb4910bb1bff502b534a2395ea841d\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"0cf46c4beeaa3a025a92f8dcf6578b949c00a918c87ab8dbd634fd3801d8a9f4\"",
+      "releasesEtag": "W/\"c84a3903227c518408c744a9c7756102b883281408414780d5f257aebe44b1c3\"",
       "cachedReleases": [
         {
           "id": 432392481,
@@ -108098,7 +108142,7 @@
       "desc": ""
     },
     "yigenhuobah/quietbox": {
-      "releasesEtag": "W/\"3fc64a55a74709bb584c770d2c1afb41cce2d2043e78fe8e3c6ef45bfaf25b47\"",
+      "releasesEtag": "W/\"bb1e15572e9e4a808eee86fc47c190279a2a174478de182b1a7220bf968615fc\"",
       "cachedReleases": [
         {
           "id": 430555036,
@@ -108154,7 +108198,7 @@
       "desc": "面向小红书的 LSPosed 模块：去广告、收敛弹窗、收紧隐私（个人学习项目，MIT）"
     },
     "uxgnod/yaf": {
-      "releasesEtag": "W/\"ca55bee6c019eb70ff9344496b4097bc5348834f628e979c6cc2c8af842e25a6\"",
+      "releasesEtag": "W/\"8da6370acc75f9ee76a4026b04c60d12c9972752f26f9fe115413497b77a0592\"",
       "cachedReleases": [
         {
           "id": 425424755,
@@ -108213,7 +108257,7 @@
       "repoMetaEtag": "W/\"2e7259c4c56e19f999f9291f43fa2411625e120656af6fe67b7cbfd0228fdc8f\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"03713087f9600ece0f601e2e4b7e868511ae0dc38c1372958ea5255dbbd8989e\"",
+      "releasesEtag": "W/\"ed5792ce8f01c968f6ca4bee35e3021e3e299b5b1b78483666b956f13baf5803\"",
       "cachedReleases": [
         {
           "id": 424371437,
@@ -108258,7 +108302,7 @@
       "desc": "给喜欢乱翻剪贴板的软件下点饵 · Android Xposed (LSPosed / Vector) clipboard privacy & decoy module"
     },
     "morluto/rea": {
-      "releasesEtag": "W/\"cfaeaff6da8edd83685a5295c04e312794124536a613ba4f25c4edaf32eab758\"",
+      "releasesEtag": "W/\"0b8a5fb56d9a1456aeafe447e3d3710a37cae25edabe7d13c44c89079ff102c7\"",
       "cachedReleases": [
         {
           "id": 423257206,
@@ -108314,7 +108358,7 @@
       "desc": "Reverse engineer anything with agents, from app behavior down to native binaries."
     },
     "cinit/QAuxiliary": {
-      "releasesEtag": "W/\"6c30eb2788d67f9dcffe54350a282f31c93497a30b013ed60a6bec428392421f\"",
+      "releasesEtag": "W/\"881a1dab8306ee4c87d59f5c442da79766de47f04b2487b29f92758e4a13f396\"",
       "cachedReleases": [
         {
           "id": 346792285,
@@ -108370,10 +108414,10 @@
       "desc": "QNotified phoenix - To make OICQ great again"
     },
     "DUNHKpcc/Claude-Guardian": {
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedReleases": [],
       "cachedLatest": null,
-      "commitsEtag": "W/\"bfaa8a4a1b013fa6a952ef9125dbcc4f6ebbd0c9a69de51a5839b22d5c074732\"",
+      "commitsEtag": "W/\"c8ba5b6634889ee1aeed1202bdd11e5bfac9782cfeaaaf167ba9ae59457d5f2a\"",
       "cachedCommit": {
         "sha": "a4bd750",
         "date": "2026-11-04T01:11:35Z",
@@ -108392,7 +108436,7 @@
       "repoMetaEtag": "W/\"0cdf255f0b4de632b3453eeb02fd2f3bd3abc74da5ec542ee5034cf8fba7142a\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"4f295074dd439e2179cc9826960fa4150e99761b18bc53a86ffb11450fd12aea\"",
+      "releasesEtag": "W/\"fd093fe7203d7bc4a7d01a7e457538dae300e3bb3604b697ba75be00efd357d8\"",
       "cachedReleases": [
         {
           "id": 343550950,
@@ -108426,7 +108470,7 @@
       "desc": ""
     },
     "Jasonzhu1207/ZenConverter": {
-      "releasesEtag": "W/\"e5b01de9ea279d0692a0c5c4c52cca4838800f14154bbb23b373ff186f6aa7a7\"",
+      "releasesEtag": "W/\"670394aeb22e5cbaed0a5ec2d56a4e57602eabeef7b3abf09da5e3217db7b32b\"",
       "cachedReleases": [
         {
           "id": 429688108,
@@ -108485,10 +108529,10 @@
       "repoMetaEtag": "W/\"190f24f1002a9d362acaaf4bf4c88810e5a6f6d246323755b48717b565184e4a\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedReleases": [],
       "cachedLatest": null,
-      "commitsEtag": "W/\"dc23e5239cae4626d26fd5c960e3e08ac77840bb6bec93a33490cac39828e8ad\"",
+      "commitsEtag": "W/\"18f702308770e904323c99032381500641d2fcfb506d6efdff31a503f45e7600\"",
       "cachedCommit": {
         "sha": "6aee46e",
         "date": "2026-11-04T15:03:57Z",
@@ -108507,7 +108551,7 @@
       "repoMetaEtag": "W/\"89b095ca838476e52b7dfdb7f4f19fbad1baace738e078c9f3ff92e034887f66\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"e0c5033ace9817efdd89d39641c7f5c093cce634b8b624bff728ac75b04d2f2b\"",
+      "releasesEtag": "W/\"a736ef8c84d8b7b0ee91b285e6e434d8e181ae6ba21bb8e726413f052516807e\"",
       "cachedReleases": [
         {
           "id": 430582272,
@@ -108563,7 +108607,7 @@
       "desc": "基于 Electron 的家庭试卷学习工作台：试卷整理、作答批阅、错题和训练。仅供学习、研究与测试。"
     },
     "etherfunlab/eros-engine": {
-      "releasesEtag": "W/\"fe5bcc69a43f3c6d15ec85c093783d99050bc8f6b4606100ed6b7045429eaa9b\"",
+      "releasesEtag": "W/\"ffafda2abe4dcce996b1149a6aaa783fa37d11ff9712a93a2703118bd1d7ce6b\"",
       "cachedReleases": [
         {
           "id": 429428053,
@@ -108619,7 +108663,7 @@
       "desc": "An open-source Rust engine for AI companions with memory, relationship state, and structured user insight."
     },
     "soranerai/vpnhide_next": {
-      "releasesEtag": "W/\"bfc8a521e9598c052e3532c0702ea8f82948f4d88b579ea5e01bed8c1a7f8790\"",
+      "releasesEtag": "W/\"2b0183579d87d885b0514e19dee3e7d4a1cccf362d9f77593a066c9611c0db9f\"",
       "cachedReleases": [
         {
           "id": 389973246,
@@ -108678,7 +108722,7 @@
       "repoMetaEtag": "W/\"2c504c3c1ccb6ca36494ac4691ebd6fe62bcb558412af281c3ca1ef83a944242\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"876e42c4c4e915160af851257cc1b82571aa8e2e1c5cf448b500dd4e1a120d5b\"",
+      "releasesEtag": "W/\"d244e359cf2309223209ef8c4d7766d06e81a84afe999ac9a82068e6c6ab4ae7\"",
       "cachedReleases": [
         {
           "id": 432888170,
@@ -108734,7 +108778,7 @@
       "desc": "Browse Mastodon, Bluesky, X, Misskey, Nostr, Pixiv, Fanbox and RSS all in one app. One timeline, all your accounts, cross-post everywhere."
     },
     "HmnDev-Tech/shevery": {
-      "releasesEtag": "W/\"bfba7f5659f8b93d31af7afa6bb87b16039a8bbdc46523da7f2cc7466941eaa5\"",
+      "releasesEtag": "W/\"77310a6aa7f3e45de13252116dbdf0c03e056563af2cdbbce4f044a0e28af59b\"",
       "cachedReleases": [
         {
           "id": 434151980,
@@ -108790,8 +108834,19 @@
       "desc": "Shevery - Modernized Android manager with Jetpack Compose, Material 3, and compatibility enhancements."
     },
     "elie222/rakazo": {
-      "releasesEtag": "W/\"2d241299b4b2dd4cb720113532f8895693c321189f65f961547cded14af72915\"",
+      "releasesEtag": "W/\"c24b58a5ead76654854c2b9401e63aac0f0e313bff167fb974e15f0bd180a02e\"",
       "cachedReleases": [
+        {
+          "id": 434466952,
+          "tag": "v0.8.0",
+          "name": "Rakazo v0.8.0",
+          "prerelease": false,
+          "published_at": "2026-11-04T21:20:37Z",
+          "url": "https://github.com/elie222/rakazo/releases/tag/v0.8.0",
+          "body": "### Added\n\n- On iPhone and iPad, an image pasted into a chat's message field is added as an attachment, as on web. Text copied with it still goes into the field. This needs the new app build.\n- On iPhone and iPad, Rakazo appears in the share sheet. Share a link, text, photos or files from any app, pick a bot, and it lands in that bot's message field as a draft. This needs the new app build.\n- More keyboard shortcuts on web and desktop: start a group chat, connect apps, open the chat's details panel, jump to the message box and dictate. Cmd/Ctrl+/ lists every shortcut, as do **Keyboard shortcuts** in the command menu and **Help** in the desktop app.\n- Cmd/Ctrl+F in the desktop app finds text in the open chat, highlighting every match and stepping through them. Searching bots moves to Cmd/Ctrl+Shift+F.\n- The web app is fully translated into Turkish. Before, large parts of it fell back to English.\n- When the desktop app runs its own local server, **Settings** now shows the **Let bots use this computer** switch, as it does when connected to another server.\n- Self-hosters can make DeepSeek the deployment's default model with `PI_DEFAULT_PROVIDER=deepseek` and `DEEPSEEK_API_KEY` (self-hosted models).\n- The long-wait \"still needs an answer\" reminder, and the notice that a waiting chat was stopped, now show as browser and desktop alerts, not only on phones.\n\n### Changed\n\n- A group message that names no bot now reaches every bot in the group, instead of only the first (groups). Each bot decides whether the message is for it, and a bot with nothing to add stays quiet. Replying to a bot's message or tagging a bot still sends to that bot alone. An untagged message can now start a run for each bot in the group, up to ten.\n\n### Fixed\n\n- Pressing Stop ends a quiet model call or a long-running tool within about a second. Before, it could keep running, and billing, for up to a minute.\n- Connector and category approval rules now apply to tools named with a hyphen, like `<app>-<action",
+          "authorZh": "",
+          "zh": "### 添加\n\n- 在 iPhone 和 iPad 上，粘贴到聊天消息字段中的图像将作为附件添加，就像在 Web 上一样。用它复制的文本仍然会进入该字段。这需要新的应用程序构建。\n- 在 iPhone 和 iPad 上，Rakazo 出现在共享表中。从任何应用程序共享链接、文本、照片或文件，选择一个机器人，它就会以草稿的形式出现在该机器人的消息字段中。这需要新的应用程序构建。\n- Web 和桌面上有更多键盘快捷键：启动群聊、连接应用程序、打开聊天的详细信息面板、跳转到消息框并听写。 Cmd/Ctrl+/ 列出每个快捷方式，命令菜单中的 **键盘快捷方式** 和桌面应用程序中的 **帮助** 也是如此。\n- 桌面应用程序中的 Cmd/Ctrl+F 在打开的聊天中查找文本，突出显示每个匹配项并逐步执行它们。搜索机器人移至 Cmd/Ctrl+Shift+F。\n- 该网络应用程序已完全翻译成土耳其语。之前，大部分内容都回归到英语。\n- 当桌面应用程序运行自己的本地服务器时，**设置**现在显示**让机器人使用这台计算机**开关，就像连接到另一台服务器时一样。\n- 自托管者可以使用“PI_DEFAULT_PROVIDER=deepseek”和“DEEPSEEK_API_KEY”（自托管模型）将 DeepSeek 设为部署的默认模型。\n- 漫长等待的“仍需要答案”提醒，以及等待聊天已停止的通知，现在显示为浏览器和桌面警报，而不仅仅是在手机上。\n\n### 已更改\n\n- 不指定任何机器人的群组消息现在会到达群组中的每个机器人，而不仅仅是第一个（群组）。每个机器人都会决定该消息是否适合自己，而没有任何可添加内容的机器人会保持安静。回复机器人的消息或标记机器人仍然会单独发送给该机器人。现在，未标记的消息可以为组中的每个机器人（最多十个）启动运行。\n\n### 已修复\n\n- 按“停止”可在大约一秒内结束安静的模型调用或长时间运行的工具。以前，它最多可以持续运行并计费一分钟。\n- 连接器和类别批准规则现在适用于以连字符命名的工具，例如“<app>-<action”"
+        },
         {
           "id": 433915353,
           "tag": "v0.7.0",
@@ -108813,43 +108868,32 @@
           "body": "### Security\n\n- Every desktop update now has to be signed. Windows releases can no longer be built unsigned. Linux AppImage updates now come with a signature, and the app refuses to install an update whose signature is missing or does not match. Linux installs from before this release can't check signatures yet, so they accept this update the same way as before. Every update after it is checked.\n\n### Added\n\n- The vault holds payment cards and contacts (addresses, phones and emails) next to logins, API keys and variables. Each item has a title you choose, such as \"Home\" or \"Work card\", and an optional note on when the bot should use it. **Settings → Vault** is one list that opens each item in place, and a chat request is a short row with an **Add** button.\n- In **Approvals** settings you can add a rule for a tool by name before the bot ever asks about it, and switch any saved tool, connector or site rule between **Allow**, **Ask** and **Block**.\n- Phone notifications show which agent sent them, with its name and picture. On iOS a push from an agent appears like a message from a contact, and on Android as a conversation message.\n- Activity groups chats into **Needs attention**, **Working**, **Unread** and **Recent**. Each section folds, and empty ones are hidden.\n- A routine run can create new schedules for follow-up work. It still can't change existing ones.\n- A bot is told when its computer's disk is 85% full. From 90% you see a warning on that computer, with a button that asks the bot to clean up.\n\n### Changed\n\n- Dark mode has clearer contrast, chat text is a little larger, and each bot has one bright color shared by its avatar, name and your message bubbles.\n- How your bots look is now one account setting, **Bot style** in Settings (Original or Rakazo), instead of a choice on every new bot. Changing it restyles all your bots, except one you gave its own style in its avatar editor.\n- Text fields no longer have a grey fill that made them look disabled.\n- A bot rewri",
           "authorZh": "",
           "zh": "### 安全\n\n- 现在每个桌面更新都必须签名。 Windows 版本不再可以在未签名的情况下构建。 Linux AppImage 更新现在带有签名，应用程序拒绝安装签名丢失或不匹配的更新。在此版本之前安装的 Linux 尚无法检查签名，因此它们以与以前相同的方式接受此更新。每次更新后都会经过检查。\n\n### 添加\n\n- 保险库保存支付卡和联系人（地址、电话和电子邮件）以及登录名、API 密钥和变量。每个项目都有一个您选择的标题，例如“家庭”或“工作卡”，以及关于机器人何时应使用它的可选注释。 **设置→保险库**是一个列表，可在适当的位置打开每个项目，聊天请求是带有**添加**按钮的短行。\n- 在**批准**设置中，您可以在机器人询问之前按名称添加工具规则，并在**允许**、**询问**和**阻止**之间切换任何已保存的工具、连接器或站点规则。\n- 电话通知显示是哪个代理发送的，以及其姓名和图片。在 iOS 上，来自代理的推送显示为来自联系人的消息，而在 Android 上则显示为对话消息。\n- 活动组聊天分为**需要注意**、**工作**、**未读**和**最近**。每个部分都会折叠，空的部分会被隐藏起来。\n- 例行运行可以为后续工作创建新的时间表。仍然无法改变现有的。\n- 当计算机磁盘已满 85% 时，机器人会收到通知。 90% 的情况下，您会在该计算机上看到一条警告，其中有一个按钮要求机器人进行清理。\n\n### 已更改\n\n- 深色模式具有更清晰的对比度，聊天文本稍大一些，每个机器人的头像、名称和消息气泡都有一种明亮的颜色。\n- 你的机器人的外观现在是一个帐户设置，“设置”中的**机器人风格**（原始或Rakazo），而不是每个新机器人的选择。更改它会重新设置所有机器人的样式，但您在头像编辑器中指定了自己的样式的机器人除外。\n- 文本字段不再有灰色填充，使它们看起来被禁用。\n- 机器人重写"
-        },
-        {
-          "id": 409233009,
-          "tag": "android",
-          "name": "Rakazo for Android 1.0.12 (28)",
-          "prerelease": false,
-          "published_at": "2026-10-10T22:04:11Z",
-          "url": "https://github.com/elie222/rakazo/releases/tag/android",
-          "body": "Install rakazo.apk on your Android phone. It updates itself over the air.",
-          "authorZh": "",
-          "zh": null
         }
       ],
       "cachedLatest": {
-        "id": 433915353,
-        "tag": "v0.7.0",
-        "name": "Rakazo v0.7.0",
+        "id": 434466952,
+        "tag": "v0.8.0",
+        "name": "Rakazo v0.8.0",
         "prerelease": false,
-        "published_at": "2026-11-04T12:51:41Z",
-        "url": "https://github.com/elie222/rakazo/releases/tag/v0.7.0",
-        "body": "### Security\n\n- Updated Better Auth to 1.7.16 for its November security fixes. The most serious one was in mobile sign-in, where the authorization proxy could sign values it did not issue. The others fix OAuth sign-in treating an unverified provider email as verified, email codes whose attempt limit could be raced, email-change links that stayed valid after the address changed hands, and passkey checks that skipped origin and user verification.\n- Signing out, signing in to another account, or switching server on mobile now stops read-aloud and clears the replies still waiting to be read. Before, the phone kept reading the previous account's bot replies over the sign-in screen.\n- Disconnecting an MCP server's OAuth stays in effect even when a sign-in was still finishing, including the first sign-in to a server. A late token no longer marks the server as connected again, and a sign-in the disconnect ended can't be completed.\n- A connected tool named `delete_bot` now runs on its own service. Before, it was sent to Rakazo's built-in bot archiving instead.\n- After signing in as another account on mobile, the call card no longer shows the previous account's initial.\n- The Android app limits how much a notification check can download in the background, so a faulty server or proxy can't make it use unbounded memory.\n- When a computer's saved files are deleted after the retention period, a copy cached on a computer host is deleted too.\n- Two computer pairings that arrive at the same moment can no longer both get past the limit of ten computers per account.\n- On Incus, stopping or deleting a computer checks that the instance belongs to it, so a wrong stored reference can't tear down another bot's computer.\n\n### Added\n\n- One login can own several organizations, such as \"Personal\" and \"Work\", each with its own billing. Create one in **Settings → Organization** and switch between them from the account menu.\n- Rakazo is available in Polish on web, desktop and mobile, including ac",
+        "published_at": "2026-11-04T21:20:37Z",
+        "url": "https://github.com/elie222/rakazo/releases/tag/v0.8.0",
+        "body": "### Added\n\n- On iPhone and iPad, an image pasted into a chat's message field is added as an attachment, as on web. Text copied with it still goes into the field. This needs the new app build.\n- On iPhone and iPad, Rakazo appears in the share sheet. Share a link, text, photos or files from any app, pick a bot, and it lands in that bot's message field as a draft. This needs the new app build.\n- More keyboard shortcuts on web and desktop: start a group chat, connect apps, open the chat's details panel, jump to the message box and dictate. Cmd/Ctrl+/ lists every shortcut, as do **Keyboard shortcuts** in the command menu and **Help** in the desktop app.\n- Cmd/Ctrl+F in the desktop app finds text in the open chat, highlighting every match and stepping through them. Searching bots moves to Cmd/Ctrl+Shift+F.\n- The web app is fully translated into Turkish. Before, large parts of it fell back to English.\n- When the desktop app runs its own local server, **Settings** now shows the **Let bots use this computer** switch, as it does when connected to another server.\n- Self-hosters can make DeepSeek the deployment's default model with `PI_DEFAULT_PROVIDER=deepseek` and `DEEPSEEK_API_KEY` (self-hosted models).\n- The long-wait \"still needs an answer\" reminder, and the notice that a waiting chat was stopped, now show as browser and desktop alerts, not only on phones.\n\n### Changed\n\n- A group message that names no bot now reaches every bot in the group, instead of only the first (groups). Each bot decides whether the message is for it, and a bot with nothing to add stays quiet. Replying to a bot's message or tagging a bot still sends to that bot alone. An untagged message can now start a run for each bot in the group, up to ten.\n\n### Fixed\n\n- Pressing Stop ends a quiet model call or a long-running tool within about a second. Before, it could keep running, and billing, for up to a minute.\n- Connector and category approval rules now apply to tools named with a hyphen, like `<app>-<action",
         "authorZh": "",
-        "zh": "### 安全\n\n- 将 Better Auth 更新至 1.7.16，以修复 11 月份的安全问题。最严重的问题是移动登录，授权代理可以签署它未发出的值。其他修复了 OAuth 登录将未经验证的提供商电子邮件视为已验证的问题、可以竞争尝试限制的电子邮件代码、在地址易手后仍然有效的电子邮件更改链接以及跳过来源和用户验证的密钥检查。\n- 注销、登录另一个帐户或在移动设备上切换服务器现在会停止朗读并清除仍在等待阅读的回复。之前，手机会在登录屏幕上不断读取上一个帐户的机器人回复。\n- 即使登录尚未完成（包括首次登录服务器），断开 MCP 服务器的 OAuth 连接仍然有效。迟到的令牌不再将服务器标记为再次连接，并且无法完成断开连接结束的登录。\n- 名为“delete_bot”的连接工具现在在其自己的服务上运行。之前，它被发送到 Rakazo 的内置机器人存档。\n- 在手机上以另一个帐户登录后，电话卡不再显示之前帐户的姓名首字母。\n- Android 应用程序限制通知检查可以在后台下载的量，因此有故障的服务器或代理无法使其使用无限内存。\n- 当计算机保存的文件在保留期后被删除时，缓存在计算机主机上的副本也会被删除。\n- 同时到达的两台计算机配对不能再超过每个帐户十台计算机的限制。\n- 在 Incus 上，停止或删除计算机会检查该实例是否属于该计算机，因此错误的存储引用无法破坏另一个机器人的计算机。\n\n### 添加\n\n- 一个登录可以拥有多个组织，例如“个人”和“工作”，每个组织都有自己的账单。在 **设置 → 组织** 中创建一个，然后从帐户菜单在它们之间切换。\n- Rakazo 可在网络、桌面和移动设备上使用波兰语，包括 ac"
+        "zh": "### 添加\n\n- 在 iPhone 和 iPad 上，粘贴到聊天消息字段中的图像将作为附件添加，就像在 Web 上一样。用它复制的文本仍然会进入该字段。这需要新的应用程序构建。\n- 在 iPhone 和 iPad 上，Rakazo 出现在共享表中。从任何应用程序共享链接、文本、照片或文件，选择一个机器人，它就会以草稿的形式出现在该机器人的消息字段中。这需要新的应用程序构建。\n- Web 和桌面上有更多键盘快捷键：启动群聊、连接应用程序、打开聊天的详细信息面板、跳转到消息框并听写。 Cmd/Ctrl+/ 列出每个快捷方式，命令菜单中的 **键盘快捷方式** 和桌面应用程序中的 **帮助** 也是如此。\n- 桌面应用程序中的 Cmd/Ctrl+F 在打开的聊天中查找文本，突出显示每个匹配项并逐步执行它们。搜索机器人移至 Cmd/Ctrl+Shift+F。\n- 该网络应用程序已完全翻译成土耳其语。之前，大部分内容都回归到英语。\n- 当桌面应用程序运行自己的本地服务器时，**设置**现在显示**让机器人使用这台计算机**开关，就像连接到另一台服务器时一样。\n- 自托管者可以使用“PI_DEFAULT_PROVIDER=deepseek”和“DEEPSEEK_API_KEY”（自托管模型）将 DeepSeek 设为部署的默认模型。\n- 漫长等待的“仍需要答案”提醒，以及等待聊天已停止的通知，现在显示为浏览器和桌面警报，而不仅仅是在手机上。\n\n### 已更改\n\n- 不指定任何机器人的群组消息现在会到达群组中的每个机器人，而不仅仅是第一个（群组）。每个机器人都会决定该消息是否适合自己，而没有任何可添加内容的机器人会保持安静。回复机器人的消息或标记机器人仍然会单独发送给该机器人。现在，未标记的消息可以为组中的每个机器人（最多十个）启动运行。\n\n### 已修复\n\n- 按“停止”可在大约一秒内结束安静的模型调用或长时间运行的工具。以前，它最多可以持续运行并计费一分钟。\n- 连接器和类别批准规则现在适用于以连字符命名的工具，例如“<app>-<action”"
       },
-      "key": "rel:433915353",
-      "tag": "v0.7.0",
+      "key": "rel:434466952",
+      "tag": "v0.8.0",
       "prerelease": false,
-      "published_at": "2026-11-04T12:51:41Z",
+      "published_at": "2026-11-04T21:20:37Z",
       "url": "https://github.com/elie222/rakazo",
       "lang": "TypeScript",
       "desc": "Open-source Grok Bot alternative. Choose your own model and sandbox."
     },
     "yt1988/who-are-you": {
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedReleases": [],
       "cachedLatest": null,
-      "commitsEtag": "W/\"231f6858756470eea60b54eb79ee9e8ea088b330dfe8a512e7a9a0c75aeed1d3\"",
+      "commitsEtag": "W/\"e08c122e7fd5d9f3de4c768630265f8f3e729b19e9d0c818a74dc1afc5794724\"",
       "cachedCommit": {
         "sha": "500160f",
         "date": "2026-11-04T11:23:46Z",
@@ -108865,7 +108909,7 @@
       "desc": "Who do websites think you are? A privacy self-check: every sniffer any site can run, the portrait they paint, and the contradictions that give away a VPN or proxy"
     },
     "coolpace/V2EX_Polish": {
-      "releasesEtag": "W/\"2f08b50e13027b43bd4d522f88bd9499155017c2b6d141c7b4f05f36fbed1e69\"",
+      "releasesEtag": "W/\"7a1462cea0e577001570186e4057dc68cf3202e637afa8c0d0b14d07e560ce87\"",
       "cachedReleases": [
         {
           "id": 177627547,
@@ -108921,7 +108965,7 @@
       "desc": "专业的 V2EX 浏览器扩展，集合了众多实用功能，重塑你的浏览体验！"
     },
     "HenryChiao/MIHOMO_YAMLS": {
-      "releasesEtag": "W/\"035383abf290f73d3735c4f2a362fb0f7db8ebde9f596cc1ee23b4885143a998\"",
+      "releasesEtag": "W/\"47c79b5036e6dc11d21848b9eae9d245ca62f4463681fc26a35fde63d03ffcca\"",
       "cachedReleases": [
         {
           "id": 430902863,
@@ -108977,10 +109021,10 @@
       "desc": "一个精心整理的 Mihomo (Clash Meta) 配置文件仓库，通过 GitHub Actions 每日自动同步上游优质规则，提供从入门到进阶的完整解决方案。"
     },
     "jhihhe/Doula-Douyin-LSPosed": {
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedReleases": [],
       "cachedLatest": null,
-      "commitsEtag": "W/\"1ceef027789191aa14b4c8d46e8ee805ec63b64025ac449cf35fc898a1409c10\"",
+      "commitsEtag": "W/\"800271adb58302085174296de1c58597a0f3b2077ceb210bfbce4f39c6e4a766\"",
       "cachedCommit": {
         "sha": "a589417",
         "date": "2026-11-03T15:07:16Z",
@@ -108996,7 +109040,7 @@
       "desc": "Doula｜抖音 40.6–40.9 LSPosed 模块：全屏沉浸播放、透明度、内容过滤、手势、消息及媒体工具｜1.1.3 正式版｜Android 13+ / ARM64 / API 102"
     },
     "xigua222/photoo": {
-      "releasesEtag": "W/\"b5442f6bf14e1e81f85ca712e9551223a14b7559ff584916a8ba5798d1be00e2\"",
+      "releasesEtag": "W/\"971b5cfef29fca517e8341749c533f5f3810c566994cf90a3510d4d777306623\"",
       "cachedReleases": [
         {
           "id": 432330649,
@@ -109052,7 +109096,7 @@
       "desc": "photoo 是一款 Android 原生的极简照片整理工具。滑动卡片就能快速整理相册——左滑删除，右滑收藏，上滑保留。还有一系列\"该有的全都有\"的功能：相册分析生成专属摄影画像、沉浸式回顾喜爱照片、智能识别相似照片和低质量图片、视频和图片压缩......  但 photoo 不只是一个\"清理\"软件，它更是\"回忆\"。"
     },
     "Hannah2227/douyin-favorite-MyLike": {
-      "releasesEtag": "W/\"b4fee3af4ee9950e76eeb3a26e02b5f41cbb4f7340dfbff48cc9c0edbfccc186\"",
+      "releasesEtag": "W/\"d19fec35815fcadfdb93a211d2b4c053ede11c72ba896a65155201851d935af4\"",
       "cachedReleases": [
         {
           "id": 429135138,
@@ -109108,7 +109152,7 @@
       "desc": "一个回看抖音喜欢与收藏的 Windows 桌面应用"
     },
     "sunilxsk/lockperm": {
-      "releasesEtag": "W/\"137cc3a955d6b266ceb178cd495fa8ede01ddfb0820511c779b83fbdfefc235a\"",
+      "releasesEtag": "W/\"8e213ec5f51be1edb2ef15d3e503a6b64311287452c84e301564152ac4d7f020\"",
       "cachedReleases": [
         {
           "id": 429774020,
@@ -109167,7 +109211,7 @@
       "repoMetaEtag": "W/\"b23a5d1abcf8a1921e81b4ee55cd4365086c6127403b876422c81153db55b050\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"6ba6abbc968f1165dcc412f517516c396514b3a70cb8269fbb2890f90a90d8c9\"",
+      "releasesEtag": "W/\"95ceaf8480fb344810d917261d7d49d3f466b5a873f0ccb09e0e872d1c966032\"",
       "cachedReleases": [
         {
           "id": 411574938,
@@ -109226,7 +109270,7 @@
       "repoMetaEtag": "W/\"a158b499cd4792d27fd01fcf18fc61190a048f8098f93fcc4aae8573d717af29\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"39f408ef2a8cb11d811f4ea3ca8f4cb1c1cd926841bcab1c3cfa5f18d2e33f62\"",
+      "releasesEtag": "W/\"c585412defbd2e0c5176e89e7fe8ae16ba8cb0c36199570828669c87e9126cec\"",
       "cachedReleases": [
         {
           "id": 433924867,
@@ -109237,7 +109281,7 @@
           "url": "https://github.com/comewhy/com.comewhy.gtext/releases/tag/13-1.13",
           "body": "GText v1.13 更新\r\n\n新增\r\n隐藏桌面图标：设置页新增开关，隐藏后桌面不再显示 GText，替换功能照常运行。\r\n恢复方式：打开 LSPosed 管理器 → 模块列表 → 长按「GText」→ 进入「模块设置」→ 关闭「隐藏桌面图标」开关即可（隐藏前会弹窗确认并说明）\r\n取词服务一键恢复：首页「取词」状态变红时，点它可直接「立即恢复」无障碍服务，不必再去系统设置里找\r\n全局规则删除可撤销：删除全局规则后底部出现「撤销」，误删可一键恢复（与应用规则页体验一致）\r\n\n修复\r\n新添加的应用无需重启即生效：此前目标应用若先于规则启动，之后添加的规则在该应用内永远不生效（必须重启）；现在规则送达后直接生效\r\n替换结果叠加：替换文包含原文的规则（如 A → AA）会被反复叠加放大（AA→AAAA），已修复\r\n防止规则被意外清空：增加保护机制，程序异常导致的数据清空会被拦截并自动恢复；用户主动删除/清空不受影响\r\n清空规则后目标应用仍按旧规则替换（无 Root 场景）：清空操作现在也能热更新生效\r\n删除最后一个应用无效：界面上显示已删除，重启后应用又回来了\r\n网页（H5）里的动态变量不刷新：{date} {random} 在网页通道下被固定成第一次的值；同时支持了 {date:yyyy年M月d日} 这类单字母格式\r\n部分 Toast 规则失效：应用以资源 ID 方式弹出提示时替换不生效\r\n取词预填重复弹窗：取词选字返回后旋转屏幕，会再次弹出添加规则窗口\r\n备份时旋转屏幕导致备份失败\r\n「重启该应用」后立刻退出应用会崩溃\r\n首页状态轮询失效/叠加：反复进出首页会堆积多条轮询任务，且第二次进入后状态不再自动刷新\r\n检查更新被 GitHub 限流：限流期间每次启动都会重复请求，现已正确记录检查时间\r\n页面自检误报：「当前页面」不再显示 android.widget.FrameLayout 这类控件类名\r\n规则 ID 冲突：极快连续添加两条规则时 ID 可能重复，导致删除/编辑命中错误的规则\r\n\n优化\r\n保存规则不再卡顿：规则写入与同步全部移到后台执行\r\n列表滚动更流畅：优化高频文本通道的重复计算，缓存常见文本的匹配结果\r\n搜索更跟手：首页搜索增加防抖，减少逐字符的全量计算\r\n备份 / 恢复不再卡界面：文件读写移到后台，超大配置也不会卡顿\r\n取词面板打开更快：候选文字限量展示，点「取词」不再掉帧\r\n删除反馈更清爽：删除规则只保留底部提示条（含撤销），不再叠加第二条提示\r\n问题可排查性：规则同步各通道失败时记录日志，后续反馈问题更容易定位",
           "authorZh": "",
-          "zh": null
+          "zh": "GText v1.13 更新\n新增\n隐藏桌面图标：设置页新增开关，隐藏后桌面不再显示 GText，替换功能照常运行。\n恢复方式：打开 LSPosed 管理器 → 模块列表 → 长按「GText」→ 进入「模块设置」→ 关闭「隐藏桌面图标」开关即可（隐藏前会弹窗确认并说明）\n取词服务一键恢复：首页「取词」状态变红时，点它可直接「立即恢复」无障碍服务，不必再去系统设置里找\n全局规则删除可撤销：删除全局规则后底部出现「撤销」，误删可一键恢复（与应用规则页体验一致）\n修复\n新添加的应用无需重启即生效：此前目标应用若先于规则启动，之后添加的规则在该应用内永远不生效（必须重启）；现在规则送达后直接生效\n替换结果叠加：替换文包含原文的规则（如 A → AA）会被反复叠加放大（AA→AAAA），已修复\n防止规则被意外清空：增加保护机制，程序异常导致的数据清空会被拦截并自动恢复；用户主动删除/清空不受影响\n清空规则后目标应用仍按旧规则替换（无 Root 场景）：清空操作现在也能热更新生效\n删除最后一个应用无效：界面上显示已删除，重启后应用又回来了\n网页（H5）里的动态变量不刷新：{date} {random} 在网页通道下被固定成第一次的值；同时支持了 {date:yyyy年M月d日} 这类单字母格式\n部分 Toast 规则失效：应用以资源 ID 方式弹出提示时替换不生效\n取词预填重复弹窗：取词选字返回后旋转屏幕，会再次弹出添加规则窗口\n备份时旋转屏幕导致备份失败\n「重启该应用」后立刻退出应用会崩溃\n首页状态轮询失效/叠加：反复进出首页会堆积多条轮询任务，且第二次进入后状态不再自动刷新\n检查更新被 GitHub 限流：限流期间每次启动都会重复请求，现已正确记录检查时间\n页面自检误报：「当前页面」不再显示 android.widget.FrameLayout 这类控件类名\n规则 ID 冲突：极快连续添加两条规则时 ID 可能重复，导致删除/编辑命中错误的规则\n优化\n保存规则不再卡顿：规则写入与同步全部移到后台执行\n列表滚动更流畅：优化高频文本通道的重复计算，缓存常见文本的匹配结果\n搜索更跟手：首页搜索增加防抖，减少逐字符的全量计算\n备份 / 恢复不再卡界面：文件读写移到后台，超大配置也不会卡顿\n取词面板打开更快：候选文字限量展示，点「取词」不再掉帧\n删除反馈更清爽：删除规则只保留底部提示条（含撤销），不再叠加第二条提示\n问题可排查性：规则同步各通道失败时记录日志，后续反馈问题更容易定位"
         },
         {
           "id": 432851818,
@@ -109271,7 +109315,7 @@
         "url": "https://github.com/comewhy/com.comewhy.gtext/releases/tag/13-1.13",
         "body": "GText v1.13 更新\r\n\n新增\r\n隐藏桌面图标：设置页新增开关，隐藏后桌面不再显示 GText，替换功能照常运行。\r\n恢复方式：打开 LSPosed 管理器 → 模块列表 → 长按「GText」→ 进入「模块设置」→ 关闭「隐藏桌面图标」开关即可（隐藏前会弹窗确认并说明）\r\n取词服务一键恢复：首页「取词」状态变红时，点它可直接「立即恢复」无障碍服务，不必再去系统设置里找\r\n全局规则删除可撤销：删除全局规则后底部出现「撤销」，误删可一键恢复（与应用规则页体验一致）\r\n\n修复\r\n新添加的应用无需重启即生效：此前目标应用若先于规则启动，之后添加的规则在该应用内永远不生效（必须重启）；现在规则送达后直接生效\r\n替换结果叠加：替换文包含原文的规则（如 A → AA）会被反复叠加放大（AA→AAAA），已修复\r\n防止规则被意外清空：增加保护机制，程序异常导致的数据清空会被拦截并自动恢复；用户主动删除/清空不受影响\r\n清空规则后目标应用仍按旧规则替换（无 Root 场景）：清空操作现在也能热更新生效\r\n删除最后一个应用无效：界面上显示已删除，重启后应用又回来了\r\n网页（H5）里的动态变量不刷新：{date} {random} 在网页通道下被固定成第一次的值；同时支持了 {date:yyyy年M月d日} 这类单字母格式\r\n部分 Toast 规则失效：应用以资源 ID 方式弹出提示时替换不生效\r\n取词预填重复弹窗：取词选字返回后旋转屏幕，会再次弹出添加规则窗口\r\n备份时旋转屏幕导致备份失败\r\n「重启该应用」后立刻退出应用会崩溃\r\n首页状态轮询失效/叠加：反复进出首页会堆积多条轮询任务，且第二次进入后状态不再自动刷新\r\n检查更新被 GitHub 限流：限流期间每次启动都会重复请求，现已正确记录检查时间\r\n页面自检误报：「当前页面」不再显示 android.widget.FrameLayout 这类控件类名\r\n规则 ID 冲突：极快连续添加两条规则时 ID 可能重复，导致删除/编辑命中错误的规则\r\n\n优化\r\n保存规则不再卡顿：规则写入与同步全部移到后台执行\r\n列表滚动更流畅：优化高频文本通道的重复计算，缓存常见文本的匹配结果\r\n搜索更跟手：首页搜索增加防抖，减少逐字符的全量计算\r\n备份 / 恢复不再卡界面：文件读写移到后台，超大配置也不会卡顿\r\n取词面板打开更快：候选文字限量展示，点「取词」不再掉帧\r\n删除反馈更清爽：删除规则只保留底部提示条（含撤销），不再叠加第二条提示\r\n问题可排查性：规则同步各通道失败时记录日志，后续反馈问题更容易定位",
         "authorZh": "",
-        "zh": null
+        "zh": "GText v1.13 更新\n新增\n隐藏桌面图标：设置页新增开关，隐藏后桌面不再显示 GText，替换功能照常运行。\n恢复方式：打开 LSPosed 管理器 → 模块列表 → 长按「GText」→ 进入「模块设置」→ 关闭「隐藏桌面图标」开关即可（隐藏前会弹窗确认并说明）\n取词服务一键恢复：首页「取词」状态变红时，点它可直接「立即恢复」无障碍服务，不必再去系统设置里找\n全局规则删除可撤销：删除全局规则后底部出现「撤销」，误删可一键恢复（与应用规则页体验一致）\n修复\n新添加的应用无需重启即生效：此前目标应用若先于规则启动，之后添加的规则在该应用内永远不生效（必须重启）；现在规则送达后直接生效\n替换结果叠加：替换文包含原文的规则（如 A → AA）会被反复叠加放大（AA→AAAA），已修复\n防止规则被意外清空：增加保护机制，程序异常导致的数据清空会被拦截并自动恢复；用户主动删除/清空不受影响\n清空规则后目标应用仍按旧规则替换（无 Root 场景）：清空操作现在也能热更新生效\n删除最后一个应用无效：界面上显示已删除，重启后应用又回来了\n网页（H5）里的动态变量不刷新：{date} {random} 在网页通道下被固定成第一次的值；同时支持了 {date:yyyy年M月d日} 这类单字母格式\n部分 Toast 规则失效：应用以资源 ID 方式弹出提示时替换不生效\n取词预填重复弹窗：取词选字返回后旋转屏幕，会再次弹出添加规则窗口\n备份时旋转屏幕导致备份失败\n「重启该应用」后立刻退出应用会崩溃\n首页状态轮询失效/叠加：反复进出首页会堆积多条轮询任务，且第二次进入后状态不再自动刷新\n检查更新被 GitHub 限流：限流期间每次启动都会重复请求，现已正确记录检查时间\n页面自检误报：「当前页面」不再显示 android.widget.FrameLayout 这类控件类名\n规则 ID 冲突：极快连续添加两条规则时 ID 可能重复，导致删除/编辑命中错误的规则\n优化\n保存规则不再卡顿：规则写入与同步全部移到后台执行\n列表滚动更流畅：优化高频文本通道的重复计算，缓存常见文本的匹配结果\n搜索更跟手：首页搜索增加防抖，减少逐字符的全量计算\n备份 / 恢复不再卡界面：文件读写移到后台，超大配置也不会卡顿\n取词面板打开更快：候选文字限量展示，点「取词」不再掉帧\n删除反馈更清爽：删除规则只保留底部提示条（含撤销），不再叠加第二条提示\n问题可排查性：规则同步各通道失败时记录日志，后续反馈问题更容易定位"
       },
       "key": "rel:433924867",
       "tag": "13-1.13",
@@ -109285,7 +109329,7 @@
       "repoMetaEtag": "W/\"b730bc4898a0f7a2a660c0521d99d82433f36248c800dff0917a316d3fc9379b\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"bce5f62e4eac0473831b10878555b53432d2099a0e58267e48388d4ad80bc7a7\"",
+      "releasesEtag": "W/\"7ff2f4ab662641ed2a347b9ad1b3028ef5afa212bbd089bec5f4b0b135379047\"",
       "cachedReleases": [
         {
           "id": 426208170,
@@ -109344,7 +109388,7 @@
       "repoMetaEtag": "W/\"e79bb51d3e61ce53cb5751b40bb8966e914b25a8ca3fd440761724ba395e15a5\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"b5f62b6189a74795c19f3a80b3eada13aa4409a2ff5403cfb1717bd049bf11ed\"",
+      "releasesEtag": "W/\"573e91745de9c84414ac3c175436cfd6eb732e2ede03701371534811b22e3cd4\"",
       "cachedReleases": [
         {
           "id": 430640022,
@@ -109400,10 +109444,10 @@
       "desc": "Rain"
     },
     "KKKKhazix/AIHOT": {
-      "releasesEtag": "\"5bb1b96eee1dabcda131d13720cb8204d7b99cbfbe4eca2186b5536f3c5f78d5\"",
+      "releasesEtag": "\"e80ff1a0b5030dd62d57ff24b3bd0586cf84f4e2acf64587aa59971b7a4e7ea8\"",
       "cachedReleases": [],
       "cachedLatest": null,
-      "commitsEtag": "W/\"ed8b3e02890ca3a9bcf80e6dfb26239e74a99dc73e63ca5c88323009cf26e7ae\"",
+      "commitsEtag": "W/\"1e36afbafd5fe5c15d8c37a2e5fa7b382437b3464f42e97168d175fb829dc334\"",
       "cachedCommit": {
         "sha": "cd424b0",
         "date": "2026-11-03T10:31:34Z",
@@ -109419,7 +109463,7 @@
       "desc": "一个自己找热点、自己写日报的网站框架。把信源和精选标准换成你的，它就是你的行业热点站。"
     },
     "leemysw/yovoice": {
-      "releasesEtag": "W/\"fe44f80bcd064645fe90884f6372b1fba5b12002de44efb96584c50ebe37dcfb\"",
+      "releasesEtag": "W/\"331e8da7def42d218c64f29d766ff4fbb542d61f2fcdb0a779fc3a2c041ac5b1\"",
       "cachedReleases": [
         {
           "id": 426511614,
@@ -109478,7 +109522,7 @@
       "repoMetaEtag": "W/\"51ae0a055b7b32c71075d8e4037199be17329961cc344d575436ffb2875ecb3a\"",
       "topics": [],
       "topicsFetched": true,
-      "releasesEtag": "W/\"aea717353edec20378994ab47a6f90854a1da084e751de36f9d8c5c3e4c2a013\"",
+      "releasesEtag": "W/\"8c4b545f4e87ea9ddd7e91d647ddd98bf6ff46cceae680c12352f82b332cecc3\"",
       "cachedReleases": [
         {
           "id": 433618182,
@@ -109531,10 +109575,10 @@
       "published_at": "2026-11-04T07:20:31Z",
       "url": "https://github.com/laike9m/TheySay",
       "lang": "JavaScript",
-      "desc": "🗣️All the Voices on One Screen (Twitter, Discord, Threads)"
+      "desc": "All the Voices on One Screen (Twitter, Discord, Threads)"
     },
     "pbakaus/impeccable": {
-      "releasesEtag": "W/\"0eb1d6ac0965fdf19afd309c4737a64458f3586479a3b28098e196f92b509aab\"",
+      "releasesEtag": "W/\"b817b3c0328c7c6b06a603808ded467905ff365ff44b089657f7128e26a22543\"",
       "cachedReleases": [
         {
           "id": 424884908,
@@ -109590,7 +109634,7 @@
       "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships."
     },
     "L0NE-6/WorkBuddy-Daily": {
-      "releasesEtag": "W/\"3ee465e01b19bf8b46a2b1944690015680a92be0dc9700c17cf64ac62efee8cf\"",
+      "releasesEtag": "W/\"c9acee59a0411947fa696f3779987e3527a3a8d587d1fa75108dbbfa8ecccac3\"",
       "cachedReleases": [
         {
           "id": 432937468,
@@ -109601,7 +109645,7 @@
           "url": "https://github.com/L0NE-6/WorkBuddy-Daily/releases/tag/v37",
           "body": "## WorkBuddy-Daily v37 · 2026-11-04\n\n本次为文档发行版。签到与领取脚本逻辑未变，脚本版本仍为 `v3.36`。\n\n### 更新内容\n\n- 同步首屏使用边界、反收费/反搬运声明、`NOTICE.md`、赞赏码防诈骗提醒与六语导航。\n- 完整包包含最新 README、NOTICE、docs、微信与支付宝二维码资产。\n- 本版未使用真实账号执行签到，也未包含运行状态、JWT、Cookie、真实手机号或缓存文件。\n\n### 完整性校验\n\n下载后按 `SHA256SUMS.txt` 校验全部资产。",
           "authorZh": "",
-          "zh": null
+          "zh": "本次为文档发行版。签到与领取脚本逻辑未变，脚本版本仍为 `v3.36`。\n### 更新内容\n- 同步首屏使用边界、反收费/反搬运声明、`NOTICE.md`、赞赏码防诈骗提醒与六语导航。\n- 完整包包含最新 README、NOTICE、docs、微信与支付宝二维码资产。\n- 本版未使用真实账号执行签到，也未包含运行状态、JWT、Cookie、真实手机号或缓存文件。\n### 完整性校验\n下载后按 `SHA256SUMS.txt` 校验全部资产。"
         },
         {
           "id": 430959923,
@@ -109612,7 +109656,7 @@
           "url": "https://github.com/L0NE-6/WorkBuddy-Daily/releases/tag/v36",
           "body": "## WorkBuddy Daily v36（脚本 v3.36）· 2026-11-02\n\n### 本次变化\n\n- ⏰ GitHub Actions 默认 cron 从整点调整为北京时间 `07:17 / 12:17 / 23:37`，避开整点高峰；\n-  README 明确 GitHub `schedule` 是 best-effort：可能延迟数分钟到数小时甚至跳过，不能保证准点；需要精确时间请用 `workflow_dispatch` 或外部调度；\n-  不修改账号、任务、令牌和推送逻辑。\n\n### 下载文件\n\n| 文件 | 说明 |\n| :--- | :--- |\n| `WorkBuddy-Daily_v36_20261102.zip` | 完整包（脚本 + 登录工具 + Actions workflow + tests + 文档 + 资源） |\n| `workbuddy_daily.py` | 国内版主脚本（v3.36） |\n| `workbuddy_intl_daily.py` | 国际版每日活跃脚本 |\n| `workbuddy_intl_login.py` | 国际版设备授权登录工具 |\n| `workbuddy_login.py` | 国内版短信登录工具 |\n| `credits_report.py` | 积分到期报告工具 |\n| `daily_forward.py` | 签到日志转发工具 |\n| `SHA256SUMS.txt` | 完整性校验 |\n\nzip\nec6c1db1d92974308109f6c07d1efd07ecf1f488578d73de28af8bd0f334bb93  workbuddy_daily.py\n30daef00b35d29ce3e83f68b0079755686e6ae2cd3ed7c609b62a69bf296e38e  workbuddy_intl_daily.py\ncb9044c799991ede6998d4abba353e3654963c3389d1b5034e629e63b486ff91  workbuddy_intl_login.py\nefd67a56162163191f2989a8503f266bd477dc63b3864d4b1bbc7dcae3ae91b8  workbuddy_login.py\n5821154883e8ed37da4afcf5058caf1283205d7ab43d2bf069c5b59528a28735  credits_report.py\nf8e0aca1d3d295eaf68ae32459733357432c5853005c48d37d8b94515b4f9979  daily_forward.py\n```\n\n### 升级说明\n\n- 使用 Actions：替换 `workbuddy_daily.py` 并同步 `.github/workflows/workbuddy.yml`；\n- 默认时间已避开整点，但仍可能被 GitHub 延迟；对时间敏感的任务请改用 `workflow_dispatch` 或外部调度触发；\n- 现有账号、任务与推送配置不变。",
           "authorZh": "",
-          "zh": null
+          "zh": "## WorkBuddy Daily v36（脚本 v3.36）· 2026-11-02\n### 本次变化\n- ⏰ GitHub Actions 默认 cron 从整点调整为北京时间 `07:17 / 12:17 / 23:37`，避开整点高峰；\n-  README 明确 GitHub `schedule` 是 best-effort：可能延迟数分钟到数小时甚至跳过，不能保证准点；需要精确时间请用 `workflow_dispatch` 或外部调度；\n-  不修改账号、任务、令牌和推送逻辑。\n### 下载文件\n| 文件 | 说明 |\n| `WorkBuddy-Daily_v36_20261102.zip` | 完整包（脚本 + 登录工具 + Actions workflow + tests + 文档 + 资源） |\n| `workbuddy_daily.py` | 国内版主脚本（v3.36） |\n| `workbuddy_intl_daily.py` | 国际版每日活跃脚本 |\n| `workbuddy_intl_login.py` | 国际版设备授权登录工具 |\n| `workbuddy_login.py` | 国内版短信登录工具 |\n| `credits_report.py` | 积分到期报告工具 |\n| `daily_forward.py` | 签到日志转发工具 |\n| `SHA256SUMS.txt` | 完整性校验 |\n### 升级说明\n- 使用 Actions：替换 `workbuddy_daily.py` 并同步 `.github/workflows/workbuddy.yml`；\n- 默认时间已避开整点，但仍可能被 GitHub 延迟；对时间敏感的任务请改用 `workflow_dispatch` 或外部调度触发；\n- 现有账号、任务与推送配置不变。"
         },
         {
           "id": 429752522,
@@ -109623,7 +109667,7 @@
           "url": "https://github.com/L0NE-6/WorkBuddy-Daily/releases/tag/v35",
           "body": "## WorkBuddy Daily v35（脚本 v3.35）· 2026-10-30\n\n### 本次更新\n\n- **issue #44**：推送摘要增加本轮操作前 / 操作后的积分与差值，账号报告显示 `积分: 前 → 后（本轮 +N）`，不再只有操作前余额。\n- `queryCredits` 增加可选 `meta` 输出，任务结束、最终领奖后再查询一次并计算差值；原有文本返回值保持不变。\n- **issue #43**：README 补充私有仓库 / Import 后 `schedule` 不触发的排查清单（默认分支、Actions 启用、Fork 限制、60 天无活动、UTC cron）。\n- 新增推送摘要积分差值回归，测试总数 **64 项全部通过**。\n\n### 验证\n\n- 64 项 unittest 全部通过。\n- `py_compile`、`git diff --check` 通过。\n- 未把任何账号数据写入仓库或上传 GitHub。\n\n### 升级说明\n\n- 直接替换 `workbuddy_daily.py`；使用 Actions 时同时更新 `.github/workflows/workbuddy.yml` 和 README。\n- 不影响凭据格式与 `wb_refresh_tokens.json`，无需重新登录。",
           "authorZh": "",
-          "zh": null
+          "zh": "## WorkBuddy Daily v35（脚本 v3.35）· 2026-10-30\n### 本次更新\n- **issue #44**：推送摘要增加本轮操作前 / 操作后的积分与差值，账号报告显示 `积分: 前 → 后（本轮 +N）`，不再只有操作前余额。\n- `queryCredits` 增加可选 `meta` 输出，任务结束、最终领奖后再查询一次并计算差值；原有文本返回值保持不变。\n- **issue #43**：README 补充私有仓库 / Import 后 `schedule` 不触发的排查清单（默认分支、Actions 启用、Fork 限制、60 天无活动、UTC cron）。\n- 新增推送摘要积分差值回归，测试总数 **64 项全部通过**。\n### 验证\n- 64 项 unittest 全部通过。\n- `py_compile`、`git diff --check` 通过。\n- 未把任何账号数据写入仓库或上传 GitHub。\n### 升级说明\n- 直接替换 `workbuddy_daily.py`；使用 Actions 时同时更新 `.github/workflows/workbuddy.yml` 和 README。\n- 不影响凭据格式与 `wb_refresh_tokens.json`，无需重新登录。"
         }
       ],
       "cachedLatest": {
@@ -109635,7 +109679,7 @@
         "url": "https://github.com/L0NE-6/WorkBuddy-Daily/releases/tag/v37",
         "body": "## WorkBuddy-Daily v37 · 2026-11-04\n\n本次为文档发行版。签到与领取脚本逻辑未变，脚本版本仍为 `v3.36`。\n\n### 更新内容\n\n- 同步首屏使用边界、反收费/反搬运声明、`NOTICE.md`、赞赏码防诈骗提醒与六语导航。\n- 完整包包含最新 README、NOTICE、docs、微信与支付宝二维码资产。\n- 本版未使用真实账号执行签到，也未包含运行状态、JWT、Cookie、真实手机号或缓存文件。\n\n### 完整性校验\n\n下载后按 `SHA256SUMS.txt` 校验全部资产。",
         "authorZh": "",
-        "zh": null
+        "zh": "本次为文档发行版。签到与领取脚本逻辑未变，脚本版本仍为 `v3.36`。\n### 更新内容\n- 同步首屏使用边界、反收费/反搬运声明、`NOTICE.md`、赞赏码防诈骗提醒与六语导航。\n- 完整包包含最新 README、NOTICE、docs、微信与支付宝二维码资产。\n- 本版未使用真实账号执行签到，也未包含运行状态、JWT、Cookie、真实手机号或缓存文件。\n### 完整性校验\n下载后按 `SHA256SUMS.txt` 校验全部资产。"
       },
       "key": "rel:432937468",
       "tag": "v37",
@@ -118634,16 +118678,52 @@
     "rel:433803579": {
       "zh": "# 你好世界 v198.3\n\n自 v198.2 以来的变化：\n\n- luci-app-ssr-plus：将版本提升到 v198.3 (`81c6320`)\n- naiveproxy：更新到154.0.8037.49-5（`c66d5d3`）\n- luci-app-ssr-plus：添加 MASQUE 支持（Xray）（`8b632b5`）\n- mihomo：修复源镜像哈希以避免重复重建（`b130d22`）\n- xray-core：更新至 26.10.31 并强化 EIP93 后端回退（`04fe559`）\n- mihomo：升级至 1.19.33 并支持 Linux 7.3 EIP93 (`aaef491`)\n- xray-core：更新至 26.10.29 并刷新补丁（`41959d1`）\n- xray-core：支持旧版和库 GHASH EIP93 后端（`09afd16`）\n- luci-app-ssr-plus：修复 Xray Finalmask 中 mkcp-legacy 条目的层顺序（`31b180d`）\n- xray-core，mihomo：在打包过程中重复使用 UPX 二进制文件（`20756ea`）\n- luci-app-ssr-plus：添加 Hysteria2 领域 UPnP 选项和 Xray 260601+ KCP 支持（`652714b`）\n- luci-app-ssr-plus：修复 v2ray 节点的内置 DNS 检测。 (`69840fb`)\n- mihomo：添加自动 AN7581 EIP93 混合 AES-GCM 加速（`9213963`）\n- luci-app-ssr-plus：标准化空格和缩进（`c2a6340`）\n\n套餐：\n- luci-app-ssr-plus\n- X射线核心\n- 米霍莫\n- luci-i18n-ssr-plus-zh-cn",
       "hash": "1019392590"
+    },
+    "rel:433924867": {
+      "zh": "GText v1.13 更新\n新增\n隐藏桌面图标：设置页新增开关，隐藏后桌面不再显示 GText，替换功能照常运行。\n恢复方式：打开 LSPosed 管理器 → 模块列表 → 长按「GText」→ 进入「模块设置」→ 关闭「隐藏桌面图标」开关即可（隐藏前会弹窗确认并说明）\n取词服务一键恢复：首页「取词」状态变红时，点它可直接「立即恢复」无障碍服务，不必再去系统设置里找\n全局规则删除可撤销：删除全局规则后底部出现「撤销」，误删可一键恢复（与应用规则页体验一致）\n修复\n新添加的应用无需重启即生效：此前目标应用若先于规则启动，之后添加的规则在该应用内永远不生效（必须重启）；现在规则送达后直接生效\n替换结果叠加：替换文包含原文的规则（如 A → AA）会被反复叠加放大（AA→AAAA），已修复\n防止规则被意外清空：增加保护机制，程序异常导致的数据清空会被拦截并自动恢复；用户主动删除/清空不受影响\n清空规则后目标应用仍按旧规则替换（无 Root 场景）：清空操作现在也能热更新生效\n删除最后一个应用无效：界面上显示已删除，重启后应用又回来了\n网页（H5）里的动态变量不刷新：{date} {random} 在网页通道下被固定成第一次的值；同时支持了 {date:yyyy年M月d日} 这类单字母格式\n部分 Toast 规则失效：应用以资源 ID 方式弹出提示时替换不生效\n取词预填重复弹窗：取词选字返回后旋转屏幕，会再次弹出添加规则窗口\n备份时旋转屏幕导致备份失败\n「重启该应用」后立刻退出应用会崩溃\n首页状态轮询失效/叠加：反复进出首页会堆积多条轮询任务，且第二次进入后状态不再自动刷新\n检查更新被 GitHub 限流：限流期间每次启动都会重复请求，现已正确记录检查时间\n页面自检误报：「当前页面」不再显示 android.widget.FrameLayout 这类控件类名\n规则 ID 冲突：极快连续添加两条规则时 ID 可能重复，导致删除/编辑命中错误的规则\n优化\n保存规则不再卡顿：规则写入与同步全部移到后台执行\n列表滚动更流畅：优化高频文本通道的重复计算，缓存常见文本的匹配结果\n搜索更跟手：首页搜索增加防抖，减少逐字符的全量计算\n备份 / 恢复不再卡界面：文件读写移到后台，超大配置也不会卡顿\n取词面板打开更快：候选文字限量展示，点「取词」不再掉帧\n删除反馈更清爽：删除规则只保留底部提示条（含撤销），不再叠加第二条提示\n问题可排查性：规则同步各通道失败时记录日志，后续反馈问题更容易定位",
+      "hash": "1693980365"
+    },
+    "rel:432937468": {
+      "zh": "本次为文档发行版。签到与领取脚本逻辑未变，脚本版本仍为 `v3.36`。\n### 更新内容\n- 同步首屏使用边界、反收费/反搬运声明、`NOTICE.md`、赞赏码防诈骗提醒与六语导航。\n- 完整包包含最新 README、NOTICE、docs、微信与支付宝二维码资产。\n- 本版未使用真实账号执行签到，也未包含运行状态、JWT、Cookie、真实手机号或缓存文件。\n### 完整性校验\n下载后按 `SHA256SUMS.txt` 校验全部资产。",
+      "hash": "3502647982"
+    },
+    "rel:430959923": {
+      "zh": "## WorkBuddy Daily v36（脚本 v3.36）· 2026-11-02\n### 本次变化\n- ⏰ GitHub Actions 默认 cron 从整点调整为北京时间 `07:17 / 12:17 / 23:37`，避开整点高峰；\n-  README 明确 GitHub `schedule` 是 best-effort：可能延迟数分钟到数小时甚至跳过，不能保证准点；需要精确时间请用 `workflow_dispatch` 或外部调度；\n-  不修改账号、任务、令牌和推送逻辑。\n### 下载文件\n| 文件 | 说明 |\n| `WorkBuddy-Daily_v36_20261102.zip` | 完整包（脚本 + 登录工具 + Actions workflow + tests + 文档 + 资源） |\n| `workbuddy_daily.py` | 国内版主脚本（v3.36） |\n| `workbuddy_intl_daily.py` | 国际版每日活跃脚本 |\n| `workbuddy_intl_login.py` | 国际版设备授权登录工具 |\n| `workbuddy_login.py` | 国内版短信登录工具 |\n| `credits_report.py` | 积分到期报告工具 |\n| `daily_forward.py` | 签到日志转发工具 |\n| `SHA256SUMS.txt` | 完整性校验 |\n### 升级说明\n- 使用 Actions：替换 `workbuddy_daily.py` 并同步 `.github/workflows/workbuddy.yml`；\n- 默认时间已避开整点，但仍可能被 GitHub 延迟；对时间敏感的任务请改用 `workflow_dispatch` 或外部调度触发；\n- 现有账号、任务与推送配置不变。",
+      "hash": "2805049008"
+    },
+    "rel:429752522": {
+      "zh": "## WorkBuddy Daily v35（脚本 v3.35）· 2026-10-30\n### 本次更新\n- **issue #44**：推送摘要增加本轮操作前 / 操作后的积分与差值，账号报告显示 `积分: 前 → 后（本轮 +N）`，不再只有操作前余额。\n- `queryCredits` 增加可选 `meta` 输出，任务结束、最终领奖后再查询一次并计算差值；原有文本返回值保持不变。\n- **issue #43**：README 补充私有仓库 / Import 后 `schedule` 不触发的排查清单（默认分支、Actions 启用、Fork 限制、60 天无活动、UTC cron）。\n- 新增推送摘要积分差值回归，测试总数 **64 项全部通过**。\n### 验证\n- 64 项 unittest 全部通过。\n- `py_compile`、`git diff --check` 通过。\n- 未把任何账号数据写入仓库或上传 GitHub。\n### 升级说明\n- 直接替换 `workbuddy_daily.py`；使用 Actions 时同时更新 `.github/workflows/workbuddy.yml` 和 README。\n- 不影响凭据格式与 `wb_refresh_tokens.json`，无需重新登录。",
+      "hash": "2517310086"
+    },
+    "rel:434466952": {
+      "zh": "### 添加\n\n- 在 iPhone 和 iPad 上，粘贴到聊天消息字段中的图像将作为附件添加，就像在 Web 上一样。用它复制的文本仍然会进入该字段。这需要新的应用程序构建。\n- 在 iPhone 和 iPad 上，Rakazo 出现在共享表中。从任何应用程序共享链接、文本、照片或文件，选择一个机器人，它就会以草稿的形式出现在该机器人的消息字段中。这需要新的应用程序构建。\n- Web 和桌面上有更多键盘快捷键：启动群聊、连接应用程序、打开聊天的详细信息面板、跳转到消息框并听写。 Cmd/Ctrl+/ 列出每个快捷方式，命令菜单中的 **键盘快捷方式** 和桌面应用程序中的 **帮助** 也是如此。\n- 桌面应用程序中的 Cmd/Ctrl+F 在打开的聊天中查找文本，突出显示每个匹配项并逐步执行它们。搜索机器人移至 Cmd/Ctrl+Shift+F。\n- 该网络应用程序已完全翻译成土耳其语。之前，大部分内容都回归到英语。\n- 当桌面应用程序运行自己的本地服务器时，**设置**现在显示**让机器人使用这台计算机**开关，就像连接到另一台服务器时一样。\n- 自托管者可以使用“PI_DEFAULT_PROVIDER=deepseek”和“DEEPSEEK_API_KEY”（自托管模型）将 DeepSeek 设为部署的默认模型。\n- 漫长等待的“仍需要答案”提醒，以及等待聊天已停止的通知，现在显示为浏览器和桌面警报，而不仅仅是在手机上。\n\n### 已更改\n\n- 不指定任何机器人的群组消息现在会到达群组中的每个机器人，而不仅仅是第一个（群组）。每个机器人都会决定该消息是否适合自己，而没有任何可添加内容的机器人会保持安静。回复机器人的消息或标记机器人仍然会单独发送给该机器人。现在，未标记的消息可以为组中的每个机器人（最多十个）启动运行。\n\n### 已修复\n\n- 按“停止”可在大约一秒内结束安静的模型调用或长时间运行的工具。以前，它最多可以持续运行并计费一分钟。\n- 连接器和类别批准规则现在适用于以连字符命名的工具，例如“<app>-<action”",
+      "hash": "94240056"
+    },
+    "rel:434325211": {
+      "zh": "* 添加了 Emoji Kitchen 工具来创建表情符号组合\r\n* 添加了 Jhm17 JPEG 压缩类型\r\n* 增加了在屏幕截图框架和代码预览工具中保存和重用样式的功能\r\n* 改进了本机层以尊重中断\r\n* 添加了 92 个新过滤器：\r\n  - PAL复合材料\r\n  - 赛卡姆\r\n  - 射频接收\r\n  - SSTV 接待处\r\n  - LCD 子像素\r\n  - 物理胶片颗粒\r\n  - 胶片负片冲洗\r\n  - AgX 色调映射\r\n  - 小波去噪\r\n  - 道尔顿化\r\n  - 复古硬件\r\n  - 立体图\r\n  - CMYK 印刷机\r\n  - 热敏收据\r\n  - 照片十字绣\r\n  - 自动立体图\r\n  - 自定义调色板重新映射\r\n  - 保持对比度的灰度\r\n  - 引导过滤器\r\n  - 滚动引导\r\n  - 非局部均值去噪\r\n  - 自适应二值化\r\n  - RGB 通道注册\r\n  - 域变换平滑\r\n  - 电影光晕\r\n  - 变形条纹\r\n  - 衍射PSF\r\n  - 拜耳传感器往返\r\n  - L0 梯度平滑\r\n  - 维纳 PSF 反卷积\r\n  - 光谱陷波滤波器\r\n  - DCT系数毛刺\r\n  - 傅里叶相位扰乱\r\n  - 毛细管墨水渗色\r\n  - 分层剪纸\r\n  - 各向异性桑原\r\n  -XDoG\r\n  - 轮廓孵化\r\n  - 有符号距离场\r\n  - 定向刺绣\r\n  - TSP单线图\r\n  - 里默斯玛\r\n  ——奥斯特罗穆霍夫\r\n  - 肖-范\r\n  ——蛇形弗洛伊德-斯坦伯格\r\n  - 蛇形阿特金森\r\n  - 蛇纹石伯克斯\r\n  - 拜耳 16×16\r\n  - 蓝色噪音\r\n  - 交错梯度噪声\r\n  - 螺旋半色调\r\n  - 六角点\r\n  - 波浪线\r\n  - 簇状点\r\n  - 钻石\r\n  - 水平线\r\n  - 垂直线\r\n  - 对角线\r\n  - 剖面线矩阵\r\n  - 高度环境遮挡\r\n  - 高度投射阴影\r\n  - 折射焦散\r\n  - 薄膜虹彩\r\n  - 衍射光栅\r\n  - 流动纹理\r\n  - 希尔伯特丝带\r\n  - 迷宫肖像\r\n  - 针织面料\r\n  - 折纸浮雕\r\n  - 卷页\r\n  - 卷曲平流\r\n  - 直方图马赛克\r\n  - 本地二进制模式\r\n  - 局部熵图\r\n  - 傅里叶谱\r\n  - 仅阶段重建\r\n  - 光谱显着性\r\n  -",
+      "hash": "1008990757"
+    },
+    "rel:434455823": {
+      "zh": "**根据您的操作系统下载：**\n\n**根据您的操作系统下载：**\n\n## 下载\n\n操作系统\n下载\n下载\n病毒总数\n\n安卓\n\n通用APK \n\nAPK ARMv8 \n\nAPK ARMv7 \n\n64位APK \n\n窗户\n\nMSIX x64 \n\n设置x64 \n\n便携式 x64 \n\nmacOS（v10.15+）\n\nDMG 通用 \n\nPKG 通用 \n\nDMG 通用应用商店 \n\n应用商店 PKG 通用 \n\niOS系统\n\n国际音标 iOS \n\n-\n\nLinux\n\n应用程序图像 x64 \n\nAppImage x64 (tar.gz) \n\nDeb 包 x64 \n\n**所有更改列表：** 更改日志",
+      "hash": "2313825028"
+    },
+    "rel:434454291": {
+      "zh": "**根据您的操作系统下载：**\n\n** 与其他人的关系：**\n\n## 下载\n\n操作系统\n下载\n下载\n病毒总数\n\n安卓\n\nAPK 通用 \n\nAPK ARMv8 \n\nAPK ARMv7 \n\n64位APK \n\n窗户\n\nMSIX x64 \n\n设置x64 \n\n便携式 x64 \n\nmacOS（v10.15+）\n\nDMG 通用 \n\nPKG 通用 \n\n应用商店 DMG 通用 \n\n应用商店 PKG 通用 \n\niOS系统\n\n国际音标 iOS \n\n-\n\nLinux\n\n应用程序图像 x64 \n\nAppImage x64 (tar.gz) \n\nDeb 包 x64 \n\n**所有更改列表：** 更改日志\n\nHiddify App 的最大更新，修改了核心。\n\n 通过审查的新方式：DNS 隧道（DNSTT、MasterDNS、Soar）、Psiphon、GooseRelay、XHTTP、mKCP、XDRIVE、FinalMask、Mirage、AmneziaWG、VLESS 加密、Mieru、Sudoku 等。\n\n WARP，重建：WireGuard、AmneziaWG 或 MASQUE、选择最快的自动模式、智能端点扫描仪以及模仿 DNS、QUIC 和 SIP 的噪音。\n\n 额外的安全性和解锁器：WARP 或 Psiphon 可以保护您的代理或解锁您的代理。\n\n 大订阅，快速：仅保留最快的代理，选择运行的代理，并测试每个代理的上传和下载速度。\n\n 新的主屏幕和代理列表：每个代理的实时状态、信号式 ping 以及逐步显示的整个连接。\n\n 新的 macOS VPN（系统扩展）和 Mac App Store 版本。\n Android TV：通过用手机扫描二维码来添加订阅。\n Android、Windows、Linux 和 macOS 上的内置更新。\n 了解原因：代理的详细信息现在说明了失败的原因。\n 更安全：加密的应用程序到核心通道，以及没有私人数据的崩溃报告。\n\n 每个新功能的文档（英语和波斯语）：https://hiddify.com/fa/core/",
+      "hash": "2193950059"
+    },
+    "rel:434223641": {
+      "zh": "源提交：8f4fd435601c7f5048ce65284405f276f70fb918",
+      "hash": "3117042826"
     }
   },
   "starredPages": {
     "p1": {
-      "etag": "W/\"4cec9757a61c0a8f0054c54508eb6819693588f50bd7e4d5b9128ddab57fb7e6\"",
+      "etag": "W/\"3313d04f67c2870f6bed93a29d88c1a8932d28b7878a048cdf25663467565596\"",
       "items": [
         {
           "full_name": "laike9m/TheySay",
           "html_url": "https://github.com/laike9m/TheySay",
-          "description": "🗣️All the Voices on One Screen (Twitter, Discord, Threads)",
+          "description": "All the Voices on One Screen (Twitter, Discord, Threads)",
           "language": "JavaScript",
           "topics": [],
           "stargazers_count": 397
@@ -118660,7 +118740,7 @@
             "design",
             "slop"
           ],
-          "stargazers_count": 102422
+          "stargazers_count": 102726
         },
         {
           "full_name": "L0NE-6/WorkBuddy-Daily",
@@ -118708,7 +118788,7 @@
             "voice-cloning-app",
             "windows"
           ],
-          "stargazers_count": 2061
+          "stargazers_count": 2062
         },
         {
           "full_name": "KKKKhazix/AIHOT",
@@ -118729,7 +118809,7 @@
             "self-hosted",
             "typescript"
           ],
-          "stargazers_count": 9525
+          "stargazers_count": 9540
         },
         {
           "full_name": "xigua222/photoo",
@@ -118853,7 +118933,7 @@
             "openclash",
             "yaml"
           ],
-          "stargazers_count": 3017
+          "stargazers_count": 3019
         },
         {
           "full_name": "yt1988/who-are-you",
@@ -118898,7 +118978,7 @@
             "self-hosted",
             "typescript"
           ],
-          "stargazers_count": 6974
+          "stargazers_count": 7007
         },
         {
           "full_name": "DimensionDev/Flare",
@@ -118921,7 +119001,7 @@
             "root",
             "shizuku"
           ],
-          "stargazers_count": 1601
+          "stargazers_count": 1603
         },
         {
           "full_name": "soranerai/vpnhide_next",
@@ -118965,7 +119045,7 @@
             "real-esrgan",
             "video-converter"
           ],
-          "stargazers_count": 1859
+          "stargazers_count": 1861
         },
         {
           "full_name": "paipiange/nvzhuang",
@@ -118973,7 +119053,7 @@
           "description": "1407 张 AI 女装参考图集与虚拟试穿网站，支持中英检索、OpenAI Images / Gemini / 豆包及自定义 Base URL、API Key、模型。https://github.com/paipiange/nvzhuang",
           "language": "HTML",
           "topics": [],
-          "stargazers_count": 2188
+          "stargazers_count": 2192
         },
         {
           "full_name": "nerkeler/exam2pdf",
@@ -119021,7 +119101,7 @@
             "claude-skills",
             "codex-skill"
           ],
-          "stargazers_count": 1722
+          "stargazers_count": 1727
         },
         {
           "full_name": "LibChecker/tgbot",
@@ -119058,7 +119138,7 @@
             "touhou",
             "typescript"
           ],
-          "stargazers_count": 429917
+          "stargazers_count": 430625
         },
         {
           "full_name": "pgntgz/ClipBait",
@@ -119171,7 +119251,7 @@
           "description": null,
           "language": "Java",
           "topics": [],
-          "stargazers_count": 137
+          "stargazers_count": 138
         },
         {
           "full_name": "Cyrene963/hermes-patches",
@@ -119194,7 +119274,7 @@
             "liquid-glass",
             "netease-cloud-music"
           ],
-          "stargazers_count": 412
+          "stargazers_count": 413
         },
         {
           "full_name": "DuarteSantos8/openGym",
@@ -119223,7 +119303,7 @@
             "weightlifting",
             "workout-tracker"
           ],
-          "stargazers_count": 19251
+          "stargazers_count": 19317
         },
         {
           "full_name": "zhanghai/MaterialFiles",
@@ -119238,7 +119318,7 @@
             "kotlin-android",
             "material-design"
           ],
-          "stargazers_count": 9388
+          "stargazers_count": 9390
         },
         {
           "full_name": "1zumiii/AppOpsNext",
@@ -119246,7 +119326,7 @@
           "description": "Modern Android 15+ AppOps manager powered by Shizuku.",
           "language": "Kotlin",
           "topics": [],
-          "stargazers_count": 121
+          "stargazers_count": 122
         },
         {
           "full_name": "Monica-Pass/Monica",
@@ -119266,7 +119346,7 @@
             "privacy",
             "totp"
           ],
-          "stargazers_count": 1209
+          "stargazers_count": 1210
         },
         {
           "full_name": "komi-store/komi-store",
@@ -119285,7 +119365,7 @@
             "privacy",
             "windows"
           ],
-          "stargazers_count": 20333
+          "stargazers_count": 20337
         },
         {
           "full_name": "Inginnng/EditHere",
@@ -119293,7 +119373,7 @@
           "description": "EditHere — 截图、写下意见、直接调整布局，把修改意图一次交给 AI。",
           "language": "C++",
           "topics": [],
-          "stargazers_count": 1328
+          "stargazers_count": 1331
         },
         {
           "full_name": "exteraless/exteraless",
@@ -119301,7 +119381,7 @@
           "description": null,
           "language": "Java",
           "topics": [],
-          "stargazers_count": 519
+          "stargazers_count": 520
         },
         {
           "full_name": "bilibili/Index-Translate",
@@ -119312,7 +119392,7 @@
             "llm",
             "machine-translation"
           ],
-          "stargazers_count": 1938
+          "stargazers_count": 1940
         },
         {
           "full_name": "privacy-protection-tools/anti-AD",
@@ -119355,7 +119435,7 @@
             "qqbot",
             "telegram"
           ],
-          "stargazers_count": 45982
+          "stargazers_count": 45994
         },
         {
           "full_name": "dukangalex/HiClash",
@@ -119482,7 +119562,7 @@
           "description": "高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
           "language": "HTML",
           "topics": [],
-          "stargazers_count": 73393
+          "stargazers_count": 73424
         },
         {
           "full_name": "op7418/Humanizer-zh",
@@ -119490,7 +119570,7 @@
           "description": "Humanizer 的汉化版本，Claude Code Skills，旨在消除文本中 AI 生成的痕迹。",
           "language": "Python",
           "topics": [],
-          "stargazers_count": 21975
+          "stargazers_count": 21980
         },
         {
           "full_name": "kenischu/ReSource",
@@ -119626,7 +119706,7 @@
             "stock",
             "tushare"
           ],
-          "stargazers_count": 3930
+          "stargazers_count": 3931
         },
         {
           "full_name": "freestylefly/awesome-gpt-image-2",
@@ -119645,7 +119725,7 @@
             "skills",
             "workflow-automation"
           ],
-          "stargazers_count": 35460
+          "stargazers_count": 35464
         },
         {
           "full_name": "create-codeless/spider2023",
@@ -119671,7 +119751,7 @@
           "description": "Custom Rules for Mihomo, Bettbox, and More",
           "language": "Go",
           "topics": [],
-          "stargazers_count": 196
+          "stargazers_count": 197
         },
         {
           "full_name": "waditu/tushare",
@@ -119702,7 +119782,7 @@
             "ai-memory",
             "personal-assistant"
           ],
-          "stargazers_count": 2782
+          "stargazers_count": 2784
         },
         {
           "full_name": "crimera/piko-newx",
@@ -119762,7 +119842,7 @@
           "description": "A practical Douyin downloader for both single-item and profile batch downloads, with progress display, retries, SQLite deduplication, and browser fallback support. 抖音批量下载工具，去水印，支持视频、图集、合集、音乐(原声)。",
           "language": "Python",
           "topics": [],
-          "stargazers_count": 12539
+          "stargazers_count": 12540
         },
         {
           "full_name": "JushiZen/Nimbus.Player",
@@ -119810,7 +119890,7 @@
             "python",
             "smartdns"
           ],
-          "stargazers_count": 6746
+          "stargazers_count": 6747
         },
         {
           "full_name": "UniClipboard/UniClipboard",
@@ -119833,7 +119913,7 @@
             "tools",
             "windows"
           ],
-          "stargazers_count": 1964
+          "stargazers_count": 1965
         },
         {
           "full_name": "loc567/loc567",
@@ -119872,7 +119952,7 @@
             "mihomo",
             "mihomo-config"
           ],
-          "stargazers_count": 1141
+          "stargazers_count": 1142
         },
         {
           "full_name": "LifeArchiveProject/WeChatDataAnalysis",
@@ -119880,7 +119960,7 @@
           "description": "微信 4.x 数据库解密与分析，支持实时更新、聊天记录与朋友圈导出、年度总结。",
           "language": "Python",
           "topics": [],
-          "stargazers_count": 4125
+          "stargazers_count": 4126
         },
         {
           "full_name": "joeytoday/obsidian-canvas-enhance",
@@ -120008,7 +120088,7 @@
       ]
     },
     "p2": {
-      "etag": "W/\"5773b518f101eb9dff9fa9544b4dd50e074419eb299f06fef7847028c119e327\"",
+      "etag": "W/\"b38474243a0f1b87e3dbac9c6cd5208295442369740a122386071337134417ac\"",
       "items": [
         {
           "full_name": "x554960766/wechat-mp-tools",
@@ -120049,7 +120129,7 @@
             "czsc",
             "python"
           ],
-          "stargazers_count": 1083
+          "stargazers_count": 1082
         },
         {
           "full_name": "imharryzhu/AndroidControl",
@@ -120089,7 +120169,7 @@
             "xiaohongshu",
             "youtube-transcript"
           ],
-          "stargazers_count": 108716
+          "stargazers_count": 108782
         },
         {
           "full_name": "cq0206/wechat2rss",
@@ -120109,7 +120189,7 @@
             "rootless",
             "xposed"
           ],
-          "stargazers_count": 2683
+          "stargazers_count": 2685
         },
         {
           "full_name": "opendatalab/MinerU",
@@ -120134,7 +120214,7 @@
             "python",
             "xlsx"
           ],
-          "stargazers_count": 83118
+          "stargazers_count": 83129
         },
         {
           "full_name": "reeden-org/reeden-app",
@@ -120159,7 +120239,7 @@
           "description": "InkRoot-墨鸣笔记-基于memos开发的第三方APP（支持安卓iOS平板等设备）接入AI，webdav同步等功能，   专为追求高效记录与深度积累的用户设计。它帮助你默默书写、静心沉淀，让每一次落笔都成为未来思想生根发芽的力量。      完美对接 Memos 服务器，保障数据安全与私密，适合个人及团队的知识管理需求。      无论是快速捕捉灵感，还是系统性整理思考，墨鸣都助你沉淀积累，厚积薄发。",
           "language": "Dart",
           "topics": [],
-          "stargazers_count": 35
+          "stargazers_count": 36
         },
         {
           "full_name": "T8RIN/ImageToolbox",
@@ -120188,7 +120268,7 @@
             "qrcode-scanner",
             "upscaling"
           ],
-          "stargazers_count": 15414
+          "stargazers_count": 15422
         },
         {
           "full_name": "ShareX/ShareX",
@@ -120217,7 +120297,7 @@
             "sharex",
             "url-shortener"
           ],
-          "stargazers_count": 40628
+          "stargazers_count": 40632
         },
         {
           "full_name": "appshubcc/Bettbox",
@@ -120231,7 +120311,7 @@
             "mihomo",
             "mihomo-client"
           ],
-          "stargazers_count": 4694
+          "stargazers_count": 4701
         },
         {
           "full_name": "t59688/newsnook",
@@ -120257,7 +120337,7 @@
             "jetpack-compose",
             "liquid-glass"
           ],
-          "stargazers_count": 4495
+          "stargazers_count": 4498
         },
         {
           "full_name": "liaoliao666/v2ex",
@@ -120319,7 +120399,7 @@
             "vercel",
             "webui"
           ],
-          "stargazers_count": 88940
+          "stargazers_count": 88941
         },
         {
           "full_name": "codeman008/Financial_freedom",
@@ -120327,7 +120407,7 @@
           "description": "Technical guide to making money and investing（最全赚钱投资指南）",
           "language": null,
           "topics": [],
-          "stargazers_count": 8152
+          "stargazers_count": 8154
         },
         {
           "full_name": "ka-pi-ba-la/awesome-ai-tools",
@@ -120357,7 +120437,7 @@
             "rag",
             "reinforcement-learning"
           ],
-          "stargazers_count": 57143
+          "stargazers_count": 57148
         },
         {
           "full_name": "hifengzy/ima-sync",
@@ -120440,7 +120520,7 @@
           "description": "欢迎来到电子书下载宝库，一个汇聚了各类电子书下载链接的地方。无论你是喜欢阅读经典文学、经管励志、终身学习、职场创业、技术手册还是其他类型的书籍，这里都能满足你的需求。 该库涵盖了帆书app(原樊登读书)、微信读书、京东读书、喜马拉雅等读书app的大部分电子书。",
           "language": "Python",
           "topics": [],
-          "stargazers_count": 23645
+          "stargazers_count": 23646
         },
         {
           "full_name": "gedoor/legado",
@@ -120448,7 +120528,7 @@
           "description": "Legado 3.0 Book Reader with powerful controls & full functions❤️阅读3.0, 阅读是一款可以自定义来源阅读网络内容的工具，为广大网络文学爱好者提供一种方便、快捷舒适的试读体验。",
           "language": "Kotlin",
           "topics": [],
-          "stargazers_count": 47210
+          "stargazers_count": 47212
         },
         {
           "full_name": "zjssun/TradeMirror",
@@ -120464,7 +120544,7 @@
           "description": "IP质量检测脚本 - IP Quality Check Script",
           "language": "Shell",
           "topics": [],
-          "stargazers_count": 10987
+          "stargazers_count": 10988
         },
         {
           "full_name": "xykt/NetQuality",
@@ -120472,7 +120552,7 @@
           "description": "网络质量检测脚本 - Network Quality Check Script",
           "language": "Shell",
           "topics": [],
-          "stargazers_count": 5994
+          "stargazers_count": 5995
         },
         {
           "full_name": "myikuns/jichangtz-tuijian",
@@ -120513,7 +120593,7 @@
             "wechat",
             "windows"
           ],
-          "stargazers_count": 39113
+          "stargazers_count": 39115
         },
         {
           "full_name": "hicccc77/WeFlow",
@@ -120527,7 +120607,7 @@
             "message",
             "wechat"
           ],
-          "stargazers_count": 15816
+          "stargazers_count": 15823
         },
         {
           "full_name": "j4Uq/TVBoxOSC",
@@ -120535,7 +120615,7 @@
           "description": null,
           "language": null,
           "topics": [],
-          "stargazers_count": 18093
+          "stargazers_count": 18094
         },
         {
           "full_name": "Lingyan000/fluxdo",
@@ -120543,7 +120623,7 @@
           "description": "一个 Linux.do 第三方客户端",
           "language": "Dart",
           "topics": [],
-          "stargazers_count": 2549
+          "stargazers_count": 2551
         },
         {
           "full_name": "nicejade/wealth-tracker",
@@ -120575,7 +120655,7 @@
             "indie",
             "indie-developer"
           ],
-          "stargazers_count": 62002
+          "stargazers_count": 62004
         },
         {
           "full_name": "thedjchi/Shizuku",
@@ -120583,7 +120663,7 @@
           "description": "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
           "language": "Kotlin",
           "topics": [],
-          "stargazers_count": 6724
+          "stargazers_count": 6726
         },
         {
           "full_name": "KaringX/clashmi",
@@ -120595,7 +120675,7 @@
             "clashmi",
             "mihomo"
           ],
-          "stargazers_count": 10293
+          "stargazers_count": 10295
         },
         {
           "full_name": "RikkaApps/Shizuku",
@@ -120603,7 +120683,7 @@
           "description": "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
           "language": "Kotlin",
           "topics": [],
-          "stargazers_count": 32782
+          "stargazers_count": 32798
         },
         {
           "full_name": "EKKOLearnAI/ekko-studio",
@@ -120631,7 +120711,7 @@
             "web-ui",
             "workflow-automation"
           ],
-          "stargazers_count": 11680
+          "stargazers_count": 11683
         },
         {
           "full_name": "bozhouDev/codex-orange-book",
@@ -120660,7 +120740,7 @@
             "windows-10",
             "windows-11"
           ],
-          "stargazers_count": 140535
+          "stargazers_count": 140553
         },
         {
           "full_name": "AyuGram/AyuGramDesktop",
@@ -120674,7 +120754,7 @@
             "telegram",
             "telegram-client"
           ],
-          "stargazers_count": 7269
+          "stargazers_count": 7273
         },
         {
           "full_name": "zjp1997720/wechat-radar",
@@ -120682,7 +120762,7 @@
           "description": "微信聊天情报看板：聚合群聊信号、话题、链接和趋势",
           "language": null,
           "topics": [],
-          "stargazers_count": 239
+          "stargazers_count": 240
         },
         {
           "full_name": "therealXiaomanChu/ex-skill",
@@ -120707,7 +120787,7 @@
             "tauri-app",
             "windows"
           ],
-          "stargazers_count": 156317
+          "stargazers_count": 156329
         },
         {
           "full_name": "xgit01/sgkrank",
@@ -120721,7 +120801,7 @@
             "shegongku2026",
             "telegram-bot"
           ],
-          "stargazers_count": 4362
+          "stargazers_count": 4363
         },
         {
           "full_name": "Aethersailor/Custom_OpenClash_Rules",
@@ -120737,7 +120817,7 @@
             "ruleset",
             "vless"
           ],
-          "stargazers_count": 6776
+          "stargazers_count": 6785
         },
         {
           "full_name": "Loyalsoldier/clash-rules",
@@ -120763,7 +120843,7 @@
             "surge",
             "v2ray"
           ],
-          "stargazers_count": 29131
+          "stargazers_count": 29130
         },
         {
           "full_name": "cmliu/edgetunnel",
@@ -120777,7 +120857,7 @@
             "vless",
             "vless-ws-tls"
           ],
-          "stargazers_count": 48969
+          "stargazers_count": 48977
         },
         {
           "full_name": "Hackl0us/GeoIP2-CN",
@@ -120809,7 +120889,7 @@
             "notes-app",
             "self-learning"
           ],
-          "stargazers_count": 41566
+          "stargazers_count": 41585
         },
         {
           "full_name": "HsukqiLee/MediaUnlockTest",
@@ -120854,7 +120934,7 @@
             "xtls",
             "xudp"
           ],
-          "stargazers_count": 42618
+          "stargazers_count": 42623
         },
         {
           "full_name": "HyNetworks/hysteria",
@@ -120874,7 +120954,7 @@
             "tun",
             "vpn"
           ],
-          "stargazers_count": 22846
+          "stargazers_count": 22847
         },
         {
           "full_name": "zzzgydi/clash-verge",
@@ -120888,7 +120968,7 @@
             "rust",
             "tauri"
           ],
-          "stargazers_count": 21867
+          "stargazers_count": 21866
         },
         {
           "full_name": "MetaCubeX/mihomo",
@@ -120901,7 +120981,7 @@
             "python",
             "star-rail-api"
           ],
-          "stargazers_count": 35509
+          "stargazers_count": 35512
         },
         {
           "full_name": "bbstom/TelegramGroup",
@@ -120937,7 +121017,7 @@
             "wechat-rss",
             "weread"
           ],
-          "stargazers_count": 9626
+          "stargazers_count": 9627
         },
         {
           "full_name": "Max-Tortoise/DouyinLiveRecorder",
@@ -120990,7 +121070,7 @@
             "multiagent",
             "trading"
           ],
-          "stargazers_count": 120585
+          "stargazers_count": 120624
         },
         {
           "full_name": "hsliuping/TradingAgents-CN",
@@ -121025,7 +121105,7 @@
             "wireguard",
             "xray"
           ],
-          "stargazers_count": 33642
+          "stargazers_count": 33644
         },
         {
           "full_name": "shufflewzc/faker2",
@@ -121064,7 +121144,7 @@
             "userscript",
             "zoom-images"
           ],
-          "stargazers_count": 4357
+          "stargazers_count": 4358
         },
         {
           "full_name": "adysec/tracker",
@@ -121104,7 +121184,7 @@
             "webtorrent",
             "ws"
           ],
-          "stargazers_count": 55600
+          "stargazers_count": 55602
         },
         {
           "full_name": "XIU2/TrackersListCollection",
@@ -121144,7 +121224,7 @@
             "openai",
             "python"
           ],
-          "stargazers_count": 187899
+          "stargazers_count": 187905
         },
         {
           "full_name": "ArvinLovegood/go-stock",
@@ -121162,7 +121242,7 @@
             "stock",
             "wails"
           ],
-          "stargazers_count": 8050
+          "stargazers_count": 8052
         },
         {
           "full_name": "NAStool/nas-tools",
@@ -121214,7 +121294,7 @@
             "youtube",
             "zhihu"
           ],
-          "stargazers_count": 46813
+          "stargazers_count": 46817
         },
         {
           "full_name": "DIYgod/RSSHub-Radar",
@@ -121246,7 +121326,7 @@
             "vless",
             "vpn"
           ],
-          "stargazers_count": 61106
+          "stargazers_count": 61131
         },
         {
           "full_name": "clearw5/Auto.js",
@@ -121294,7 +121374,7 @@
             "iptv-player",
             "iptv-playlist"
           ],
-          "stargazers_count": 4632
+          "stargazers_count": 4634
         },
         {
           "full_name": "yuanzl77/IPTV",
@@ -121312,7 +121392,7 @@
             "m3u8",
             "tv"
           ],
-          "stargazers_count": 2142
+          "stargazers_count": 2143
         },
         {
           "full_name": "clashproxy/clash-download",
@@ -121343,7 +121423,7 @@
             "mockgps",
             "virtual-location"
           ],
-          "stargazers_count": 11744
+          "stargazers_count": 11746
         },
         {
           "full_name": "gkd-kit/gkd",
@@ -121363,7 +121443,7 @@
             "kotlin-multiplatform",
             "webassembly"
           ],
-          "stargazers_count": 44008
+          "stargazers_count": 44012
         },
         {
           "full_name": "xaoyaoo/PyWxDump",
@@ -121445,12 +121525,12 @@
           "description": null,
           "language": "Lua",
           "topics": [],
-          "stargazers_count": 9992
+          "stargazers_count": 9993
         }
       ]
     },
     "p3": {
-      "etag": "W/\"9dc12f5e2b6bbf5ab44c1edb5e05236189ca98bcc6fdcdd5aa41f0e3b62bd6c9\"",
+      "etag": "W/\"3132a2d1fa1e74a0dba9d9cb7fc668bcb59567dfef6a44ce003d1546fd679fd2\"",
       "items": [
         {
           "full_name": "fw876/helloworld",
@@ -121532,7 +121612,7 @@
             "mac",
             "macos"
           ],
-          "stargazers_count": 17578
+          "stargazers_count": 17579
         },
         {
           "full_name": "MustangYM/WeChatExtension-ForMac",
@@ -121547,7 +121627,7 @@
             "wechat-plugin",
             "weixin-plugin"
           ],
-          "stargazers_count": 22518
+          "stargazers_count": 22519
         },
         {
           "full_name": "koolshare/koolshare.github.io",
