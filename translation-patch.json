@@ -6102,5 +6102,29 @@
   "rel:420931120": {
     "zh": "### 变更\n- 新增适配小贝乐园（`xin.banghua.beiyuan0`）：解锁当前账号本地 VIP/SVIP，屏蔽广告。\n- 新增适配微博（`com.sina.weibo`）：提供六组共 35 个布局隐藏开关，长按「我的」页设置齿轮进入设置，默认启用广告拦截\n- 新增华为运动健康 `17.0.8.320` 静态精简适配。\n- WakeUp 课程表改为静默 DexKit 动态适配。\n### 修复\n- 修复HMA导致无法打开模块设置弹窗的问题。\n- 华为运动健康健康页独立推广卡片无法隐藏的问题。",
     "hash": "1064077008"
+  },
+  "rel:343550950": {
+    "zh": "Automated LibChecker WebUI 桌面版夜间构建。\n\n源码提交：d075593722ccd52a23dd6730257541ae81dac66c\n封装 URL：\n工作流运行：https://github.com/LibChecker/tgbot/actions/runs/31208081309\n\n每次成功运行后，此预发布版本中的现有资源都将被替换。",
+    "hash": "613653167"
+  },
+  "rel:389973246": {
+    "zh": "### 已修复\n- 在检查完成（包括未分类的诊断失败）后，始终保留后端网关旁路功能，并在不提供无关的 kmod 安装的情况下路由 kpatch 修复。\n\n* 特性：增强兼容性处理，支持多个内置…\n* 网关修复",
+    "hash": "802517446"
+  },
+  "rel:357097654": {
+    "zh": "始终为最新的 `main` 分支构建 PDF 和 EPUB 版本，每当书籍内容发生变更时便会自动重新构建。资源文件会原地覆盖，因此这些下载链接保持稳定。\n\n- 简体中文: PDF · EPUB\n- 繁體中文（台灣）: PDF · EPUB\n- English: PDF · EPUB\n- Español: PDF · EPUB\n- Bahasa Indonesia: PDF · EPUB\n- Русский: PDF · EPUB\n- Tamil: PDF · EPUB\n- Tiếng Việt: PDF · EPUB\n- 日本語: PDF · EPUB\n- 한국어: PDF · EPUB\n- العربية: PDF · EPUB\n- Türkçe: PDF · EPUB\n- Magyar: PDF · EPUB",
+    "hash": "1888950978"
+  },
+  "rel:369770378": {
+    "zh": "- 特性：新增 LINUXDO_AUTH_ENABLED 开关，用于禁用 LINUX DO Connect 登录\n- 修复：不再缓存 /api/v1/auth/config，以便 LINUXDO_AUTH_ENABLED 能立即生效；补充仅本地管理员设置的文档\n- 修复：将 persona-select 的查找范围限定在同级容器内，以避免移动端读取到隐藏的桌面端选择项\n- 修复：恢复 docs/docker.md 的 UTF-8 编码，并保留图片占位符\n- 维护：切换至 Apache-2.0 许可证并附加 Commons Clause（禁止商业用途 / 禁止转售）\n- 维护：将私有 Docker 镜像引用替换为占位符\n- 文档：新增安全政策和三语言问题模板",
+    "hash": "665609950"
+  },
+  "rel:330895492": {
+    "zh": "### 新增功能\n\n- 通过 X 官方的 `blocks/create.json` 端点进行静默拦截，取代了旧版的模拟点击 + 原生确认流程。\n- 后台拦截队列，具备速率控制、跨标签页协调、重试冷却机制，以及针对排队中、生效中、已完成和失败的拦截项的行级状态。\n- 扩展气泡队列用户界面：新增待处理列表动画、进度条、稳定的四格状态摘要，以及针对每个账户的待处理/拦截状态指示器。\n- 通过 `/v1/check?ids=...` 批量查询公开列表，以减少垃圾信息密集线程中扩展程序与 Edge 之间的请求量，同时保留原有的单 ID 查询功能。\n- 从弹出窗口深度链接至设置标签页的 GitHub 设备流程，以及带一键复制功能的方框式验证码。\n- 公开落地页趋势端点 (`/v1/list/trends`) 以及用于已发布列表时间窗口图表的 D1 索引迁移。\n- 旁路代理审核流程：\n  - `/v1/agent/queue`, `/v1/agent/decide`, `/v1/agent/stats`\n  - 代理暂存状态：`agent_blacklist`（代理黑名单）、`agent_whitelist`（代理白名单）、`agent_pending`（代理待处理）\n  - 管理员审核标签页以及对代理决策的升级操作。\n\n### 变更内容\n\n- 自动拦截现使用可见的后台队列，而非在原生 X 确认对话框中阻塞用户。\n- 气泡顶部摘要固定为 `命中 / 正在 / 待拉 / 已拉`，以便进度变化时不调整面板大小。\n- 公开列表和本地缓存的自动拦截命中，在成功拦截后将不再重复提交冗余的 `confirm_spam` 报告。\n- 拦截速率控制已进行调整，以减少等待时间，同时仍避免向 X API 发送突发性流量。\n- 选项页面的登录路由现支持 `?tab=settings&login=1` 以及直接的 `?tab=` 和 `#settings` 深度链接。\n- MAIN 世界的 GraphQL 捕获功能不再通过页面可见事件转发 X 授权头；静默拦截现使用固定的公共 X Web 承载令牌。\n\n### 问题修复\n\n- 过期的旁路代理决策无法再降级已由人工/管理员路径处理过的行。`/v1/agent/decide` 现要求该行仍处于 `auto_pending` 状态。",
+    "hash": "2210232003"
+  },
+  "rel:224764863": {
+    "zh": "* 翻译为丹麦语\n* 修复：改进 Mistral 图标检测并移除冗余代码。\n* claude 3.7 支持\n* 修复：强制要求第一条消息（不包括系统消息）是 …\n* 移除重复链接\n* 2025年2月28日\n* 功能：新增 alibaba 视觉模型和 omni 模型支持\n* 测试：修复单元测试失败问题\n* 更新 README.md\n* 新增 gpt-4.1 系列和 gpt-4.5-preview 支持\n* 更新 README.md\n* 支持 OpenAI o3 和 o4-mini\n* 将 gemini-2.5-pro-preview-06-05 添加到 constant.ts\n* 加入 Grok3 模型列表\n* 修复：鼓励 o1/o3 的模型响应中包含 markdown\n* 移除已弃用的 Gemini 模型\n* 功能/支持 302ai 提供商\n* 功能/支持 302ai 提供商\n* 迁移到 claude 4\n* 修复：更新正则表达式，以支持多模态 Claude 4 和 Gemini 2.5 系列的图片上传功能。\n* 新增 gemini-2.5-pro 标签，您可以使用免费的 gemini-2.5-pro\n* 修复拼写错误\n* 文档：添加并更新韩语文档\n* 清理：使用 Vite 替代 Create React App\n* 功能：更新 moonshot 模型并修复拼写错误\n\n## 新贡献者\n* @rasmuserik 在 https://github.com/ChatGPTNextWeb/NextChat/pull/6235 中首次贡献\n* @rexkyng 在 https://github.com/ChatGPTNextWeb/NextChat/pull/6295 中首次贡献\n* @umar-mq 在 https://github.com/ChatGPTNextWeb/NextChat/pull/6310 中首次贡献\n* @Telis-Tao 在 https://github.com/ChatGPTNextWeb/NextChat/pull/6307 中首次贡献\n* @Little-LittleProgrammer 在 https://github.com/ChatGPTNextWeb/NextChat/pull/6292 中首次贡献\n* @vangie 在 https://github.com/ChatGPTNextWeb/NextChat/pull/6344 中首次贡献\n* @stephen-zeng 在 https://github.com/ChatGPTNextWeb/NextChat/pull/6450 中首次贡献\n* @ACTOR-ALCHEMIST 在 https://github.com/ChatGPTNextWeb/NextChat/pull/6457 中首次贡献\n* @KevinShiCN 在 https://github.com/ChatGPTNextWeb/NextChat/pull/6514 中首次贡献\n* @dreamsafari 首次贡献",
+    "hash": "445928471"
   }
 }
