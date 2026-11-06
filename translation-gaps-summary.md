@@ -1,6 +1,6 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-05T23:55:04.319Z
+生成时间：2026-11-06T04:33:13.308Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
@@ -8,19 +8,19 @@
 
 - 仓库数：213
 - 缓存条目数：2272
-- Release 总数：9552
-- 符合检查条件的 Release：5646
-- 有效缓存：2096
-- 缺失译文：3543
-- 哈希过期：7
+- Release 总数：9555
+- 符合检查条件的 Release：5649
+- 有效缓存：2095
+- 缺失译文：3546
+- 哈希过期：8
 - 无效译文：0
 - 跳过（作者已提供中文）：171
 - 跳过（原文过短或中文占比过高）：3735
 
 ## 缺口分类
 
-- missing：3543
-- stale_hash：7
+- missing：3546
+- stale_hash：8
 
 ## 缺失译文条目（最多 100 条）
 
@@ -125,4 +125,4 @@
 - [felinics/Memoh — v0.18.0](https://github.com/felinics/Memoh/releases/tag/v0.18.0) — `rel:371942860`（missing）
 - [felinics/Memoh — v0.17.0](https://github.com/felinics/Memoh/releases/tag/v0.17.0) — `rel:361716395`（missing）
 
-其余 3450 条详见 Actions 工件 `translation-gaps`。
+其余 3454 条详见 Actions 工件 `translation-gaps`。
