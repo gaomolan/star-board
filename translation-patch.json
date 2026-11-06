@@ -5633,7 +5633,7 @@
   },
   "rel:373897180": {
     "zh": "**[声明]** 本分支是在上游代码的基础上增加Smart策略组功能，关于Smart策略组的任何问题均与上游无关!\n我应该下载哪个文件? / Which file should I download?\n二进制文件筛选 / Binary file selector\n查看文档 / Docs\nSmart 策略组使用 / Smart Group Introduce",
-    "hash": "2715337844"
+    "hash": "3596874416"
   },
   "rel:416790653": {
     "zh": "- 能力配置并入 Providers，并重整设置侧栏分组 -  (94d76)\n- 用方格图重做上下文用量弹层与 Context Inspector -  (d452d)\n- Apply_patch 按文件渲染 edit 同款 diff -  (56386)\n- 欢迎页首发等服务端确认再转场 -  (c86ec)\n- 添加使用示例与提示词预填 -  (50e89)\n- 新对话页显示 Bot 专属推荐问题 -  (e3c38)\n- 飞书卡片改用 JSON 2.0 markdown 组件，流式回复走 CardKit -  (7dc47)\n- 统一运行环境暂停状态并扩展资源指标契约 -  (5eff8)\n- 定时任务卡片展开查看每次运行的会话，并从「最近」中移除 -  (70a8f)\n- 新增内置 memoh-help skill，让 agent 依据官方文档回答产品问题 -  (860ff)\n- 接入 Grok Build 直连运行时 - by , **Claude Opus 5.5** and  in https://github.com/felinics/Memoh/issues/1607  (bf466)\n- 请求字段缺失与无效的通用错误码 -  (7b440)\n- IM 的 /new 按名称指定 Agent -  (86ea5)\n- 自定义 Base URL 的 Codex Agent 支持选择推理强度 -  (5ba7c)\n- 在 Apple 芯片 Mac 上检测误装的 Intel 安装包并提示换装 -  (d06cb)\n- 按桌面可见性管理查看连接 -  (10952)\n- 同步本机与远程桌面的文本剪贴板 -  (c07cf)\n- 按会话缓存窗口延迟刷新记忆概览 -  (68a87)\n- Discuss 模式先确认收到并在长任务中同步进度 - by  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1557  (378f9)\n- 消息操作按钮的复制确认、按压动效，代码块复制统一 -  (db4cf)\n- 扩展工作台键盘快捷键 -  (5f918)\n- 会话菜单支持多选与批量删除 - by ,  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1305  (ae7cf)\n- 工作区焦点只由用户操作改变，后台事件不再抢标签页 -  (5bbde)\n- 原生工具失败时 Web 端按失败调用渲染 -  (ab9f2)\n- 删除当前 bot 后自动回退到其他 bot -  (d2467)\n- 去掉依赖目录缓存横幅，到期时后台刷新 - by  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1560  (944ce)\n- 隐藏工具调用时保留工具调用前的文字 - by  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1558  (58e60)\n- IM 正在输入状态按轮次保活并覆盖 discuss 模式 - by  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1559  (c1072)\n- 连接电脑对话框改用共享代码块并精简引导文案 -  (be7",
@@ -6202,5 +6202,17 @@
   "rel:435434904": {
     "zh": "### 适配\n- **小红书 9.52.1（9521801）**：按 9.52.1 APK 重新定位 31 个挂载点（11 SIG / 20 GONE），覆盖 AD-01/02/04/05/06/07/08、UI-01/02/03、PV-03、EN-01/03、EX-01/02。\n- 锚点表 `appVersion`/`versionCode` 更新为 9.52.1 / 9521801；`AnchorKeys` 的 64 个锚点 key 与 6 个 classes key 不变。\n- `VersionGate` 支持版本改为 9.52.1（9521801）；`tools/check-mounts.sh` 的版本提示同步。\n### 兼容性\n- 静态体检 64/64（2026-11-05，临时镜像仓实跑：methods 64/64、classes 6/6）。\n- **9.52.0（9520807）不再支持**：fail-open 运行并显示「未适配」横幅，大部分功能可能失效。\n### 已知限制\n- 静态 dexsql/check-mounts 64/64 + 6/6；9.52.1 真机冒烟 15 注册 / 3 hit / 0 err；未逐项核对 hook 命中与开/关效果。\n- EN-03 需真机确认实况保存仍走 `ss9.j#c`（同版另有 `qh7.a` 字段路径，若宿主改走该路径，字段 e/h 会失配）。\n- EN-01 的 11 参入口 index 5/10 语义沿用自 9.52.0 反汇编，9.52.1 仅做静态形状比对。",
     "hash": "3169719772"
+  },
+  "rel:436727260": {
+    "zh": "# Bettbox 预览版本发布\n**注意：预览版本通常包含最新的功能修复增强或不确定性，如遇问题请提交issue[[反馈]](https://github.com/appshubcc/Bettbox/issues/new?template=bug_report.yml)联系社区交流。**\n| **OS/ 系统** | **Requirements / 版本要求** | **Direct Links / 点击直链下载** |",
+    "hash": "3013301872"
+  },
+  "rel:436637746": {
+    "zh": "## 有所闻 NewsNook v1.9.3-beta.2\n### 阅读与界面\n- 新增编辑式杂志排版系统，信息流、阅读器等多处界面统一布局与层次。\n- 优化「布偶」浅色主题对比度与文字可读性，并澄清主题方案说明。\n### 订阅与 RSS 目录\n- 离线 RSS 目录检索改到 Web Worker，减轻主线程卡顿。\n### 其它\n- 新增独立产品门户站点。\n- 版本号 1.9.3-beta.2",
+    "hash": "1483337555"
+  },
+  "rel:436799159": {
+    "zh": "## WorkBuddy Daily v41（脚本 v3.40）· 2026-11-07\n本次修复每日签到积分延迟到账的状态识别。\n### 更新内容\n- 签到回执支持单数字段 `data.credit`。\n- `data.credit_delayed=true` 明确显示为“积分待入账”，不再误报“回执缺少 credit”。\n- 延迟积分仍有界依赖成功的签到请求；业务失败、空回执和 `task_status=3` 单独出现仍不算成功。\n- 签到连签继续读取签到活动的 `streak_days`，与成长热力墙的活跃连签保持分离。\n- 新增 credit delayed 回归测试。\n### 验证\n- `118/118` 项 Python 回归测试通过。\n- 六个脚本 `py_compile`、`git diff --check` 通过。\n- 本版未使用真实账号执行线上签到，未包含 Token、Cookie、手机号、设备标识或运行状态。",
+    "hash": "2675715672"
   }
 }
