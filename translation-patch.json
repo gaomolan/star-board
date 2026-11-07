@@ -5633,7 +5633,7 @@
   },
   "rel:373897180": {
     "zh": "**[声明]** 本分支是在上游代码的基础上增加Smart策略组功能，关于Smart策略组的任何问题均与上游无关!\n我应该下载哪个文件? / Which file should I download?\n二进制文件筛选 / Binary file selector\n查看文档 / Docs\nSmart 策略组使用 / Smart Group Introduce",
-    "hash": "3596874416"
+    "hash": "652616272"
   },
   "rel:416790653": {
     "zh": "- 能力配置并入 Providers，并重整设置侧栏分组 -  (94d76)\n- 用方格图重做上下文用量弹层与 Context Inspector -  (d452d)\n- Apply_patch 按文件渲染 edit 同款 diff -  (56386)\n- 欢迎页首发等服务端确认再转场 -  (c86ec)\n- 添加使用示例与提示词预填 -  (50e89)\n- 新对话页显示 Bot 专属推荐问题 -  (e3c38)\n- 飞书卡片改用 JSON 2.0 markdown 组件，流式回复走 CardKit -  (7dc47)\n- 统一运行环境暂停状态并扩展资源指标契约 -  (5eff8)\n- 定时任务卡片展开查看每次运行的会话，并从「最近」中移除 -  (70a8f)\n- 新增内置 memoh-help skill，让 agent 依据官方文档回答产品问题 -  (860ff)\n- 接入 Grok Build 直连运行时 - by , **Claude Opus 5.5** and  in https://github.com/felinics/Memoh/issues/1607  (bf466)\n- 请求字段缺失与无效的通用错误码 -  (7b440)\n- IM 的 /new 按名称指定 Agent -  (86ea5)\n- 自定义 Base URL 的 Codex Agent 支持选择推理强度 -  (5ba7c)\n- 在 Apple 芯片 Mac 上检测误装的 Intel 安装包并提示换装 -  (d06cb)\n- 按桌面可见性管理查看连接 -  (10952)\n- 同步本机与远程桌面的文本剪贴板 -  (c07cf)\n- 按会话缓存窗口延迟刷新记忆概览 -  (68a87)\n- Discuss 模式先确认收到并在长任务中同步进度 - by  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1557  (378f9)\n- 消息操作按钮的复制确认、按压动效，代码块复制统一 -  (db4cf)\n- 扩展工作台键盘快捷键 -  (5f918)\n- 会话菜单支持多选与批量删除 - by ,  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1305  (ae7cf)\n- 工作区焦点只由用户操作改变，后台事件不再抢标签页 -  (5bbde)\n- 原生工具失败时 Web 端按失败调用渲染 -  (ab9f2)\n- 删除当前 bot 后自动回退到其他 bot -  (d2467)\n- 去掉依赖目录缓存横幅，到期时后台刷新 - by  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1560  (944ce)\n- 隐藏工具调用时保留工具调用前的文字 - by  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1558  (58e60)\n- IM 正在输入状态按轮次保活并覆盖 discuss 模式 - by  and **Claude Opus 5.5** in https://github.com/felinics/Memoh/issues/1559  (c1072)\n- 连接电脑对话框改用共享代码块并精简引导文案 -  (be7",
@@ -6218,5 +6218,21 @@
   "rel:437275134": {
     "zh": "1. Person 对话新增置顶与取消置顶，置顶对话优先排列，各组内按最近活动排序；状态保存到数据库，刷新后保留 (#3704)\n2. 修复实时语音在回复完成、工具事件、断线重连或刷新重建消息时重复朗读的问题，保留本轮朗读进度与句子边界，加载旧历史不再误播；后续回合仍可正常朗读相同文本 (#3708)\n3. 宽屏侧栏与主内容区使用统一外轮廓圆角，消除交界处的内部弧形缺口；覆盖普通及 Agent 配置侧栏，保留区域圆角、显式零圆角、壁纸裁切与 RTL 镜像 (#3709)\n4. 完善 Hermes 0.23 浏览器兼容：通过上游包管理器准备固定版本 Chromium，使用相对路径清单并在打包搬移后复查；兼容旧版浏览器路径，初始化延迟加载的 MCP SDK，并按当前运行时提供的浏览器工具生成指引 (#3712)\n5. 完善 GitHub Copilot 插件准备与凭据保存，模型列表仅认可目标 profile 运行时可读取的凭据；登录绑定发起时的 profile，避免切换后写错位置，启动迁移尊重禁止自动安装与用户禁用插件的选择 (#3712)\n6. 运行时构建默认 Python 更新到 3.14.7、Node.js 更新到 26.13.0，拒绝复用版本不匹配的旧解释器缓存，并支持 Node 版本覆盖；默认 Hermes 仍为 0.22.5，本版不自动切换到 0.23 (#3712)\n7. 补充实时语音、对话置顶、Copilot 与运行时构建的定向测试；E2E 固定使用受当前 Playwright 支持的 Ubuntu 24.04，Windows ARM64 运行时验证支持指定 Hermes 源版本 (#3704, #3708, #3712)\n完整变更：https://github.com/EKKOLearnAI/ekko-studio/compare/v0.8.17...v0.8.18",
     "hash": "648142486"
+  },
+  "rel:437467844": {
+    "zh": "### 新增\n 1. 适配 Windows 11 26H2 垂直任务栏。\n 2. 增加结束进程功能。\n 3. 支持在任务栏/悬浮窗口直接显示 GPU 温度。\n 4. 优化设置界面显示效果。\n 5. 支持在多个屏幕上显示，支持同时适配不同屏幕的 DPI。\n 6. 新增第一次启动时的引导页。\n 7. 支持调整任务栏/悬浮窗口元素展示顺序。\n 8. 支持关闭任务栏/悬浮窗口的分割线。\n 9. 支持在第二次启动时提示软件已启动，并指出窗口位置。\n 10. 新增紧凑模式，在垂直任务栏上尤其适用。\n### 修复\n 1. 修复嵌入任务栏偶发失败。\n 2. 修复可能导致系统 SRUM API 崩溃的问题。\n 3. 修复设置窗口和右键菜单偶现冻结的问题。",
+    "hash": "853657282"
+  },
+  "rel:437326933": {
+    "zh": "1. 修复已授权的 Codex、Nous、xAI、Qwen 等 provider 从模型列表消失的问题，保留 Copilot 启用与凭据要求 (#3720)。\n完整变更：https://github.com/EKKOLearnAI/ekko-studio/compare/v0.8.18...v0.8.19",
+    "hash": "3081566632"
+  },
+  "rel:437417173": {
+    "zh": "适配 X 12.41.0-prod.01，更新浏览历史、自动翻译、原图保存与视频/GIF 下载、最高画质、停止自动连播、广告过滤及自动刷新控制等既有功能。<br>\n新增默认关闭的跟随 X 深色模式开关，让 XTQ 设置页与浏览历史跟随 X 当前外观；即使 X 与系统外观不同也跟随 X。关闭时仍保留原有跟随系统行为。<br>\n你的 Star 是我持续适配和更新 XTQ 的最大动力。每一颗 Star 都是对我的鼓励！<br>",
+    "hash": "2665215615"
+  },
+  "rel:437341395": {
+    "zh": "## WorkBuddy Daily v42（脚本 v3.41）· 2026-11-07\n本次修复盲盒与旅行状态机的执行顺序，并收紧 `11140` 风控分类。\n### 更新内容\n- 固定顺序改为：任务奖励结算 → 领取旅行到达礼物并回读确认 `idle` → 开盲盒 → 派出旅行。\n- `traveling`、`arrived` 领取失败、领取后仍未回到 `idle`、状态缺失或无法识别时，一律不开盲盒、不派出。\n- 仅启用盲盒时只做旅行状态只读探测；未知状态不冒险开盒。\n- 盲盒继续按服务端 `affordable` 现查次数，单轮最多 5 个。\n- `11140` 必须同时命中结构化业务码与明确账号限制文案；`rate-limiting`、`too many requests`、`限流` 不再误判账号受限。\n- 风控识别只读取结构化错误字段，不扫描任意正文示例。\n### 验证\n- `122/122` 项 Python 回归测试通过。\n- 六个脚本 `py_compile`、`git diff --check`、Markdown 本地链接检查和敏感扫描通过。\n- 本版未使用真实账号执行线上签到或奖励回读，未包含 Token、Cookie、手机号、设备标识或运行状态。",
+    "hash": "4048690100"
   }
 }
