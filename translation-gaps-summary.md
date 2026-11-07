@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-07T03:58:59.857Z
+生成时间：2026-11-07T10:55:46.570Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：213
-- 缓存条目数：2290
-- Release 总数：9573
-- 符合检查条件的 Release：5662
-- 有效缓存：2110
-- 缺失译文：3544
-- 哈希过期：8
+- 缓存条目数：2296
+- Release 总数：9580
+- 符合检查条件的 Release：5667
+- 有效缓存：2113
+- 缺失译文：3545
+- 哈希过期：9
 - 无效译文：0
-- 跳过（作者已提供中文）：174
+- 跳过（作者已提供中文）：176
 - 跳过（原文过短或中文占比过高）：3737
 
 ## 缺口分类
 
-- missing：3544
-- stale_hash：8
+- missing：3545
+- stale_hash：9
 
 ## 缺失译文条目（最多 100 条）
 
@@ -88,11 +88,13 @@
 - [Teamper/JHS — JHS 4.7.0](https://github.com/Teamper/JHS/releases/tag/v4.7.0) — `rel:332888469`（missing）
 - [Teamper/JHS — JHS 4.5.0](https://github.com/Teamper/JHS/releases/tag/v4.5.0) — `rel:331899917`（missing）
 - [Teamper/JHS — JHS 4.4.1](https://github.com/Teamper/JHS/releases/tag/v4.4.1) — `rel:331893094`（missing）
+- [liuran001/mihomo — Mihomo Alpha with Smart Group](https://github.com/liuran001/mihomo/releases/tag/Prerelease-Alpha) — `rel:373897180`（stale_hash）
 - [eternity4719/HowToLiveBetter — 电子书（EPUB / PDF / 离线 HTML / Anki，自动更新）](https://github.com/eternity4719/HowToLiveBetter/releases/tag/epub-latest) — `rel:391356253`（stale_hash）
 - [kenischu/ReSource — 2.0.8](https://github.com/kenischu/ReSource/releases/tag/2.0.8) — `rel:307880275`（missing）
 - [kenischu/ReSource — 1.8.23](https://github.com/kenischu/ReSource/releases/tag/1.8.23) — `rel:284477468`（missing）
 - [daimiaopeng/coolapk-desktop — 酷安 v1.21.0](https://github.com/daimiaopeng/coolapk-desktop/releases/tag/v1.21.0) — `rel:392071623`（missing）
 - [daimiaopeng/coolapk-desktop — 酷安 v1.9.1](https://github.com/daimiaopeng/coolapk-desktop/releases/tag/v1.9.1) — `rel:374370679`（missing）
+- [linesoft2/TaskMonitor — v2026.11.7.1](https://github.com/linesoft2/TaskMonitor/releases/tag/v2026.11.7.1) — `rel:437467844`（missing）
 - [guangxiangdebizi/FinanceMCP — FinanceMCP v4.10.2](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v4.10.2) — `rel:376111026`（missing）
 - [guangxiangdebizi/FinanceMCP — v4.10.1](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v4.10.1) — `rel:375225528`（missing）
 - [guangxiangdebizi/FinanceMCP — FinanceMCP v4.9.0](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v4.9.0) — `rel:366023624`（missing）
@@ -122,7 +124,5 @@
 - [rootSunc/CNEquity — 0.4.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.4.0) — `rel:363628605`（missing）
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 - [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
-- [rootSunc/CNEquity — v0.1.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.1.0) — `rel:360147523`（missing）
-- [felinics/Memoh — v0.18.0](https://github.com/felinics/Memoh/releases/tag/v0.18.0) — `rel:371942860`（missing）
 
-其余 3452 条详见 Actions 工件 `translation-gaps`。
+其余 3454 条详见 Actions 工件 `translation-gaps`。
