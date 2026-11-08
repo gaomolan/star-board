@@ -1,33 +1,33 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-08T14:00:36.675Z
+生成时间：2026-11-08T18:44:37.328Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
-- 仓库数：215
-- 缓存条目数：2319
-- Release 总数：9600
-- 符合检查条件的 Release：5680
-- 有效缓存：2132
-- 缺失译文：3539
-- 哈希过期：9
+- 仓库数：216
+- 缓存条目数：2325
+- Release 总数：9608
+- 符合检查条件的 Release：5686
+- 有效缓存：2136
+- 缺失译文：3540
+- 哈希过期：10
 - 无效译文：0
-- 跳过（作者已提供中文）：180
-- 跳过（原文过短或中文占比过高）：3740
+- 跳过（作者已提供中文）：181
+- 跳过（原文过短或中文占比过高）：3741
 
 ## 缺口分类
 
-- missing：3539
-- stale_hash：9
+- missing：3540
+- stale_hash：10
 
 ## 缺失译文条目（最多 100 条）
 
 - [Monica-Pass/Monica — V1.0.299](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.299) — `rel:366362320`（missing）
 - [Monica-Pass/Monica — V1.0.298](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.298) — `rel:363431268`（missing）
 - [Monica-Pass/Monica — V1.0.288b](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.288b) — `rel:329400576`（missing）
-- [Monica-Pass/Monica — ⚠️ Development Preview (build.202611081155)](https://github.com/Monica-Pass/Monica/releases/tag/preview) — `rel:310170382`（stale_hash）
+- [Monica-Pass/Monica — ⚠️ Development Preview (build.202611081426)](https://github.com/Monica-Pass/Monica/releases/tag/preview) — `rel:310170382`（stale_hash）
 - [Monica-Pass/Monica — V1.0.281](https://github.com/Monica-Pass/Monica/releases/tag/1.0.281) — `rel:305370199`（missing）
 - [AstrBotDevs/AstrBot — v4.25.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.25.2) — `rel:331929934`（missing）
 - [AstrBotDevs/AstrBot — v4.24.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.24.2) — `rel:316886365`（missing）
@@ -68,7 +68,6 @@
 - [AstrBotDevs/AstrBot — v3.0.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/v3.0.0) — `rel:98657778`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.4](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish2.4) — `rel:94169456`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish) — `rel:88294298`（missing）
-- [Kindness-Kismet/AstraGram-Desktop — Beta update feed](https://github.com/Kindness-Kismet/AstraGram-Desktop/releases/tag/beta-updates) — `rel:438239299`（missing）
 - [mason173/aira-browser — Aira Community 3.5.4 (1000485)](https://github.com/mason173/aira-browser/releases/tag/v3.5.4) — `rel:401046016`（missing）
 - [mason173/aira-browser — Aira Community 3.5.2 (1000479)](https://github.com/mason173/aira-browser/releases/tag/v3.5.2) — `rel:399028856`（missing）
 - [mason173/aira-browser — Aira Community 3.4.3 (1000472)](https://github.com/mason173/aira-browser/releases/tag/v3.4.3) — `rel:398132675`（missing）
@@ -90,6 +89,7 @@
 - [Teamper/JHS — JHS 4.7.0](https://github.com/Teamper/JHS/releases/tag/v4.7.0) — `rel:332888469`（missing）
 - [Teamper/JHS — JHS 4.5.0](https://github.com/Teamper/JHS/releases/tag/v4.5.0) — `rel:331899917`（missing）
 - [Teamper/JHS — JHS 4.4.1](https://github.com/Teamper/JHS/releases/tag/v4.4.1) — `rel:331893094`（missing）
+- [liuran001/mihomo — Mihomo Alpha with Smart Group](https://github.com/liuran001/mihomo/releases/tag/Prerelease-Alpha) — `rel:373897180`（stale_hash）
 - [eternity4719/HowToLiveBetter — 电子书（EPUB / PDF / 离线 HTML / Anki，自动更新）](https://github.com/eternity4719/HowToLiveBetter/releases/tag/epub-latest) — `rel:391356253`（stale_hash）
 - [kenischu/ReSource — 2.0.8](https://github.com/kenischu/ReSource/releases/tag/2.0.8) — `rel:307880275`（missing）
 - [kenischu/ReSource — 1.8.23](https://github.com/kenischu/ReSource/releases/tag/1.8.23) — `rel:284477468`（missing）
@@ -125,4 +125,4 @@
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 - [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
 
-其余 3448 条详见 Actions 工件 `translation-gaps`。
+其余 3450 条详见 Actions 工件 `translation-gaps`。
