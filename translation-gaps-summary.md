@@ -1,32 +1,33 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-08T06:52:35.348Z
+生成时间：2026-11-08T14:00:36.675Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
-- 仓库数：213
-- 缓存条目数：2312
-- Release 总数：9591
-- 符合检查条件的 Release：5675
-- 有效缓存：2127
-- 缺失译文：3540
-- 哈希过期：8
+- 仓库数：215
+- 缓存条目数：2319
+- Release 总数：9600
+- 符合检查条件的 Release：5680
+- 有效缓存：2132
+- 缺失译文：3539
+- 哈希过期：9
 - 无效译文：0
-- 跳过（作者已提供中文）：177
-- 跳过（原文过短或中文占比过高）：3739
+- 跳过（作者已提供中文）：180
+- 跳过（原文过短或中文占比过高）：3740
 
 ## 缺口分类
 
-- missing：3540
-- stale_hash：8
+- missing：3539
+- stale_hash：9
 
 ## 缺失译文条目（最多 100 条）
 
 - [Monica-Pass/Monica — V1.0.299](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.299) — `rel:366362320`（missing）
 - [Monica-Pass/Monica — V1.0.298](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.298) — `rel:363431268`（missing）
 - [Monica-Pass/Monica — V1.0.288b](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.288b) — `rel:329400576`（missing）
+- [Monica-Pass/Monica — ⚠️ Development Preview (build.202611081155)](https://github.com/Monica-Pass/Monica/releases/tag/preview) — `rel:310170382`（stale_hash）
 - [Monica-Pass/Monica — V1.0.281](https://github.com/Monica-Pass/Monica/releases/tag/1.0.281) — `rel:305370199`（missing）
 - [AstrBotDevs/AstrBot — v4.25.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.25.2) — `rel:331929934`（missing）
 - [AstrBotDevs/AstrBot — v4.24.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.24.2) — `rel:316886365`（missing）
@@ -67,6 +68,7 @@
 - [AstrBotDevs/AstrBot — v3.0.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/v3.0.0) — `rel:98657778`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.4](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish2.4) — `rel:94169456`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish) — `rel:88294298`（missing）
+- [Kindness-Kismet/AstraGram-Desktop — Beta update feed](https://github.com/Kindness-Kismet/AstraGram-Desktop/releases/tag/beta-updates) — `rel:438239299`（missing）
 - [mason173/aira-browser — Aira Community 3.5.4 (1000485)](https://github.com/mason173/aira-browser/releases/tag/v3.5.4) — `rel:401046016`（missing）
 - [mason173/aira-browser — Aira Community 3.5.2 (1000479)](https://github.com/mason173/aira-browser/releases/tag/v3.5.2) — `rel:399028856`（missing）
 - [mason173/aira-browser — Aira Community 3.4.3 (1000472)](https://github.com/mason173/aira-browser/releases/tag/v3.4.3) — `rel:398132675`（missing）
@@ -122,7 +124,5 @@
 - [rootSunc/CNEquity — 0.4.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.4.0) — `rel:363628605`（missing）
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 - [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
-- [rootSunc/CNEquity — v0.1.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.1.0) — `rel:360147523`（missing）
-- [felinics/Memoh — v1.0.2](https://github.com/felinics/Memoh/releases/tag/v1.0.2) — `rel:437938297`（missing）
 
 其余 3448 条详见 Actions 工件 `translation-gaps`。
