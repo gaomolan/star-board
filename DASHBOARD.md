@@ -1,80 +1,88 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-11-07 20:37:21 UTC ｜ 共 210 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-11-08 00:07:10 UTC ｜ 共 210 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（6）
+## 🆕 本次新增（5）
 
-### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `1da0ff1`
+### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `bedfb51`
 
-发布时间：2026-11-07（26 分钟前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/1da0ff16fe554a4fadd5550bf0ab3a11eed88ec9)
+发布时间：2026-11-07（55 分钟前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/bedfb5146fce8738c02f779f62e282c8b3fa4221)
 
 同步引擎
 
 ---
 
-### [Hannah2227/douyin-favorite-MyLike](https://github.com/Hannah2227/douyin-favorite-MyLike) `✅ 正式版` `v2.0.4`
+### [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) `✅ 正式版` `v2.6.3`
 
-发布时间：2026-11-07（1 小时前）｜ [查看 Release](https://github.com/Hannah2227/douyin-favorite-MyLike/releases/tag/v2.0.4)
+发布时间：2026-11-07（1 小时前）｜ [查看 Release](https://github.com/etherfunlab/eros-engine/releases/tag/v2.6.3)
 
-### 下载
+## 特点
 
-- Windows 用户下载 `MyLike-2.0.4-win-x64-setup.exe`。（旧版直接删除即可。新版安装后会沿用原数据库与登录态，可在「设置 → 数据与存储」迁移数据目录。）
+- **聊天操作“拍拍”和“照片”** (#493)
+  - 法官像其他身体动作一样接受或拒绝它们，拒绝会使化学反应下降一级。
+  - **带有图片的照片。** 具有图像功能的回合中接受的“照片”会以“reply_text_image”形式返回，构建在她的脸上：她的话，然后是一个“image_request”。图片能力是指请求中携带“image”，并且配置了“[tasks.chat_image_prompt_compose]”。无论有没有法学硕士法官，这都成立。
+  - **没有照片。** 被拒绝的照片仅包含文字。 `image.force` 仍然获胜。
+- **社交行为“虚张声势”、“威胁”和“欺骗”** (#493)
+  - **答案意味着什么。** 答案表明她是否上当。法官的“[用户动作]”台词阐明了“接受”和“拒绝”的含义。
+  - **她是如何回答的。** 回答中用这句话说明了结果：信了/没信、被吓到了/没吃这一套、上当了/识破了。
+  - **看穿它不需要任何成本。** 拒绝不会降低亲和力。
+- **给予物品“美食”和“珠宝”** (#493)
+  - **`菜`**是一道正宗的菜。它徘徊在前曲线上，使饥饿-1、社交+1和放纵+1。
+  - **`珠宝`**是有价值的。
+- **习惯键`暴食`** (#493)
+  - 它计入放纵漂移。
+  - 高度的放纵可能会让人很想吃顿好的。
+  - 带有显式“false”键的“cuisine”在法官面前进行相同的 1/3 掷骰。
+- **聊天操作`strip`** (#496)
+  - **仅在兼容的配对之间。** 回合中需要浪漫兼容的范围：关系记忆打开和化学轴。对于任何其他配对，它都会在法官面前被拒绝，并且化学反应会下降一级。
+  - **已接受。** 本轮她脱掉衣服，套在法官的衣服和指定的衣服上。有了图像功能，转身就变成了她的照片，就像照片一样。
+  - **`image.force`** 仍然获胜。
+- **生活事件“脱衣舞”** (#496)
+  - **发生了什么。** 她为用户脱衣服并可以发送照片，就像自拍一样。
+  - **门。** 它需要亲密等级 3 和浪漫兼容的录音范围
 
-- macOS 用户可前往社区版本。
+<details><summary>查看原文</summary>
 
-有问题请务必反馈或者抖音私信我
+## Features
+
+- **Chat actions `pat` and `photo`** (#493)
+  - The judge accepts or refuses them like the other physical actions, and a refusal drops chemistry one tier.
+  - **Photo with a picture.** An accepted `photo` on a turn with image capability comes back as `reply_text_image` built on her face: her words, then one `image_request`. Image capability means the request carries `image` and `[tasks.chat_image_prompt_compose]` is configured. This holds with or without the LLM judge.
+  - **Photo without one.** A refused photo is text only. `image.force` still wins.
+- **Social actions `bluff`, `threaten` and `trick`** (#493)
+  - **What the answer means.** The answer says whether she falls for it. The judge's `[用户动作]` line spells out what `accept` and `refuse` mean.
+  - **How she replies.** The reply states the outcome in those words: 信了 / 没信, 被吓到了 / 没吃这一套, 上当了 / 识破了.
+  - **No cost to seeing through it.** A refusal drops no affinity line.
+- **Give items `cuisine` and `jewelry`** (#493)
+  - **`cuisine`** is a proper dish. It lingers on the front curve and moves hunger −1, social +1 and indulgence +1.
+  - **`jewelry`** is a valuable.
+- **Habit key `gluttony`** (#493)
+  - It counts toward the indulgence drift.
+  - A high indulgence may name 很想吃顿好的.
+  - A `cuisine` give with the key explicitly `false` takes the same 1/3 roll before the judge.
+- **Chat action `strip`** (#496)
+  - **Only between a compatible pair.** It needs romance-compatible scopes on the turn: relationship memory on and a chemistry axis. For any other pair it is refused before the judge and drops chemistry one tier.
+  - **Accepted.** She is undressed this turn, over the judge's clothing and a named outfit. With image capability, the turn comes back as her picture, like a photo.
+  - **`image.force`** still wins.
+- **Life event `strip`** (#496)
+  - **What happens.** She undresses for the user and can send a picture, as a selfie does.
+  - **Gate.** It needs intimacy rung 3 and romance-compatible recorded scop
+
+</details>
 
 ---
 
-### [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer) `✅ 正式版` `v3.1.6`
+### [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) `📦 规则集` `202611072234`
 
-发布时间：2026-11-07（13 分钟前）｜ [查看 Release](https://github.com/HuangZhuoRui/LocationSpoofer/releases/tag/v3.1.6)
+发布时间：2026-11-07（1 小时前）｜ [查看 Release](https://github.com/Loyalsoldier/clash-rules/releases/tag/202611072234)
 
-## 更新内容
-
-### 手机端 · LocationSpoofer 3.1.6
-
-- 新增手绘路线，支持在地图上绘制、缩放后继续绘制及撤销笔画。
-- 优化路线平滑与转弯衔接；开启循环后，终点接回起点，按原方向继续下一圈，不再沿途反向折返。
-- 摇杆速度调节新增加减按钮，便于精细调整速度。
-- 完善定点模拟与路线模拟的切换提示，启动另一种模拟前提醒停止当前模拟。
-- 注册页面新增选填邮箱；申请测试包名支持多选应用，共用一份测试用途说明。
-- 优化后台授权续期和断网后的登录恢复，减少临时网络异常造成的重复登录。
-- 重新进入会员购买页面时，自动展开仍有效的未支付订单，方便继续付款。
-- 优化设备识别与会员限制提示；更新页面保留最新版更新日志，仅在有新版时提供下载。
-
-### Windows 模拟器 · AwesomeDroid 0.2.28
-
-- 提供 Windows x64 完整安装包，包含客户端、模拟器、ADB、运行依赖及配套 Android 17 系统镜像，无需另行下载镜像。
-- 提供 Android 应用开发与测试工作台，支持应用安装与调试、位置与路线等测试功能。
-- 登录就绪后自动检查更新，发现新版时展示版本号和更新日志；下载及安装需用户确认。
-- 安装和更新保留独立的设备及应用数据目录；缺少 WebView2 时，安装器会联网补装。
-
-## 下载
-
-### 手机端
-
-### 模拟器
-
-手机端请保留数据覆盖安装，并重启设备加载新模块。已运行的旧路线请停止后重新启动，以使用新的循环规则。
-
-Windows 下载后双击安装程序，按提示完成安装。安装包约 1.29 GB；首次使用按客户端提示登录或注册。
+*（无更新说明）*
 
 ---
 
-### [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) `📝 提交` `dec7ca7`
+### [adysec/tracker](https://github.com/adysec/tracker) `📝 提交` `716cf8d`
 
-发布时间：2026-11-07（57 分钟前）｜ [查看提交](https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/dec7ca74928aade56e315d9206e602fc41149cb4)
-
-*（原文，翻译暂不可用）*
-
-chore(rules): auto generate derived rule files
-
----
-
-### [adysec/tracker](https://github.com/adysec/tracker) `📝 提交` `9cb6296`
-
-发布时间：2026-11-07（28 分钟前）｜ [查看提交](https://github.com/adysec/tracker/commit/9cb629628f0a27355602b681b793065eff7227ac)
+发布时间：2026-11-07（21 分钟前）｜ [查看提交](https://github.com/adysec/tracker/commit/716cf8d2bc895b09c1f445a4ad2019e40652693d)
 
 *（原文，翻译暂不可用）*
 
@@ -82,17 +90,13 @@ chore(rules): auto generate derived rule files
 
 ---
 
-### [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) `✅ 正式版` `v2026.11.07-8601.301009c`
+### [ngosang/trackerslist](https://github.com/ngosang/trackerslist) `📝 提交` `fdff4b9`
 
-发布时间：2026-11-07（2 小时前）｜ [查看 Release](https://github.com/DIYgod/RSSHub/releases/tag/v2026.11.07-8601.301009c)
+发布时间：2026-11-07（58 分钟前）｜ [查看提交](https://github.com/ngosang/trackerslist/commit/fdff4b9a8affee5d9cb93739a13883e6fa168533)
 
-源提交：301009ce2864e634ed07e17bd42d96aef6f87051
+*（原文，翻译暂不可用）*
 
-<details><summary>查看原文</summary>
-
-Source commit: 301009ce2864e634ed07e17bd42d96aef6f87051
-
-</details>
+Update 2026/11/08
 
 ---
 
@@ -100,35 +104,36 @@ Source commit: 301009ce2864e634ed07e17bd42d96aef6f87051
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
-| [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer) | `v3.1.6` | 正式版 | 2026-11-07 | 13 分钟前 |
-| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-11-07 | 26 分钟前 |
-| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-11-07 | 28 分钟前 |
-| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-11-07 | 57 分钟前 |
-| [Hannah2227/douyin-favorite-MyLike](https://github.com/Hannah2227/douyin-favorite-MyLike) | `v2.0.4` | 正式版 | 2026-11-07 | 1 小时前 |
-| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.11.07-8601.301009c` | 正式版 | 2026-11-07 | 2 小时前 |
-| [Kindness-Kismet/AstraGram-Desktop](https://github.com/Kindness-Kismet/AstraGram-Desktop) | `v7.4.1` | 正式版 | 2026-11-07 | 4 小时前 |
-| [paipiange/nvzhuang](https://github.com/paipiange/nvzhuang) | — | 提交 | 2026-11-07 | 5 小时前 |
-| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.3-beta.3` | 测试版 | 2026-11-07 | 6 小时前 |
-| [crimera/piko](https://github.com/crimera/piko) | `v3.11.0-dev.5` | 测试版 | 2026-11-07 | 6 小时前 |
-| [comewhy/com.comewhy.gtext](https://github.com/comewhy/com.comewhy.gtext) | `15-1.15` | 正式版 | 2026-11-07 | 6 小时前 |
-| [linesoft2/TaskMonitor](https://github.com/linesoft2/TaskMonitor) | `v2026.11.7.1` | 正式版 | 2026-11-07 | 11 小时前 |
-| [dongyubin/IPTV](https://github.com/dongyubin/IPTV) | — | 提交 | 2026-11-07 | 12 小时前 |
-| [Xposed-Modules-Repo/com.tianqianguai.xtq](https://github.com/Xposed-Modules-Repo/com.tianqianguai.xtq) | `74-12.41.0-prod.01` | 正式版 | 2026-11-07 | 13 小时前 |
-| [xgit01/sgkrank](https://github.com/xgit01/sgkrank) | — | 提交 | 2026-11-07 | 13 小时前 |
-| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-11-07 | 13 小时前 |
-| [Monica-Pass/Monica](https://github.com/Monica-Pass/Monica) | `V1.0.325` | 正式版 | 2026-11-07 | 14 小时前 |
-| [ShareX/ShareX](https://github.com/ShareX/ShareX) | `v22.3.0` | 正式版 | 2026-11-07 | 14 小时前 |
-| [L0NE-6/WorkBuddy-Daily](https://github.com/L0NE-6/WorkBuddy-Daily) | `v42` | 正式版 | 2026-11-07 | 15 小时前 |
-| [DUNHKpcc/Claude-Guardian](https://github.com/DUNHKpcc/Claude-Guardian) | — | 提交 | 2026-11-07 | 16 小时前 |
-| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.19` | 正式版 | 2026-11-07 | 16 小时前 |
-| [yt1988/who-are-you](https://github.com/yt1988/who-are-you) | `server-1cabc80` | 正式版 | 2026-11-07 | 16 小时前 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `engine-v0.1.19` | 正式版 | 2026-11-07 | 17 小时前 |
-| [xykt/IPQuality](https://github.com/xykt/IPQuality) | — | 提交 | 2026-11-07 | 17 小时前 |
-| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-11-07 | 17 小时前 |
-| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-11-07 | 18 小时前 |
-| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-11-07 | 20 小时前 |
-| [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) | `v0.23.0` | 正式版 | 2026-11-06 | 21 小时前 |
-| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | `202611062234` | 正式版 | 2026-11-06 | 22 小时前 |
+| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-11-07 | 21 分钟前 |
+| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-11-07 | 55 分钟前 |
+| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-11-07 | 58 分钟前 |
+| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.6.3` | 正式版 | 2026-11-07 | 1 小时前 |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | `202611072234` | 正式版 | 2026-11-07 | 1 小时前 |
+| [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer) | `v3.1.6` | 正式版 | 2026-11-07 | 3 小时前 |
+| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-11-07 | 4 小时前 |
+| [Hannah2227/douyin-favorite-MyLike](https://github.com/Hannah2227/douyin-favorite-MyLike) | `v2.0.4` | 正式版 | 2026-11-07 | 4 小时前 |
+| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.11.07-8601.301009c` | 正式版 | 2026-11-07 | 5 小时前 |
+| [Kindness-Kismet/AstraGram-Desktop](https://github.com/Kindness-Kismet/AstraGram-Desktop) | `v7.4.1` | 正式版 | 2026-11-07 | 8 小时前 |
+| [paipiange/nvzhuang](https://github.com/paipiange/nvzhuang) | — | 提交 | 2026-11-07 | 8 小时前 |
+| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.3-beta.3` | 测试版 | 2026-11-07 | 9 小时前 |
+| [crimera/piko](https://github.com/crimera/piko) | `v3.11.0-dev.5` | 测试版 | 2026-11-07 | 10 小时前 |
+| [comewhy/com.comewhy.gtext](https://github.com/comewhy/com.comewhy.gtext) | `15-1.15` | 正式版 | 2026-11-07 | 10 小时前 |
+| [linesoft2/TaskMonitor](https://github.com/linesoft2/TaskMonitor) | `v2026.11.7.1` | 正式版 | 2026-11-07 | 14 小时前 |
+| [dongyubin/IPTV](https://github.com/dongyubin/IPTV) | — | 提交 | 2026-11-07 | 15 小时前 |
+| [Xposed-Modules-Repo/com.tianqianguai.xtq](https://github.com/Xposed-Modules-Repo/com.tianqianguai.xtq) | `74-12.41.0-prod.01` | 正式版 | 2026-11-07 | 16 小时前 |
+| [xgit01/sgkrank](https://github.com/xgit01/sgkrank) | — | 提交 | 2026-11-07 | 16 小时前 |
+| [Monica-Pass/Monica](https://github.com/Monica-Pass/Monica) | `V1.0.325` | 正式版 | 2026-11-07 | 18 小时前 |
+| [ShareX/ShareX](https://github.com/ShareX/ShareX) | `v22.3.0` | 正式版 | 2026-11-07 | 18 小时前 |
+| [L0NE-6/WorkBuddy-Daily](https://github.com/L0NE-6/WorkBuddy-Daily) | `v42` | 正式版 | 2026-11-07 | 19 小时前 |
+| [DUNHKpcc/Claude-Guardian](https://github.com/DUNHKpcc/Claude-Guardian) | — | 提交 | 2026-11-07 | 19 小时前 |
+| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.19` | 正式版 | 2026-11-07 | 19 小时前 |
+| [yt1988/who-are-you](https://github.com/yt1988/who-are-you) | `server-1cabc80` | 正式版 | 2026-11-07 | 20 小时前 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `engine-v0.1.19` | 正式版 | 2026-11-07 | 21 小时前 |
+| [xykt/IPQuality](https://github.com/xykt/IPQuality) | — | 提交 | 2026-11-07 | 21 小时前 |
+| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-11-07 | 21 小时前 |
+| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-11-07 | 21 小时前 |
+| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-11-07 | 23 小时前 |
+| [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) | `v0.23.0` | 正式版 | 2026-11-06 | 1 天前 |
 | [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) | `v1.19.8-pre1` | 测试版 | 2026-11-06 | 1 天前 |
 | [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | `draft` | 测试版 | 2026-11-06 | 1 天前 |
 | [sunilxsk/lockperm](https://github.com/sunilxsk/lockperm) | `540-5.4.0` | 正式版 | 2026-11-06 | 1 天前 |
@@ -141,12 +146,11 @@ Source commit: 301009ce2864e634ed07e17bd42d96aef6f87051
 | [gkd-kit/gkd](https://github.com/gkd-kit/gkd) | `v1.13.0` | 正式版 | 2026-11-06 | 1 天前 |
 | [laike9m/TheySay](https://github.com/laike9m/TheySay) | `v1.0.3` | 正式版 | 2026-11-06 | 1 天前 |
 | [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | `autogpt-platform-beta-v0.11.1` | 测试版 | 2026-11-06 | 1 天前 |
-| [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS) | `backup-2026-11-05_22-33` | 正式版 | 2026-11-05 | 1 天前 |
+| [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS) | `backup-2026-11-05_22-33` | 正式版 | 2026-11-05 | 2 天前 |
 | [yigenhuobah/quietbox](https://github.com/yigenhuobah/quietbox) | `v0.9.8` | 正式版 | 2026-11-05 | 2 天前 |
 | [LibChecker/LibChecker](https://github.com/LibChecker/LibChecker) | `2.5.5` | 正式版 | 2026-11-05 | 2 天前 |
 | [crimera/piko-newx](https://github.com/crimera/piko-newx) | `v3.74.0` | 正式版 | 2026-11-05 | 2 天前 |
 | [dukangalex/HiClash](https://github.com/dukangalex/HiClash) | — | 提交 | 2026-11-05 | 2 天前 |
-| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.6.2` | 正式版 | 2026-11-05 | 2 天前 |
 | [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) | — | 提交 | 2026-11-05 | 2 天前 |
 | [hoothin/UserScripts](https://github.com/hoothin/UserScripts) | — | 提交 | 2026-11-05 | 2 天前 |
 | [T8RIN/ImageToolbox](https://github.com/T8RIN/ImageToolbox) | `4.3.0-beta05` | 测试版 | 2026-11-04 | 3 天前 |
@@ -156,7 +160,7 @@ Source commit: 301009ce2864e634ed07e17bd42d96aef6f87051
 | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.1.7-released` | 正式版 | 2026-11-04 | 3 天前 |
 | [fw876/helloworld](https://github.com/fw876/helloworld) | `v198.3` | 正式版 | 2026-11-04 | 3 天前 |
 | [chen08209/FlClash](https://github.com/chen08209/FlClash) | `v0.9.3` | 正式版 | 2026-11-04 | 3 天前 |
-| [exteraless/exteraless](https://github.com/exteraless/exteraless) | `v13.1.1-beta15` | 测试版 | 2026-11-03 | 3 天前 |
+| [exteraless/exteraless](https://github.com/exteraless/exteraless) | `v13.1.1-beta15` | 测试版 | 2026-11-03 | 4 天前 |
 | [reeden-org/reeden-app](https://github.com/reeden-org/reeden-app) | `v2.0.0-beta` | 测试版 | 2026-11-03 | 4 天前 |
 | [xykt/NetQuality](https://github.com/xykt/NetQuality) | — | 提交 | 2026-11-03 | 4 天前 |
 | [flaresocialapp/Flare](https://github.com/flaresocialapp/Flare) | `1.8.0` | 正式版 | 2026-11-03 | 4 天前 |
@@ -173,14 +177,14 @@ Source commit: 301009ce2864e634ed07e17bd42d96aef6f87051
 | [LifeArchiveProject/WeChatDataAnalysis](https://github.com/LifeArchiveProject/WeChatDataAnalysis) | `v2.10.1` | 正式版 | 2026-11-02 | 5 天前 |
 | [hicccc77/WeFlow](https://github.com/hicccc77/WeFlow) | — | 提交 | 2026-11-02 | 5 天前 |
 | [ZGMFX01A/OrigRead](https://github.com/ZGMFX01A/OrigRead) | `v1.8.0` | 正式版 | 2026-11-02 | 5 天前 |
-| [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.1` | 正式版 | 2026-11-01 | 5 天前 |
+| [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.1` | 正式版 | 2026-11-01 | 6 天前 |
 | [DIYgod/RSSHub-Radar](https://github.com/DIYgod/RSSHub-Radar) | `v2.3.0` | 正式版 | 2026-11-01 | 6 天前 |
 | [7723mod/NPatch](https://github.com/7723mod/NPatch) | `v1.1.0` | 正式版 | 2026-11-01 | 6 天前 |
 | [Xposed-Modules-Repo/love.nairain.hook](https://github.com/Xposed-Modules-Repo/love.nairain.hook) | `119-1.1.9` | 正式版 | 2026-11-01 | 6 天前 |
 | [Teamper/JHS](https://github.com/Teamper/JHS) | `v7.0.0-rc.1` | 测试版 | 2026-11-01 | 6 天前 |
 | [nerkeler/exam2pdf](https://github.com/nerkeler/exam2pdf) | `v0.1.6-preview.1` | 测试版 | 2026-11-01 | 6 天前 |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | `v1.6.1` | 正式版 | 2026-11-01 | 6 天前 |
-| [GravityPoet/ChordVox](https://github.com/GravityPoet/ChordVox) | `v1.5.146` | 正式版 | 2026-10-31 | 6 天前 |
+| [GravityPoet/ChordVox](https://github.com/GravityPoet/ChordVox) | `v1.5.146` | 正式版 | 2026-10-31 | 7 天前 |
 | [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) | `v1.6.6` | 正式版 | 2026-10-31 | 7 天前 |
 | [XTLS/Xray-core](https://github.com/XTLS/Xray-core) | `v26.10.31` | 正式版 | 2026-10-31 | 7 天前 |
 | [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | `v4.29.4` | 正式版 | 2026-10-31 | 7 天前 |
@@ -216,7 +220,7 @@ Source commit: 301009ce2864e634ed07e17bd42d96aef6f87051
 | [daimiaopeng/coolapk-desktop](https://github.com/daimiaopeng/coolapk-desktop) | `v1.35.0` | 正式版 | 2026-10-15 | 23 天前 |
 | [xweiba/location-spoofer](https://github.com/xweiba/location-spoofer) | `v1.0.9` | 正式版 | 2026-10-14 | 24 天前 |
 | [firesahc/Xposed-GodMode-Pro](https://github.com/firesahc/Xposed-GodMode-Pro) | `v6.13.1` | 正式版 | 2026-10-13 | 25 天前 |
-| [elie222/rakazo](https://github.com/elie222/rakazo) | `android` | 正式版 | 2026-10-10 | 27 天前 |
+| [elie222/rakazo](https://github.com/elie222/rakazo) | `android` | 正式版 | 2026-10-10 | 28 天前 |
 | [pengchujin/livecanvas](https://github.com/pengchujin/livecanvas) | — | 提交 | 2026-10-10 | 28 天前 |
 | [cmliu/edgetunnel](https://github.com/cmliu/edgetunnel) | — | 提交 | 2026-10-08 | 1 个月前 |
 | [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) | `desktop-v0.12.5` | 正式版 | 2026-10-08 | 1 个月前 |
