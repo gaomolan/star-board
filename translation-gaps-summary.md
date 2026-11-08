@@ -1,33 +1,32 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-08T18:44:37.328Z
+生成时间：2026-11-08T22:37:40.468Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：216
-- 缓存条目数：2325
-- Release 总数：9608
-- 符合检查条件的 Release：5686
-- 有效缓存：2136
-- 缺失译文：3540
-- 哈希过期：10
+- 缓存条目数：2328
+- Release 总数：9611
+- 符合检查条件的 Release：5688
+- 有效缓存：2141
+- 缺失译文：3539
+- 哈希过期：8
 - 无效译文：0
 - 跳过（作者已提供中文）：181
-- 跳过（原文过短或中文占比过高）：3741
+- 跳过（原文过短或中文占比过高）：3742
 
 ## 缺口分类
 
-- missing：3540
-- stale_hash：10
+- missing：3539
+- stale_hash：8
 
 ## 缺失译文条目（最多 100 条）
 
 - [Monica-Pass/Monica — V1.0.299](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.299) — `rel:366362320`（missing）
 - [Monica-Pass/Monica — V1.0.298](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.298) — `rel:363431268`（missing）
 - [Monica-Pass/Monica — V1.0.288b](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.288b) — `rel:329400576`（missing）
-- [Monica-Pass/Monica — ⚠️ Development Preview (build.202611081426)](https://github.com/Monica-Pass/Monica/releases/tag/preview) — `rel:310170382`（stale_hash）
 - [Monica-Pass/Monica — V1.0.281](https://github.com/Monica-Pass/Monica/releases/tag/1.0.281) — `rel:305370199`（missing）
 - [AstrBotDevs/AstrBot — v4.25.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.25.2) — `rel:331929934`（missing）
 - [AstrBotDevs/AstrBot — v4.24.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.24.2) — `rel:316886365`（missing）
@@ -89,7 +88,6 @@
 - [Teamper/JHS — JHS 4.7.0](https://github.com/Teamper/JHS/releases/tag/v4.7.0) — `rel:332888469`（missing）
 - [Teamper/JHS — JHS 4.5.0](https://github.com/Teamper/JHS/releases/tag/v4.5.0) — `rel:331899917`（missing）
 - [Teamper/JHS — JHS 4.4.1](https://github.com/Teamper/JHS/releases/tag/v4.4.1) — `rel:331893094`（missing）
-- [liuran001/mihomo — Mihomo Alpha with Smart Group](https://github.com/liuran001/mihomo/releases/tag/Prerelease-Alpha) — `rel:373897180`（stale_hash）
 - [eternity4719/HowToLiveBetter — 电子书（EPUB / PDF / 离线 HTML / Anki，自动更新）](https://github.com/eternity4719/HowToLiveBetter/releases/tag/epub-latest) — `rel:391356253`（stale_hash）
 - [kenischu/ReSource — 2.0.8](https://github.com/kenischu/ReSource/releases/tag/2.0.8) — `rel:307880275`（missing）
 - [kenischu/ReSource — 1.8.23](https://github.com/kenischu/ReSource/releases/tag/1.8.23) — `rel:284477468`（missing）
@@ -124,5 +122,7 @@
 - [rootSunc/CNEquity — 0.4.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.4.0) — `rel:363628605`（missing）
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 - [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
+- [rootSunc/CNEquity — v0.1.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.1.0) — `rel:360147523`（missing）
+- [felinics/Memoh — v0.18.0](https://github.com/felinics/Memoh/releases/tag/v0.18.0) — `rel:371942860`（missing）
 
-其余 3450 条详见 Actions 工件 `translation-gaps`。
+其余 3447 条详见 Actions 工件 `translation-gaps`。
