@@ -1,25 +1,25 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-11T07:27:23.266Z
+生成时间：2026-11-11T15:45:21.363Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：218
-- 缓存条目数：2379
-- Release 总数：9660
-- 符合检查条件的 Release：5727
-- 有效缓存：2171
-- 缺失译文：3546
+- 缓存条目数：2383
+- Release 总数：9668
+- 符合检查条件的 Release：5732
+- 有效缓存：2170
+- 缺失译文：3552
 - 哈希过期：10
 - 无效译文：0
-- 跳过（作者已提供中文）：184
-- 跳过（原文过短或中文占比过高）：3749
+- 跳过（作者已提供中文）：186
+- 跳过（原文过短或中文占比过高）：3750
 
 ## 缺口分类
 
-- missing：3546
+- missing：3552
 - stale_hash：10
 
 ## 缺失译文条目（最多 100 条）
@@ -67,6 +67,7 @@
 - [AstrBotDevs/AstrBot — v3.0.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/v3.0.0) — `rel:98657778`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.4](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish2.4) — `rel:94169456`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish) — `rel:88294298`（missing）
+- [mason173/aira-browser — Aira Community 3.9.7 (1000585)](https://github.com/mason173/aira-browser/releases/tag/v3.9.7) — `rel:441511350`（missing）
 - [mason173/aira-browser — Aira Community 3.5.4 (1000485)](https://github.com/mason173/aira-browser/releases/tag/v3.5.4) — `rel:401046016`（missing）
 - [mason173/aira-browser — Aira Community 3.5.2 (1000479)](https://github.com/mason173/aira-browser/releases/tag/v3.5.2) — `rel:399028856`（missing）
 - [mason173/aira-browser — Aira Community 3.4.3 (1000472)](https://github.com/mason173/aira-browser/releases/tag/v3.4.3) — `rel:398132675`（missing）
@@ -123,6 +124,5 @@
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 - [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
 - [rootSunc/CNEquity — v0.1.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.1.0) — `rel:360147523`（missing）
-- [felinics/Memoh — v0.18.0](https://github.com/felinics/Memoh/releases/tag/v0.18.0) — `rel:371942860`（missing）
 
-其余 3456 条详见 Actions 工件 `translation-gaps`。
+其余 3462 条详见 Actions 工件 `translation-gaps`。
