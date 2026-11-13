@@ -1,17 +1,17 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-13T16:57:47.641Z
+生成时间：2026-11-13T22:23:34.575Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：219
-- 缓存条目数：2432
-- Release 总数：9712
-- 符合检查条件的 Release：5764
-- 有效缓存：2200
-- 缺失译文：3553
+- 缓存条目数：2435
+- Release 总数：9716
+- 符合检查条件的 Release：5768
+- 有效缓存：2201
+- 缺失译文：3556
 - 哈希过期：11
 - 无效译文：0
 - 跳过（作者已提供中文）：194
@@ -19,7 +19,7 @@
 
 ## 缺口分类
 
-- missing：3553
+- missing：3556
 - stale_hash：11
 
 ## 缺失译文条目（最多 100 条）
@@ -101,6 +101,7 @@
 - [guangxiangdebizi/FinanceMCP — v4.7.1](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v4.7.1) — `rel:292798976`（missing）
 - [guangxiangdebizi/FinanceMCP — v1.0.0](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v1.0.0) — `rel:228671707`（missing）
 - [wink-wink-wink555/MarkiNote — 🚀 MarkiNote v3.0.0 - The AI Agent Update](https://github.com/wink-wink-wink555/MarkiNote/releases/tag/v3.0.0) — `rel:307597085`（missing）
+- [rootSunc/CNEquity — 0.24.0 · 最低要求升到 Python 3.11 与 DuckDB 2.0，新增实验性的湖目录](https://github.com/rootSunc/CNEquity/releases/tag/v0.24.0) — `rel:444746003`（missing）
 - [rootSunc/CNEquity — 0.23.0 · 供应商占位 0 改为空值，日线等数据集改为按月存放](https://github.com/rootSunc/CNEquity/releases/tag/v0.23.0) — `rel:437154591`（missing）
 - [rootSunc/CNEquity — 0.22.0 · Linux 日更不再卡死，回补和日更只写改动的数据](https://github.com/rootSunc/CNEquity/releases/tag/v0.22.0) — `rel:431949979`（missing）
 - [rootSunc/CNEquity — 0.21.0 · 修订改为硬链接并默认只留 5 代，验收只看核心数据集](https://github.com/rootSunc/CNEquity/releases/tag/v0.21.0) — `rel:430055793`（missing）
@@ -123,6 +124,5 @@
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 - [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
 - [rootSunc/CNEquity — v0.1.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.1.0) — `rel:360147523`（missing）
-- [felinics/Memoh — v0.18.0](https://github.com/felinics/Memoh/releases/tag/v0.18.0) — `rel:371942860`（missing）
 
-其余 3464 条详见 Actions 工件 `translation-gaps`。
+其余 3467 条详见 Actions 工件 `translation-gaps`。
