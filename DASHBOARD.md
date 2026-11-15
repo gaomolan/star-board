@@ -1,124 +1,20 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-11-14 21:02:02 UTC ｜ 共 214 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-11-15 01:27:44 UTC ｜ 共 215 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（7）
+## 🆕 本次新增（10）
 
-### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `e3bd0ad`
+### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `7be84c2`
 
-发布时间：2026-11-14（1 小时前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/e3bd0adc637da20c0d0740a8de85a431ed3397cd)
+发布时间：2026-11-15（48 分钟前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/7be84c2dc3684dfd11a928e96dbb7d2a8d218c31)
 
 同步引擎
 
 ---
 
-### [MeiloX/MeiloX](https://github.com/MeiloX/MeiloX) `🧪 测试版` `prerelease`
+### [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) `📝 提交` `aad649f`
 
-发布时间：2026-11-14（1 小时前）｜ [查看 Release](https://github.com/MeiloX/MeiloX/releases/tag/prerelease)
-
-*（无更新说明）*
-
----
-
-### [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) `✅ 正式版` `v1.4.5`
-
-发布时间：2026-11-14（2 小时前）｜ [查看 Release](https://github.com/DuarteSantos8/openGym/releases/tag/v1.4.5)
-
-# 开放健身房 1.4.5
-
-迄今为止最大的开放健身房。这些手表经过了全面的重新设计，现在与手机共享一个休息计时器，锻炼找到了一个时钟，教练学会了做事而不仅仅是说话，你的跑步锻炼现在可以正确显示在锁定屏幕上。另外：大约 350 个其他东西，因为“1.4.5 以下的所有东西”结果很多。
-
-## 亮点
-
-- **适合您锻炼的实时小部件。** 锁定屏幕、动态岛和 Android 通知会显示对锻炼重要的内容以及您所处的时刻（举重、保持、休息、下一个锻炼），并且那里的按钮无需打开应用程序即可工作（锁定的 iPhone 可能会首先要求 Face ID，并且一组绝不会记录两次）。主屏幕小部件也记录了一组。设置通过几个开关在实时预览中打开。
-- **随处可见的一款手表设计。** Apple Watch、Wear OS 和 Garmin 都经过了 @cubetes 的重新设计：一个会话屏幕，一套类似于 Apple 的 Workout，表冠（或 Garmin 的按钮）可在您休息时编辑数字、努力筹码，“等待同步 3”以便您知道您的套组在哪里。 Garmin 现在首次与手机应用程序对话，手表应用程序位于 Connect IQ Store 中。
-- **手机和手表一次休息。** 两侧的跳过或 +15 秒都算在内，手机上暂停可保持手表，手机上打勾的一组可移动手表（在较大的 Garmins 上也是如此）。每组跑步锻炼都有一个手机和所有三块手表都使用的 ID，因此较晚的勾选会落在正确的组上。 Apple Watch 和 Wear OS 提供“区域”和“肌肉”页面，Wear OS 则提供脉搏、运动量、卡路里、设置页面上的动画、TalkBack 和长文本复杂功能（#1100 到 #1189，感谢 @cubetes）。
-- **循环、AMRAP、EMOM、Tabata 和跑步/步行。** 例程（或一个超级组）可以在时钟上运行，并带有全屏播放器、嘟嘟声、嗡嗡声和 3-2-1，每个站都作为正常组落地。
-- **AI Coach，更简单、更方便。** 使用 OpenRouter 登录，或粘贴带有链接的密钥
-
-<details><summary>查看原文</summary>
-
-# openGym 1.4.5
-
-The biggest openGym so far. The watches got a full redesign and now share one rest timer with the phone, the workout found a clock, the Coach learnt to do things instead of just talking, and your running workout now shows up properly on the Lock Screen. Also: about 350 other things, because "everything under 1.4.5" turned out to be a lot.
-
-## Highlights
-
-- **A live widget for your workout.** The Lock Screen, Dynamic Island and the Android notification show what matters for the exercise and the moment you're in (a lift, a hold, a rest, the next exercise), and the buttons there work without opening the app (a locked iPhone may ask for Face ID first, and a set is never logged twice). The Home Screen widget logs a set too. Settings opens on a live preview with a few switches.
-- **One watch design everywhere.** Apple Watch, Wear OS and Garmin all got the redesign by @cubetes: one session screen, the set like Apple's Workout, the crown (or a Garmin's buttons) edits numbers, effort chips while you rest, "Waiting to sync 3" so you know where your sets are. Garmin now talks to the phone apps for the first time, and the watch app is in the Connect IQ Store.
-- **One rest for phone and watch.** Skip or +15 s on either side counts on both, a pause on the phone holds the watch, and a set ticked on the phone moves the watch along (on the bigger Garmins too). Every set of a running workout has an id that the phone and all three watches use, so a late tick lands on the right set. Apple Watch and Wear OS get Zones and Muscles pages, and Wear OS catches up with Pulse, Effort, calories, an animation on the set page, TalkBack and a long-text complication (#1100 to #1189, thanks @cubetes).
-- **Circuits, AMRAP, EMOM, Tabata and run/walk.** A routine (or one superset) can run on the clock with a full-screen player, beeps, a buzz and 3-2-1, and every station lands as a normal set.
-- **The AI Coach, easier and handier.** Sign in with OpenRouter, or paste a key with a link st
-
-</details>
-
----
-
-### [Inginnng/EditHere](https://github.com/Inginnng/EditHere) `✅ 正式版` `v0.13.3`
-
-发布时间：2026-11-14（3 小时前）｜ [查看 Release](https://github.com/Inginnng/EditHere/releases/tag/v0.13.3)
-
-**简体中文** · English
-
-0.13.3 增加可保存的更新源选择，并修复 Windows 高 DPI 截图的像素定位与逐屏采集问题。
-
-- **更新源**：在“设置 → 关于与更新”中选择自动、AtomGit、GitHub 或 Gitee。选择后立即保存，下次检查继续使用；切换来源会清除旧结果，下载时暂不可切换。
-- **国内优先**：自动模式按系统地区判断，中国大陆优先 AtomGit，其他地区优先 GitHub。自动检查仍比较最新正式版本和完整签名程序包；手动选择时只检查所选来源。启动更新提示先打开更新页，方便下载前选择来源。
-- **4K 像素定位**：125%～200% 缩放下，方向键每次移动一个原生图像像素，不再跳过像素或让另一条轴偏移。放大镜继续使用原始截图，选区线不会进入放大画面。
-- **逐屏采集**：SDR 读到空图、黑帧或尺寸不符时，按该屏幕的物理位置和原生分辨率重读；HDR 采集失败时尝试 GDI 保底。一块屏幕失败时，其他可用屏幕仍可截图，并显示失败提示。
-
-已用 4K 图像、多种缩放、负屏幕坐标和竖屏区域验证坐标与回退路径。本机只有一块显示器且未开启 HDR，不能代替 #65 报告设备的真实双屏验收；请在原场景复测。GDI 保底可能损失 HDR 颜色和高光，输出仍为标准 sRGB。
-
----
-
-<details><summary>查看原文</summary>
-
-## English
-
-0.13.3 adds saved update-source selection and fixes native-pixel aiming and per-display capture on Windows.
-
-- **Update sources**: choose Automatic, AtomGit, GitHub or Gitee in Settings → About and updates. The choice is saved immediately for future checks. Switching clears the previous result; source changes are disabled during downloads.
-- **Regional default**: Automatic uses the system region to prefer AtomGit in mainland China and GitHub elsewhere, while comparing stable versions and complete signed packages. A manual choice checks only that source. Startup notices open the update page before downloading so the source can be changed.
-- **4K pixel aiming**: at 125%–200% scaling, each arrow press moves by one captured pixel without skipping pixels or changing the other axis. The magnifier continues to sample the original screenshot without selection decorations.
-- **Per-display recovery**: retry empty, blank or incorrectly sized SDR grabs using the display's physical position and native resolution; HDR capture failures also try GDI. If a display fails, other available displays remain usable with a notice naming the failed display.
-
-Coordinate and fallback checks cover 4K images, multiple scale factors, negative display origins and portrait regions. The local machine has one display with HDR disabled; these checks do not replace acceptance on the dual-display setup reported in #65. GDI fallback can reduce HDR color accuracy and highlights; output remains standard sRGB.
-
-* docs: 重写 README 并补充组图与 AI 解析动图
-* fix: native-pixel capture recovery and saved domestic update sources (0.13.3)
-
-</details>
-
----
-
-### [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) `📦 规则集` `1.7.9-release`
-
-发布时间：2026-11-14（4 小时前）｜ [查看 Release](https://github.com/TG-Twilight/AWAvenue-Ads-Rule/releases/tag/1.7.9-release)
-
-**时隔两个月，抓了一堆电视手机域名**
-
-main：
-[新增]拦截 海x电视 广告族 9 条，覆盖广告策略、素材下发、曝光回执与开机广告。
-[新增]拦截 乐播投屏 广告链路中的 秒针 与 ReachMax 监测域名 2 条。
-[新增]拦截 小红x 开屏广告视频与图片素材域名 2 条。
-[新增]拦截 识x、小黑盒、淘x 等日志埋点与设备指纹上报域名 9 条（数美设备指纹、MobTech 数据上报、友x崩溃日志、火x引擎 APM、阿x云日志服务等）。
-[新增]拦截 巨x引擎 转化 SDK 配置域名 1 条，此配置用于开启运营商取号标识采集。
-[调整]乐播会员推广页 h5.hpplay.com.cn 改归「不受欢迎」类，使用 -Only.Ads 与 -No.Unwelcome 的用户不再拦截此页。
-[清理]移除广告主投放后台域名 17 条（Amazon Ads API、TikTok Ads、百x联盟、穿x甲官网，以及 Apple / Yahoo / Yandex / Spotify / Bing 广告主站等）
-[调整]Whyway 数据上报后缀 data.hicloud.com 改归「隐私」类。
-[调整]Issue 反馈模板完善：不知道具体域名的漏拦截也可以反馈，附上复现步骤即可。
-[调整]README 新增 Trendshift 徽章，统一徽章样式。
-
-Build:
-[修复]IP 规则自 2025 年 3 月起因 CIDR 写法不被识别而在构建时被静默丢弃，现已改为标准解析，纯 IP 与 CIDR 均可识别，无效行会在构建时打印警告。Clash-Classical、Loon、QuantumultX、Shadowrocket、Singbox、Surge-RULE-SET、Surge-module 七种格式的 13 条 IP 规则恢复生效，使用这些格式的用户会看到条目数上涨，属于预期内的修复。
-
-*本次更新由 Claude Opus 5.5 协作完成*
-
----
-
-### [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) `📝 提交` `e037154`
-
-发布时间：2026-11-14（1 小时前）｜ [查看提交](https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/e037154da017e62f7c9a6ea599ba38591a839aab)
+发布时间：2026-11-15（3 分钟前）｜ [查看提交](https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/aad649f86db213c2d08145e24fc700c9937dc0a1)
 
 *（原文，翻译暂不可用）*
 
@@ -126,9 +22,85 @@ chore(rules): auto generate derived rule files
 
 ---
 
-### [adysec/tracker](https://github.com/adysec/tracker) `📝 提交` `58c33a7`
+### [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) `📦 规则集` `202611142234`
 
-发布时间：2026-11-14（3 小时前）｜ [查看提交](https://github.com/adysec/tracker/commit/58c33a74fcbcaa3488ad74543bb4370c8abbff60)
+发布时间：2026-11-14（2 小时前）｜ [查看 Release](https://github.com/Loyalsoldier/clash-rules/releases/tag/202611142234)
+
+*（无更新说明）*
+
+---
+
+### [HyNetworks/hysteria](https://github.com/HyNetworks/hysteria) `✅ 正式版` `app/v2.14.0`
+
+发布时间：2026-11-15（10 分钟前）｜ [查看 Release](https://github.com/HyNetworks/hysteria/releases/tag/app/v2.14.0)
+
+- ACL 改用基于 expr 的全新引擎
+    - 规则现在以表达式的形式编写，通过 `acl.rules` 或 `acl.rulesFile` 设置。除目标地址和协议外，还可以根据客户端的验证 ID 和地址进行匹配，例如让不同用户走不同出站
+    - 新增 `hysteria acl test`，用于测试某个请求会使用哪条规则和哪个出站
+    - 旧版语法（`acl.file` 和 `acl.inline`）仍然可以使用。旧版规则可以混用在 `acl.rules` 中，也可以用 `hysteria acl translate` 转换
+    - 修复旧版语法中从 0 开始的端口范围（例如 `udp/0-100`）会匹配所有端口的 bug
+- 优化 UDP 转发的处理开销，提升性能（小包上传提升约 30%）
+- quic-go 更新至 v0.65.0
+
+<details><summary>查看原文</summary>
+
+- Switched ACL to a new engine based on expr
+    - Rules are now expressions, set with `acl.rules` or `acl.rulesFile`. Besides the destination and protocol, they can match on the client's authentication ID and address, e.g. to route each user through a different outbound
+    - Added `hysteria acl test` to check which rule and outbound a request would use
+    - The legacy syntax (`acl.file` and `acl.inline`) still works. Legacy rules can be mixed into `acl.rules`, or converted with `hysteria acl translate`
+    - Fixed legacy port ranges starting at 0 (e.g. `udp/0-100`) matching every port
+- Improved UDP forwarding performance by reducing per-packet overhead (about 30% more packets per second for small-packet upload)
+- Updated quic-go to v0.65.0
+
+</details>
+
+---
+
+### [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) `🧪 测试版` `draft`
+
+发布时间：2026-11-14（2 小时前）｜ [查看 Release](https://github.com/hiddify/hiddify-app/releases/tag/draft)
+
+*（原文，翻译暂不可用）*
+
+**Download based on your OS:**
+
+**بر اساس سیستم عامل خود دانلود کنید:**
+
+## Downloads
+
+OS
+Download
+Downloads
+VirusTotal
+
+Windows
+
+Android
+
+Linux & macOS
+auto installer
+
+```
+bash <(curl -fsSL https://github.com/hiddify/hiddify-app/releases/download/draft/install.sh)
+```
+
+macOS (v10.15+)
+
+iOS
+
+-
+
+Linux x64
+
+Linux ARM64
+
+**List of all changes:** ChangeLog
+
+---
+
+### [adysec/tracker](https://github.com/adysec/tracker) `📝 提交` `071040a`
+
+发布时间：2026-11-14（1 小时前）｜ [查看提交](https://github.com/adysec/tracker/commit/071040a7c0148e3aebc5081815678083616934e9)
 
 *（原文，翻译暂不可用）*
 
@@ -136,36 +108,83 @@ chore(rules): auto generate derived rule files
 
 ---
 
+### [ngosang/trackerslist](https://github.com/ngosang/trackerslist) `📝 提交` `50c0571`
+
+发布时间：2026-11-14（2 小时前）｜ [查看提交](https://github.com/ngosang/trackerslist/commit/50c057157256aa515dd550c9729638aaddbbfcb5)
+
+*（原文，翻译暂不可用）*
+
+Update 2026/11/15
+
+---
+
+### [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) `📝 提交` `b08a57a`
+
+发布时间：2026-11-15（1 小时前）｜ [查看提交](https://github.com/XIU2/TrackersListCollection/commit/b08a57a5d9d535f53044765b397d7934cb860f98)
+
+*（原文，翻译暂不可用）*
+
+2026-11-15
+
+---
+
+### [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) `✅ 正式版` `v2026.11.15.1-release`
+
+发布时间：2026-11-15（9 分钟前）｜ [查看 Release](https://github.com/ArvinLovegood/go-stock/releases/tag/v2026.11.15.1-release)
+
+fix: 修复 AI 总结输出被截断提前结束的问题
+
+- finish_reason=length 自动续写输出（最多 3 次），仍不完整则文末提示调大最大输出 Tokens
+- 兼容网关把工具调用结束标记错发成 finish_reason=stop 的场景，补执行挂起工具并继续后续轮次
+- 流提前断开时推送"内容可能不完整"提示，不再静默保存残缺结果
+- K 线弹窗名称缺省时自动从本地股票库反查补全
+
+README 更新日志见 2026.11.15 版本说明。
+
+---
+
+### [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) `✅ 正式版` `v2026.11.15-8651.1444dfb`
+
+发布时间：2026-11-15（10 分钟前）｜ [查看 Release](https://github.com/DIYgod/RSSHub/releases/tag/v2026.11.15-8651.1444dfb)
+
+*（原文，翻译暂不可用）*
+
+Source commit: 1444dfbc37b3d5106c7aa593ae49fd41997f9d80
+
+---
+
 ## 📋 全部项目（按最近更新排序）
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
-| [MeiloX/MeiloX](https://github.com/MeiloX/MeiloX) | `prerelease` | 测试版 | 2026-11-14 | 1 小时前 |
-| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-11-14 | 1 小时前 |
-| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-11-14 | 1 小时前 |
-| [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) | `v1.4.5` | 正式版 | 2026-11-14 | 2 小时前 |
-| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-11-14 | 3 小时前 |
-| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.13.3` | 正式版 | 2026-11-14 | 3 小时前 |
-| [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) | `1.7.9-release` | 正式版 | 2026-11-14 | 4 小时前 |
-| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-11-14 | 6 小时前 |
-| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.11.14-8649.6538d8f` | 正式版 | 2026-11-14 | 6 小时前 |
-| [DUNHKpcc/Claude-Guardian](https://github.com/DUNHKpcc/Claude-Guardian) | — | 提交 | 2026-11-14 | 6 小时前 |
-| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-11-14 | 10 小时前 |
-| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.11.14.1-release` | 正式版 | 2026-11-14 | 10 小时前 |
-| [Ajaxc/WeChatList](https://github.com/Ajaxc/WeChatList) | `3.0.2` | 正式版 | 2026-11-14 | 11 小时前 |
-| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.23` | 正式版 | 2026-11-14 | 12 小时前 |
-| [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) | `v1.6.7` | 正式版 | 2026-11-14 | 12 小时前 |
-| [Kindness-Kismet/AstraGram-Desktop](https://github.com/Kindness-Kismet/AstraGram-Desktop) | `v7.4.3.1-beta` | 测试版 | 2026-11-14 | 12 小时前 |
-| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-11-14 | 18 小时前 |
-| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.7.0` | 正式版 | 2026-11-14 | 18 小时前 |
-| [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.130` | 正式版 | 2026-11-14 | 18 小时前 |
-| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-11-14 | 20 小时前 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v4.9.1` | 正式版 | 2026-11-14 | 20 小时前 |
-| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-11-13 | 21 小时前 |
-| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | `202611132234` | 正式版 | 2026-11-13 | 22 小时前 |
-| [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS) | `backup-2026-11-13_22-33` | 正式版 | 2026-11-13 | 22 小时前 |
-| [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | `draft` | 测试版 | 2026-11-13 | 22 小时前 |
-| [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) | `v0.24.0` | 正式版 | 2026-11-13 | 23 小时前 |
+| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-11-15 | 3 分钟前 |
+| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.11.15.1-release` | 正式版 | 2026-11-15 | 9 分钟前 |
+| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.11.15-8651.1444dfb` | 正式版 | 2026-11-15 | 10 分钟前 |
+| [HyNetworks/hysteria](https://github.com/HyNetworks/hysteria) | `app/v2.14.0` | 正式版 | 2026-11-15 | 10 分钟前 |
+| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-11-15 | 48 分钟前 |
+| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-11-15 | 1 小时前 |
+| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-11-14 | 1 小时前 |
+| [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | `draft` | 测试版 | 2026-11-14 | 2 小时前 |
+| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-11-14 | 2 小时前 |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | `202611142234` | 正式版 | 2026-11-14 | 2 小时前 |
+| [MeiloX/MeiloX](https://github.com/MeiloX/MeiloX) | `prerelease` | 测试版 | 2026-11-14 | 5 小时前 |
+| [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) | `v1.4.5` | 正式版 | 2026-11-14 | 7 小时前 |
+| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.13.3` | 正式版 | 2026-11-14 | 7 小时前 |
+| [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) | `1.7.9-release` | 正式版 | 2026-11-14 | 9 小时前 |
+| [drdon1234/Hentai-Park](https://github.com/drdon1234/Hentai-Park) | `v0.14.4` | 正式版 | 2026-11-14 | 10 小时前 |
+| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-11-14 | 10 小时前 |
+| [DUNHKpcc/Claude-Guardian](https://github.com/DUNHKpcc/Claude-Guardian) | — | 提交 | 2026-11-14 | 11 小时前 |
+| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-11-14 | 14 小时前 |
+| [Ajaxc/WeChatList](https://github.com/Ajaxc/WeChatList) | `3.0.2` | 正式版 | 2026-11-14 | 16 小时前 |
+| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.23` | 正式版 | 2026-11-14 | 16 小时前 |
+| [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) | `v1.6.7` | 正式版 | 2026-11-14 | 16 小时前 |
+| [Kindness-Kismet/AstraGram-Desktop](https://github.com/Kindness-Kismet/AstraGram-Desktop) | `v7.4.3.1-beta` | 测试版 | 2026-11-14 | 17 小时前 |
+| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-11-14 | 22 小时前 |
+| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.7.0` | 正式版 | 2026-11-14 | 22 小时前 |
+| [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.130` | 正式版 | 2026-11-14 | 23 小时前 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v4.9.1` | 正式版 | 2026-11-14 | 1 天前 |
+| [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS) | `backup-2026-11-13_22-33` | 正式版 | 2026-11-13 | 1 天前 |
+| [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) | `v0.24.0` | 正式版 | 2026-11-13 | 1 天前 |
 | [Lotuszn/piggyhand-fish](https://github.com/Lotuszn/piggyhand-fish) | `v1.5.6` | 正式版 | 2026-11-13 | 1 天前 |
 | [L0NE-6/WorkBuddy-Daily](https://github.com/L0NE-6/WorkBuddy-Daily) | `v51` | 正式版 | 2026-11-13 | 1 天前 |
 | [hoothin/UserScripts](https://github.com/hoothin/UserScripts) | — | 提交 | 2026-11-13 | 1 天前 |
@@ -180,7 +199,7 @@ chore(rules): auto generate derived rule files
 | [yijixiuxin/chanlun-pro](https://github.com/yijixiuxin/chanlun-pro) | — | 提交 | 2026-11-13 | 1 天前 |
 | [fw876/helloworld](https://github.com/fw876/helloworld) | `v198.4` | 正式版 | 2026-11-13 | 1 天前 |
 | [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) | `desktop-v0.13.0` | 正式版 | 2026-11-13 | 1 天前 |
-| [jhihhe/Doula-Douyin-LSPosed](https://github.com/jhihhe/Doula-Douyin-LSPosed) | — | 提交 | 2026-11-13 | 1 天前 |
+| [jhihhe/Doula-Douyin-LSPosed](https://github.com/jhihhe/Doula-Douyin-LSPosed) | — | 提交 | 2026-11-13 | 2 天前 |
 | [bilibili/Index-Translate](https://github.com/bilibili/Index-Translate) | — | 提交 | 2026-11-12 | 2 天前 |
 | [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.18` | 正式版 | 2026-11-12 | 2 天前 |
 | [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.11.0` | 正式版 | 2026-11-12 | 2 天前 |
@@ -224,7 +243,7 @@ chore(rules): auto generate derived rule files
 | [Jasonzhu1207/ZenConverter](https://github.com/Jasonzhu1207/ZenConverter) | `v0.2.5` | 正式版 | 2026-11-08 | 6 天前 |
 | [crimera/piko-newx](https://github.com/crimera/piko-newx) | `v3.75.0` | 正式版 | 2026-11-08 | 6 天前 |
 | [ShareX/ShareX](https://github.com/ShareX/ShareX) | `v22.4.0` | 正式版 | 2026-11-08 | 6 天前 |
-| [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.2` | 正式版 | 2026-11-08 | 6 天前 |
+| [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.2` | 正式版 | 2026-11-08 | 7 天前 |
 | [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer) | `v3.1.6` | 正式版 | 2026-11-07 | 7 天前 |
 | [linesoft2/TaskMonitor](https://github.com/linesoft2/TaskMonitor) | `v2026.11.7.1` | 正式版 | 2026-11-07 | 7 天前 |
 | [dongyubin/IPTV](https://github.com/dongyubin/IPTV) | — | 提交 | 2026-11-07 | 7 天前 |
@@ -251,17 +270,17 @@ chore(rules): auto generate derived rule files
 | [Teamper/JHS](https://github.com/Teamper/JHS) | `v7.0.0-rc.1` | 测试版 | 2026-11-01 | 13 天前 |
 | [nerkeler/exam2pdf](https://github.com/nerkeler/exam2pdf) | `v0.1.6-preview.1` | 测试版 | 2026-11-01 | 13 天前 |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | `v1.6.1` | 正式版 | 2026-11-01 | 13 天前 |
-| [GravityPoet/ChordVox](https://github.com/GravityPoet/ChordVox) | `v1.5.146` | 正式版 | 2026-10-31 | 13 天前 |
+| [GravityPoet/ChordVox](https://github.com/GravityPoet/ChordVox) | `v1.5.146` | 正式版 | 2026-10-31 | 14 天前 |
 | [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | `v4.29.4` | 正式版 | 2026-10-31 | 14 天前 |
 | [tradingeconomics/tradingeconomics](https://github.com/tradingeconomics/tradingeconomics) | — | 提交 | 2026-10-30 | 15 天前 |
 | [Niklaus88/Clash-Config](https://github.com/Niklaus88/Clash-Config) | — | 提交 | 2026-10-29 | 16 天前 |
 | [uxgnod/yaf](https://github.com/uxgnod/yaf) | `v0.4.0` | 正式版 | 2026-10-27 | 18 天前 |
 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | `v0.7.1` | 正式版 | 2026-10-27 | 18 天前 |
 | [sunisup666/TikTools](https://github.com/sunisup666/TikTools) | `6-0.4.1` | 正式版 | 2026-10-26 | 19 天前 |
-| [fankes/TSBattery](https://github.com/fankes/TSBattery) | `5.0.1` | 正式版 | 2026-10-26 | 19 天前 |
+| [fankes/TSBattery](https://github.com/fankes/TSBattery) | `5.0.1` | 正式版 | 2026-10-26 | 20 天前 |
 | [ZCShou/GoGoGo](https://github.com/ZCShou/GoGoGo) | `v2.5.2` | 正式版 | 2026-10-25 | 20 天前 |
 | [komi-store/komi-store](https://github.com/komi-store/komi-store) | `v1.9.4` | 正式版 | 2026-10-24 | 21 天前 |
-| [SagerNet/sing-box](https://github.com/SagerNet/sing-box) | `v1.15.0-alpha.13` | 测试版 | 2026-10-24 | 21 天前 |
+| [SagerNet/sing-box](https://github.com/SagerNet/sing-box) | `v1.15.0-alpha.13` | 测试版 | 2026-10-24 | 22 天前 |
 | [joeytoday/obsidian-canvas-enhance](https://github.com/joeytoday/obsidian-canvas-enhance) | `1.0.11` | 正式版 | 2026-10-22 | 23 天前 |
 | [kenischu/ReSource](https://github.com/kenischu/ReSource) | `3.0.8` | 正式版 | 2026-10-18 | 27 天前 |
 | [waditu/czsc](https://github.com/waditu/czsc) | `v1.0.2` | 正式版 | 2026-10-16 | 29 天前 |
@@ -271,7 +290,6 @@ chore(rules): auto generate derived rule files
 | [firesahc/Xposed-GodMode-Pro](https://github.com/firesahc/Xposed-GodMode-Pro) | `v6.13.1` | 正式版 | 2026-10-13 | 1 个月前 |
 | [pengchujin/livecanvas](https://github.com/pengchujin/livecanvas) | — | 提交 | 2026-10-10 | 1 个月前 |
 | [AyuGram/AyuGramDesktop](https://github.com/AyuGram/AyuGramDesktop) | `v7.2.9` | 正式版 | 2026-10-05 | 1 个月前 |
-| [HyNetworks/hysteria](https://github.com/HyNetworks/hysteria) | `app/v2.13.0` | 正式版 | 2026-10-05 | 1 个月前 |
 | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | — | 提交 | 2026-09-23 | 1 个月前 |
 | [hsliuping/TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) | — | 提交 | 2026-09-22 | 1 个月前 |
 | [zhangxiangliang/stock-api](https://github.com/zhangxiangliang/stock-api) | `v2.7.5` | 正式版 | 2026-09-21 | 1 个月前 |
@@ -312,7 +330,7 @@ chore(rules): auto generate derived rule files
 | [tradingeconomics/notebooks](https://github.com/tradingeconomics/notebooks) | — | 提交 | 2026-04-23 | 6 个月前 |
 | [wink-wink-wink555/MarkiNote](https://github.com/wink-wink-wink555/MarkiNote) | `v3.0.1` | 正式版 | 2026-04-12 | 7 个月前 |
 | [therealXiaomanChu/ex-skill](https://github.com/therealXiaomanChu/ex-skill) | — | 提交 | 2026-04-08 | 7 个月前 |
-| [cq0206/wechat2rss](https://github.com/cq0206/wechat2rss) | — | 提交 | 2026-03-20 | 7 个月前 |
+| [cq0206/wechat2rss](https://github.com/cq0206/wechat2rss) | — | 提交 | 2026-03-20 | 8 个月前 |
 | [hzlzh/Best-App](https://github.com/hzlzh/Best-App) | — | 提交 | 2026-03-17 | 8 个月前 |
 | [quant-king299/EasyXT](https://github.com/quant-king299/EasyXT) | `v1.0.0` | 正式版 | 2026-03-12 | 8 个月前 |
 | [Tongyi-MAI/Z-Image](https://github.com/Tongyi-MAI/Z-Image) | — | 提交 | 2026-02-09 | 9 个月前 |
