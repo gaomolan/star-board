@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-15T08:42:18.053Z
+生成时间：2026-11-15T16:00:22.561Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：220
-- 缓存条目数：2446
-- Release 总数：9747
-- 符合检查条件的 Release：5787
-- 有效缓存：2206
-- 缺失译文：3570
-- 哈希过期：11
+- 缓存条目数：2450
+- Release 总数：9755
+- 符合检查条件的 Release：5793
+- 有效缓存：2207
+- 缺失译文：3574
+- 哈希过期：12
 - 无效译文：0
-- 跳过（作者已提供中文）：202
-- 跳过（原文过短或中文占比过高）：3758
+- 跳过（作者已提供中文）：203
+- 跳过（原文过短或中文占比过高）：3759
 
 ## 缺口分类
 
-- missing：3570
-- stale_hash：11
+- missing：3574
+- stale_hash：12
 
 ## 缺失译文条目（最多 100 条）
 
@@ -28,6 +28,7 @@
 - [Monica-Pass/Monica — V1.0.298](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.298) — `rel:363431268`（missing）
 - [Monica-Pass/Monica — V1.0.288b](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.288b) — `rel:329400576`（missing）
 - [Monica-Pass/Monica — V1.0.281](https://github.com/Monica-Pass/Monica/releases/tag/1.0.281) — `rel:305370199`（missing）
+- [AstrBotDevs/AstrBot — v4.30.0-alpha.1](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.30.0-alpha.1) — `rel:446162329`（missing）
 - [AstrBotDevs/AstrBot — v4.25.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.25.2) — `rel:331929934`（missing）
 - [AstrBotDevs/AstrBot — v4.24.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.24.2) — `rel:316886365`（missing）
 - [AstrBotDevs/AstrBot — v4.24.1](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.24.1) — `rel:316875197`（missing）
@@ -79,6 +80,7 @@
 - [mason173/aira-browser — Aira Community 3.0.3 (1000416)](https://github.com/mason173/aira-browser/releases/tag/v3.0.3) — `rel:387747846`（missing）
 - [mason173/aira-browser — Aira Community 3.0.2 (1000410)](https://github.com/mason173/aira-browser/releases/tag/v3.0.2) — `rel:386897107`（missing）
 - [mason173/aira-browser — Aira Community 3.0.1 (1000408)](https://github.com/mason173/aira-browser/releases/tag/v3.0.1) — `rel:386079918`（missing）
+- [Teamper/JHS — JHS 7.0.0-rc.2](https://github.com/Teamper/JHS/releases/tag/v7.0.0-rc.2) — `rel:446015103`（missing）
 - [Teamper/JHS — JHS 6.4.1](https://github.com/Teamper/JHS/releases/tag/v6.4.1) — `rel:375172477`（missing）
 - [Teamper/JHS — JHS 6.4.0](https://github.com/Teamper/JHS/releases/tag/v6.4.0) — `rel:374912606`（missing）
 - [Teamper/JHS — JHS 6.2.0](https://github.com/Teamper/JHS/releases/tag/v6.2.0) — `rel:370998436`（missing）
@@ -122,7 +124,5 @@
 - [rootSunc/CNEquity — 0.7.0 — CNEquity](https://github.com/rootSunc/CNEquity/releases/tag/v0.7.0) — `rel:371040130`（missing）
 - [rootSunc/CNEquity — 0.4.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.4.0) — `rel:363628605`（missing）
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
-- [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
-- [rootSunc/CNEquity — v0.1.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.1.0) — `rel:360147523`（missing）
 
-其余 3481 条详见 Actions 工件 `translation-gaps`。
+其余 3486 条详见 Actions 工件 `translation-gaps`。
