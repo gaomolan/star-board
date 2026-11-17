@@ -1,198 +1,155 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-11-16 17:44:05 UTC ｜ 共 215 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-11-17 01:23:16 UTC ｜ 共 215 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（13）
+## 🆕 本次新增（12）
 
-### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `7c3d557`
+### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `3c44d42`
 
-发布时间：2026-11-16（54 分钟前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/7c3d55746da566609a168f4ad8274d7ba339a81b)
+发布时间：2026-11-16（6 小时前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/3c44d42a974b10fc5660bf1d9905ecd551dac33a)
 
 同步引擎
 
 ---
 
-### [Hannah2227/douyin-favorite-MyLike](https://github.com/Hannah2227/douyin-favorite-MyLike) `✅ 正式版` `v2.0.7`
+### [elie222/rakazo](https://github.com/elie222/rakazo) `✅ 正式版` `v0.12.0`
 
-发布时间：2026-11-16（1 小时前）｜ [查看 Release](https://github.com/Hannah2227/douyin-favorite-MyLike/releases/tag/v2.0.7)
+发布时间：2026-11-16（5 小时前）｜ [查看 Release](https://github.com/elie222/rakazo/releases/tag/v0.12.0)
 
-### 下载
+### 安全
 
-- Windows 下载 `MyLike-2.0.7-win-x64-setup.exe`，安装会覆盖旧版，原数据目录自动沿用。
-- macOS 用户可前往社区版本。
-- iOS / Android 前往移动端项目。注意：移动端仅为播放器，需要从桌面端导入列表
+- 云代理工具在使用连接的帐户之前强制执行机器人当前的集成分配和允许的工具。
+- 入站电子邮件需要收件人签名后才能被视为所有者的指示；中继报告的 SPF 通行证已经不够了。电子邮件例程仍然可以接受签名邮件作为外部数据（入站电子邮件）。
+- 读取外部内容后节省内存遵循运行的批准模式和**始终允许**列表，包括在运行恢复（批准）之后。
+- 包含“是”和“否”的口头回答不能批准某项操作。短信“是”或“否”仅适用于在回复之前发送的群组邀请或代理连接请求。
+- 不明确的结帐总额需要手动付款，包括再次检查已批准的操作时。 “0.99 美元”等金额被解读为美分，并且付款方式控制不包含在购买审批中。
+- 模型连接错误和日志隐藏更多凭证格式，包括引用和编码值、自定义标头、URL 密码、cookie 和嵌套 JSON。卡编辑还涵盖分组的美国运通卡和大莱卡号码。
+- 团队聊天发送者和频道名称无法逃脱其提示标签。格式错误的存储审批、插件和计费配置将被拒绝，意外的内部错误不再显示为客户端错误详细信息。
+- 删除连接并替换机密会在暂时失败后重试外部清理。桌面工具服务器将登录 cookie 彼此以及应用程序分开，断开连接会清除该服务器的浏览器。
+- 本机剪贴板写入需要 HTTPS 或环回源。应用程序登录链接在到达本机处理程序之前会拒绝格式错误的地址和非 Web 方案。
+- 私有内存端点（包括环回地址）需要适配器边界以及 API 的操作员同意。
+- 计费数据库触发器可抵抗临时对象阴影，并且组织删除在替换删除时使空间无法访问
 
-有问题请务必反馈或者抖音私信我
+<details><summary>查看原文</summary>
+
+### Security
+
+- Cloud-agent tools enforce the bot's current integration assignments and allowed tools before using a connected account.
+- Inbound email needs signed recipients before it can be treated as the owner's instructions; an SPF pass reported by a relay is no longer enough. Email routines can still accept signed mail as outside data (inbound email).
+- Saving memory after reading outside content follows the run's approval mode and **Always allow** list, including after a run resumes (approvals).
+- Spoken answers containing both yes and no cannot approve an action. A texted YES or NO applies only to a group invite or agent connection request delivered before the reply.
+- Ambiguous checkout totals require manual payment, including when an approved action is checked again. Amounts such as `$.99` are read as cents, and payment-method controls are excluded from purchase approval.
+- Model connection errors and logs hide more credential formats, including quoted and encoded values, custom headers, URL passwords, cookies and nested JSON. Card redaction also covers grouped American Express and Diners Club numbers.
+- Team-chat sender and channel names cannot escape their prompt labels. Malformed stored approval, plugin and billing configuration is rejected, and unexpected internal errors are no longer shown as client error details.
+- Removing connections and replaced secrets retries external cleanup after temporary failures. Desktop tool servers keep sign-in cookies separate from each other and the app, and disconnecting clears that server's browser.
+- Native clipboard writes require HTTPS or a loopback origin. App sign-in links reject malformed addresses and non-web schemes before reaching native handlers.
+- Private memory endpoints, including loopback addresses, require operator consent at the adapter boundary as well as the API.
+- Billing database triggers resist temporary-object shadowing, and organization deletion keeps Spaces inaccessible when a replacement delet
+
+</details>
 
 ---
 
-### [Lotuszn/piggyhand-fish](https://github.com/Lotuszn/piggyhand-fish) `✅ 正式版` `v1.5.7`
+### [Lotuszn/piggyhand-fish](https://github.com/Lotuszn/piggyhand-fish) `✅ 正式版` `v1.5.71`
 
-发布时间：2026-11-16（7 小时前）｜ [查看 Release](https://github.com/Lotuszn/piggyhand-fish/releases/tag/v1.5.7)
+发布时间：2026-11-16（7 小时前）｜ [查看 Release](https://github.com/Lotuszn/piggyhand-fish/releases/tag/v1.5.71)
 
-## v1.5.7（VERCODE 51，上一发行版 v1.5.6）
+上一发行版 v1.5.7。本版是三份用户日志的针对性修复，四处改动全部以「不影响正常用户」为前提：
 
-### 架构重构
-- 全项目按 core/net/config/task/hook/ui 六包归位，依赖环 11 对 → 0
-- hook 经 EngineHook 注册制分发任务模块，FishMtopHook 大单体拆分
+**修复**
+- 鱼塘任务：自动跑失败后不再被记成「今日已做」，当天自动重试（同日 3 次封顶，手动点击不受限）；任务全做完/余额本来空仍照旧落账，正常用户行为不变
+- 失败归因：弱网/换网/深夜断连（连接层 -205/-405）不再误报为「网关拒绝」，报告分开写
+- 余额探针：拒绝潮里 10/30/60 分钟阶梯退避，深夜凌晨与晚间高峰自动降频
+- 弹窗：任务报告只在模块主页弹 Dialog，日志页等其他页面改顶部提示，不再叠弹窗
 
-### 风控节奏整形
-- 触发 ~3s / 领取 ~5s / 查询 ~2s，±40% 抖动，设备系数首跑固化
-- 领取前拟人延迟 11.5s±40%，探针 90s±30% 自重排并与跑批互斥
-
-### 四类任务闭环（真机实证）
-- 赚更多·倒计时任务：完成后自动领取（AWARD 豁免满额误判）
-- 赚更多·看视频：自动完成并领取，旧台账误拦已清理
-- 赚游戏币·签到：playId 4/110 双实例自动执行
-- 去闲鱼币频道逛一逛：真实页面链路完成 + 自动领奖
-
-### 后台保活
-- 虚拟屏保活：闲鱼退后台不被系统冻结，设置页「常用功能 → 后台保活」独立开关，默认开
-
-### 体验
-- LSPosed 激活状态静态检测，无需先打开一次闲鱼
-- 移除任务完成通知栏提示；修复重构引入的启动闪退
-
+**安装**
 覆盖安装即可，签名未变，LSPosed 勾选状态保留。
 
 ---
 
-### [bilibili/Index-Translate](https://github.com/bilibili/Index-Translate) `📝 提交` `eff41e8`
+### [crimera/piko](https://github.com/crimera/piko) `🧪 测试版` `v3.12.0-dev.1`
 
-发布时间：2026-11-16（4 小时前）｜ [查看提交](https://github.com/bilibili/Index-Translate/commit/eff41e8569c2e5b6d3869c96dee1af1ad8aaa624)
+发布时间：2026-11-17（1 小时前）｜ [查看 Release](https://github.com/crimera/piko/releases/tag/v3.12.0-dev.1)
 
-*（原文，翻译暂不可用）*
+## 3.12.0-dev.1 (2026-11-17)
 
-docs: add iPad speech translation community project
+### 错误修复
 
----
+* **Instagram：** 隐藏自己故事中的内联下载按钮 (394149b)
+* **Instagram：** 保存整个图像而不是截断的图像 (#2294) (09cc0a5)
 
-### [Kindness-Kismet/AstraGram-Desktop](https://github.com/Kindness-Kismet/AstraGram-Desktop) `🧪 测试版` `v7.4.3.4-beta`
+### 新功能
 
-发布时间：2026-11-16（2 小时前）｜ [查看 Release](https://github.com/Kindness-Kismet/AstraGram-Desktop/releases/tag/v7.4.3.4-beta)
-
----
-
-## 更改/更新内容
-
-- 文档：添加问题回复工作流程（0e5e4c36）
-- 修复：消除 MSVC 上电话确认模板调用的歧义 (3f8182ef)
-- 修复：在 Windows 10 上应用普通窗口过渡合成 (59ea1453)
+* **Instagram：** 添加已下载媒体的选项 (13d6ccb)
+* **Twitter：** 添加对较新 Twitter 版本的支持 (7cd08a3)
 
 <details><summary>查看原文</summary>
 
----
+## 3.12.0-dev.1 (2026-11-17)
 
-## Changes / 更新内容
+###  Bug Fixes
 
-- docs: Add the issue reply workflow (0e5e4c36)
-- fix: Disambiguate phone confirmation template calls on MSVC (3f8182ef)
-- fix: Apply ordinary-window transition composition on Windows 10 (59ea1453)
+* **Instagram:** Hide inline download button on own stories (394149b)
+* **Instagram:** Save whole images instead of truncated ones (#2294) (09cc0a5)
+
+###  New Features
+
+* **Instagram:** Add options for already downloaded media (13d6ccb)
+* **Twitter:** Add support for newer twitter versions (7cd08a3)
 
 </details>
 
 ---
 
-### [AIsouler/MyClash](https://github.com/AIsouler/MyClash) `📝 提交` `f888a03`
+### [yijixiuxin/chanlun-pro](https://github.com/yijixiuxin/chanlun-pro) `📝 提交` `9ad0cac`
 
-发布时间：2026-11-16（7 小时前）｜ [查看提交](https://github.com/AIsouler/MyClash/commit/f888a03f1418153924fd9ffd99df2e8b459af596)
+发布时间：2026-11-17（35 分钟前）｜ [查看提交](https://github.com/yijixiuxin/chanlun-pro/commit/9ad0cac4db386ef7c4aacfa7eeb7417ab860b206)
 
-feat: 移除部分规则
+显示、隐藏同花顺工具条
 
 ---
 
-### [T8RIN/ImageToolbox](https://github.com/T8RIN/ImageToolbox) `🧪 测试版` `4.3.0-rc01`
+### [opendatalab/MinerU](https://github.com/opendatalab/MinerU) `✅ 正式版` `mineru-4.2.3-released`
 
-发布时间：2026-11-16（7 小时前）｜ [查看 Release](https://github.com/T8RIN/ImageToolbox/releases/tag/4.3.0-rc01)
+发布时间：2026-11-16（7 小时前）｜ [查看 Release](https://github.com/opendatalab/MinerU/releases/tag/mineru-4.2.3-released)
 
-* 添加了 6 个新游戏：
-  - 神庙逃亡
-  - 螺旋轴
-  - 色调上升
-  - 追踪和索赔
-  - 果园堆
-  - 希尔大道
-* 添加了在图库中启用 OCR 索引以按文本内容搜索图像的功能
-* 添加了重新排序默认工具顺序的功能 #3335
-* 添加了在识别文本工具中重新裁剪图像的功能#3343
-* 添加了设置来记住选择的图库排序和过滤器#3356
-* 修复了 HEIC/AVIF 的 EXIF 日期和位置 #3346
-*增加了所有地方的最大可能缩放#3336
-* 修复了文件名有多余点时的保存问题 #3337
-* 改进的用户界面
+## 4.2.3
+
+- **新增单文件执行超时与托管恢复**。WebUI、Router 和 API Server 支持 `--task-timeout`，默认 `3600` 秒，从取得解析名额开始计时，覆盖解析和服务端产物打包。超时任务返回 `task_timeout`，独立 API 停止接收新任务，由部署方重建服务。Router 通过父进程监督回收超时 worker 及模型子进程，并重新启动服务，即使执行线程、事件循环或取消清理挂起也能触发恢复。
+- **改善 WebUI 恢复体验与进程清理**。本地 WebUI 由 Router 托管唯一 worker，恢复期间显示状态，尚未提交的排队请求在服务就绪后继续。旧 worker 上其他未完成请求返回 `worker_restarted`，问题文件可手动重试。完善 Windows 进程树、临时目录与控制通道回收，明确报告模型预加载失败，并在连续三次启动恢复失败后停止自动重试。
+- **修复 Doclib 全文检索被图片载荷挤占**。构造检索文本时提取正文、公式和图表说明，再应用字符预算，避免内嵌图片的 base64 内容占满索引而遗漏正文。升级后从解析缓存重建已有索引，并保留跨页内容续接。缓存不完整的文档会记录迁移原因，补齐缓存或重新解析后重启 Doclib 可继续迁移。
+- **提前检查 vLLM 与 Transformers 兼容性**。启动引擎前识别 `vllm<0.29.0` 与 `transformers>=5.23.0` 的不兼容组合，并给出升级 vLLM 或调整 Transformers 版本范围的明确提示，减少模型加载阶段难以定位的失败。
+- **更新 DocVortex 依赖**。最低版本提升至 `0.6.24`，同步原生文档解析与共享渲染能力的改进。
+
+**配置提示**。Router 的 `--worker-tier` 默认改为 `auto`，由各 worker 根据自己的设备环境确定档位上限。需要固定上限时可显式指定 `flash`、`basic`、`standard` 或 `advanced`。`--task-timeout` 必须为正整数，上传、排队、客户端下载及模型启动预加载各自使用独立的等待与生命周期设置。
 
 <details><summary>查看原文</summary>
 
-* Added 6 new games:
-  - Temple Escape
-  - Spiral Shaft
-  - Tint Ascent
-  - Trace And Claim
-  - Orchard Pile
-  - Hill Drive
-* Added ability to enable OCR indexing in gallery to search images by text content
-* Added ability to reorder default tools order by #3335
-* Added ability to recrop image in Recognize Text tool by #3343
-* Added setting to remember selected gallery sort and filters by #3356
-* Fixed EXIF date and location for HEIC/AVIF by #3346
-* Increased max possible zoom in all places by #3336
-* Fixed saving when filename has extra dots by #3337
-* Improved UI
+## 4.2.3
+
+- **Add per-file execution timeouts and managed recovery**. WebUI, Router, and API Server support `--task-timeout`, defaulting to `3600` seconds from acquiring an execution slot through parsing and server-side artifact packaging. Timed-out tasks return `task_timeout`. A standalone API stops accepting new work and relies on its deployment host to recreate the service. Router supervises local workers from the parent process, reclaims timed-out workers and model subprocesses, and restarts the service even when execution threads, the event loop, or cancellation cleanup stall.
+- **Improve WebUI recovery and process cleanup**. Local WebUI uses Router to manage a single worker, displays recovery status, and resumes queued requests awaiting submission once the service is ready. Other unfinished requests on the replaced worker return `worker_restarted`, and affected files can be retried manually. Improve Windows process-tree, temporary-directory, and control-channel cleanup, surface model preload failures, and stop automatic recovery after three consecutive startup failures.
+- **Keep image payloads out of Doclib full-text indexes**. Build search text from body content, formulas, and figure or table descriptions before applying the character budget, preventing embedded image base64 data from crowding out searchable text. Rebuild existing indexes from cached parse results during upgrade while preserving cross-page continuations. Documents with incomplete caches record a migration reason and can resume migration after restoring or reparsing the cache and restarting Doclib.
+- **Check vLLM and Transformers compatibility before startup**. Detect the incompatible combination of `vllm<0.29.0` and `transformers>=5.23.0` before engine initialization, with actionable guidance to upgrade vLLM or select a compatible Transformers range.
+- **Update DocVortex**. Raise the minimum version to `0.6.24` for native document parsing and shared rendering improvements.
+
+**Configuration no
 
 </details>
 
 ---
 
-### [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) `📝 提交` `c347c45`
+### [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) `📝 提交` `54d93b7`
 
-发布时间：2026-11-16（2 小时前）｜ [查看提交](https://github.com/1c7/chinese-independent-developer/commit/c347c45e82d0d149ad2c929ab47f711223c7344b)
+发布时间：2026-11-16（5 小时前）｜ [查看提交](https://github.com/1c7/chinese-independent-developer/commit/54d93b7949269cd63559e496c89f816f775bf17a)
 
-*（原文，翻译暂不可用）*
-
-添加 52出海 (#1851)
+添加 Telo、Elunvi Games，同事AI 订单台账核查技能归入程序员版面
 
 ---
 
-### [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) `✅ 正式版` `v0.8.25`
+### [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) `📝 提交` `a0613aa`
 
-发布时间：2026-11-16（5 小时前）｜ [查看 Release](https://github.com/EKKOLearnAI/ekko-studio/releases/tag/v0.8.25)
-
-# Studio v0.8.25 中文更新说明
-
-日期：2026-11-16
-
-- Provider 改为按 Studio 账户管理，同一账户的所有 Profile 共用 Provider 池；迁移时同名项优先保留 default Profile，备份原配置并保留旧模型路由别名，已有会话续接解析到保留项 (#3831)
-- 新增供 Hermes、Ekko、scoped Coding Agent 和插件 Agent 使用的统一模型网关，支持 Chat Completions、Responses、Anthropic Messages 和 Gemini Contents、流式回复与工具调用；模型网关接入现有 HTTP 插件钩子，保留鉴权及分享 key 的模型权限、预算约束 (#3831)
-- 兼容旧 App 对模型凭据的校验：已配置凭据使用非秘密就绪标记，避免误报缺少密钥；为新 App 声明网关认证能力并提供脱敏元数据，回传标记在业务处理前清除 (#3834)
-- 修复 BOT 跟随全局模型或使用已有网关投影配置时模型解析为空、无法聊天的问题，继续遵守模型隐藏与协议限制 (#3835)
-- 修复网关迁移后 Ekko 自动及手动上下文压缩重复拼接模型路由的问题，兼容旧辅助配置与 Provider 别名，保留模型名中的斜杠、既有摘要和历史快照 (#3833)
-- 澄清回答等待服务端确认后再关闭问题；连接重建、页面切换或发送失败时保留回答以便重试，防止重复提交，并区分超时与已接受结果，覆盖聊天及 BOT 会话 (#3829)
-- 审批回复按目标会话的 Profile 发送，等待服务端确认后关闭；失败时保留请求并显示重试提示，连接超时后丢弃未发送决定，正确处理 BOT 私有确认与自动拒绝 (#3836)
-- 受信任插件前端改用独立同源页面，移除 iframe 沙箱和资源加载限制，可直接联网并加载远程模块、样式、图片、字体及媒体；插件可访问宿主 DOM 和浏览器存储中的登录凭据，SDK 调用仍校验权限，浏览器策略仍适用 (#3828)
-- 修复插件 context.transform 因宿主消息中可选字段为 undefined 而失败的问题：省略可选对象字段，保留严格 JSON 输入及插件返回值校验 (#3827)
-- 修复原生会话事件因嵌套可选字段为 undefined 而无法送达插件的问题；补充事件权限、原生会话可见性及页面关闭后的后台刷新生命周期文档 (#3832)
-- 移除 BOT 模型选择弹窗底部的全局模型状态及重置入口，保留搜索、Provider 列表与模型选择 (#3837)
-
-涉及 PR：#3828、#3829、#3827、#3831、#3834、#3836、#3835、#3833、#3832、#3837。
-
-发版准备 PR：#3838。
-
-完整版本对比：https://github.com/EKKOLearnAI/ekko-studio/compare/v0.8.24...v0.8.25
-
-## 已知限制与验收边界
-
-- #3831：上游 Chat 流式请求未显式要求 usage 时，可能缺少最终 token/cost，分享 key 计费及预算覆盖仍待补齐；删除内置 Provider 尚未同步删除账户 Provider 记录。
-- #3831：CodeBuddy + fun-claude 文件校验及群聊 Codex + fun-claude 工具执行仍有未定位问题；4 个 Provider 因凭据缺失/失效或重新登录未完成真实推理。Qoder global 原生模型选择、失效工作流模型及 Cron 原生 Gateway 服务身份/启动状态仍有环境阻塞。
-- #3831：bedrock_converse、codex_app_server 不支持通过 HTTP 协议网关转换，返回 501；STT、移动授权、对外发送、视频和图像编辑等链路未完整验证。
-- 同名 Provider 迁移优先保留 default；端点或凭据不同也会合并，同名旧会话转向保留端点，原模型需在该端点可用。迁移保留源备份，不代表保留多个同名端点。
-- #3828：受信任插件前端获得同源访问能力，包括宿主 DOM 和浏览器保存的登录凭据；这是本次已合并的权限变化，日志已明确说明。
-- 自动构建及 CI 检查不代表真实 Provider 全组合、首次启动、macOS 权限、Windows/Linux 实装升级或全部业务链路已验收；真实安装升级测试仍未覆盖。
-
----
-
-### [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) `📝 提交` `8853bd4`
-
-发布时间：2026-11-16（2 小时前）｜ [查看提交](https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/8853bd446767022981439de46bd13d4d684c1379)
+发布时间：2026-11-16（5 小时前）｜ [查看提交](https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/a0613aad909f7b2dcdc87b1d9b51eff5544ab93a)
 
 *（原文，翻译暂不可用）*
 
@@ -200,35 +157,41 @@ chore(rules): auto generate derived rule files
 
 ---
 
-### [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) `✅ 正式版` `v2026.11.16.3-release`
+### [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) `📦 规则集` `202611162234`
 
-发布时间：2026-11-16（1 小时前）｜ [查看 Release](https://github.com/ArvinLovegood/go-stock/releases/tag/v2026.11.16.3-release)
+发布时间：2026-11-16（2 小时前）｜ [查看 Release](https://github.com/Loyalsoldier/clash-rules/releases/tag/202611162234)
 
 *（无更新说明）*
 
 ---
 
-### [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) `✅ 正式版` `v2026.11.16-8660.1c6f945`
+### [adysec/tracker](https://github.com/adysec/tracker) `📝 提交` `f5de5df`
 
-发布时间：2026-11-16（8 小时前）｜ [查看 Release](https://github.com/DIYgod/RSSHub/releases/tag/v2026.11.16-8660.1c6f945)
-
-源提交：1c6f9457b6ac365be5772801526eaa2383eee861
-
-<details><summary>查看原文</summary>
-
-Source commit: 1c6f9457b6ac365be5772801526eaa2383eee861
-
-</details>
-
----
-
-### [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) `📝 提交` `a6e6e2b`
-
-发布时间：2026-11-16（9 小时前）｜ [查看提交](https://github.com/xiaoyaDev/xiaoya-alist/commit/a6e6e2ba84ce4ab4ffae89d3c67fdf9be49bb1a9)
+发布时间：2026-11-16（7 小时前）｜ [查看提交](https://github.com/adysec/tracker/commit/f5de5dffe792b8253406587b92cc4296bef36560)
 
 *（原文，翻译暂不可用）*
 
-Update all_in_one.sh
+20261116
+
+---
+
+### [ngosang/trackerslist](https://github.com/ngosang/trackerslist) `📝 提交` `bc6f768`
+
+发布时间：2026-11-16（2 小时前）｜ [查看提交](https://github.com/ngosang/trackerslist/commit/bc6f7680e137f297032a6485328ca4aee60c4960)
+
+*（原文，翻译暂不可用）*
+
+Update 2026/11/17
+
+---
+
+### [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) `📝 提交` `24e8fea`
+
+发布时间：2026-11-17（1 小时前）｜ [查看提交](https://github.com/XIU2/TrackersListCollection/commit/24e8fea365f8a827fb5471dbdfd281a6dbac0dd4)
+
+*（原文，翻译暂不可用）*
+
+2026-11-17
 
 ---
 
@@ -236,33 +199,37 @@ Update all_in_one.sh
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
-| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-11-16 | 54 分钟前 |
-| [Hannah2227/douyin-favorite-MyLike](https://github.com/Hannah2227/douyin-favorite-MyLike) | `v2.0.7` | 正式版 | 2026-11-16 | 1 小时前 |
-| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.11.16.3-release` | 正式版 | 2026-11-16 | 1 小时前 |
-| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-11-16 | 2 小时前 |
-| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-11-16 | 2 小时前 |
-| [Kindness-Kismet/AstraGram-Desktop](https://github.com/Kindness-Kismet/AstraGram-Desktop) | `v7.4.3.4-beta` | 测试版 | 2026-11-16 | 2 小时前 |
-| [bilibili/Index-Translate](https://github.com/bilibili/Index-Translate) | — | 提交 | 2026-11-16 | 4 小时前 |
-| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.25` | 正式版 | 2026-11-16 | 5 小时前 |
-| [Lotuszn/piggyhand-fish](https://github.com/Lotuszn/piggyhand-fish) | `v1.5.7` | 正式版 | 2026-11-16 | 7 小时前 |
-| [AIsouler/MyClash](https://github.com/AIsouler/MyClash) | — | 提交 | 2026-11-16 | 7 小时前 |
-| [T8RIN/ImageToolbox](https://github.com/T8RIN/ImageToolbox) | `4.3.0-rc01` | 测试版 | 2026-11-16 | 7 小时前 |
-| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.11.16-8660.1c6f945` | 正式版 | 2026-11-16 | 8 小时前 |
-| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-11-16 | 9 小时前 |
-| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-11-16 | 11 小时前 |
-| [MeiloX/MeiloX](https://github.com/MeiloX/MeiloX) | `prerelease` | 测试版 | 2026-11-16 | 11 小时前 |
-| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-11-16 | 11 小时前 |
-| [yt1988/who-are-you](https://github.com/yt1988/who-are-you) | `server-7673e73` | 正式版 | 2026-11-16 | 13 小时前 |
-| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.13.5` | 正式版 | 2026-11-16 | 13 小时前 |
-| [tingaicompass/AI-Compass](https://github.com/tingaicompass/AI-Compass) | — | 提交 | 2026-11-16 | 15 小时前 |
-| [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.19` | 正式版 | 2026-11-16 | 15 小时前 |
-| [DUNHKpcc/Claude-Guardian](https://github.com/DUNHKpcc/Claude-Guardian) | — | 提交 | 2026-11-16 | 15 小时前 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `cli-v4.9.2` | 正式版 | 2026-11-16 | 17 小时前 |
-| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-11-16 | 17 小时前 |
-| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-11-15 | 18 小时前 |
-| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | `202611152234` | 正式版 | 2026-11-15 | 19 小时前 |
-| [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.131` | 正式版 | 2026-11-15 | 21 小时前 |
-| [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer) | `v3.1.7` | 正式版 | 2026-11-15 | 23 小时前 |
+| [yijixiuxin/chanlun-pro](https://github.com/yijixiuxin/chanlun-pro) | — | 提交 | 2026-11-17 | 35 分钟前 |
+| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-11-17 | 1 小时前 |
+| [crimera/piko](https://github.com/crimera/piko) | `v3.12.0-dev.1` | 测试版 | 2026-11-17 | 1 小时前 |
+| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-11-16 | 2 小时前 |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) | `202611162234` | 正式版 | 2026-11-16 | 2 小时前 |
+| [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.12.0` | 正式版 | 2026-11-16 | 5 小时前 |
+| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-11-16 | 5 小时前 |
+| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-11-16 | 5 小时前 |
+| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-11-16 | 6 小时前 |
+| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-11-16 | 7 小时前 |
+| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.2.3-released` | 正式版 | 2026-11-16 | 7 小时前 |
+| [Lotuszn/piggyhand-fish](https://github.com/Lotuszn/piggyhand-fish) | `v1.5.71` | 正式版 | 2026-11-16 | 7 小时前 |
+| [Hannah2227/douyin-favorite-MyLike](https://github.com/Hannah2227/douyin-favorite-MyLike) | `v2.0.7` | 正式版 | 2026-11-16 | 9 小时前 |
+| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.11.16.3-release` | 正式版 | 2026-11-16 | 9 小时前 |
+| [Kindness-Kismet/AstraGram-Desktop](https://github.com/Kindness-Kismet/AstraGram-Desktop) | `v7.4.3.4-beta` | 测试版 | 2026-11-16 | 10 小时前 |
+| [bilibili/Index-Translate](https://github.com/bilibili/Index-Translate) | — | 提交 | 2026-11-16 | 11 小时前 |
+| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.25` | 正式版 | 2026-11-16 | 13 小时前 |
+| [AIsouler/MyClash](https://github.com/AIsouler/MyClash) | — | 提交 | 2026-11-16 | 14 小时前 |
+| [T8RIN/ImageToolbox](https://github.com/T8RIN/ImageToolbox) | `4.3.0-rc01` | 测试版 | 2026-11-16 | 15 小时前 |
+| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.11.16-8660.1c6f945` | 正式版 | 2026-11-16 | 16 小时前 |
+| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-11-16 | 17 小时前 |
+| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-11-16 | 18 小时前 |
+| [MeiloX/MeiloX](https://github.com/MeiloX/MeiloX) | `prerelease` | 测试版 | 2026-11-16 | 19 小时前 |
+| [yt1988/who-are-you](https://github.com/yt1988/who-are-you) | `server-7673e73` | 正式版 | 2026-11-16 | 20 小时前 |
+| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.13.5` | 正式版 | 2026-11-16 | 20 小时前 |
+| [tingaicompass/AI-Compass](https://github.com/tingaicompass/AI-Compass) | — | 提交 | 2026-11-16 | 22 小时前 |
+| [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.19` | 正式版 | 2026-11-16 | 23 小时前 |
+| [DUNHKpcc/Claude-Guardian](https://github.com/DUNHKpcc/Claude-Guardian) | — | 提交 | 2026-11-16 | 23 小时前 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `cli-v4.9.2` | 正式版 | 2026-11-16 | 1 天前 |
+| [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.131` | 正式版 | 2026-11-15 | 1 天前 |
+| [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer) | `v3.1.7` | 正式版 | 2026-11-15 | 1 天前 |
 | [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | `draft` | 测试版 | 2026-11-15 | 1 天前 |
 | [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | `v4.30.0-alpha.1` | 测试版 | 2026-11-15 | 1 天前 |
 | [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) | `desktop-v0.13.2` | 正式版 | 2026-11-15 | 1 天前 |
@@ -274,18 +241,17 @@ Update all_in_one.sh
 | [leemysw/yovoice](https://github.com/leemysw/yovoice) | `v0.8.0` | 正式版 | 2026-11-15 | 1 天前 |
 | [JushiZen/Nimbus.Player](https://github.com/JushiZen/Nimbus.Player) | — | 提交 | 2026-11-15 | 1 天前 |
 | [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.3-beta.6` | 测试版 | 2026-11-15 | 1 天前 |
-| [HyNetworks/hysteria](https://github.com/HyNetworks/hysteria) | `app/v2.14.0` | 正式版 | 2026-11-15 | 1 天前 |
-| [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) | `v1.4.5` | 正式版 | 2026-11-14 | 1 天前 |
+| [HyNetworks/hysteria](https://github.com/HyNetworks/hysteria) | `app/v2.14.0` | 正式版 | 2026-11-15 | 2 天前 |
+| [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) | `v1.4.5` | 正式版 | 2026-11-14 | 2 天前 |
 | [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) | `1.7.9-release` | 正式版 | 2026-11-14 | 2 天前 |
 | [drdon1234/Hentai-Park](https://github.com/drdon1234/Hentai-Park) | `v0.14.4` | 正式版 | 2026-11-14 | 2 天前 |
 | [Ajaxc/WeChatList](https://github.com/Ajaxc/WeChatList) | `3.0.2` | 正式版 | 2026-11-14 | 2 天前 |
 | [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) | `v1.6.7` | 正式版 | 2026-11-14 | 2 天前 |
 | [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.7.0` | 正式版 | 2026-11-14 | 2 天前 |
-| [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS) | `backup-2026-11-13_22-33` | 正式版 | 2026-11-13 | 2 天前 |
-| [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) | `v0.24.0` | 正式版 | 2026-11-13 | 2 天前 |
+| [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS) | `backup-2026-11-13_22-33` | 正式版 | 2026-11-13 | 3 天前 |
+| [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) | `v0.24.0` | 正式版 | 2026-11-13 | 3 天前 |
 | [L0NE-6/WorkBuddy-Daily](https://github.com/L0NE-6/WorkBuddy-Daily) | `v51` | 正式版 | 2026-11-13 | 3 天前 |
 | [hoothin/UserScripts](https://github.com/hoothin/UserScripts) | — | 提交 | 2026-11-13 | 3 天前 |
-| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.2.2-released` | 正式版 | 2026-11-13 | 3 天前 |
 | [Monica-Pass/Monica](https://github.com/Monica-Pass/Monica) | `V1.0.327` | 正式版 | 2026-11-13 | 3 天前 |
 | [comewhy/com.comewhy.gtext](https://github.com/comewhy/com.comewhy.gtext) | `17-1.17` | 正式版 | 2026-11-13 | 3 天前 |
 | [exteraless/exteraless](https://github.com/exteraless/exteraless) | `ci-31a35e4` | 测试版 | 2026-11-13 | 3 天前 |
@@ -293,10 +259,8 @@ Update all_in_one.sh
 | [gkd-kit/gkd](https://github.com/gkd-kit/gkd) | `v1.13.2` | 正式版 | 2026-11-13 | 3 天前 |
 | [microsoft/PowerToys](https://github.com/microsoft/PowerToys) | `v0.103.3151` | 测试版 | 2026-11-13 | 3 天前 |
 | [z-mio/ParseHub](https://github.com/z-mio/ParseHub) | `v2.4.2` | 正式版 | 2026-11-13 | 3 天前 |
-| [yijixiuxin/chanlun-pro](https://github.com/yijixiuxin/chanlun-pro) | — | 提交 | 2026-11-13 | 3 天前 |
 | [fw876/helloworld](https://github.com/fw876/helloworld) | `v198.4` | 正式版 | 2026-11-13 | 3 天前 |
-| [jhihhe/Doula-Douyin-LSPosed](https://github.com/jhihhe/Doula-Douyin-LSPosed) | — | 提交 | 2026-11-13 | 3 天前 |
-| [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.11.0` | 正式版 | 2026-11-12 | 4 天前 |
+| [jhihhe/Doula-Douyin-LSPosed](https://github.com/jhihhe/Doula-Douyin-LSPosed) | — | 提交 | 2026-11-13 | 4 天前 |
 | [Cyrene963/hermes-patches](https://github.com/Cyrene963/hermes-patches) | — | 提交 | 2026-11-12 | 4 天前 |
 | [shufflewzc/faker3](https://github.com/shufflewzc/faker3) | — | 提交 | 2026-11-12 | 4 天前 |
 | [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `v1.6.2` | 正式版 | 2026-11-12 | 4 天前 |
@@ -305,14 +269,13 @@ Update all_in_one.sh
 | [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) | `v1.19.8` | 正式版 | 2026-11-12 | 4 天前 |
 | [j4Uq/TVBoxOSC](https://github.com/j4Uq/TVBoxOSC) | `20261111-1518` | 正式版 | 2026-11-12 | 4 天前 |
 | [storytold/craft-anything](https://github.com/storytold/craft-anything) | `v0.6.1` | 正式版 | 2026-11-12 | 4 天前 |
-| [cmliu/edgetunnel](https://github.com/cmliu/edgetunnel) | — | 提交 | 2026-11-11 | 4 天前 |
+| [cmliu/edgetunnel](https://github.com/cmliu/edgetunnel) | — | 提交 | 2026-11-11 | 5 天前 |
 | [hicccc77/WeFlow](https://github.com/hicccc77/WeFlow) | `250` | 正式版 | 2026-11-11 | 5 天前 |
 | [mason173/aira-browser](https://github.com/mason173/aira-browser) | `v3.9.7` | 正式版 | 2026-11-11 | 5 天前 |
 | [black-ant/Ant-Browser](https://github.com/black-ant/Ant-Browser) | `v1.9.3` | 正式版 | 2026-11-11 | 5 天前 |
 | [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) | `v1.19.34` | 正式版 | 2026-11-11 | 5 天前 |
 | [x554960766/wechat-mp-tools](https://github.com/x554960766/wechat-mp-tools) | `v2.3.7` | 正式版 | 2026-11-11 | 5 天前 |
 | [Openwrt-Passwall/openwrt-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall) | `26.11.11-1` | 正式版 | 2026-11-10 | 6 天前 |
-| [crimera/piko](https://github.com/crimera/piko) | `v3.11.1` | 正式版 | 2026-11-10 | 6 天前 |
 | [pgntgz/ClipBait](https://github.com/pgntgz/ClipBait) | `6-1.1.4` | 正式版 | 2026-11-10 | 6 天前 |
 | [johamwon/wechrss](https://github.com/johamwon/wechrss) | — | 提交 | 2026-11-10 | 6 天前 |
 | [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) | — | 提交 | 2026-11-10 | 6 天前 |
@@ -322,12 +285,12 @@ Update all_in_one.sh
 | [z-mio/parse_hub_bot](https://github.com/z-mio/parse_hub_bot) | `v2.2.8` | 正式版 | 2026-11-09 | 7 天前 |
 | [zhongjitianqianguai/ScopeView-releases](https://github.com/zhongjitianqianguai/ScopeView-releases) | `24-0.3` | 正式版 | 2026-11-09 | 7 天前 |
 | [XTLS/Xray-core](https://github.com/XTLS/Xray-core) | `v26.11.9` | 正式版 | 2026-11-09 | 7 天前 |
-| [huiyadanli/RevokeMsgPatcher](https://github.com/huiyadanli/RevokeMsgPatcher) | `2.2` | 正式版 | 2026-11-08 | 7 天前 |
+| [huiyadanli/RevokeMsgPatcher](https://github.com/huiyadanli/RevokeMsgPatcher) | `2.2` | 正式版 | 2026-11-08 | 8 天前 |
 | [LibChecker/LibChecker](https://github.com/LibChecker/LibChecker) | `2.5.5.1` | 正式版 | 2026-11-08 | 8 天前 |
 | [Jasonzhu1207/ZenConverter](https://github.com/Jasonzhu1207/ZenConverter) | `v0.2.5` | 正式版 | 2026-11-08 | 8 天前 |
 | [crimera/piko-newx](https://github.com/crimera/piko-newx) | `v3.75.0` | 正式版 | 2026-11-08 | 8 天前 |
 | [ShareX/ShareX](https://github.com/ShareX/ShareX) | `v22.4.0` | 正式版 | 2026-11-08 | 8 天前 |
-| [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.2` | 正式版 | 2026-11-08 | 8 天前 |
+| [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.2` | 正式版 | 2026-11-08 | 9 天前 |
 | [linesoft2/TaskMonitor](https://github.com/linesoft2/TaskMonitor) | `v2026.11.7.1` | 正式版 | 2026-11-07 | 9 天前 |
 | [dongyubin/IPTV](https://github.com/dongyubin/IPTV) | — | 提交 | 2026-11-07 | 9 天前 |
 | [xykt/IPQuality](https://github.com/xykt/IPQuality) | — | 提交 | 2026-11-07 | 9 天前 |
@@ -350,16 +313,16 @@ Update all_in_one.sh
 | [7723mod/NPatch](https://github.com/7723mod/NPatch) | `v1.1.0` | 正式版 | 2026-11-01 | 15 天前 |
 | [nerkeler/exam2pdf](https://github.com/nerkeler/exam2pdf) | `v0.1.6-preview.1` | 测试版 | 2026-11-01 | 15 天前 |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | `v1.6.1` | 正式版 | 2026-11-01 | 15 天前 |
-| [GravityPoet/ChordVox](https://github.com/GravityPoet/ChordVox) | `v1.5.146` | 正式版 | 2026-10-31 | 15 天前 |
+| [GravityPoet/ChordVox](https://github.com/GravityPoet/ChordVox) | `v1.5.146` | 正式版 | 2026-10-31 | 16 天前 |
 | [tradingeconomics/tradingeconomics](https://github.com/tradingeconomics/tradingeconomics) | — | 提交 | 2026-10-30 | 17 天前 |
 | [Niklaus88/Clash-Config](https://github.com/Niklaus88/Clash-Config) | — | 提交 | 2026-10-29 | 18 天前 |
 | [uxgnod/yaf](https://github.com/uxgnod/yaf) | `v0.4.0` | 正式版 | 2026-10-27 | 20 天前 |
 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | `v0.7.1` | 正式版 | 2026-10-27 | 20 天前 |
 | [sunisup666/TikTools](https://github.com/sunisup666/TikTools) | `6-0.4.1` | 正式版 | 2026-10-26 | 21 天前 |
-| [fankes/TSBattery](https://github.com/fankes/TSBattery) | `5.0.1` | 正式版 | 2026-10-26 | 21 天前 |
+| [fankes/TSBattery](https://github.com/fankes/TSBattery) | `5.0.1` | 正式版 | 2026-10-26 | 22 天前 |
 | [ZCShou/GoGoGo](https://github.com/ZCShou/GoGoGo) | `v2.5.2` | 正式版 | 2026-10-25 | 22 天前 |
 | [komi-store/komi-store](https://github.com/komi-store/komi-store) | `v1.9.4` | 正式版 | 2026-10-24 | 23 天前 |
-| [SagerNet/sing-box](https://github.com/SagerNet/sing-box) | `v1.15.0-alpha.13` | 测试版 | 2026-10-24 | 23 天前 |
+| [SagerNet/sing-box](https://github.com/SagerNet/sing-box) | `v1.15.0-alpha.13` | 测试版 | 2026-10-24 | 24 天前 |
 | [joeytoday/obsidian-canvas-enhance](https://github.com/joeytoday/obsidian-canvas-enhance) | `1.0.11` | 正式版 | 2026-10-22 | 25 天前 |
 | [kenischu/ReSource](https://github.com/kenischu/ReSource) | `3.0.8` | 正式版 | 2026-10-18 | 29 天前 |
 | [waditu/czsc](https://github.com/waditu/czsc) | `v1.0.2` | 正式版 | 2026-10-16 | 1 个月前 |
