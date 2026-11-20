@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-20T00:07:33.412Z
+生成时间：2026-11-20T07:57:47.670Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
-- 仓库数：223
-- 缓存条目数：2550
-- Release 总数：9835
-- 符合检查条件的 Release：5851
-- 有效缓存：2283
-- 缺失译文：3557
-- 哈希过期：11
+- 仓库数：225
+- 缓存条目数：2555
+- Release 总数：9848
+- 符合检查条件的 Release：5861
+- 有效缓存：2286
+- 缺失译文：3563
+- 哈希过期：12
 - 无效译文：0
-- 跳过（作者已提供中文）：211
-- 跳过（原文过短或中文占比过高）：3773
+- 跳过（作者已提供中文）：212
+- 跳过（原文过短或中文占比过高）：3775
 
 ## 缺口分类
 
-- missing：3557
-- stale_hash：11
+- missing：3563
+- stale_hash：12
 
 ## 缺失译文条目（最多 100 条）
 
@@ -68,6 +68,7 @@
 - [AstrBotDevs/AstrBot — v3.0.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/v3.0.0) — `rel:98657778`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.4](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish2.4) — `rel:94169456`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish) — `rel:88294298`（missing）
+- [Kindness-Kismet/AstraGram-Desktop — AstraGram 7.4.4](https://github.com/Kindness-Kismet/AstraGram-Desktop/releases/tag/v7.4.4) — `rel:452151760`（missing）
 - [mason173/aira-browser — Aira Community 3.5.4 (1000485)](https://github.com/mason173/aira-browser/releases/tag/v3.5.4) — `rel:401046016`（missing）
 - [mason173/aira-browser — Aira Community 3.5.2 (1000479)](https://github.com/mason173/aira-browser/releases/tag/v3.5.2) — `rel:399028856`（missing）
 - [mason173/aira-browser — Aira Community 3.4.3 (1000472)](https://github.com/mason173/aira-browser/releases/tag/v3.4.3) — `rel:398132675`（missing）
@@ -123,6 +124,5 @@
 - [rootSunc/CNEquity — 0.7.0 — CNEquity](https://github.com/rootSunc/CNEquity/releases/tag/v0.7.0) — `rel:371040130`（missing）
 - [rootSunc/CNEquity — 0.4.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.4.0) — `rel:363628605`（missing）
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
-- [rootSunc/CNEquity — 0.2.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.2.0) — `rel:360287162`（missing）
 
-其余 3468 条详见 Actions 工件 `translation-gaps`。
+其余 3475 条详见 Actions 工件 `translation-gaps`。
