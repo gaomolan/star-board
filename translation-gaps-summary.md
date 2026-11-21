@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-20T22:55:04.561Z
+生成时间：2026-11-21T03:41:40.368Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：227
-- 缓存条目数：2571
-- Release 总数：9864
-- 符合检查条件的 Release：5873
-- 有效缓存：2297
-- 缺失译文：3564
-- 哈希过期：12
+- 缓存条目数：2581
+- Release 总数：9868
+- 符合检查条件的 Release：5877
+- 有效缓存：2304
+- 缺失译文：3562
+- 哈希过期：11
 - 无效译文：0
 - 跳过（作者已提供中文）：214
 - 跳过（原文过短或中文占比过高）：3777
 
 ## 缺口分类
 
-- missing：3564
-- stale_hash：12
+- missing：3562
+- stale_hash：11
 
 ## 缺失译文条目（最多 100 条）
 
@@ -125,4 +125,4 @@
 - [rootSunc/CNEquity — 0.4.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.4.0) — `rel:363628605`（missing）
 - [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 
-其余 3476 条详见 Actions 工件 `translation-gaps`。
+其余 3473 条详见 Actions 工件 `translation-gaps`。
