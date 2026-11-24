@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-23T22:23:18.465Z
+生成时间：2026-11-24T06:39:47.205Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：230
-- 缓存条目数：2643
-- Release 总数：9919
-- 符合检查条件的 Release：5917
+- 缓存条目数：2648
+- Release 总数：9926
+- 符合检查条件的 Release：5922
 - 有效缓存：2341
-- 缺失译文：3565
-- 哈希过期：11
+- 缺失译文：3569
+- 哈希过期：12
 - 无效译文：0
 - 跳过（作者已提供中文）：216
-- 跳过（原文过短或中文占比过高）：3786
+- 跳过（原文过短或中文占比过高）：3788
 
 ## 缺口分类
 
-- missing：3565
-- stale_hash：11
+- missing：3569
+- stale_hash：12
 
 ## 缺失译文条目（最多 100 条）
 
@@ -103,6 +103,7 @@
 - [guangxiangdebizi/FinanceMCP — v4.7.1](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v4.7.1) — `rel:292798976`（missing）
 - [guangxiangdebizi/FinanceMCP — v1.0.0](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v1.0.0) — `rel:228671707`（missing）
 - [wink-wink-wink555/MarkiNote — 🚀 MarkiNote v3.0.0 - The AI Agent Update](https://github.com/wink-wink-wink555/MarkiNote/releases/tag/v3.0.0) — `rel:307597085`（missing）
+- [rootSunc/CNEquity — 0.25.0 · 数据、修订和抓取台账全部收进湖目录，旧目录布局退役，升级需运行一次 `cne upgrade --apply`](https://github.com/rootSunc/CNEquity/releases/tag/v0.25.0) — `rel:456359173`（missing）
 - [rootSunc/CNEquity — 0.24.0 · 最低要求升到 Python 3.11 与 DuckDB 2.0，新增实验性的湖目录](https://github.com/rootSunc/CNEquity/releases/tag/v0.24.0) — `rel:444746003`（missing）
 - [rootSunc/CNEquity — 0.23.0 · 供应商占位 0 改为空值，日线等数据集改为按月存放](https://github.com/rootSunc/CNEquity/releases/tag/v0.23.0) — `rel:437154591`（missing）
 - [rootSunc/CNEquity — 0.22.0 · Linux 日更不再卡死，回补和日更只写改动的数据](https://github.com/rootSunc/CNEquity/releases/tag/v0.22.0) — `rel:431949979`（missing）
@@ -123,6 +124,5 @@
 - [rootSunc/CNEquity — 0.8.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.8.0) — `rel:383380646`（missing）
 - [rootSunc/CNEquity — 0.7.0 — CNEquity](https://github.com/rootSunc/CNEquity/releases/tag/v0.7.0) — `rel:371040130`（missing）
 - [rootSunc/CNEquity — 0.4.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.4.0) — `rel:363628605`（missing）
-- [rootSunc/CNEquity — 0.3.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.3.0) — `rel:361454452`（missing）
 
-其余 3476 条详见 Actions 工件 `translation-gaps`。
+其余 3481 条详见 Actions 工件 `translation-gaps`。

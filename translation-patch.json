@@ -6658,5 +6658,17 @@
   "rel:455002657": {
     "zh": "## 路由器更新\n- 设置 → DNS 设置新增「指定域名 DNS」卡片，支持为精确域名或域名后缀指定独立的直连上游 DNS（UDP / TCP / DoT / DoH），匹配后绕过 FakeIP 与全局代理 DNS，并同步写入 `dnsmasq` 防重绑定规则（#907）。\n- 统一「指定域名 DNS」及全站上游 DNS 编辑器在切换 DNS 协议类别时的域名识别逻辑：填域名时自动展开行内「DoH/DoT 解析 DNS」输入框与实时校验提示，支持 DoH 直接填写裸域名。\n本次更新 OpenWrt、Linux 和 Docker 路由器端（内置 `sing-box` 与 `mihomo` 双内核，Geo 快照 `12381b9c`）。\n### 客户端下载",
     "hash": "3537346780"
+  },
+  "rel:455535626": {
+    "zh": "## :mega: 获取其他软件包 / How to Get Other Packages\n### 方式 1：添加软件源 / Method 1: Add Software Source\n * 请按照 openwrt-passwall-build 仓库的说明，将其提供的软件源添加到设备中，然后直接使用包管理器安装。\n## :rocket: 配套固件与工具 / Firmwares & Tools\n### :fire: OpenWrtAction —— 集成 Passwall 的 CI 固件 / Ready-to-use firmware with Passwall\n* 集成官方 OpenWrt 25.12、ImmortalWrt 25.12、Lean (Snapshot) 固件，支持 x86、R2S、R2C、R4S、R5S、R5C、H66K、H68K、H69K、R66S、R68S 等设备，刷入即用。\n* 支持 GitHub 一键更新：直接从 GitHub Releases 在线升级固件，无需手动下载和刷写。\n### :package: Are-u-ok —— iStoreOS .run 更新包 / iStoreOS .run update packages\n* 为 iStoreOS 提供 .run 格式更新包，无需重刷固件，上传执行即可安装/升级。",
+    "hash": "2311522781"
+  },
+  "rel:455463635": {
+    "zh": "更新日志\n改善部分应用中稍后加载页面的文字替换，补齐专用控件入口。\n修复部分富文本替换后粗体、颜色等样式丢失的问题。\n完善链接、内联内容和段落保护，降低文字替换破坏排版与点击范围的风险。",
+    "hash": "993011507"
+  },
+  "rel:455317217": {
+    "zh": "## 路由器更新\n- 修复编辑或刷新无流量信息（`subscription-userinfo`）的订阅时残留旧已用流量与到期时间的问题（#979）。\n- 修复域名过滤名单解析器处理带尾部正则修饰符（如 `header=` / `ipaddress=`）规则及单条 Go RE2 不兼容正则时整份名单编译失败的问题，并清理报错中的 ANSI 转义码。\n- 修复规则路由查询在域名过滤名单尚未下载或新增名单未就绪时直接报错的问题：未就绪的过滤名单不计入推算，按原路由规则正常查询。\n本次更新 OpenWrt、Linux 和 Docker 路由器端（内置 `sing-box` 与 `mihomo` 双内核，Geo 快照 `12381b9c`）。\n### 客户端下载",
+    "hash": "3533313004"
   }
 }
