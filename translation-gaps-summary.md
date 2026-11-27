@@ -1,17 +1,17 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-26T22:44:14.424Z
+生成时间：2026-11-27T04:42:31.080Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：231
-- 缓存条目数：2716
-- Release 总数：9992
-- 符合检查条件的 Release：5976
-- 有效缓存：2372
-- 缺失译文：3592
+- 缓存条目数：2747
+- Release 总数：9997
+- 符合检查条件的 Release：5981
+- 有效缓存：2403
+- 缺失译文：3566
 - 哈希过期：12
 - 无效译文：0
 - 跳过（作者已提供中文）：224
@@ -19,7 +19,7 @@
 
 ## 缺口分类
 
-- missing：3592
+- missing：3566
 - stale_hash：12
 
 ## 缺失译文条目（最多 100 条）
@@ -27,6 +27,7 @@
 - [Monica-Pass/Monica — V1.0.299](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.299) — `rel:366362320`（missing）
 - [Monica-Pass/Monica — V1.0.298](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.298) — `rel:363431268`（missing）
 - [Monica-Pass/Monica — V1.0.288b](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.288b) — `rel:329400576`（missing）
+- [Monica-Pass/Monica — ⚠️ Development Preview (build.202611270314)](https://github.com/Monica-Pass/Monica/releases/tag/preview) — `rel:310170382`（stale_hash）
 - [Monica-Pass/Monica — V1.0.281](https://github.com/Monica-Pass/Monica/releases/tag/1.0.281) — `rel:305370199`（missing）
 - [AstrBotDevs/AstrBot — v4.30.0-beta.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.30.0-beta.2) — `rel:459233781`（missing）
 - [AstrBotDevs/AstrBot — v4.30.0-beta.1](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.30.0-beta.1) — `rel:449554804`（missing）
@@ -69,7 +70,6 @@
 - [AstrBotDevs/AstrBot — v3.0.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/v3.0.0) — `rel:98657778`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.4](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish2.4) — `rel:94169456`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish) — `rel:88294298`（missing）
-- [Kindness-Kismet/AstraGram-Desktop — AstraGram 7.4.6.1-beta](https://github.com/Kindness-Kismet/AstraGram-Desktop/releases/tag/v7.4.6.1-beta) — `rel:459761013`（missing）
 - [Kindness-Kismet/AstraGram-Desktop — AstraGram 7.4.4](https://github.com/Kindness-Kismet/AstraGram-Desktop/releases/tag/v7.4.4) — `rel:452151760`（missing）
 - [mason173/aira-browser — Aira Community 3.5.4 (1000485)](https://github.com/mason173/aira-browser/releases/tag/v3.5.4) — `rel:401046016`（missing）
 - [mason173/aira-browser — Aira Community 3.5.2 (1000479)](https://github.com/mason173/aira-browser/releases/tag/v3.5.2) — `rel:399028856`（missing）
@@ -125,4 +125,4 @@
 - [rootSunc/CNEquity — 0.8.1](https://github.com/rootSunc/CNEquity/releases/tag/v0.8.1) — `rel:387714552`（missing）
 - [rootSunc/CNEquity — 0.8.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.8.0) — `rel:383380646`（missing）
 
-其余 3504 条详见 Actions 工件 `translation-gaps`。
+其余 3478 条详见 Actions 工件 `translation-gaps`。
