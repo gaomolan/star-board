@@ -4473,7 +4473,7 @@
   },
   "rel:169820418": {
     "zh": "我应该下载哪个文件? / Which file should I download?\n二进制文件筛选 / Binary file selector\n查看文档 / Docs",
-    "hash": "2915723546"
+    "hash": "2651757416"
   },
   "rel:71114178": {
     "zh": "- Hysteria协议支持\n  # 部分配置\n     up: 40 #默认为Mbps\n- Shadowsocks-2022加密方式支持\n  Shadowsocks-2022采用预共享密钥方式作为密码，不同加密方式对密钥长度有要求，可参考 Xray\n- Shadowsocks 支持UDP over TCP(Xray-core v1.5.7)",
@@ -6838,5 +6838,17 @@
   "rel:362516480": {
     "zh": "- 优化 S20P 设备树配置，明确 HNAT WAN/LAN 绑定关系。\n- 更新 MTK `mt_wifi` 驱动至 `7.6.7.3`，并更新 MT7981/MT7986 WiFi 固件。\n- 合入 Linux 6.6.135 与 mac80211 6.12.96 相关更新。\n- 回合多项 OpenWrt 主线安全修复，覆盖 `odhcpd`、`uhttpd`、`dropbear`、`hostapd` 等组件。\n- 新增 MTK 应用组件与 `kmod-nf-flow-netlink` 支持。\n- 更新 OpenSSL、wolfSSL、ca-certificates、wireless-regdb 等基础组件。\n- S20P DTS 进一步整理与优化。\n- 明确配置 HNAT：\n  - WAN/LAN 映射更清晰。\n  - 减少 HNAT 驱动默认推断带来的不确定性。\n- 调整 `mtk-smp`、WiFi profile 和 DTS 相关配置。\n- 针对 WiFi 共享 WED entry 识别问题加入修正尝试。\n- `mt_wifi` 更新到 `7.6.7.3`。\n- 更新 MT7981 / MT7986 WiFi firmware。\n- `mac80211` 更新到 `6.12.96`，包含大量无线栈稳定性、安全性和兼容性修复。\n- `wireless-regdb` 更新到 `2026.05.30`。\n本版本合入多项安全修复：\n  - 修复 DHCPv6 use-after-free。\n  - 修复 IA_NA / IA_PD 相关栈信息泄露。\n  - 修复 IA reply 序列化越界写。\n  - 修复 DHCPv6 IA 处理中的整数下溢 DoS。\n  - 修复 odhcpd/LuCI lease 信息注入相关 stored XSS。\n  - 修复 Transfer-Encoding 大小写处理问题。\n  - 修复 chunk-length 状态处理问题。\n  - 修复 ubus POST body parse-error desync。\n  - 合入 hostapd security advisory 2026-1 相关修复。\n  - 回合 2026.90 中的部分安全修复。\n- 其他组件：\n- Linux kernel 6.6 更新到 `6.6.135`。\n- OpenSSL 更新到 `3.5.7`。\n- wolfSSL 更新到 `5.9.1`。\n- ca-certificates 更新到 `20260601`。\n- wireless-regdb 更新到 `2026.05.30`。\n- umdns 更新到 2026-06-16 Git HEAD。\n- 新增 `kmod-nf-flow-netlink`。\n- 新增 MTK application 相关组件，包括 `crypto-eip`。\n- `dnsmasq` 增加 DHCPv4/DHCPv6 默认值 fallback。\n- BusyBox shell history 改为保存到 `/tmp`。\n- README 有同步更新。\n- 本次说明只基于 Git 提交记录整理，未包含新的编译或实机验证结果。\n- 当前远程工作区存在未提交改动和未跟踪配置 diff，发行前建议单独确认是否纳入。\n- 建议实机重点验证：\n  - WiFi EEPROM / 校准数据\n  - MT7986 + MT7975 双频稳定性\n  - eMMC 启动与 sysupgrade",
     "hash": "2322300141"
+  },
+  "rel:460798270": {
+    "zh": "### 更新内容\n- fix: 更新通知优先展示 Release 说明，CI 自动生成更新内容 (39aabe4)\n**完整变更**: v2026.11.27.2-release...v2026.11.27.3-release",
+    "hash": "987676496"
+  },
+  "rel:461137159": {
+    "zh": "## 路由器更新\n- 修复未开启订阅带宽定期检查且无带宽评分分组时，后台同步状态未在提前返回路径清除导致 `openbox-panel` 持续空转和高 CPU 占用的问题（#1015、#1017）。\n- 修复带宽任务入队与调度循环之间的并发自旋竞态，优化配置读取原文缓存与节点质量同步唤醒逻辑，降低面板常规运行时的 CPU 与内存分配开销。\n本次更新 OpenWrt、Linux 和 Docker 路由器端（内置 `sing-box 1.14.4-openbox-64` 与 `mihomo v1.19.34-openbox.26` 双内核，Geo 快照 `2f927fd1`）。\n### 客户端下载",
+    "hash": "4178582834"
+  },
+  "rel:460817859": {
+    "zh": "## 路由器更新\n- 修复 `sing-box` 与 `mihomo` 双内核下「指定域名 DNS」的多项边界问题：修正同一 IP 不同协议/端口或引导 DNS 的上游去重冲突、完善终端分流/直连豁免与局域网本地主机名解析优先级，修复 `mihomo` 下 `7855` 入站请求绕过指定域名 DNS 策略的问题，并消除部分场景下的配置热更新漂移。\n- 改进「指定域名 DNS」生效状态提示与 `mihomo` 路由诊断：明确区分 `sing-box` 需重启内核才能生效的变更项与当前生效状态，在 `mihomo` 模拟终端真实路由中展示命中的真实 DNS 决策与解析回溯信息。\n- 在「连接」与「日志」页面的节点链路中新增延时与节点评分标签及悬浮详情窗，并自动保活刷新延时与评分数据。\n本次更新 OpenWrt、Linux 和 Docker 路由器端（内置 `sing-box 1.14.4-openbox-64` 与 `mihomo v1.19.34-openbox.26` 双内核，Geo 快照 `2f927fd1`）。\n### 客户端下载",
+    "hash": "2588795169"
   }
 }

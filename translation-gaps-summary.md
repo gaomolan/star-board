@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-27T23:07:58.281Z
+生成时间：2026-11-28T05:47:54.357Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
-- 仓库数：233
-- 缓存条目数：2754
-- Release 总数：10017
-- 符合检查条件的 Release：5996
-- 有效缓存：2403
-- 缺失译文：3580
-- 哈希过期：13
+- 仓库数：234
+- 缓存条目数：2773
+- Release 总数：10028
+- 符合检查条件的 Release：6003
+- 有效缓存：2420
+- 缺失译文：3572
+- 哈希过期：11
 - 无效译文：0
-- 跳过（作者已提供中文）：228
+- 跳过（作者已提供中文）：232
 - 跳过（原文过短或中文占比过高）：3793
 
 ## 缺口分类
 
-- missing：3580
-- stale_hash：13
+- missing：3572
+- stale_hash：11
 
 ## 缺失译文条目（最多 100 条）
 
@@ -69,7 +69,6 @@
 - [AstrBotDevs/AstrBot — v3.0.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/v3.0.0) — `rel:98657778`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.4](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish2.4) — `rel:94169456`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish) — `rel:88294298`（missing）
-- [Kindness-Kismet/AstraGram-Desktop — AstraGram 7.4.6.3-beta](https://github.com/Kindness-Kismet/AstraGram-Desktop/releases/tag/v7.4.6.3-beta) — `rel:460606068`（missing）
 - [Kindness-Kismet/AstraGram-Desktop — AstraGram 7.4.4](https://github.com/Kindness-Kismet/AstraGram-Desktop/releases/tag/v7.4.4) — `rel:452151760`（missing）
 - [mason173/aira-browser — Aira Community 3.5.4 (1000485)](https://github.com/mason173/aira-browser/releases/tag/v3.5.4) — `rel:401046016`（missing）
 - [mason173/aira-browser — Aira Community 3.5.2 (1000479)](https://github.com/mason173/aira-browser/releases/tag/v3.5.2) — `rel:399028856`（missing）
@@ -124,5 +123,6 @@
 - [rootSunc/CNEquity — 0.9.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.9.0) — `rel:388008333`（missing）
 - [rootSunc/CNEquity — 0.8.1](https://github.com/rootSunc/CNEquity/releases/tag/v0.8.1) — `rel:387714552`（missing）
 - [rootSunc/CNEquity — 0.8.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.8.0) — `rel:383380646`（missing）
+- [rootSunc/CNEquity — 0.7.0 — CNEquity](https://github.com/rootSunc/CNEquity/releases/tag/v0.7.0) — `rel:371040130`（missing）
 
-其余 3493 条详见 Actions 工件 `translation-gaps`。
+其余 3483 条详见 Actions 工件 `translation-gaps`。
