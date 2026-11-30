@@ -6902,5 +6902,9 @@
   "rel:459089245": {
     "zh": "上一发行版 v1.5.74。\n**本版核心：电商任务改纯协议，不再自动跳转浏览页**\nv1.5.75 首版为了让商城页自己发 `ad.query` 领 token，会主动拉起商城页；页没起来时还会退到 deep link，落到 H5 兜底页——这就是「闲鱼自己跳浏览页」的来源。这一版把起页链路整条删掉：\n- 电商类（搜一搜、逛商城 15s / 20s）改纯协议：`ad.query(code, extra{scenarioId, sourceType})` 现取一次性 token → `ad.event.query` 预检（`used=true` 就换一把）→ 等够 `rewardDuration` → `ad.event.push` 四字段上报 → `ad.event.query` / `scene.query` 复核 → `scene.award` 领红包\n- 服务端对账窗口有延迟：首次 `event.push` 可能回 `FAIL_BIZ_SERVER_ERROR`，30 秒后用同一 token 重推即成功（真机日志实证）。所以按 30 秒间隔重推，最多 4 发\n- 上报后不再拿一次查询结果当判据，改为轮询 `scene.query` 最多 15 秒等服务端状态翻转；翻不过来先试领一次，领不到记「跳过」而不是「失败」，不会对同一 token 反复重打\n- 代码里已无 `startActivity` / `AdsUtil.interceptRouterShowAds` / deep link 解析\n**沿用上一版**\n- 看视频类：`assets.action` 内嵌 `adEventPush` 原样 `ad.event.push`（`countdown` 是契约字段）\n- 签到 / 浏览类：`scene.receive → scene.trigger → scene.award`\n- 自动开红包：先查 `redEnvNum`，循环 `signin.cash.open` 到归零\n- 循环任务按 `progress.times / maxTimes / reachLimit` 做满（「看视频得红包（3 次）」= 3/3）\n- 会话凭证 asac 存应用私有目录（老用户自动迁移并删旧文件）；日志凭据打码；包内无凭据字面量\n**真机验证（有线设备，2026-11-29 18:03）**\n`106037 逛一逛商城15s` 由 `ACCEPTED 0/1` 变 `COMPLETE 1/1`，全程无 Activity 拉起（当时屏幕锁屏、未被点亮）。随后前台手动触发一次，`mCurrentFocus` 仍是 `MainActivity`，报告「推进 0 · 跳过 15 · 失败 0」。\n`compat_gate` 通过（存量 77 条未变动）；`release_audit` 源码 + APK 双扫 CLEAN。\n**安装**\n覆盖安装即可，签名未变，LSPosed 勾选状态保留。版本号仍为 `1.5.75`（`versionCode 56`），APK 内容已更新。",
     "hash": "792856547"
+  },
+  "rel:462456572": {
+    "zh": "<summary>中文变更日志</summary>\n### 新功能\n- 桌面端更新检查现已独立运行，更新窗口无需依赖主应用窗口即可打开并管理更新。 (#2489)\n- 桌面主窗口与 Quick Panel 现在在各平台使用一致的原生窗口样式。 (#2493)\n### 修复\n- 修复 Linux Quick Panel 圆角显示不正确的问题。 (#2490)\n- 在无法使用原生 Wayland 剪贴板时，恢复通过 XWayland 捕获 Linux 剪贴板内容。 (#2488)\n**Changelog Files**: English · 中文 · Updater Notes JSON",
+    "hash": "2003699694"
   }
 }

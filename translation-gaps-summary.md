@@ -1,25 +1,25 @@
 # 历史译文缺口诊断
 
-生成时间：2026-11-29T19:47:24.282Z
+生成时间：2026-11-30T01:45:41.974Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：235
-- 缓存条目数：2803
-- Release 总数：10058
-- 符合检查条件的 Release：6031
-- 有效缓存：2441
-- 缺失译文：3579
+- 缓存条目数：2804
+- Release 总数：10065
+- 符合检查条件的 Release：6037
+- 有效缓存：2442
+- 缺失译文：3584
 - 哈希过期：11
 - 无效译文：0
 - 跳过（作者已提供中文）：234
-- 跳过（原文过短或中文占比过高）：3793
+- 跳过（原文过短或中文占比过高）：3794
 
 ## 缺口分类
 
-- missing：3579
+- missing：3584
 - stale_hash：11
 
 ## 缺失译文条目（最多 100 条）
@@ -28,6 +28,7 @@
 - [Monica-Pass/Monica — V1.0.298](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.298) — `rel:363431268`（missing）
 - [Monica-Pass/Monica — V1.0.288b](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.288b) — `rel:329400576`（missing）
 - [Monica-Pass/Monica — V1.0.281](https://github.com/Monica-Pass/Monica/releases/tag/1.0.281) — `rel:305370199`（missing）
+- [exteraless/exteraless — exteraless v13.3.1](https://github.com/exteraless/exteraless/releases/tag/v13.3.1) — `rel:462640055`（missing）
 - [AstrBotDevs/AstrBot — v4.30.0-beta.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.30.0-beta.2) — `rel:459233781`（missing）
 - [AstrBotDevs/AstrBot — v4.30.0-beta.1](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.30.0-beta.1) — `rel:449554804`（missing）
 - [AstrBotDevs/AstrBot — v4.25.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.25.2) — `rel:331929934`（missing）
@@ -123,6 +124,5 @@
 - [rootSunc/CNEquity — 0.9.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.9.0) — `rel:388008333`（missing）
 - [rootSunc/CNEquity — 0.8.1](https://github.com/rootSunc/CNEquity/releases/tag/v0.8.1) — `rel:387714552`（missing）
 - [rootSunc/CNEquity — 0.8.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.8.0) — `rel:383380646`（missing）
-- [rootSunc/CNEquity — 0.7.0 — CNEquity](https://github.com/rootSunc/CNEquity/releases/tag/v0.7.0) — `rel:371040130`（missing）
 
-其余 3490 条详见 Actions 工件 `translation-gaps`。
+其余 3495 条详见 Actions 工件 `translation-gaps`。
