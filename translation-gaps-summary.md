@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-12-02T12:10:01.321Z
+生成时间：2026-12-03T15:31:13.303Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
-- 仓库数：236
-- 缓存条目数：2866
-- Release 总数：10120
-- 符合检查条件的 Release：6082
-- 有效缓存：2481
-- 缺失译文：3590
-- 哈希过期：11
+- 仓库数：240
+- 缓存条目数：2888
+- Release 总数：10149
+- 符合检查条件的 Release：6104
+- 有效缓存：2492
+- 缺失译文：3600
+- 哈希过期：12
 - 无效译文：0
-- 跳过（作者已提供中文）：240
-- 跳过（原文过短或中文占比过高）：3798
+- 跳过（作者已提供中文）：245
+- 跳过（原文过短或中文占比过高）：3800
 
 ## 缺口分类
 
-- missing：3590
-- stale_hash：11
+- missing：3600
+- stale_hash：12
 
 ## 缺失译文条目（最多 100 条）
 
@@ -71,6 +71,7 @@
 - [AstrBotDevs/AstrBot — Windows启动器  V2.4](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish2.4) — `rel:94169456`（missing）
 - [AstrBotDevs/AstrBot — Windows启动器  V2.0](https://github.com/AstrBotDevs/AstrBot/releases/tag/publish) — `rel:88294298`（missing）
 - [Kindness-Kismet/AstraGram-Desktop — AstraGram 7.4.4](https://github.com/Kindness-Kismet/AstraGram-Desktop/releases/tag/v7.4.4) — `rel:452151760`（missing）
+- [mason173/aira-browser — Aira Community 4.9.11 (1000601)](https://github.com/mason173/aira-browser/releases/tag/v4.9.11) — `rel:467450694`（missing）
 - [mason173/aira-browser — Aira Community 3.5.4 (1000485)](https://github.com/mason173/aira-browser/releases/tag/v3.5.4) — `rel:401046016`（missing）
 - [mason173/aira-browser — Aira Community 3.5.2 (1000479)](https://github.com/mason173/aira-browser/releases/tag/v3.5.2) — `rel:399028856`（missing）
 - [mason173/aira-browser — Aira Community 3.4.3 (1000472)](https://github.com/mason173/aira-browser/releases/tag/v3.4.3) — `rel:398132675`（missing）
@@ -123,6 +124,5 @@
 - [rootSunc/CNEquity — 0.11.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.11.0) — `rel:392220733`（missing）
 - [rootSunc/CNEquity — 0.10.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.10.0) — `rel:391666108`（missing）
 - [rootSunc/CNEquity — 0.9.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.9.0) — `rel:388008333`（missing）
-- [rootSunc/CNEquity — 0.8.1](https://github.com/rootSunc/CNEquity/releases/tag/v0.8.1) — `rel:387714552`（missing）
 
-其余 3501 条详见 Actions 工件 `translation-gaps`。
+其余 3512 条详见 Actions 工件 `translation-gaps`。
