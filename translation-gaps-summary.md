@@ -1,33 +1,32 @@
 # 历史译文缺口诊断
 
-生成时间：2026-12-05T08:41:46.742Z
+生成时间：2026-12-05T17:40:09.635Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：241
-- 缓存条目数：2951
-- Release 总数：10187
-- 符合检查条件的 Release：6134
-- 有效缓存：2532
-- 缺失译文：3589
-- 哈希过期：13
+- 缓存条目数：2958
+- Release 总数：10195
+- 符合检查条件的 Release：6141
+- 有效缓存：2535
+- 缺失译文：3592
+- 哈希过期：14
 - 无效译文：0
 - 跳过（作者已提供中文）：248
-- 跳过（原文过短或中文占比过高）：3805
+- 跳过（原文过短或中文占比过高）：3806
 
 ## 缺口分类
 
-- missing：3589
-- stale_hash：13
+- missing：3592
+- stale_hash：14
 
 ## 缺失译文条目（最多 100 条）
 
 - [Monica-Pass/Monica — V1.0.299](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.299) — `rel:366362320`（missing）
 - [Monica-Pass/Monica — V1.0.298](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.298) — `rel:363431268`（missing）
 - [Monica-Pass/Monica — V1.0.288b](https://github.com/Monica-Pass/Monica/releases/tag/V1.0.288b) — `rel:329400576`（missing）
-- [Monica-Pass/Monica — ⚠️ Development Preview (build.202612050630)](https://github.com/Monica-Pass/Monica/releases/tag/preview) — `rel:310170382`（stale_hash）
 - [Monica-Pass/Monica — V1.0.281](https://github.com/Monica-Pass/Monica/releases/tag/1.0.281) — `rel:305370199`（missing）
 - [exteraless/exteraless — exteraless v13.3.1](https://github.com/exteraless/exteraless/releases/tag/v13.3.1) — `rel:462640055`（missing）
 - [AstrBotDevs/AstrBot — v4.30.0-beta.2](https://github.com/AstrBotDevs/AstrBot/releases/tag/v4.30.0-beta.2) — `rel:459233781`（missing）
@@ -124,5 +123,6 @@
 - [rootSunc/CNEquity — 0.11.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.11.0) — `rel:392220733`（missing）
 - [rootSunc/CNEquity — 0.10.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.10.0) — `rel:391666108`（missing）
 - [rootSunc/CNEquity — 0.9.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.9.0) — `rel:388008333`（missing）
+- [rootSunc/CNEquity — 0.8.1](https://github.com/rootSunc/CNEquity/releases/tag/v0.8.1) — `rel:387714552`（missing）
 
-其余 3502 条详见 Actions 工件 `translation-gaps`。
+其余 3506 条详见 Actions 工件 `translation-gaps`。
