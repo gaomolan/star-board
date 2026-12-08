@@ -1,148 +1,128 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-12-08 13:45:26 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-12-08 15:05:42 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（3）
+## 🆕 本次新增（2）
 
-### [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) `✅ 正式版` `v0.4.24`
+### [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) `✅ 正式版` `v1.7.1`
 
-发布时间：2026-12-08（1 小时前）｜ [查看 Release](https://github.com/zhu1090093659/dsh-web/releases/tag/v0.4.24)
+发布时间：2026-12-08（23 分钟前）｜ [查看 Release](https://github.com/Mahmud0808/TeleDrive/releases/tag/v1.7.1)
 
-# 0.4.24
+## 新消息
 
-2026-12-08
+**主题颜色和风格**
+选择主题颜色和颜色样式，例如色调专色、鲜艳或富有表现力。在 Android 12 及更高版本上，系统会遵循您的壁纸颜色。在其他设备上，默认颜色为充满活力的蓝色。这取代了动态颜色开关。
 
-本次发布集中加固 SSH 凭据、远程中继、浏览器视图、GitHub 同步和 Windows 命令边界，并修复任务看板与发布工具链中的若干缺陷。
+**应用程序图标样式**
+从 12 种应用图标样式中进行选择，再加上 Android 12 及更高版本上的 Monet 图标。在桌面上，该选择会更改窗口和任务栏图标（#130）。
 
-> **升级前** 本版保持 DSH `>=0.2.3-alpha.4`、Node `^24.22.3 || >=26.13.1` 与现有设置标识不变。任务看板账本仍为 schema 7，聚合行 id、接口路径、请求头和本地存储键都不需要迁移。
->
-> SSH 主机配置会在首次读取时把旧明文密码、口令和私钥原子迁移为系统钥匙串加密的密文。Linux 需要可用的 Secret Service；钥匙串不可用、迁移失败或密文无法解密时，相关凭据操作会报错，原文件不会被覆盖，也不会回退到明文。
->
-> **回退** 任务看板、设置和其他本地数据可以直接回到 `0.4.23`。旧版无法解密新的 SSH 凭据，回退前请备份 `~/.dsh/dsh-ssh.json`，回退后重新录入所需凭据；旧版会按它自己的格式保存这些凭据。
+**液体玻璃**
+底部栏、工具栏、菜单和播放器可选液体玻璃。
 
-## 新增功能
+**下载无文件夹结构**
+下载可以跳过重新创建文件夹树，并且已下载的相同文件将被重复使用，而不是再次下载（#171）。
 
-- SSH 面板可以导入私钥正文并保存为受管密钥，多台主机可以复用同一把密钥，私钥正文和口令不再以明文进入配置文件。
+**桌面视频缩略图**
+视频在桌面上显示缩略图，由 @arryanggaputra (#174) 贡献。
 
-## 体验优化
+## 改进
 
-- 任务看板在重启或并发写入后会回收陈旧锁，运行中的卡片不会因为锁冲突一直卡住。
-- 用量查询、市场抓取和远程操作在并发请求下会合并重复工作或限制并发，减少重复扫描和瞬时拥塞。
+- 桌面上所有可滚动视图上的滚动条 (#176)
+- 设置分为标题部分
+- 导航栏滑入和滑出，当您从另一个屏幕返回时，主页保持其滚动位置
+- 每当您从导航栏或文件夹内切换选项卡时，选项卡动画
+- 将文件共享到 TeleDrive 重用正在运行的应用程序 (#172)
+- 应用程序返回前台时重新连接到 Telegram
+- 当溢出菜单打开时，播放器控件保持可见
+- 文件排序菜单在其按钮旁边打开
+- 下拉菜单是圆形的，有或没有液体玻璃
 
-## 问题修复
+## 已修复
 
-- 修复任务看板对运行中卡片再次启动时返回成功、实际却没有启动的问题，现在会明确返回 `run-active`。
-- 修复 GitHub 同步在重定向和仓库地址异常时可能读取错误目标的问题。
-- 修复插件管理器对包规格、导出文件和解压内容的校验缺口。
-- 修复 Windows 命令沙箱在并发执行、标签检查和临时文件清理上的竞态。
-- 修复 SSH 下载的文件名解析和大小限制，异常远端路径不会写出目标目录。
+- 删除的文件夹中包含较新的子文件夹跳转到根目录（#173）
+- 打开文件夹时未清除选择
+- 横向导航栏旁边有额外的工具栏间隙
 
-## 安全
+**完整变更日志：** v1.7.0...v1.7.1
 
-- SSH 主机的密码、口令和导入私钥使用系统钥匙串主密钥加密后落盘，旧明文配置在首次读取时原子迁移。
-- 远程中继、浏览器视图、GitHub 同步和 Windows 命令沙箱增加输入边界与失败关闭检查，异常帧、越界消息和恶意重定向不能突破现有权限。
-- 设备名册撤销、SSH 下载、用量查询和市场输入增加上限与一致性校验。
-- 预设安装会拒绝被修改的文件、异常来源和越界模块路径，皮肤样式检查也会拒绝异常的注释和图片集合写法。
-
-## 其他变更
-
-- 四个卫星仓与主仓同版发布 `0.4.24`；皮肤中心、宠物、社区插件索引和预设中心同步包含本轮修复。
+**下载：** Windows — `TeleDrive-1.7.1.msi`。 Linux — 大多数发行版为“TeleDrive-1.7.1-x86_64.AppImage”，或者 Ubuntu 24.04 / Debian 13+ 上为“teledrive_1.7.1_amd64.deb”。 macOS (Apple Silicon) — `TeleDrive-1.7.1.dmg`。 Android — 采用“arm64-v8a”，除非您知道需要其他方式。如果不确定，请使用“通用”。
 
 <details><summary>查看原文</summary>
 
-<details>
-<summary>English</summary>
+## What's new
 
-This release hardens SSH credentials, remote relay, Browser View, GitHub sync and Windows command boundaries, and fixes defects in the task board and release tooling.
+**Theme color and style**
+Pick a theme color and a color style such as Tonal spot, Vibrant or Expressive. On Android 12 and newer, System follows your wallpaper colors. On other devices, Blue with Vibrant is the default. This replaces the Dynamic color switch.
 
-> **Before upgrading** This release keeps DSH `>=0.2.3-alpha.4`, Node `^24.22.3 || >=26.13.1`, existing settings identifiers, task-board schema 7, aggregate row IDs, API paths, request headers and local storage keys unchanged. No data migration is required.
->
-> SSH host configuration migrates legacy plaintext passwords, passphrases and private keys to system-keychain encryption atomically on first read. Linux requires a working Secret Service. If the keychain is unavailable, migration fails or ciphertext cannot be decrypted, credential operations fail, the original file is not overwritten, and the plugin never falls back to plaintext.
->
-> **Rolling back** Task-board, settings and other local data can return to `0.4.23` directly. The older release cannot decrypt the new SSH credentials; back up `~/.dsh/dsh-ssh.json` before rolling back and re-enter the needed credentials afterward, which the older release stores in its own format.
+**App icon styles**
+Choose from 12 app icon styles, plus a Monet icon on Android 12 and newer. On desktop, the choice changes the window and taskbar icon (#130).
 
-## New features
+**Liquid glass**
+Optional liquid glass for the bottom bar, toolbars, menus and player.
 
-- The SSH panel can import private-key bodies as managed keys, letting multiple hosts reuse one key without storing key material or passphrases as plaintext in the configuration file.
+**Download without folder structure**
+Downloads can skip recreating the folder tree, and identical files that are already downloaded are reused instead of downloaded again (#171).
 
-## Improvements
+**Desktop video thumbnails**
+Videos get thumbnails on desktop, contributed by @arryanggaputra (#174).
 
-- The task board reclaims stale locks after restarts and concurrent writes, so a running card no longer stays stuck behind a lock conflict.
-- Usage queries, market fetches and remote operations merge duplicate work or bound concurrency under load, reducing repeated scans and transient congestion.
+## Improved
 
-## Bug fixes
+- Scrollbars on all scrollable views on desktop (#176)
+- Settings are grouped into titled sections
+- The navigation rail slides in and out, and Home keeps its scroll position when you come back from another screen
+- Tab animation whenever you switch tabs from the navigation bar or from inside a folder
+- Sharing files to TeleDrive reuses the running app (#172)
+- The app reconnects to Telegram when it returns to the foreground
+- Player controls stay visible while the overflow menu is open
+- The files sort menu opens next to its button
+- Dropdown menus are rounded with or without liquid glass
 
-- Starting a card that already has a run in flight now returns `run-active` instead of reporting success without starting anything.
-- GitHub sync no longer follows redirects or malformed repository addresses into the wrong target.
-- Plugin Manager closes validation gaps around package specifications, exported files
+## Fixed
+
+- Deleted folders that had newer subfolders jumped to the root (#173)
+- Selection wasn't cleared when opening a folder
+- Extra toolbar gap beside the navigation rail in landscape
+
+**Full changelog:** v1.7.0...v1.7.1
+
+**Download:** Windows — `TeleDrive-1.7.1.msi`. Linux — `TeleDrive-1.7.1-x86_64.AppImage` for most distros, or `teledrive_1.7.1_amd64.deb` on Ubuntu 24.04 / Debian 13+. macOS (Apple Silicon) — `TeleDrive-1.7.1.dmg`. Android — take `arm64-v8a` unless you know you need otherwise. Use `universal` if unsure.
 
 </details>
 
 ---
 
-### [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) `✅ 正式版` `v2.11.1`
+### [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) `🧪 测试版` `v1.20.4-pre1`
 
-发布时间：2026-12-08（35 分钟前）｜ [查看 Release](https://github.com/etherfunlab/eros-engine/releases/tag/v2.11.1)
+发布时间：2026-12-08（49 分钟前）｜ [查看 Release](https://github.com/appshubcc/Bettbox/releases/tag/v1.20.4-pre1)
 
-一次迁移，‘0097’。在新映像服务之前运行它，然后立即替换先前映像上的所有计算机。它会重建生成的“bond”和“chemistry”列，因此前一个图像在“companion_affinity”上缓存的“SELECT *”会失败，直到其连接回收为止。线上的值离开了原来的范围：
-- `bond_tier` 和 `chem_tier` 可以为负数（绝不是 `0`）；
-- “债券”、“化学”及其四个轴可以低于零；
-- `bond_label`、`chemistry_label` 和 `composed_relation` 获得新密钥。
+*（原文，翻译暂不可用）*
 
-卡1.6是附加的：五种动作类型、四种事件类型和两种生活选择类型。部署前请阅读迁移指南：亲和力 5.1 和角色卡 1.6。
-
-## 特点
-
-- **亲和力 5.1：负层** (#668)。
-  - **新等级。** 邦德获得等级 -1、-2 和 -3 降至“-0.62”，化学等级 -1 和 -2 降至“-0.35”。没有 0 级； 1-5级，他们的晋级和裁判提示没有变化。
-  - **标签。** Tier −1 没有名称，在任何地方都读作 Tier 1。 Bond −2 为“讨厌”，bond −3 为“恨”，化学 −2 为“怨”。
-  - **拒绝。** 被拒绝的行动或生活选择的等级下降会将第 1 层线带入第 -1 层，处于相同的相对位置。其底层有一条线通向其地板。
-  - **成绩、日期和时间。** “0”轴上的负成绩现在会降低它。日期的一级上限为零。时间不会使轴移动到零以下。
-  - **门。** *N 层或以上* 形式的每个门都会读取零以下的一行作为第 1 层。第 1 层和 -1 层之间的化学移动不会结束任何亲密事件；落入-2 就可以了。
-- **低于零的组合关系** (#668)。组合关系增长到七个键行乘以六个化学列，并有十七个新名称。如果没有状态，“[relationship]”会将第 -2 层或以下的一行的单元格命名为“你和用户目前的关系是{名}”。对于每个新标签，语音提示都会增加一个句子。
-- **在线签名层** (#668)。亲和力快照、事件“state_after”和存储的“bond_tier”/“chem”
-
-<details><summary>查看原文</summary>
-
-One migration, `0097`. Run it before the new image serves, then replace every machine on the previous image at once. It rebuilds the generated `bond` and `chemistry` columns, so a previous image's cached `SELECT *` on `companion_affinity` fails until its connection recycles. Values on the wire leave their old ranges:
-- `bond_tier` and `chem_tier` can be negative (never `0`);
-- `bond`, `chemistry` and their four axes can go below zero;
-- `bond_label`, `chemistry_label` and `composed_relation` gain new keys.
-
-Card 1.6 is additive: five action types, four event kinds and two life-choice kinds. Read the migrating guides before you deploy: affinity 5.1 and character card 1.6.
-
-## Features
-
-- **Affinity 5.1: negative tiers** (#668).
-  - **The new tiers.** Bond gains tiers −1, −2 and −3 down to `−0.62`, and chemistry −1 and −2 down to `−0.35`. There is no tier 0; tiers 1–5, their cuts and the judge prompt are unchanged.
-  - **Labels.** Tier −1 has no name and reads as tier 1 everywhere. Bond −2 is `dislike` (讨厌), bond −3 `hatred` (恨), chemistry −2 `resentment` (怨).
-  - **Refusals.** A refused action or a life choice's tier drop takes a tier-1 line into tier −1, at the same relative position. A line in its bottom tier goes to its floor.
-  - **Grades, dates and time.** A negative grade on an axis at `0` now lowers it. A date's one-tier cap holds across zero. Time does not move an axis below zero.
-  - **Gates.** Every gate of the form *tier N or more* reads a line below zero as tier 1. A chemistry move between tier 1 and −1 ends no intimate event; a fall into −2 does.
-- **Composed relations below zero** (#668). The composed relation grows to seven bond rows by six chemistry columns, with seventeen new names. Without a status, `[relationship]` names a cell with a line at tier −2 or below as `你和用户目前的关系是{名}`. The voice prompt gains one sentence for each new label.
-- **Signed tiers on the wire** (#668). The affinity snapshot, event `state_after` and the stored `bond_tier` / `chem
-
-</details>
+- Fixes and improvements
+- Recommended version update
+# Bettbox 预览版本发布
+**注意：预览版本通常包含最新的功能修复增强或不确定性，如遇问题请提交issue[[反馈]](https://github.com/appshubcc/Bettbox/issues/new?template=bug_report.yml)联系社区交流。**
 
 ---
 
-### [t59688/newsnook](https://github.com/t59688/newsnook) `🧪 测试版` `v1.9.4-beta.4`
+---
 
-发布时间：2026-12-08（22 分钟前）｜ [查看 Release](https://github.com/t59688/newsnook/releases/tag/v1.9.4-beta.4)
+| **OS/ 系统** | **Requirements / 版本要求** | **Direct Links / 点击直链下载** |
+|:---:|:---|:---|
+| | macOS 12.0+ | |
+| | Android 8.0+
+*(Compatible with Android TV)* | 
+|
+| | Windows 8.1+
+*(Compatible for Older CPU)* | 
+|
+| | Linux Kernel 5.4+
+*(Compatible for Older CPU)* | 
+|
 
-## 有所闻 NewsNook v1.9.4-beta.4
+---
 
-### 阅读与离线
-- 长按信息流条目弹出上下文菜单；首个动作：把所在信源从当前分类隐藏，列表即时重筛
-- 侧边栏模式完全切换：底部标签栏在所有页面收起，各页左上角统一  入口
-- 设置页顶部间距收紧，与 feed 密度对齐
-
-### 订阅与站点
-- Linux.do 通知加载更多修复：游标分页（此前 offset 参数被服务端拒绝，报「无效参数」）
-
-### 其它
-- 侧边栏抽屉边到边（面板背景延伸到状态栏之后）；上半左缘右滑跟手打开抽屉
-- 版本号 1.9.4-beta.4
+---
 
 ---
 
@@ -150,35 +130,37 @@ Card 1.6 is additive: five action types, four event kinds and two life-choice ki
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
-| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.4-beta.4` | 测试版 | 2026-12-08 | 22 分钟前 |
-| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.11.1` | 正式版 | 2026-12-08 | 35 分钟前 |
-| [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.24` | 正式版 | 2026-12-08 | 1 小时前 |
-| [LingCore/WinShun](https://github.com/LingCore/WinShun) | `v0.76.0` | 正式版 | 2026-12-08 | 1 小时前 |
-| [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `desktop/v2.4.0-build.2` | 测试版 | 2026-12-08 | 2 小时前 |
-| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.12.09.2-release` | 正式版 | 2026-12-08 | 2 小时前 |
-| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-12-08 | 3 小时前 |
-| [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) | `v0.2.9` | 正式版 | 2026-12-08 | 3 小时前 |
-| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-12-08 | 4 小时前 |
-| [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.1` | 正式版 | 2026-12-08 | 4 小时前 |
-| [SukkaW/Surge](https://github.com/SukkaW/Surge) | — | 提交 | 2026-12-08 | 4 小时前 |
-| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.4.0-released` | 正式版 | 2026-12-08 | 5 小时前 |
-| [storytold/craft-anything](https://github.com/storytold/craft-anything) | `v0.6.1-nightly.20261208.48011635621.1.g4872ec9a6cc5` | 测试版 | 2026-12-08 | 5 小时前 |
-| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-12-08 | 5 小时前 |
-| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-08 | 6 小时前 |
-| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-12-08 | 6 小时前 |
-| [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG) | — | 提交 | 2026-12-08 | 7 小时前 |
-| [hicccc77/WeFlow](https://github.com/hicccc77/WeFlow) | `v1.4.1` | 正式版 | 2026-12-08 | 10 小时前 |
-| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.12.8-8828.g138c503` | 正式版 | 2026-12-08 | 11 小时前 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `engine-v0.1.39` | 正式版 | 2026-12-08 | 11 小时前 |
-| [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.21.0` | 正式版 | 2026-12-08 | 13 小时前 |
-| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-12-08 | 13 小时前 |
-| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-12-07 | 14 小时前 |
-| [kenischu/ReSource](https://github.com/kenischu/ReSource) | `3.1.0` | 正式版 | 2026-12-07 | 19 小时前 |
-| [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) | `v0.16.1` | 正式版 | 2026-12-07 | 20 小时前 |
-| [Lingyan000/fluxdo](https://github.com/Lingyan000/fluxdo) | `v0.2.33-beta.2` | 测试版 | 2026-12-07 | 21 小时前 |
-| [Kindness-Net/AstraGram-Desktop](https://github.com/Kindness-Net/AstraGram-Desktop) | `v7.5.1.3` | 正式版 | 2026-12-07 | 21 小时前 |
-| [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) | `pre` | 测试版 | 2026-12-07 | 21 小时前 |
-| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.14.15` | 正式版 | 2026-12-07 | 23 小时前 |
+| [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) | `v1.7.1` | 正式版 | 2026-12-08 | 23 分钟前 |
+| [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) | `v1.20.4-pre1` | 测试版 | 2026-12-08 | 49 分钟前 |
+| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.4-beta.4` | 测试版 | 2026-12-08 | 1 小时前 |
+| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.11.1` | 正式版 | 2026-12-08 | 1 小时前 |
+| [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.24` | 正式版 | 2026-12-08 | 2 小时前 |
+| [LingCore/WinShun](https://github.com/LingCore/WinShun) | `v0.76.0` | 正式版 | 2026-12-08 | 2 小时前 |
+| [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `desktop/v2.4.0-build.2` | 测试版 | 2026-12-08 | 3 小时前 |
+| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.12.09.2-release` | 正式版 | 2026-12-08 | 4 小时前 |
+| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-12-08 | 4 小时前 |
+| [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) | `v0.2.9` | 正式版 | 2026-12-08 | 5 小时前 |
+| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-12-08 | 5 小时前 |
+| [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.1` | 正式版 | 2026-12-08 | 5 小时前 |
+| [SukkaW/Surge](https://github.com/SukkaW/Surge) | — | 提交 | 2026-12-08 | 5 小时前 |
+| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.4.0-released` | 正式版 | 2026-12-08 | 6 小时前 |
+| [storytold/craft-anything](https://github.com/storytold/craft-anything) | `v0.6.1-nightly.20261208.48011635621.1.g4872ec9a6cc5` | 测试版 | 2026-12-08 | 6 小时前 |
+| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-12-08 | 7 小时前 |
+| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-08 | 7 小时前 |
+| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-12-08 | 7 小时前 |
+| [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG) | — | 提交 | 2026-12-08 | 8 小时前 |
+| [hicccc77/WeFlow](https://github.com/hicccc77/WeFlow) | `v1.4.1` | 正式版 | 2026-12-08 | 11 小时前 |
+| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.12.8-8828.g138c503` | 正式版 | 2026-12-08 | 12 小时前 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `engine-v0.1.39` | 正式版 | 2026-12-08 | 13 小时前 |
+| [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.21.0` | 正式版 | 2026-12-08 | 14 小时前 |
+| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-12-08 | 14 小时前 |
+| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-12-07 | 15 小时前 |
+| [kenischu/ReSource](https://github.com/kenischu/ReSource) | `3.1.0` | 正式版 | 2026-12-07 | 21 小时前 |
+| [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) | `v0.16.1` | 正式版 | 2026-12-07 | 22 小时前 |
+| [Lingyan000/fluxdo](https://github.com/Lingyan000/fluxdo) | `v0.2.33-beta.2` | 测试版 | 2026-12-07 | 23 小时前 |
+| [Kindness-Net/AstraGram-Desktop](https://github.com/Kindness-Net/AstraGram-Desktop) | `v7.5.1.3` | 正式版 | 2026-12-07 | 23 小时前 |
+| [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) | `pre` | 测试版 | 2026-12-07 | 23 小时前 |
+| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.14.15` | 正式版 | 2026-12-07 | 1 天前 |
 | [Xposed-Modules-Repo/love.nairain.hook](https://github.com/Xposed-Modules-Repo/love.nairain.hook) | `126-1.2.6` | 正式版 | 2026-12-07 | 1 天前 |
 | [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) | `v1.7.0` | 正式版 | 2026-12-07 | 1 天前 |
 | [KaringX/clashmi](https://github.com/KaringX/clashmi) | `v1.0.34.2003` | 测试版 | 2026-12-07 | 1 天前 |
@@ -189,8 +171,7 @@ Card 1.6 is additive: five action types, four event kinds and two life-choice ki
 | [rootSunc/CNEquity](https://github.com/rootSunc/CNEquity) | `v0.27.0` | 正式版 | 2026-12-06 | 1 天前 |
 | [exteraless/exteraless](https://github.com/exteraless/exteraless) | `ci-b6659fc` | 测试版 | 2026-12-06 | 1 天前 |
 | [Teamper/JHS](https://github.com/Teamper/JHS) | `v7.0.0` | 正式版 | 2026-12-06 | 1 天前 |
-| [crimera/piko](https://github.com/crimera/piko) | `v3.12.0` | 正式版 | 2026-12-06 | 1 天前 |
-| [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) | `v1.7.0` | 正式版 | 2026-12-06 | 1 天前 |
+| [crimera/piko](https://github.com/crimera/piko) | `v3.12.0` | 正式版 | 2026-12-06 | 2 天前 |
 | [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | `draft` | 测试版 | 2026-12-06 | 2 天前 |
 | [Xposed-Modules-Repo/com.tianqianguai.xtq](https://github.com/Xposed-Modules-Repo/com.tianqianguai.xtq) | `82-12.49.0-prod.01` | 正式版 | 2026-12-06 | 2 天前 |
 | [soranerai/vpnhide_next](https://github.com/soranerai/vpnhide_next) | `v3.1.1` | 正式版 | 2026-12-06 | 2 天前 |
@@ -214,25 +195,24 @@ Card 1.6 is additive: five action types, four event kinds and two life-choice ki
 | [tingaicompass/AI-Compass](https://github.com/tingaicompass/AI-Compass) | — | 提交 | 2026-12-04 | 4 天前 |
 | [myikuns/jichangtz-tuijian](https://github.com/myikuns/jichangtz-tuijian) | — | 提交 | 2026-12-04 | 4 天前 |
 | [Alpha-zua/alpha-releases](https://github.com/Alpha-zua/alpha-releases) | `v0.4.1` | 测试版 | 2026-12-04 | 4 天前 |
-| [Hannah2227/douyin-favorite-MyLike](https://github.com/Hannah2227/douyin-favorite-MyLike) | `v2.0.9` | 正式版 | 2026-12-03 | 4 天前 |
-| [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | `v4.30.3` | 正式版 | 2026-12-03 | 4 天前 |
+| [Hannah2227/douyin-favorite-MyLike](https://github.com/Hannah2227/douyin-favorite-MyLike) | `v2.0.9` | 正式版 | 2026-12-03 | 5 天前 |
+| [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | `v4.30.3` | 正式版 | 2026-12-03 | 5 天前 |
 | [jhihhe/Doula-Douyin-LSPosed](https://github.com/jhihhe/Doula-Douyin-LSPosed) | — | 提交 | 2026-12-03 | 5 天前 |
 | [DevriesL/wish](https://github.com/DevriesL/wish) | — | 提交 | 2026-12-03 | 5 天前 |
 | [mason173/aira-browser](https://github.com/mason173/aira-browser) | `v4.9.11` | 正式版 | 2026-12-03 | 5 天前 |
 | [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.135` | 正式版 | 2026-12-03 | 5 天前 |
 | [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) | `v1.4.6` | 正式版 | 2026-12-02 | 5 天前 |
-| [Ajaxc/WeChatList](https://github.com/Ajaxc/WeChatList) | `3.0.6` | 正式版 | 2026-12-02 | 5 天前 |
-| [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | `autogpt-platform-beta-v0.12.2` | 测试版 | 2026-12-02 | 5 天前 |
+| [Ajaxc/WeChatList](https://github.com/Ajaxc/WeChatList) | `3.0.6` | 正式版 | 2026-12-02 | 6 天前 |
+| [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | `autogpt-platform-beta-v0.12.2` | 测试版 | 2026-12-02 | 6 天前 |
 | [baocode-dev/baocode](https://github.com/baocode-dev/baocode) | `v2.0.13` | 正式版 | 2026-12-02 | 6 天前 |
 | [hsliuping/TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) | `v3.0.3-pro` | 正式版 | 2026-12-02 | 6 天前 |
 | [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) | `desktop-v0.15.7` | 正式版 | 2026-12-02 | 6 天前 |
 | [Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) | `2.0.2` | 正式版 | 2026-12-02 | 6 天前 |
 | [bilibili/Index-Translate](https://github.com/bilibili/Index-Translate) | — | 提交 | 2026-12-02 | 6 天前 |
 | [x554960766/wechat-mp-tools](https://github.com/x554960766/wechat-mp-tools) | `v2.3.10` | 正式版 | 2026-12-02 | 6 天前 |
-| [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) | `v1.20.3` | 正式版 | 2026-12-01 | 6 天前 |
 | [Lotuszn/piggyhand-fish](https://github.com/Lotuszn/piggyhand-fish) | `v1.5.77` | 正式版 | 2026-12-01 | 6 天前 |
 | [Openwrt-Passwall/openwrt-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall) | `26.12.1-1` | 正式版 | 2026-12-01 | 6 天前 |
-| [leemysw/yovoice](https://github.com/leemysw/yovoice) | `v0.10.0` | 正式版 | 2026-12-01 | 6 天前 |
+| [leemysw/yovoice](https://github.com/leemysw/yovoice) | `v0.10.0` | 正式版 | 2026-12-01 | 7 天前 |
 | [MeiloX/MeiloX](https://github.com/MeiloX/MeiloX) | `prerelease` | 测试版 | 2026-12-01 | 7 天前 |
 | [joeytoday/obsidian-canvas-enhance](https://github.com/joeytoday/obsidian-canvas-enhance) | `1.0.14` | 正式版 | 2026-12-01 | 7 天前 |
 | [microsoft/PowerToys](https://github.com/microsoft/PowerToys) | `v0.102.3290` | 正式版 | 2026-12-01 | 7 天前 |
@@ -246,7 +226,7 @@ Card 1.6 is additive: five action types, four event kinds and two life-choice ki
 | [L0NE-6/WorkBuddy-Daily](https://github.com/L0NE-6/WorkBuddy-Daily) | `v59` | 正式版 | 2026-11-27 | 11 天前 |
 | [ShareX/ShareX](https://github.com/ShareX/ShareX) | `v22.5.0` | 正式版 | 2026-11-26 | 11 天前 |
 | [cmliu/edgetunnel](https://github.com/cmliu/edgetunnel) | — | 提交 | 2026-11-26 | 11 天前 |
-| [reeden-org/reeden-app](https://github.com/reeden-org/reeden-app) | `v2.1.1-beta` | 测试版 | 2026-11-26 | 11 天前 |
+| [reeden-org/reeden-app](https://github.com/reeden-org/reeden-app) | `v2.1.1-beta` | 测试版 | 2026-11-26 | 12 天前 |
 | [pgntgz/ClipBait](https://github.com/pgntgz/ClipBait) | `7-1.1.5` | 正式版 | 2026-11-26 | 12 天前 |
 | [concord-net/FlClash](https://github.com/concord-net/FlClash) | `v0.9.5` | 正式版 | 2026-11-26 | 12 天前 |
 | [laike9m/TheySay](https://github.com/laike9m/TheySay) | `v1.1.1` | 正式版 | 2026-11-26 | 12 天前 |
@@ -260,7 +240,7 @@ Card 1.6 is additive: five action types, four event kinds and two life-choice ki
 | [Jasonzhu1207/ZenConverter](https://github.com/Jasonzhu1207/ZenConverter) | `v0.2.6` | 正式版 | 2026-11-21 | 17 天前 |
 | [dongyubin/IPTV](https://github.com/dongyubin/IPTV) | — | 提交 | 2026-11-21 | 17 天前 |
 | [fankes/TSBattery](https://github.com/fankes/TSBattery) | `5.0.2` | 正式版 | 2026-11-20 | 17 天前 |
-| [xykt/NetQuality](https://github.com/xykt/NetQuality) | — | 提交 | 2026-11-19 | 18 天前 |
+| [xykt/NetQuality](https://github.com/xykt/NetQuality) | — | 提交 | 2026-11-19 | 19 天前 |
 | [uxgnod/yaf](https://github.com/uxgnod/yaf) | `v0.4.1` | 正式版 | 2026-11-18 | 20 天前 |
 | [DIYgod/RSSHub-Radar](https://github.com/DIYgod/RSSHub-Radar) | `v2.4.0` | 正式版 | 2026-11-17 | 20 天前 |
 | [HyNetworks/hysteria](https://github.com/HyNetworks/hysteria) | `app/v2.14.0` | 正式版 | 2026-11-15 | 23 天前 |
