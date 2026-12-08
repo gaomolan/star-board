@@ -1,340 +1,148 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-12-08 12:35:05 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-12-08 13:45:26 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（16）
+## 🆕 本次新增（3）
 
-### [Koimsurai/Arke](https://github.com/Koimsurai/Arke) `✅ 正式版` `v0.12.1`
+### [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) `✅ 正式版` `v0.4.24`
 
-发布时间：2026-12-08（3 小时前）｜ [查看 Release](https://github.com/Koimsurai/Arke/releases/tag/v0.12.1)
+发布时间：2026-12-08（1 小时前）｜ [查看 Release](https://github.com/zhu1090093659/dsh-web/releases/tag/v0.4.24)
 
-(2026-12-08)
+# 0.4.24
 
-### 修复
+2026-12-08
 
-- 右键菜单不再显示相同的内容两次：Windows的“新建”和“在终端中打开”留下更多选项，其中Arke的菜单有自己的菜单，并且以两种方式添加一行的程序显示一次。新功能现在还具有商店应用程序添加的类型，例如 Paint 的位图图像，以及新功能 › 快捷方式打开 Windows 向导，而不是留下空快捷方式 (#702) (#853) (#941)
-- 关闭窗口可以恢复其记忆。只要 Arke 在托盘中运行，每个窗口都会用关闭按钮或 Alt+F4 关闭，以保留大约 30 MB 内存和 90 MB 图形内存 (#986) (#658)
-- 预览包含很长行的文本文件（例如单行的 JSON 文件）非常流畅 (#951)
-- 较小的修复：放置在搜索结果中的文件夹中的文件将进入该文件夹；选择粘贴在原件旁边的副本； Esc 取消按住 Ctrl 的拖动； Shift+Left 和 Shift+Right 扩展图标视图中的选择范围 (#990)；使用扩展名隐藏重命名会删除末尾键入的空格（#998）；当问题打开时，窗口可以移动（#996）；侧边栏的按钮不再进入顶部的选项卡（#985）；设置显示 Win+E 为关闭状态，而 Arke 不打开文件夹；缓慢启动不再打开第二个窗口（#933）
-- 删除到回收站时，首先检查其中的文件夹是否确实是您的，而不是链接或其他用户的，否则将删除留给 Windows。这对于多人使用的 PC 来说很重要
-- 在 SFTP 和 WebDAV 服务器之间移动和复制更加安全：Windows 上名称相同的文件（A.txt 和 a.txt）均以各自的名称到达，被替换的文件将保留到新文件完成为止，并且只有在复制其中的所有内容后，才会删除移动的文件夹
-- arke --restore-explorer 也可在便携式副本中工作，适用于打开文件夹的 Arke 被删除时
-- Arke 在后台运行时打开窗口速度更快：一旦需要窗口，它就会恢复全速（#933）
-- 取消副本
+本次发布集中加固 SSH 凭据、远程中继、浏览器视图、GitHub 同步和 Windows 命令边界，并修复任务看板与发布工具链中的若干缺陷。
+
+> **升级前** 本版保持 DSH `>=0.2.3-alpha.4`、Node `^24.22.3 || >=26.13.1` 与现有设置标识不变。任务看板账本仍为 schema 7，聚合行 id、接口路径、请求头和本地存储键都不需要迁移。
+>
+> SSH 主机配置会在首次读取时把旧明文密码、口令和私钥原子迁移为系统钥匙串加密的密文。Linux 需要可用的 Secret Service；钥匙串不可用、迁移失败或密文无法解密时，相关凭据操作会报错，原文件不会被覆盖，也不会回退到明文。
+>
+> **回退** 任务看板、设置和其他本地数据可以直接回到 `0.4.23`。旧版无法解密新的 SSH 凭据，回退前请备份 `~/.dsh/dsh-ssh.json`，回退后重新录入所需凭据；旧版会按它自己的格式保存这些凭据。
+
+## 新增功能
+
+- SSH 面板可以导入私钥正文并保存为受管密钥，多台主机可以复用同一把密钥，私钥正文和口令不再以明文进入配置文件。
+
+## 体验优化
+
+- 任务看板在重启或并发写入后会回收陈旧锁，运行中的卡片不会因为锁冲突一直卡住。
+- 用量查询、市场抓取和远程操作在并发请求下会合并重复工作或限制并发，减少重复扫描和瞬时拥塞。
+
+## 问题修复
+
+- 修复任务看板对运行中卡片再次启动时返回成功、实际却没有启动的问题，现在会明确返回 `run-active`。
+- 修复 GitHub 同步在重定向和仓库地址异常时可能读取错误目标的问题。
+- 修复插件管理器对包规格、导出文件和解压内容的校验缺口。
+- 修复 Windows 命令沙箱在并发执行、标签检查和临时文件清理上的竞态。
+- 修复 SSH 下载的文件名解析和大小限制，异常远端路径不会写出目标目录。
+
+## 安全
+
+- SSH 主机的密码、口令和导入私钥使用系统钥匙串主密钥加密后落盘，旧明文配置在首次读取时原子迁移。
+- 远程中继、浏览器视图、GitHub 同步和 Windows 命令沙箱增加输入边界与失败关闭检查，异常帧、越界消息和恶意重定向不能突破现有权限。
+- 设备名册撤销、SSH 下载、用量查询和市场输入增加上限与一致性校验。
+- 预设安装会拒绝被修改的文件、异常来源和越界模块路径，皮肤样式检查也会拒绝异常的注释和图片集合写法。
+
+## 其他变更
+
+- 四个卫星仓与主仓同版发布 `0.4.24`；皮肤中心、宠物、社区插件索引和预设中心同步包含本轮修复。
 
 <details><summary>查看原文</summary>
 
-(2026-12-08)
+<details>
+<summary>English</summary>
 
-### Fixes
+This release hardens SSH credentials, remote relay, Browser View, GitHub sync and Windows command boundaries, and fixes defects in the task board and release tooling.
 
-- The right-click menu no longer shows the same thing twice: Windows' New and Open in Terminal leave More options, where Arke's menu has its own, and a program that adds one row two ways shows it once. New now also has the types Store apps add, such as Paint's bitmap image, and New › Shortcut opens Windows' wizard instead of leaving an empty shortcut (#702) (#853) (#941)
-- Closing a window gives its memory back. Each window closed with its close button or Alt+F4 used to keep about 30 MB of memory and 90 MB of graphics memory for as long as Arke ran in the tray (#986) (#658)
-- Previewing a text file with very long lines, such as a JSON file on a single line, is smooth (#951)
-- Smaller fixes: files dropped on a folder in search results go into that folder; a copy pasted beside the original is selected; Esc cancels a drag with Ctrl held; Shift+Left and Shift+Right extend the selection in the icon views (#990); renaming with extensions hidden drops spaces typed at the end (#998); the window can be moved while a question is open (#996); the sidebar's buttons no longer run into the tabs on top (#985); Settings shows Win+E as off while Arke doesn't open folders; a slow start no longer opens a second window (#933)
-- Deleting to the Recycle Bin first checks that your folder in it really is yours, not a link or another user's, and otherwise leaves the delete to Windows. This matters on a PC several people use
-- Moving and copying to and from SFTP and WebDAV servers is safer: files whose names are the same on Windows (A.txt and a.txt) all arrive under names of their own, a file being replaced stays until the new one is complete, and a moved folder is only deleted once everything in it has been copied
-- arke --restore-explorer works from a portable copy too, for when the Arke that opened folders was deleted
-- Arke opens a window faster while it runs in the background: it goes back to full speed as soon as a window is asked for (#933)
-- Canceling a copy
+> **Before upgrading** This release keeps DSH `>=0.2.3-alpha.4`, Node `^24.22.3 || >=26.13.1`, existing settings identifiers, task-board schema 7, aggregate row IDs, API paths, request headers and local storage keys unchanged. No data migration is required.
+>
+> SSH host configuration migrates legacy plaintext passwords, passphrases and private keys to system-keychain encryption atomically on first read. Linux requires a working Secret Service. If the keychain is unavailable, migration fails or ciphertext cannot be decrypted, credential operations fail, the original file is not overwritten, and the plugin never falls back to plaintext.
+>
+> **Rolling back** Task-board, settings and other local data can return to `0.4.23` directly. The older release cannot decrypt the new SSH credentials; back up `~/.dsh/dsh-ssh.json` before rolling back and re-enter the needed credentials afterward, which the older release stores in its own format.
+
+## New features
+
+- The SSH panel can import private-key bodies as managed keys, letting multiple hosts reuse one key without storing key material or passphrases as plaintext in the configuration file.
+
+## Improvements
+
+- The task board reclaims stale locks after restarts and concurrent writes, so a running card no longer stays stuck behind a lock conflict.
+- Usage queries, market fetches and remote operations merge duplicate work or bound concurrency under load, reducing repeated scans and transient congestion.
+
+## Bug fixes
+
+- Starting a card that already has a run in flight now returns `run-active` instead of reporting success without starting anything.
+- GitHub sync no longer follows redirects or malformed repository addresses into the wrong target.
+- Plugin Manager closes validation gaps around package specifications, exported files
 
 </details>
 
 ---
 
-### [LingCore/WinShun](https://github.com/LingCore/WinShun) `✅ 正式版` `v0.76.0`
+### [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) `✅ 正式版` `v2.11.1`
 
-发布时间：2026-12-08（1 分钟前）｜ [查看 Release](https://github.com/LingCore/WinShun/releases/tag/v0.76.0)
+发布时间：2026-12-08（35 分钟前）｜ [查看 Release](https://github.com/etherfunlab/eros-engine/releases/tag/v2.11.1)
 
-*（原文，翻译暂不可用）*
+一次迁移，‘0097’。在新映像服务之前运行它，然后立即替换先前映像上的所有计算机。它会重建生成的“bond”和“chemistry”列，因此前一个图像在“companion_affinity”上缓存的“SELECT *”会失败，直到其连接回收为止。线上的值离开了原来的范围：
+- `bond_tier` 和 `chem_tier` 可以为负数（绝不是 `0`）；
+- “债券”、“化学”及其四个轴可以低于零；
+- `bond_label`、`chemistry_label` 和 `composed_relation` 获得新密钥。
 
-Win顺 0.76.0：截图晾衣绳上的图可以拖着排顺序，也可以设成按住一个键才放下；多了“截图并直接复制”的快捷键；鼠标手势可以斜着画；翻译用会思考的模型时不再干等；剪贴板历史有几万条时照样打开。截图与录屏更新到 1.1.66，鼠标手势更新到 2.5.0，翻译更新到 2.7.0。
-
-## 下载 · Downloads
-
-- **WinShun-0.76.0-x64-setup.exe** 为标准安装版，包含截图与录屏组件，增强 OCR 按需下载。覆盖升级会保留设置、索引、收藏和剪贴板历史。
-- **WinShun-0.76.0-x64-portable.zip** 为便携版。解压运行 `WinShun.exe`，升级时使用原来的 `data` 文件夹。
-- **WinShun-0.76.0-x64-offline-setup.exe** 另含增强 OCR 组件，适合离线安装。
-- **WinShun-ocr-ppocr-v6-ort1.30.0-x64.zip** 是程序按需下载的增强 OCR 组件。
-- **SHA256SUMS.txt** 提供附件的 SHA256。CNB 镜像也提供下载。
-
-The standard installer includes the screenshot and recording component and downloads enhanced OCR on demand. An upgrade keeps settings, the index, favorites and clipboard history. Keep the existing `data` folder when upgrading a portable copy. The offline installer includes enhanced OCR. Scoop users can run `scoop update winshun` after the bucket updates, and WinGet users can run `winget upgrade LingCore.WinShun` once its package is available. CNB mirror
-
-插件库里的截图与录屏更新到 1.1.66，鼠标手势更新到 2.5.0，翻译更新到 2.7.0，浏览器书签更新到 2.2.3，本地模型更新到 1.2.1，权限都不变，已装的会自动更新。其他官方插件这一版没有变化。
-
-The plugin library has Screenshot and recording 1.1.66, Mouse gestures 2.5.0, Translate 2.7.0, Browser bookmarks 2.2.3 and Local models 1.2.1; permissions unchanged, installed copies update by themselves. The other official plugins are unchanged.
-
-## 新功能 · What's new
-
-- **晾衣绳上的图可以排顺序（截图与录屏 1.1.66）。** 按住一张图沿着绳子左右拖，其他图像浏览器标签页那样给它让位，松手就挂在那里；往下拖离绳子仍是把图片文件拖到别的程序里。顺序重启后还在；新图照旧挂在最右边，绳子满了让位的仍是最早的那张。
-
-  **Pictures on the clothesline can be put in order (Screenshot and recording 1.1.66).** Hold a picture and move it along the line: the others make room as browser tabs do, and it hangs where you let go; pulled down off the line it still goes into another program as a file. The order is kept over a restart; a new picture still hangs at the right, and the oldest still gives way when the line is full.
-
-- **晾衣绳可以设成按住一个键才放下（截图与录屏 1.1.66）。** 截图设置“截图晾衣绳”里新增“同时要按住的键”（`Ctrl` 或 `Shift`，默认不用按）：选了之后，鼠标单独碰到屏幕顶边不会再把它带下来，按住这个键再停到顶边中间才放下，放下
-
----
-
-### [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) `✅ 正式版` `v0.2.9`
-
-发布时间：2026-12-08（2 小时前）｜ [查看 Release](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G/releases/tag/v0.2.9)
-
-版本 v0.2.9：分层 120 秒 MCP 工具超时、<system> 折叠防护和 Gemini 控件/气泡修复
-
-<details><summary>查看原文</summary>
-
-Release v0.2.9: layered 120s MCP tool timeouts, <system> folding guard, and Gemini controls/bubble fixes
-
-</details>
-
----
-
-### [SukkaW/Surge](https://github.com/SukkaW/Surge) `📝 提交` `29005b6`
-
-发布时间：2026-12-08（3 小时前）｜ [查看提交](https://github.com/SukkaW/Surge/commit/29005b65d6727d17c4fc30672389fcecaace9e75)
-
-*（原文，翻译暂不可用）*
-
-Fix: restore ip/telegram output filename in build-telegram.ts (#123)
-
----
-
-### [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG) `📝 提交` `f328a55`
-
-发布时间：2026-12-08（6 小时前）｜ [查看提交](https://github.com/aaANDkk/Qure_Style_SVG/commit/f328a552f443fe8ebcaba7c110bf89a816b9066c)
-
-*（原文，翻译暂不可用）*
-
-Update TikTok icon series and companion README/preview/JSON (3,034 icons)
-
----
-
-### [storytold/craft-anything](https://github.com/storytold/craft-anything) `🧪 测试版` `v0.6.1-nightly.20261208.48011635621.1.g4872ec9a6cc5`
-
-发布时间：2026-12-08（4 小时前）｜ [查看 Release](https://github.com/storytold/craft-anything/releases/tag/v0.6.1-nightly.20261208.48011635621.1.g4872ec9a6cc5)
-
-每晚构建身份（不稳定）。来源：4872ec9a6cc5dafc04b696eadec487bf5479e5ad
-NIGHTLY.json SHA256：0fba3ed3166609677b325441c59eaf732bbb147cbcc884c96c02473982a935a3
-
-<details><summary>查看原文</summary>
-
-Nightly build identity (not stable). Source: 4872ec9a6cc5dafc04b696eadec487bf5479e5ad
-NIGHTLY.json SHA256: 0fba3ed3166609677b325441c59eaf732bbb147cbcc884c96c02473982a935a3
-
-</details>
-
----
-
-### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `531c3c5`
-
-发布时间：2026-12-08（5 小时前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/531c3c595a38b92f2e55483dd0c4c465e2e772eb)
-
-同步引擎
-
----
-
-### [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) `✅ 正式版` `v2.11.0`
-
-发布时间：2026-12-08（5 小时前）｜ [查看 Release](https://github.com/etherfunlab/eros-engine/releases/tag/v2.11.0)
-
-无需迁移，无需新路由，无需新配置密钥，线路上不会出现任何中断。由于没有客户端发送“milk_tea”，也没有带有新密钥的卡，每个提示都是原来的样子，除了内置的作曲家提示为外套增加了一个句子。四种新的事件类型是从升级中提取的，“下雪”仅在她的时钟上从十二月到二月，因此在部署之前在客户的目录中给它们添加标签，或者禁止它们。具有自己的作曲家提示的部署必须添加外套句子，具有自己的衣柜管家提示的部署应添加“[穿衣趋势]”阅读。部署前请阅读迁移指南。
+卡1.6是附加的：五种动作类型、四种事件类型和两种生活选择类型。部署前请阅读迁移指南：亲和力 5.1 和角色卡 1.6。
 
 ## 特点
 
-- **角色卡 1.5** (#661)。 `spec_version` `"1.5"` 在 BYOC 和基因组写入路径上被接受。它添加了十一个“art_metadata”键：“reading”、“bet”和“decorum”（“love”、“neutral”或“dislike”）； `traditional`、`loves_family`、`loves_money`、`fear_cold`、`fear_heat`、`narcissistic` 和 `milk_tea` （布尔值）；和“政治”（“左”、“右”、“无政府主义者”、“乌托邦”或“非政治”）。每个表示某事的按键都会在她的回复提示中在她的身份后面添加一句话； `milk_tea` 是一个习惯键，不添加任何内容。
-- **卡上的重量和滚动** (#661)。 “读书”让她读书的次数增加了三倍，或者说是三分之一； “自恋”让她自拍的频率增加了三倍； “恐惧热”让她想要泡温泉或桑拿的频率是原来的三分之一。在法官面前，“赌注”决定她如何下注，在“冒险”之前； ‘loves_money’ 三分之二收取‘小费’或贵重物品； ‘fear_cold’拒绝滑雪，‘fear_heat’桑拿、温泉、日光浴或火锅，三者两分。
-- **奶茶**（#661）。 `give` 接受消耗品 `milk_tea`（杯）。它像饮料一样徘徊不去，不需要移动，节食也不会拒绝它。这也是第十一个习惯键，计入她的渴望。
-- **雨和雪** (#661)。 “下雨”和“下雪”都是简短的事件，被讲述并且永远不会离线。雪只在十二月出现
+- **亲和力 5.1：负层** (#668)。
+  - **新等级。** 邦德获得等级 -1、-2 和 -3 降至“-0.62”，化学等级 -1 和 -2 降至“-0.35”。没有 0 级； 1-5级，他们的晋级和裁判提示没有变化。
+  - **标签。** Tier −1 没有名称，在任何地方都读作 Tier 1。 Bond −2 为“讨厌”，bond −3 为“恨”，化学 −2 为“怨”。
+  - **拒绝。** 被拒绝的行动或生活选择的等级下降会将第 1 层线带入第 -1 层，处于相同的相对位置。其底层有一条线通向其地板。
+  - **成绩、日期和时间。** “0”轴上的负成绩现在会降低它。日期的一级上限为零。时间不会使轴移动到零以下。
+  - **门。** *N 层或以上* 形式的每个门都会读取零以下的一行作为第 1 层。第 1 层和 -1 层之间的化学移动不会结束任何亲密事件；落入-2 就可以了。
+- **低于零的组合关系** (#668)。组合关系增长到七个键行乘以六个化学列，并有十七个新名称。如果没有状态，“[relationship]”会将第 -2 层或以下的一行的单元格命名为“你和用户目前的关系是{名}”。对于每个新标签，语音提示都会增加一个句子。
+- **在线签名层** (#668)。亲和力快照、事件“state_after”和存储的“bond_tier”/“chem”
 
 <details><summary>查看原文</summary>
 
-No migration, no new route and no new configuration key, and nothing breaks on the wire. With no client sending `milk_tea` and no card carrying the new keys, every prompt is what it was, except that the built-in composer prompt gains one sentence for the coat. The four new event kinds are drawn from the upgrade on, `snowing` only from December to February on her clock, so give them labels in a client's catalog, or disallow them, before you deploy. A deployment with its own composer prompt must add the coat sentence, and one with its own wardrobe steward prompt should add the `[穿衣倾向]` reading. Read the migrating guide before you deploy.
+One migration, `0097`. Run it before the new image serves, then replace every machine on the previous image at once. It rebuilds the generated `bond` and `chemistry` columns, so a previous image's cached `SELECT *` on `companion_affinity` fails until its connection recycles. Values on the wire leave their old ranges:
+- `bond_tier` and `chem_tier` can be negative (never `0`);
+- `bond`, `chemistry` and their four axes can go below zero;
+- `bond_label`, `chemistry_label` and `composed_relation` gain new keys.
+
+Card 1.6 is additive: five action types, four event kinds and two life-choice kinds. Read the migrating guides before you deploy: affinity 5.1 and character card 1.6.
 
 ## Features
 
-- **Character card 1.5** (#661). `spec_version` `"1.5"` is accepted on the BYOC and genome write routes. It adds eleven `art_metadata` keys: `reading`, `bet` and `decorum` (`love`, `neutral` or `dislike`); `traditional`, `loves_family`, `loves_money`, `fear_cold`, `fear_heat`, `narcissistic` and `milk_tea` (booleans); and `politics` (`left`, `right`, `anarchist`, `utopian` or `apolitical`). Each key that says something adds one sentence to her reply prompt, after her identity; `milk_tea` is a habit key and adds none.
-- **Weights and rolls from the card** (#661). `reading` makes her read three times as often, or a third as often; `narcissistic` makes her take selfies three times as often; `fear_heat` makes her want a hot spring or a sauna a third as often. Before the judge, `bet` decides how she takes a bet, ahead of `risky`; `loves_money` takes a `tip` or a valuable two times in three; `fear_cold` turns down skiing, and `fear_heat` a sauna, a hot spring, sunbathing or hot pot, two times in three.
-- **Milk tea** (#661). `give` accepts the consumable `milk_tea` (杯). It lingers as a drink does and moves no need, and a diet does not turn it down. It is also the eleventh habit key, counted toward her craving.
-- **Rain and snow** (#661). `raining` and `snowing` are short events, told and never offline. Snow comes only in Decem
+- **Affinity 5.1: negative tiers** (#668).
+  - **The new tiers.** Bond gains tiers −1, −2 and −3 down to `−0.62`, and chemistry −1 and −2 down to `−0.35`. There is no tier 0; tiers 1–5, their cuts and the judge prompt are unchanged.
+  - **Labels.** Tier −1 has no name and reads as tier 1 everywhere. Bond −2 is `dislike` (讨厌), bond −3 `hatred` (恨), chemistry −2 `resentment` (怨).
+  - **Refusals.** A refused action or a life choice's tier drop takes a tier-1 line into tier −1, at the same relative position. A line in its bottom tier goes to its floor.
+  - **Grades, dates and time.** A negative grade on an axis at `0` now lowers it. A date's one-tier cap holds across zero. Time does not move an axis below zero.
+  - **Gates.** Every gate of the form *tier N or more* reads a line below zero as tier 1. A chemistry move between tier 1 and −1 ends no intimate event; a fall into −2 does.
+- **Composed relations below zero** (#668). The composed relation grows to seven bond rows by six chemistry columns, with seventeen new names. Without a status, `[relationship]` names a cell with a line at tier −2 or below as `你和用户目前的关系是{名}`. The voice prompt gains one sentence for each new label.
+- **Signed tiers on the wire** (#668). The affinity snapshot, event `state_after` and the stored `bond_tier` / `chem
 
 </details>
 
 ---
 
-### [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) `📦 规则集` `latest`
+### [t59688/newsnook](https://github.com/t59688/newsnook) `🧪 测试版` `v1.9.4-beta.4`
 
-发布时间：2026-12-08（4 小时前）｜ [查看 Release](https://github.com/appshubcc/bett-rules/releases/tag/latest)
+发布时间：2026-12-08（22 分钟前）｜ [查看 Release](https://github.com/t59688/newsnook/releases/tag/v1.9.4-beta.4)
 
-*（无更新说明）*
-
----
-
-### [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) `🧪 测试版` `desktop/v2.4.0-build.2`
-
-发布时间：2026-12-08（1 小时前）｜ [查看 Release](https://github.com/UniClipboard/UniClipboard/releases/tag/desktop/v2.4.0-build.2)
-
-*（原文，翻译暂不可用）*
-
-## 2.4.0 — Desktop build 2
-
-### Features
-
-- The performance view now includes background sessions when the GUI is closed, with unified CPU and memory summaries and timelines. (#2812)
-- You can clear all local clipboard history, including favorites and entries excluded from automatic cleanup, from Storage & Backup after confirmation; source files and custom receive-folder files are preserved. (#2802)
-
-### Fixes
-
-- Floating Stack now uses `Ctrl+Alt+C` as its default toggle shortcut on macOS, Windows, and Linux. (#2801)
-- The startup window now fills the full content area while Unic is preparing.
-- Homebrew now reliably discovers the latest stable desktop update.
-
-<details>
-<summary>中文变更日志</summary>
-
-### 新功能
-
-- 性能视图现在会纳入 GUI 关闭后的后台运行时段，并统一展示 CPU、内存摘要和趋势图。（#2812）
-- 你现在可以在「存储与备份」中确认清空本机全部剪贴板历史，包括收藏和自动清理排除的条目；源文件和自定义接收目录中的文件会保留。（#2802）
-
-### 修复
-
-- Floating Stack 现在在 macOS、Windows 和 Linux 上统一使用 `Ctrl+Alt+C` 作为默认切换快捷键。（#2801）
-- Unic 启动准备期间，窗口现在会填满整个内容区域。
-- Homebrew 现在可以稳定发现最新的稳定版桌面更新。
-
-</details>
-
-**Source**: https://github.com/UniClipboard/UniClipboard/commit/1cc3a2b9b11c30ace9df49f97a8d20cc0d63d80f
-
-**Changelog Files**: English · 中文 · Updater Notes JSON
-
-## Prerelease Warning
-
-This is an alpha release for testing.
-
-All paired devices must use v2. Quit v1 before starting v2. Import v1 history explicitly with `unic migrate`.
-
-Windows packages are unsigned (no production Authenticode signature). Verify the attachment checksums before installation.
-
-## App Installation
-
-## Bundled CLI and service
-
-Desktop includes CLI build `2.4.0-build.2` and its service. See the locked CLI manifest.
-
-Standalone CLI releases are published independently. See the CLI package on npm.
-
-## Verification
-
-Download `SHA256SUMS.txt` and verify the downloaded attachment bytes against it.
-Native updater archives have separate `.sig` files. They contain raw Ed25519 signatures over the archive SHA-256 digest.
-Operating-system code signing and updater signatures are separate checks.
-
-Desktop source: `1cc3a
-
----
-
-### [opendatalab/MinerU](https://github.com/opendatalab/MinerU) `✅ 正式版` `mineru-4.4.0-released`
-
-发布时间：2026-12-08（4 小时前）｜ [查看 Release](https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.0-released)
-
-## 4.4.0
-
-- **新增长图与长页面 PDF 自适应分页**：自动将网页长截图等纵向长图和超长 PDF 页面切分为接近常规页面比例的多页后再解析。原生 PDF 优先矢量切分，保留文字层与图形；超高表格在完整行边界处分割。命令行、WebUI、API 与 Doclib 统一使用分页结果，WebUI 的预览与双向溯源自动切换到实际解析的 PDF。
-- **改善布局检测**：PP-DocLayoutV2 的 Torch 与 ONNX 后端统一使用 Pillow Lanczos 缩放，提高跨后端结果一致性；多个独立子表已覆盖整体表格框时过滤外层总框，减少表格重复输出。
-- **修复公式定界符配对**：修复公式识别结果中 `\left`/`\right` 跨花括号分组的配对和数量失衡问题，保留可见分隔符及其上下标，减少公式渲染失败。
-- **提升 Router 长时间运行稳定性**：修复任务租约续期导致的 HTTP 连接池耗尽，为续期请求设置读取期限，并将 worker 健康探测隔离到独立连接池，避免高负载下服务失去响应。API 客户端未指定页范围时不再提交空的 `page_range`。
-- **兼容 Transformers 5.26+**：加载布局模型时关闭默认启用的 Hub kernels，避免离线或受限网络环境下在线校验失败。
-- **改版文档站**：重新设计文档站主题，新增在线演示选择页，完善快速开始与 Windows 安装指南；WebUI 页头新增文档入口。
-
-**依赖更新**：DocVortex 最低版本提升至 `0.8.1`；vLLM 版本范围调整为 `>=0.29.0,<0.31.0`，Docker 基础镜像更新至 `vllm/vllm-openai:v0.30.0`。
-
-**兼容性提示**：长页面分页默认开启，可设置 `MINERU_LONG_PAGE_PAGINATION=off` 关闭，或通过 `MINERU_LONG_PAGE_MAX_HEIGHT_PX` 调整单页高度上限（默认 `3400`）。发生分页时，Tasks 默认结果包附带 `pagination/source.pdf` 与 `pagination/plan.json`，记录实际解析的 PDF 及其与源页的映射。Docker 镜像的 GPU 要求提升至 Turing 及以上架构（Compute Capability ≥ 7.5）。
-
-<details><summary>查看原文</summary>
-
-## 4.4.0
-
-- **Adaptive pagination for long images and long PDF pages**: Automatically split tall images such as long web screenshots and overly long PDF pages into multiple pages with near-standard proportions before parsing. Native PDFs are split as vectors first, preserving the text layer and graphics, and very tall tables are split at complete row boundaries. The CLI, WebUI, API, and Doclib all use the paginated result, and WebUI preview and bidirectional source tracing automatically switch to the PDF that was actually parsed.
-- **Improve layout detection**: The Torch and ONNX backends of PP-DocLayoutV2 now both use Pillow Lanczos resizing for more consistent results. Outer table boxes already covered by multiple independent subtables are filtered out to reduce duplicate tables.
-- **Fix formula delimiter pairing**: Repair cross-group and unbalanced `\left`/`\right` pairs in formula recognition output while preserving visible delimiters and their scripts, reducing formula rendering failures.
-- **Improve Router stability in long-running deployments**: Fix HTTP connection pool exhaustion caused by task lease refreshes, enforce read deadlines on refresh requests, and isolate worker health probes in a dedicated pool so the service stays responsive under heavy load. The API client no longer sends an empty `page_range` when no page range is specified.
-- **Support Transformers 5.26+**: Disable the default Hub kernels when loading the layout model to avoid online verification failures in offline or restricted networks.
-- **Redesign the documentation site**: Refresh the documentation theme, add a Live Demo chooser page, and improve the Quick Start and Windows installation guides. The WebUI header now links to the documentation.
-
-**Dependency updates**: Raise the minimum DocVortex version to `0.8.1`. Change the vLLM version range to `>=0.29.0,<0.31.0` and update the Docker base image to `vllm/vllm-openai:v0.30.0`.
-
-**Compatibility notes**: Long-page pagination is enabled by
-
-</details>
-
----
-
-### [t59688/newsnook](https://github.com/t59688/newsnook) `🧪 测试版` `v1.9.4-beta.3`
-
-发布时间：2026-12-08（3 小时前）｜ [查看 Release](https://github.com/t59688/newsnook/releases/tag/v1.9.4-beta.3)
-
-## 有所闻 NewsNook v1.9.4-beta.3
+## 有所闻 NewsNook v1.9.4-beta.4
 
 ### 阅读与离线
-- 新增侧边栏模式：导航收进侧边栏，速闻页分类 / 信源 / 底部标签栏收起、列表铺满；支持模式内信源筛选、信源区折叠与快捷打赏入口。开关在 设置 → 外观（设备本地设置，不进云同步）
-- 点顶栏品牌区平滑回到顶部；侧边栏模式下顶栏显示当前分类 / 信源名，并恢复显式刷新按钮
+- 长按信息流条目弹出上下文菜单；首个动作：把所在信源从当前分类隐藏，列表即时重筛
+- 侧边栏模式完全切换：底部标签栏在所有页面收起，各页左上角统一  入口
+- 设置页顶部间距收紧，与 feed 密度对齐
+
+### 订阅与站点
+- Linux.do 通知加载更多修复：游标分页（此前 offset 参数被服务端拒绝，报「无效参数」）
 
 ### 其它
-- 新增打赏入口（关于 → 支持；侧边栏与桌面侧栏底部快捷 chip）：支付宝 / 微信付款码并排，点按直达支付应用，长按保存扫码兜底；附公众号关注与 GitHub 入口
-- 版本号 1.9.4-beta.3
-
----
-
-### [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) `📝 提交` `6b82854`
-
-发布时间：2026-12-08（2 小时前）｜ [查看提交](https://github.com/1c7/chinese-independent-developer/commit/6b82854d845730e779b9985de1d58e657aee2737)
-
-收录 GGIP（主版面）、世界之树 Eertree（游戏版面）
-
----
-
-### [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) `📝 提交` `6daeb5b`
-
-发布时间：2026-12-08（5 小时前）｜ [查看提交](https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/6daeb5b47ce835f0498c1ce3dd7ab62ba3e54e12)
-
-*（原文，翻译暂不可用）*
-
-chore(rules): auto generate derived rule files
-
----
-
-### [adysec/tracker](https://github.com/adysec/tracker) `📝 提交` `11c098a`
-
-发布时间：2026-12-08（2 小时前）｜ [查看提交](https://github.com/adysec/tracker/commit/11c098ac6dfb33376754b0a78251ee0c5ca38fb5)
-
-*（原文，翻译暂不可用）*
-
-20261208
-
----
-
-### [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) `✅ 正式版` `v2026.12.09.2-release`
-
-发布时间：2026-12-08（1 小时前）｜ [查看 Release](https://github.com/ArvinLovegood/go-stock/releases/tag/v2026.12.09.2-release)
-
-*（原文，翻译暂不可用）*
-
-### 更新内容
-
-- ci: 加入 go vet 与单测闸门，隔离不稳定用例 (b60f2a5)
-- fix: 修复 GitHub Issues #200 与 #196 (2dafce5)
-- refactor: 拆分 data_tools_wrapper.go 与 models.go 巨型文件 (a301d6a)
-- fix: 检测回复被截断并自动续跑补全结论 (c3cc1cf)
-- refactor: 重构 token 预算与工具结果压缩算法 (d47066b)
-- feat: 新增本地 REST + MCP 接口，把 agent 工具开放给第三方 (da94bef)
-- fix: 解耦 Range 探测与测速，支持探测失败重试 (94a112f)
-- refactor: 拆分 app.go 为按域 service (a0a48c3)
-- fix: 修正 A股分钟线午休错位导致信号时间显示错误 (f9b6fdb)
-- fix: 统一 VIP 校验口径，本地赞助码为硬门槛 (9707827)
-- ci: 在测试工作流中添加前端构建步骤 (7d0fc32)
-- ci: 移除发布前测试闸门，直接构建发布 (52a90d8)
-
-**完整变更**: v2026.12.07.3-release...v2026.12.09.2-release
+- 侧边栏抽屉边到边（面板背景延伸到状态栏之后）；上半左缘右滑跟手打开抽屉
+- 版本号 1.9.4-beta.4
 
 ---
 
@@ -342,35 +150,36 @@ chore(rules): auto generate derived rule files
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
-| [LingCore/WinShun](https://github.com/LingCore/WinShun) | `v0.76.0` | 正式版 | 2026-12-08 | 1 分钟前 |
-| [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `desktop/v2.4.0-build.2` | 测试版 | 2026-12-08 | 1 小时前 |
-| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.12.09.2-release` | 正式版 | 2026-12-08 | 1 小时前 |
-| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-12-08 | 2 小时前 |
-| [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) | `v0.2.9` | 正式版 | 2026-12-08 | 2 小时前 |
-| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-12-08 | 2 小时前 |
-| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.4-beta.3` | 测试版 | 2026-12-08 | 3 小时前 |
-| [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.1` | 正式版 | 2026-12-08 | 3 小时前 |
-| [SukkaW/Surge](https://github.com/SukkaW/Surge) | — | 提交 | 2026-12-08 | 3 小时前 |
-| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.4.0-released` | 正式版 | 2026-12-08 | 4 小时前 |
-| [storytold/craft-anything](https://github.com/storytold/craft-anything) | `v0.6.1-nightly.20261208.48011635621.1.g4872ec9a6cc5` | 测试版 | 2026-12-08 | 4 小时前 |
-| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-12-08 | 4 小时前 |
-| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-08 | 5 小时前 |
-| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.11.0` | 正式版 | 2026-12-08 | 5 小时前 |
-| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-12-08 | 5 小时前 |
-| [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG) | — | 提交 | 2026-12-08 | 6 小时前 |
-| [hicccc77/WeFlow](https://github.com/hicccc77/WeFlow) | `v1.4.1` | 正式版 | 2026-12-08 | 9 小时前 |
-| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.12.8-8828.g138c503` | 正式版 | 2026-12-08 | 9 小时前 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `engine-v0.1.39` | 正式版 | 2026-12-08 | 10 小时前 |
-| [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.21.0` | 正式版 | 2026-12-08 | 12 小时前 |
-| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-12-08 | 12 小时前 |
-| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-12-07 | 13 小时前 |
-| [kenischu/ReSource](https://github.com/kenischu/ReSource) | `3.1.0` | 正式版 | 2026-12-07 | 18 小时前 |
-| [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) | `v0.16.1` | 正式版 | 2026-12-07 | 19 小时前 |
-| [Lingyan000/fluxdo](https://github.com/Lingyan000/fluxdo) | `v0.2.33-beta.2` | 测试版 | 2026-12-07 | 20 小时前 |
-| [Kindness-Net/AstraGram-Desktop](https://github.com/Kindness-Net/AstraGram-Desktop) | `v7.5.1.3` | 正式版 | 2026-12-07 | 20 小时前 |
-| [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) | `pre` | 测试版 | 2026-12-07 | 20 小时前 |
-| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.14.15` | 正式版 | 2026-12-07 | 22 小时前 |
-| [Xposed-Modules-Repo/love.nairain.hook](https://github.com/Xposed-Modules-Repo/love.nairain.hook) | `126-1.2.6` | 正式版 | 2026-12-07 | 22 小时前 |
+| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.4-beta.4` | 测试版 | 2026-12-08 | 22 分钟前 |
+| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.11.1` | 正式版 | 2026-12-08 | 35 分钟前 |
+| [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.24` | 正式版 | 2026-12-08 | 1 小时前 |
+| [LingCore/WinShun](https://github.com/LingCore/WinShun) | `v0.76.0` | 正式版 | 2026-12-08 | 1 小时前 |
+| [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `desktop/v2.4.0-build.2` | 测试版 | 2026-12-08 | 2 小时前 |
+| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.12.09.2-release` | 正式版 | 2026-12-08 | 2 小时前 |
+| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-12-08 | 3 小时前 |
+| [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) | `v0.2.9` | 正式版 | 2026-12-08 | 3 小时前 |
+| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-12-08 | 4 小时前 |
+| [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.1` | 正式版 | 2026-12-08 | 4 小时前 |
+| [SukkaW/Surge](https://github.com/SukkaW/Surge) | — | 提交 | 2026-12-08 | 4 小时前 |
+| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.4.0-released` | 正式版 | 2026-12-08 | 5 小时前 |
+| [storytold/craft-anything](https://github.com/storytold/craft-anything) | `v0.6.1-nightly.20261208.48011635621.1.g4872ec9a6cc5` | 测试版 | 2026-12-08 | 5 小时前 |
+| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-12-08 | 5 小时前 |
+| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-08 | 6 小时前 |
+| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-12-08 | 6 小时前 |
+| [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG) | — | 提交 | 2026-12-08 | 7 小时前 |
+| [hicccc77/WeFlow](https://github.com/hicccc77/WeFlow) | `v1.4.1` | 正式版 | 2026-12-08 | 10 小时前 |
+| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.12.8-8828.g138c503` | 正式版 | 2026-12-08 | 11 小时前 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `engine-v0.1.39` | 正式版 | 2026-12-08 | 11 小时前 |
+| [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.21.0` | 正式版 | 2026-12-08 | 13 小时前 |
+| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-12-08 | 13 小时前 |
+| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-12-07 | 14 小时前 |
+| [kenischu/ReSource](https://github.com/kenischu/ReSource) | `3.1.0` | 正式版 | 2026-12-07 | 19 小时前 |
+| [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) | `v0.16.1` | 正式版 | 2026-12-07 | 20 小时前 |
+| [Lingyan000/fluxdo](https://github.com/Lingyan000/fluxdo) | `v0.2.33-beta.2` | 测试版 | 2026-12-07 | 21 小时前 |
+| [Kindness-Net/AstraGram-Desktop](https://github.com/Kindness-Net/AstraGram-Desktop) | `v7.5.1.3` | 正式版 | 2026-12-07 | 21 小时前 |
+| [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) | `pre` | 测试版 | 2026-12-07 | 21 小时前 |
+| [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.14.15` | 正式版 | 2026-12-07 | 23 小时前 |
+| [Xposed-Modules-Repo/love.nairain.hook](https://github.com/Xposed-Modules-Repo/love.nairain.hook) | `126-1.2.6` | 正式版 | 2026-12-07 | 1 天前 |
 | [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) | `v1.7.0` | 正式版 | 2026-12-07 | 1 天前 |
 | [KaringX/clashmi](https://github.com/KaringX/clashmi) | `v1.0.34.2003` | 测试版 | 2026-12-07 | 1 天前 |
 | [zhongjitianqianguai/ScopeView-releases](https://github.com/zhongjitianqianguai/ScopeView-releases) | `26-0.5` | 正式版 | 2026-12-07 | 1 天前 |
@@ -383,7 +192,6 @@ chore(rules): auto generate derived rule files
 | [crimera/piko](https://github.com/crimera/piko) | `v3.12.0` | 正式版 | 2026-12-06 | 1 天前 |
 | [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) | `v1.7.0` | 正式版 | 2026-12-06 | 1 天前 |
 | [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | `draft` | 测试版 | 2026-12-06 | 2 天前 |
-| [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.23` | 正式版 | 2026-12-06 | 2 天前 |
 | [Xposed-Modules-Repo/com.tianqianguai.xtq](https://github.com/Xposed-Modules-Repo/com.tianqianguai.xtq) | `82-12.49.0-prod.01` | 正式版 | 2026-12-06 | 2 天前 |
 | [soranerai/vpnhide_next](https://github.com/soranerai/vpnhide_next) | `v3.1.1` | 正式版 | 2026-12-06 | 2 天前 |
 | [bbstom/TelegramGroup](https://github.com/bbstom/TelegramGroup) | — | 提交 | 2026-12-06 | 2 天前 |
@@ -415,7 +223,7 @@ chore(rules): auto generate derived rule files
 | [DuarteSantos8/openGym](https://github.com/DuarteSantos8/openGym) | `v1.4.6` | 正式版 | 2026-12-02 | 5 天前 |
 | [Ajaxc/WeChatList](https://github.com/Ajaxc/WeChatList) | `3.0.6` | 正式版 | 2026-12-02 | 5 天前 |
 | [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | `autogpt-platform-beta-v0.12.2` | 测试版 | 2026-12-02 | 5 天前 |
-| [baocode-dev/baocode](https://github.com/baocode-dev/baocode) | `v2.0.13` | 正式版 | 2026-12-02 | 5 天前 |
+| [baocode-dev/baocode](https://github.com/baocode-dev/baocode) | `v2.0.13` | 正式版 | 2026-12-02 | 6 天前 |
 | [hsliuping/TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) | `v3.0.3-pro` | 正式版 | 2026-12-02 | 6 天前 |
 | [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) | `desktop-v0.15.7` | 正式版 | 2026-12-02 | 6 天前 |
 | [Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) | `2.0.2` | 正式版 | 2026-12-02 | 6 天前 |
@@ -443,13 +251,13 @@ chore(rules): auto generate derived rule files
 | [concord-net/FlClash](https://github.com/concord-net/FlClash) | `v0.9.5` | 正式版 | 2026-11-26 | 12 天前 |
 | [laike9m/TheySay](https://github.com/laike9m/TheySay) | `v1.1.1` | 正式版 | 2026-11-26 | 12 天前 |
 | [coolpace/V2EX_Polish](https://github.com/coolpace/V2EX_Polish) | `v2.5.18` | 正式版 | 2026-11-26 | 12 天前 |
-| [comewhy/com.comewhy.gtext](https://github.com/comewhy/com.comewhy.gtext) | `24-1.24` | 正式版 | 2026-11-25 | 12 天前 |
+| [comewhy/com.comewhy.gtext](https://github.com/comewhy/com.comewhy.gtext) | `24-1.24` | 正式版 | 2026-11-25 | 13 天前 |
 | [black-ant/Ant-Browser](https://github.com/black-ant/Ant-Browser) | `v1.9.8-beta.1` | 测试版 | 2026-11-25 | 13 天前 |
 | [yt1988/who-are-you](https://github.com/yt1988/who-are-you) | `server-fb622a8` | 正式版 | 2026-11-25 | 13 天前 |
 | [gvkhosla/open-cli](https://github.com/gvkhosla/open-cli) | — | 提交 | 2026-11-23 | 14 天前 |
 | [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book) | `v3.1` | 正式版 | 2026-11-22 | 15 天前 |
 | [CallMeGuLab/dsh-purge-safe](https://github.com/CallMeGuLab/dsh-purge-safe) | `v2.0.2` | 正式版 | 2026-11-22 | 16 天前 |
-| [Jasonzhu1207/ZenConverter](https://github.com/Jasonzhu1207/ZenConverter) | `v0.2.6` | 正式版 | 2026-11-21 | 16 天前 |
+| [Jasonzhu1207/ZenConverter](https://github.com/Jasonzhu1207/ZenConverter) | `v0.2.6` | 正式版 | 2026-11-21 | 17 天前 |
 | [dongyubin/IPTV](https://github.com/dongyubin/IPTV) | — | 提交 | 2026-11-21 | 17 天前 |
 | [fankes/TSBattery](https://github.com/fankes/TSBattery) | `5.0.2` | 正式版 | 2026-11-20 | 17 天前 |
 | [xykt/NetQuality](https://github.com/xykt/NetQuality) | — | 提交 | 2026-11-19 | 18 天前 |
