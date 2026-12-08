@@ -764,12 +764,20 @@ async function main() {
   writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
   console.log(`已写入 ${DASHBOARD_PATH} / ${STATE_PATH}`);
 
-  // 5. 生成网站并部署到 gh-pages
+  // 5. 生成网站（骨架 + 外链数据/样式/脚本）并部署到 gh-pages
+  const siteDir = dirname(SITE_PATH);
   const siteHtml = renderSite(okResults, fresh, startedAt);
-  mkdirSync(dirname(SITE_PATH), { recursive: true });
+  const siteData = buildSiteData(okResults, fresh, startedAt);
+  mkdirSync(siteDir, { recursive: true });
   writeFileSync(SITE_PATH, siteHtml);
-  console.log(`已写入 ${SITE_PATH}（${siteHtml.length} 字节）`);
-  await deploySite(siteHtml);
+  writeFileSync(`${siteDir}/data.json`, JSON.stringify(siteData));
+  console.log(`已写入 ${SITE_PATH}（${siteHtml.length} 字节）与 data.json（${JSON.stringify(siteData).length} 字节）`);
+  await deploySite({
+    'index.html': siteHtml,
+    'data.json': JSON.stringify(siteData),
+    'app.css': readFileSync(`${siteDir}/app.css`, 'utf8'),
+    'app.js': readFileSync(`${siteDir}/app.js`, 'utf8'),
+  });
 
   // 6. Telegram digest（首次运行不推送，避免 171 条刷屏）
   // 去重：过滤已推送过的 ID（防并发构建重复推送）
@@ -878,7 +886,7 @@ function renderDashboard(results, fresh, startedAt, isFirstRun) {
 }
 
 // ---------------- 网站生成 ----------------
-export function renderSite(results, fresh, startedAt) {
+export function buildSiteData(results, fresh, startedAt) {
   const sorted = [...results].sort((a, b) => {
     const ta = a.latest?.published_at || a.commit?.date || '';
     const tb = b.latest?.published_at || b.commit?.date || '';
@@ -927,7 +935,6 @@ export function renderSite(results, fresh, startedAt) {
       };
     }),
   };
-  // 今日 / 7 天新版本速览统计（只计正式版/测试版，不含仅提交；按版本计数）
   const stats = { today: { rel: 0, stable: 0, beta: 0 }, week: { rel: 0, stable: 0, beta: 0 } };
   for (const r of sorted) {
     for (const L of (r.releases || [])) {
@@ -940,7 +947,6 @@ export function renderSite(results, fresh, startedAt) {
     }
   }
   data.stats = stats;
-  // 分类质量检查只告警，不阻断 release 翻译、缓存和页面生成。
   const categoryCounts = Object.fromEntries(CAT_ORDER.map((k) => [k, 0]));
   let reviewCount = 0, invalidCount = 0;
   for (const item of data.all) {
@@ -952,100 +958,81 @@ export function renderSite(results, fresh, startedAt) {
   if (data.all.length && categoryCounts.other / data.all.length > 0.25) console.warn(`分类质量检查：其他占比 ${Math.round(categoryCounts.other / data.all.length * 100)}%，建议检查分类规则`);
   if (reviewCount) console.log(`分类待复核：${reviewCount} 个项目`);
   console.log('主分类统计：' + Object.entries(categoryCounts).filter(([, n]) => n > 0).map(([k, n]) => CAT_LABELS[k] + ':' + n).join(' / '));
-  // 防止 release 正文里的 </script> 冲破 script 标签
-  const json = JSON.stringify(data).replace(/<\/script/gi, '<\\/script');
+
+  try {
+    const gapPath = resolve('translation-gaps-summary.md');
+    if (existsSync(gapPath)) {
+      const txt = readFileSync(gapPath, 'utf8');
+      const num = (re) => { const m = txt.match(re); return m ? parseInt(m[1].replace(/,/g, ''), 10) : 0; };
+      data.gaps = {
+        eligible: num(/符合检查条件的 Release：(\d+)/),
+        valid: num(/有效缓存：(\d+)/),
+        missing: num(/缺失译文：(\d+)/),
+      };
+    }
+  } catch (e) { console.warn('译文缺口汇总读取失败：' + e.message); }
+  return data;
+}
+
+export function renderSite(results, fresh, startedAt) {
+  const pills = CAT_ORDER.map((k) => '<button class="pill' + (CAT_DEFAULT.indexOf(k) >= 0 ? ' active' : '') + '" data-v="' + k + '">' + escHtml(CAT_LABELS[k]) + '</button>').join('') + '<button class="pill" data-v="">全部</button>';
+  const changeLabels = { add: '新增', fix: '修复', improve: '改进', remove: '移出', change: '变更', adjust: '调整', other: '其他' };
+  const changePills = Object.keys(changeLabels).map((k) => '<button class="change-pill active" data-v="' + k + '">' + changeLabels[k] + '</button>').join('');
+  const nav = [
+    ['#overview', '概览'], ['#freshSec', '新增动态'], ['#allSec', '全部项目'], ['#gapSec', '译文缺口']
+  ].map(([href, label], i) => '<a class="drawer-item' + (i === 0 ? ' active' : '') + '" href="' + href + '">' + label + '</a>').join('');
+  const catNav = CAT_ORDER.map((k) => '<button class="drawer-item" data-cat="' + k + '">' + escHtml(CAT_LABELS[k]) + '</button>').join('');
+  const sk = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
 
   return '<!DOCTYPE html>\n'
   + '<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
-  + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-  + '<title>⭐ Star 动态看板</title>\n<style>\n'
-  + ':root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--card:#f6f7f9;--border:#e3e5e8;--accent:#0969da;--green:#1a7f37;--amber:#9a6700}\n'
-  + '@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--card:#161b22;--border:#30363d;--accent:#4493f8;--green:#3fb950;--amber:#d29922}}\n'
-  + '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6}\n'
-  + '.wrap{max-width:960px;margin:0 auto;padding:0 16px}header.top{padding:26px 0 6px}h1{font-size:24px;margin:0 0 4px}.meta{color:var(--muted);font-size:13px}\n'
-  + '.filters{position:sticky;top:0;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;z-index:10}@media(max-width:640px){.filters{position:static;border-bottom:none}}\n'
-  + '.filters input,.filters select{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:14px}\n'
-  + '.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}.pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}\n'
-  + '.filters input{flex:1;min-width:150px}h2{font-size:18px;margin:26px 0 12px}\n'
-  + '.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}\n'
-  + '.card h3{margin:0 0 6px;font-size:16px;word-break:break-all}.card h3 a{color:var(--fg);text-decoration:none}.card h3 a:hover{color:var(--accent)}\n'
-  + '.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;margin:0 6px 4px 0;border:1px solid var(--border);white-space:nowrap}\n'
-  + '.badge.stable{color:var(--green);border-color:var(--green)}.badge.beta{color:var(--amber);border-color:var(--amber)}.badge.commit{color:var(--muted)}.badge.ruleset{color:var(--accent);border-color:var(--accent)}\n'
-  + '.badge.category{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--bg));font-weight:600}.badge.tag{color:var(--muted);border-color:var(--border);background:var(--card)}\n'
-  + '.rowmeta{color:var(--muted);font-size:13px;margin:6px 0}.rowmeta.desc{word-break:break-word}\n'
-  + '.zh{white-space:pre-wrap;word-break:break-word;margin:8px 0;font-size:14px;line-height:1.7}.md-h{display:block;margin:12px 0 6px;font-size:15px}\n'
-  + 'details{margin-top:8px}details summary{cursor:pointer;color:var(--accent);font-size:14px}\n'
-  + 'details pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13px;color:var(--muted);max-height:400px;overflow:auto}\n'
-  + '.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.grid .card{margin-bottom:0}.grid .card h3{font-size:15px}\n'
-  + '.empty{color:var(--muted);padding:24px;text-align:center}details.group{margin-bottom:10px}details.group>summary{cursor:pointer;font-size:16px;font-weight:600;padding:10px 2px;list-style:none}details.group>summary::-webkit-details-marker{display:none}details.group>summary:before{content:"▸ ";color:var(--muted)}details.group[open]>summary:before{content:"▾ "}.timeline{position:relative;margin:6px 0 0 6px;padding-left:22px;border-left:2px solid var(--border)}.titem{position:relative;padding-bottom:16px}.titem .dot{position:absolute;left:-29px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--border)}.titem .dot.stable{background:var(--green)}.titem .dot.beta{background:var(--amber)}.tmonth{font-weight:700;font-size:15px;margin:20px 0 12px}.tmonth:first-child{margin-top:6px}.titem .thead{font-size:15px;font-weight:600;word-break:break-all}.titem .thead a{color:var(--fg);text-decoration:none}.titem .thead a:hover{color:var(--accent)}.nrow{padding:10px 2px;border-bottom:1px solid var(--border);font-size:14px;word-break:break-all}.nrow a{color:var(--fg);text-decoration:none;font-weight:600}.nrow a:hover{color:var(--accent)}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 14px}.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:13px;color:var(--muted)}.stat b{color:var(--fg);font-size:16px}.relsum{margin-top:8px}.relsum>summary{cursor:pointer;color:var(--accent);font-size:13px}.relsum .zh{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.relsum[open] .zh{display:block;-webkit-line-clamp:unset}footer{color:var(--muted);font-size:12px;text-align:center;padding:28px 0}a{color:var(--accent)}\n'
-  + '</style>\n</head>\n<body>\n<div class="wrap">\n'
-  + '<header class="top"><h1>⭐ Star 动态看板</h1><div class="meta" id="meta"></div></header>\n'
-  + '<div class="filters">\n'
-  + '<input id="q" type="search" placeholder="搜索项目名 / 简介…">\n'
-  + '<div class="pills" id="fCatPills">' + CAT_ORDER.map(function(k){return '<button class="pill' + (CAT_DEFAULT.indexOf(k)>=0 ? ' active' : '') + '" data-v="' + k + '">' + CAT_LABELS[k] + '</button>';}).join('') + '<button class="pill" data-v="">全部</button></div>\n'
-  + '</div>\n'
-  + '<section id="freshSec"><h2>🆕 本次新增 <span id="freshCount"></span></h2><div id="fresh"></div></section>\n'
-  + '<section><h2 style="display:none">📋 全部项目 <span id="allCount"></span></h2><div class="stats" id="stats" style="display:none"></div><div id="all"></div></section>\n'
-  + '<footer>由 star-board 每 3 小时自动更新 · <a href="https://github.com/' + escHtml(REPO_SLUG) + '">仓库</a></footer>\n'
-  + '</div>\n<script>\n'
-+ 'var CAT_LABELS = ' + JSON.stringify(CAT_LABELS) + ';\n'
-+ 'var CAT_TAG_LABELS = ' + JSON.stringify(CAT_TAG_LABELS) + ';\n'
-+ 'var DATA = ' + json + ';\n'
-+ 'var SECTIONS=[{icon:"⚡",name:"今日内有更新"},{icon:"🔥",name:"7 天内有更新"},{icon:"🗓️",name:"30 天内有更新"},{icon:"🕰️",name:"更早之前"}];\n'
-+ 'function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}\n'
-+ 'function renderMdInline(s){var t=esc(s);t=t.replace(/^#{1,6}\\s+(.+)$/gm,"<b class=\\"md-h\\">$1</b>");t=t.replace(/\\*\\*(.+?)\\*\\*/g,"<b>$1</b>");return t;}'
-+ 'function ago(ts){if(!ts)return "";var s=Math.floor((Date.now()-new Date(ts).getTime())/1000);if(s<0)return "刚刚";if(s<3600)return Math.floor(s/60)+" 分钟前";if(s<86400)return Math.floor(s/3600)+" 小时前";if(s<86400*30)return Math.floor(s/86400)+" 天前";if(s<86400*365)return Math.floor(s/86400/30)+" 个月前";return Math.floor(s/86400/365)+" 年前";}\n'
-+ 'function sectionOf(r){if(!r.published_at)return 3;var d=(Date.now()-new Date(r.published_at).getTime())/86400000;if(d<1)return 0;if(d<=7)return 1;if(d<=30)return 2;return 3;}\n'
-+ 'function isRuleSet(full,desc){var n=String(full||"").toLowerCase().split("/")[1]||"";if(/(^|[-_ ])rules?([-_ ]|$)/.test(n))return true;return /规则集|rule.?set/i.test(desc||"");}\n'
-+ 'function badge(r){if(r.isCommit||!r.tag)return "<span class=\\"badge commit\\">📝 仅提交</span>";if(isRuleSet(r.full,r.desc))return "<span class=\\"badge ruleset\\">📦 规则集</span>";return r.prerelease?"<span class=\\"badge beta\\">🧪 测试版</span>":"<span class=\\"badge stable\\">✅ 正式版</span>";}\n'
-+ 'function typeOf(r){if(!r.tag)return "commit";if(isRuleSet(r.full,r.desc))return "ruleset";return r.prerelease?"beta":"stable";}\n'
-+ 'function statsHtml(){var s=DATA.stats;if(!s)return "";'
-+ 'function line(icon,name,o){return "<div class=\\"stat\\">"+icon+" "+name+"：<b>"+o.rel+"</b> 个版本更新（"+o.stable+" 正式 / "+o.beta+" 测试）</div>";}\n'
-+ 'return line("⚡","今日",s.today)+line("🔥","7 天内",s.week);}\n'
-+ 'function freshCard(r){var h="<div class=\\"card\\"><h3><a href=\\""+r.url+"\\" target=\\"_blank\\" rel=\\"noopener\\">"+esc(r.full)+"</a></h3>";'
-+ 'h+="<div>"+badge(r)+(r.tag?" <span class=\\\"badge\\\">"+esc(r.tag)+"</span>":"")+(r.primary?" <span class=\\\"badge category\\\">"+esc(CAT_LABELS[r.primary]||"其他")+"</span>":"")+"</div>";'
-+ 'h+="<div class=\\"rowmeta\\">"+esc(r.date)+"（"+ago(r.published_at)+"） · <a href=\\""+r.release_url+"\\" target=\\"_blank\\" rel=\\"noopener\\">查看 Release</a></div>";'
-+ 'if(r.zh){h+="<div class=\\"zh\\">"+renderMdInline(r.zh)+"</div>";if(r.body){h+="<details><summary>查看原文</summary><pre>"+esc(r.body)+"</pre></details>";}}'
-+ 'else if(r.body){h+="<div class=\\"zh\\">"+esc(r.body)+"</div>";}else{h+="<div class=\\"rowmeta\\">（无文字更新说明，详见 Release）</div>";}'
-+ 'return h+"</div>";}\n'
-+ 'function fmtDT(ts){if(!ts)return "—";var d=new Date(new Date(ts).getTime()+8*3600*1000);function p(n){return (n<10?"0":"")+n;}return d.getUTCFullYear()+"-"+p(d.getUTCMonth()+1)+"-"+p(d.getUTCDate())+" · "+p(d.getUTCHours())+":"+p(d.getUTCMinutes());}\n'
-+ 'function tlItem(r){var dot=r.tag?(r.prerelease?"beta":"stable"):"commit";\n'
-+ 'var h="<div class=\\"titem\\"><span class=\\"dot "+dot+"\\"></span><div class=\\"tbody\\">";\n'
-+ 'h+="<div class=\\"thead\\"><a href=\\""+r.url+"\\" target=\\"_blank\\" rel=\\"noopener\\">"+esc(r.full)+"</a></div>";\n'
-+ 'h+="<div class=\\\"rowmeta\\\">"+badge(r)+(r.tag?"<span class=\\\"badge\\\">"+esc(r.tag)+"</span>":"")+(r.primary?"<span class=\\\"badge category\\\">"+esc(CAT_LABELS[r.primary]||"其他")+"</span>":"")+(r.release_url?" <a href=\\\""+r.release_url+"\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\">查看 Release</a>":"")+"</div>";'
-+ 'h+="<div class=\\"rowmeta\\">"+esc(fmtDT(r.published_at))+" · ⭐ "+(r.stars||0)+"</div>";\n'
-+ 'if(r.desc){h+="<div class=\\"rowmeta desc\\">"+esc(r.desc)+"</div>";}\n'
-+ 'if(r.zh){h+="<details class=\\"relsum\\"><summary>更新内容摘要"+(r.release_url?" · <a href=\\\""+r.release_url+"\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\">查看 Release</a>":"")+"</summary><div class=\\"zh\\">"+renderMdInline(r.zh)+"</div>";if(r.body){h+="<details><summary>查看原文</summary><pre>"+esc(r.body)+"</pre></details>";}h+="</details>";}\n'
-+ 'else if(r.body){h+="<details class=\\"relsum\\"><summary>更新内容"+(r.release_url?" · <a href=\\\""+r.release_url+"\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\">查看 Release</a>":"")+"</summary><div class=\\"zh\\">"+esc(r.body)+"</div></details>";}\n'
-+ 'return h+"</div></div>";}\n'
-+ 'var _fCats=new Set(' + JSON.stringify(CAT_DEFAULT) + ');var _allCats=' + JSON.stringify(CAT_ORDER) + ';function matchFilters(r){var q=document.getElementById("q").value.toLowerCase();'
-+ 'function catMatch(r){var cs=r.cats||["other"];for(var i=0;i<cs.length;i++){if(_fCats.has(cs[i]))return true;}return false;}\n'
-+ 'return (!q||r.full.toLowerCase().indexOf(q)>=0||(r.desc||"").toLowerCase().indexOf(q)>=0)&&(_fCats.size===0||catMatch(r));}\n'
-+ 'function flatReleases(){var out=[],ri,r,rels,i,rel;for(ri=0;ri<DATA.all.length;ri++){r=DATA.all[ri];rels=(r.releases&&r.releases.length)?r.releases:null;if(rels){for(i=0;i<rels.length;i++){rel=rels[i];out.push({full:r.full,url:r.url,desc:r.desc,lang:r.lang,stars:r.stars,cats:r.cats,primary:r.primary,tags:r.tags,tag:rel.tag,prerelease:rel.prerelease,published_at:rel.published_at,date:rel.date,zh:rel.zh,body:rel.body,release_url:rel.release_url});}}else{out.push(r);}}return out;}\n'
-+ 'function renderAll(){var list=flatReleases().filter(matchFilters);var box=document.getElementById("all");var h="",i;'
-+ 'list.sort(function(a,b){var x=a.published_at||"",y=b.published_at||"";return x<y?1:(x>y?-1:0);});var groups=[[],[],[],[]];for(i=0;i<list.length;i++){groups[sectionOf(list[i])].push(list[i]);}'
-+ 'for(i=0;i<4;i++){if(!groups[i].length)continue;'
-+ 'h+="<details class=\\"group\\""+(i===0?" open":"")+"><summary>"+SECTIONS[i].icon+" "+SECTIONS[i].name+"（"+groups[i].length+"）</summary>";'
-+ 'h+="<div class=\\"timeline\\">"+groups[i].map(tlItem).join("")+"</div></details>";}'
-+ 'if(!list.length){h="<div class=\\"empty\\">没有匹配的项目</div>";}'
-+ 'box.innerHTML=h;document.getElementById("allCount").textContent="（"+list.length+" 个版本 / "+DATA.all.length+" 个项目"+"）";}\n'
-+ '(function(){'
-+ 'document.getElementById("meta").textContent="共 "+DATA.all.length+" 个项目 · 生成于 "+DATA.generatedAt+" · 每 3 小时自动更新";'
-+ 'document.getElementById("stats").innerHTML=statsHtml();'
-+ 'var fh="";for(i=0;i<DATA.fresh.length;i++){fh+=freshCard(DATA.fresh[i]);}'
-+ 'document.getElementById("fresh").innerHTML=fh||"<div class=\\"empty\\">本轮无新增</div>";'
-+ 'document.getElementById("freshCount").textContent=DATA.fresh.length?"（"+DATA.fresh.length+"）":"";'
-+ 'if(!DATA.fresh.length){document.getElementById("freshSec").style.display="none";}'
-+ 'renderAll();'
-+ 'document.getElementById("q").addEventListener("input",renderAll);'
-+ 'document.getElementById("fCatPills").addEventListener("click",function(e){var b=e.target.closest(".pill");if(!b)return;var v=b.getAttribute("data-v");if(v===""){_fCats=new Set(_allCats);}else{if(_fCats.has(v))_fCats.delete(v);else _fCats.add(v);}var ps=this.querySelectorAll(".pill");for(var i=0;i<ps.length;i++){var pv=ps[i].getAttribute("data-v");ps[i].classList.toggle("active",pv===""?_fCats.size===_allCats.length:_fCats.has(pv));}renderAll();});'
-+ '})();\n'
-+ '</scr'+'ipt>\n</body>\n</html>\n';
-
-
-
-
+  + '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+  + '<meta name="theme-color" content="#4f46e5">\n'
+  + '<title>⭐ Star 动态看板</title>\n<link rel="stylesheet" href="./app.css">\n</head>\n<body>\n'
+  + '<div class="drawer-mask" id="drawerMask"></div>\n'
+  + '<aside class="drawer" id="drawer" aria-label="导航">\n'
+  + '<div class="drawer-head"><div class="drawer-brand"><span class="logo">⭐</span>star-board</div>'
+  + '<button class="icon-btn" id="drawerClose" aria-label="关闭菜单">✕</button></div>\n'
+  + '<div class="drawer-group"><p class="drawer-label">工作区</p>' + nav + '</div>\n'
+  + '<div class="drawer-group"><p class="drawer-label">分类</p>' + catNav + '</div>\n'
+  + '<div class="drawer-foot">由 GitHub Actions 自动更新<br>数据每 3 小时刷新</div>\n</aside>\n'
+  + '<div class="shell">\n'
+  + '<aside class="sidebar"><div class="brand-mark"><span class="logo">⭐</span>star-board</div>'
+  + '<div class="drawer-group"><p class="drawer-label">工作区</p>' + nav + '</div>'
+  + '<div class="drawer-group"><p class="drawer-label">分类</p>' + catNav + '</div>'
+  + '<div class="drawer-foot">由 GitHub Actions 自动更新<br>数据每 3 小时刷新</div></aside>\n'
+  + '<div style="flex:1;min-width:0">\n'
+  + '<header class="topbar">\n'
+  + '<button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>\n'
+  + '<label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="搜索项目 / 更新内容…" autocomplete="off"><span class="kbd">/</span></label>\n'
+  + '</header>\n'
+  + '<main class="main">\n'
+  + '<div class="page-head" id="overview"><h1>⭐ Star 动态看板</h1><p id="meta"></p></div>\n'
+  + '<section class="kpis" id="kpis">' + sk + '</section>\n'
+  + '<section class="panel" id="freshSec"><div class="panel-head"><h2>🆕 本次新增</h2><span class="hint" id="freshCount"></span></div>'
+  + '<div class="panel-body"><div class="fresh-grid" id="fresh">' + sk + '</div></div></section>\n'
+  + '<section class="panel" id="allSec"><div class="panel-head"><h2>📋 全部项目</h2><span class="hint" id="allCount"></span></div>'
+  + '<div class="panel-body">\n'
+  + '<div class="pills" id="fCatPills">' + pills + '</div>\n'
+  + '<div class="changes" id="changePills">' + changePills + '</div>\n'
+  + '<div id="errorBox" class="err" style="display:none">数据加载失败：<span id="errorMsg"></span><br><button class="btn primary" id="retry">重新加载</button></div>\n'
+  + '<div id="loading">' + sk + '</div>\n'
+  + '<div id="all"></div>\n'
+  + '</div></section>\n'
+  + '<section class="panel" id="gapSec"><div class="panel-head"><h2>译文缺口</h2><span class="hint">只读诊断</span></div>'
+  + '<div class="panel-body"><div class="desc">历史译文缺口由工作流自动生成，详见仓库内 <code>translation-gaps-summary.md</code>。</div></div></section>\n'
+  + '<div class="footer">由 star-board 自动更新 · <a href="https://github.com/' + escHtml(REPO_SLUG) + '">仓库 ↗</a></div>\n'
+  + '</main>\n</div>\n</div>\n'
+  + '<div class="sheet-mask" id="sheetMask"></div>\n'
+  + '<section class="sheet" id="sheet" aria-label="更新详情">\n'
+  + '<div class="sheet-head"><h3 id="sheetTitle"></h3><button class="icon-btn" id="sheetClose" aria-label="关闭详情">✕</button></div>\n'
+  + '<div class="sheet-body" id="sheetBody"></div>\n'
+  + '<div class="sheet-actions"><a class="btn primary" id="sheetLink" target="_blank" rel="noopener">查看原始更新 ↗</a>'
+  + '<a class="btn" id="sheetRepo" target="_blank" rel="noopener">打开仓库 ↗</a></div>\n</section>\n'
+  + '<script>window.CAT_LABELS=' + JSON.stringify(CAT_LABELS) + ';window.CAT_ORDER=' + JSON.stringify(CAT_ORDER) + ';window.CAT_DEFAULT=' + JSON.stringify(CAT_DEFAULT) + ';</script>\n'
+  + '<script src="./app.js"></script>\n</body>\n</html>\n';
 }
+
 
 // ---------------- gh-pages 部署 ----------------
 async function ghApiJson(method, path, body) {
@@ -1059,23 +1046,27 @@ async function ghApiJson(method, path, body) {
   return { res, j };
 }
 
-async function deploySite(html) {
+async function deploySite(files) {
   if (!GH_TOKEN || !siteUrl()) { console.log('跳过网站部署：缺少 GH_TOKEN 或 REPO_SLUG'); return; }
   const [owner, repo] = REPO_SLUG.split('/');
-  const path = `/repos/${owner}/${repo}/contents/index.html`;
-  let sha = null;
-  try {
-    const got = await ghApiJson('GET', path + '?ref=gh-pages');
-    if (got.res.ok && got.j.sha) sha = got.j.sha;
-  } catch { /* 分支/文件可能尚不存在 */ }
-  const body = {
-    message: `site: 更新看板页面 ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`,
-    content: Buffer.from(html, 'utf8').toString('base64'),
-    branch: 'gh-pages',
-  };
-  if (sha) body.sha = sha;
-  const { res } = await ghApiJson('PUT', path, body);
-  console.log(res.ok ? '网站已部署到 gh-pages 分支' : `网站部署失败: HTTP ${res.status}`);
+  let ok = 0, fail = 0;
+  for (const [name, content] of Object.entries(files)) {
+    const path = `/repos/${owner}/${repo}/contents/${name}`;
+    let sha = null;
+    try {
+      const got = await ghApiJson('GET', path + '?ref=gh-pages');
+      if (got.res.ok && got.j.sha) sha = got.j.sha;
+    } catch { /* 分支/文件可能尚不存在 */ }
+    const body = {
+      message: `site: 更新 ${name} ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`,
+      content: Buffer.from(content, 'utf8').toString('base64'),
+      branch: 'gh-pages',
+    };
+    if (sha) body.sha = sha;
+    const { res } = await ghApiJson('PUT', path, body);
+    if (res.ok) ok++; else { fail++; console.warn(`  ${name} 部署失败 HTTP ${res.status}`); }
+  }
+  console.log(`网站部署完成：成功 ${ok} 个文件${fail ? `，失败 ${fail} 个` : ''}`);
 }
 
 // Telegram 推送专用：把摘要转成干净的纯文本（Telegram HTML 模式不渲染 markdown）
