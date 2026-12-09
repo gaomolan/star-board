@@ -14,11 +14,16 @@
       <h1 class="brand">⭐ Star-board</h1>
       <p id="meta" class="meta" hidden></p>
     </div>
-    <label class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" aria-label="搜索项目名称或用途" placeholder="搜索项目名称或用途" autocomplete="off" disabled>
-      <kbd aria-hidden="true">/</kbd>
-    </label>
+    <div class="topbar-controls">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换页面主题" hidden>
+        <span aria-hidden="true">☾</span>
+      </button>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" aria-label="搜索项目名称或用途" placeholder="搜索" autocomplete="off" disabled>
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </div>
   </header>
   <main class="main">
     <section class="feed-panel" aria-labelledby="feedTitle">
