@@ -1,24 +1,17 @@
-/* star-board front controller — data via fetch('./data.json') */
+/* star-board — project-centric controller. Data via fetch('./data.json'). */
 (function () {
   'use strict';
 
   var CAT_LABELS = window.CAT_LABELS || {};
   var CAT_ORDER = window.CAT_ORDER || Object.keys(CAT_LABELS);
-  var CAT_DEFAULT = window.CAT_DEFAULT || CAT_ORDER;
-  var CHANGE_LABELS = { add: '新增', fix: '修复', improve: '改进', remove: '移出', change: '变更', adjust: '调整', other: '其他' };
-  var SECTIONS = [
-    { icon: '⚡', name: '今日内有更新' },
-    { icon: '🔥', name: '7 天内有更新' },
-    { icon: '🗓', name: '30 天内有更新' },
-    { icon: '🕰', name: '更早之前' }
-  ];
+  var PAGE = 10;
 
   var state = {
     data: null,
-    cats: new Set(CAT_DEFAULT),
-    changes: new Set(Object.keys(CHANGE_LABELS)),
+    cats: new Set(CAT_ORDER),
     query: '',
-    sort: 'new',
+    updatedOnly: true,
+    visible: PAGE,
     ready: false
   };
 
@@ -44,9 +37,15 @@
     if (s < 86400 * 365) return Math.floor(s / (86400 * 30)) + ' 个月前';
     return Math.floor(s / (86400 * 365)) + ' 年前';
   }
-  function sectionOf(r) {
-    if (!r.published_at) return 3;
-    var d = (Date.now() - new Date(r.published_at).getTime()) / 86400000;
+  function latestTs(p) {
+    if (p.published_at) return p.published_at;
+    if (p.releases && p.releases.length) return p.releases[0].published_at;
+    return null;
+  }
+  function sectionOf(p) {
+    var ts = latestTs(p);
+    if (!ts) return 3;
+    var d = (Date.now() - new Date(ts).getTime()) / 86400000;
     if (d < 1) return 0;
     if (d <= 7) return 1;
     if (d <= 30) return 2;
@@ -57,26 +56,27 @@
     if (/(^|[-_ ])rules?([-_ ]|$)/.test(n)) return true;
     return /规则集|rule.?set/i.test(desc || '');
   }
-  function badge(r) {
-    if (r.isCommit || !r.tag) return '<span class="badge commit">📝 仅提交</span>';
-    if (isRuleSet(r.full, r.desc)) return '<span class="badge ruleset">📦 规则集</span>';
-    return r.prerelease ? '<span class="badge beta">🧪 测试版</span>' : '<span class="badge stable">✅ 正式版</span>';
+  function kindOf(p) {
+    if (!p.tag) return 'commit';
+    if (isRuleSet(p.full, p.desc)) return 'ruleset';
+    return p.prerelease ? 'beta' : 'stable';
   }
-  function typeOf(r) {
-    if (r.isCommit || !r.tag) return 'commit';
-    if (isRuleSet(r.full, r.desc)) return 'ruleset';
-    return r.prerelease ? 'beta' : 'stable';
+  function badgeHtml(p) {
+    var k = kindOf(p);
+    var labels = { stable: '✅ 正式版', beta: '🧪 测试版', commit: '📝 仅提交', ruleset: '📦 规则集' };
+    var h = '<span class="badge ' + k + '">' + labels[k] + '</span>';
+    if (p.tag) h += '<span class="badge tag">' + esc(p.tag) + '</span>';
+    if (p.primary) h += '<span class="badge cat category">' + esc(CAT_LABELS[p.primary] || p.primary) + '</span>';
+    return h;
   }
-  function changeType(text) {
-    var t = String(text || '');
-    if (!t) return 'other';
-    if (/新增|添加|增加|新功能|\badd(ed|s)?\b|\bnew\b|introduc/i.test(t)) return 'add';
-    if (/修复|闪退|崩溃|\bfix(ed|es)?\b|\bbug\b|hotfix/i.test(t)) return 'fix';
-    if (/优化|改进|增强|提升|\bimprov|\benhanc|\boptimi|performance/i.test(t)) return 'improve';
-    if (/移除|删除|去掉|下线|不再支持|\bremove|\bdelete|\bdrop\b/i.test(t)) return 'remove';
-    if (/变更|改为|更新|升级|\bchange|\bupdate|\bupgrade/i.test(t)) return 'change';
-    if (/调整|微调|\badjust|\btweak|\bpolish/i.test(t)) return 'adjust';
-    return 'other';
+  function summaryOf(rel) {
+    var t = String(rel.zh || rel.body || '');
+    return t.split('\n')
+      .map(function (line) { return line.replace(/^[#*\s]+/, '').replace(/\*\*/g, '').trim(); })
+      .filter(function (line) { return line && !/^!\[/.test(line) && !/^https?:\/\/\S+$/.test(line); })
+      .slice(0, 2)
+      .join(' · ')
+      .slice(0, 140);
   }
 
   function sparkPath(id) {
@@ -97,8 +97,8 @@
     var d = state.data;
     var s = d.stats || { today: { rel: 0, stable: 0, beta: 0 }, week: { rel: 0, stable: 0, beta: 0 } };
     var total = (d.all || []).length;
-    var gaps = d.gaps || null;
-    var covered = gaps ? Math.round((gaps.valid / gaps.eligible) * 100) : null;
+    var gaps = d.gaps;
+    var covered = gaps && gaps.eligible ? Math.round((gaps.valid / gaps.eligible) * 100) : null;
     var items = [
       { label: '今日更新', value: s.today.rel, sub: '<span class="up">' + s.today.stable + ' 正式</span> · ' + s.today.beta + ' 测试', id: 'today' },
       { label: '7 天更新', value: s.week.rel, sub: s.week.stable + ' 正式 · ' + s.week.beta + ' 测试', id: 'week' },
@@ -117,138 +117,131 @@
     }).join('');
   }
 
-  function renderFresh() {
-    var list = state.data.fresh || [];
-    var box = $('fresh');
-    if (!list.length) { box.innerHTML = '<div class="empty">本轮无新增</div>'; return; }
-    box.innerHTML = list.map(function (r) {
-      var text = r.zh || r.body || '（无文字更新说明，详见 Release）';
-      return '<article class="fresh-card" data-open="' + esc(r.full) + '">' +
-        '<h3><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.full) + '</a></h3>' +
-        '<div class="meta">' + badge(r) +
-        (r.tag ? '<span class="badge tag">' + esc(r.tag) + '</span>' : '') +
-        (r.primary ? '<span class="badge cat category">' + esc(CAT_LABELS[r.primary] || r.primary) + '</span>' : '') +
-        '<span>' + esc(r.date || '') + ' · ' + esc(ago(r.published_at)) + '</span></div>' +
-        '<div class="excerpt">' + mdInline(String(text).slice(0, 260)) + '</div></article>';
-    }).join('');
+  function renderSidebarCounts() {
+    var counts = {};
+    (state.data.all || []).forEach(function (p) {
+      if (p.primary) counts[p.primary] = (counts[p.primary] || 0) + 1;
+    });
+    document.querySelectorAll('.drawer-item[data-cat]').forEach(function (el) {
+      var k = el.getAttribute('data-cat');
+      var span = el.querySelector('.count');
+      if (!span) { span = document.createElement('span'); span.className = 'count'; el.appendChild(span); }
+      span.textContent = counts[k] || 0;
+    });
   }
 
-  function match(r) {
-    if (state.cats.size > 0) {
-      var cs = r.cats || (r.primary ? [r.primary] : ['other']);
-      var hit = false;
-      for (var i = 0; i < cs.length; i++) { if (state.cats.has(cs[i])) { hit = true; break; } }
-      if (!hit) return false;
-    }
-    if (state.changes.size < Object.keys(CHANGE_LABELS).length) {
-      if (!state.changes.has(changeType(r.zh || r.body || ''))) return false;
-    }
+  function match(p) {
+    if (state.cats.size > 0 && !state.cats.has(p.primary)) return false;
+    if (state.updatedOnly && !(p.releases && p.releases.length)) return false;
     if (state.query) {
       var q = state.query.toLowerCase();
-      var hay = (r.full + ' ' + (r.desc || '') + ' ' + (r.tag || '') + ' ' + (r.zh || '') + ' ' + (r.body || '')).toLowerCase();
+      var hay = [p.full, p.desc, p.tag, p.zh || '', p.body || '']
+        .concat((p.releases || []).map(function (r) { return (r.zh || '') + ' ' + (r.body || ''); }))
+        .join(' ').toLowerCase();
       if (hay.indexOf(q) < 0) return false;
     }
     return true;
   }
 
-  function flatReleases() {
-    var out = [];
-    (state.data.all || []).forEach(function (r) {
-      var rels = (r.releases && r.releases.length) ? r.releases : null;
-      if (rels) {
-        rels.forEach(function (L) {
-          out.push({
-            full: r.full, url: r.url, desc: r.desc, lang: r.lang, stars: r.stars,
-            cats: r.cats, primary: r.primary, tags: r.tags,
-            tag: L.tag, prerelease: L.prerelease, published_at: L.published_at, date: L.date,
-            zh: L.zh, body: L.body, release_url: L.release_url, isCommit: false
-          });
-        });
-      } else {
-        out.push(r);
-      }
+  function filtered() {
+    return (state.data.all || []).filter(match).sort(function (a, b) {
+      var x = latestTs(a) || '', y = latestTs(b) || '';
+      return x > y ? -1 : (x < y ? 1 : 0);
     });
-    return out;
   }
 
-  function tlItem(r) {
-    var dot = typeOf(r);
-    var text = r.zh || r.body;
-    var h = '<article class="titem" data-open="' + esc(r.full) + '"><span class="dot ' + dot + '"></span><div class="tbody">';
-    h += '<div class="thead"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.full) + '</a></div>';
-    h += '<div class="rowmeta">' + badge(r) +
-      (r.tag ? '<span class="badge tag">' + esc(r.tag) + '</span>' : '') +
-      (r.primary ? '<span class="badge cat category">' + esc(CAT_LABELS[r.primary] || r.primary) + '</span>' : '') +
-      (r.release_url ? '<a href="' + esc(r.release_url) + '" target="_blank" rel="noopener">Release ↗</a>' : '') +
-      '</div>';
-    h += '<div class="rowmeta">' + esc(r.date || '') + (r.published_at ? ' · ' + esc(ago(r.published_at)) : '') + ' · ⭐ ' + (r.stars || 0) + '</div>';
-    if (r.desc) h += '<div class="desc">' + esc(r.desc) + '</div>';
-    if (text) {
-      h += '<div class="zh">' + mdInline(String(text).slice(0, 420)) + '</div>';
-      h += '<details class="more"><summary>展开全文</summary><pre>' + esc(text) + '</pre></details>';
-    }
-    return h + '</div></article>';
+  function releaseLine(rel) {
+    var s = summaryOf(rel) || '（无文字说明）';
+    return '<li class="rel-line"><a href="' + esc(rel.release_url || '#') + '" target="_blank" rel="noopener">' +
+      esc(rel.tag || '') + '</a> ' + esc(s) + '</li>';
   }
 
-  function renderAll() {
-    var list = flatReleases().filter(match);
-    if (state.sort === 'old') list.sort(function (a, b) { return (a.published_at || '') < (b.published_at || '') ? 1 : -1; });
-    else list.sort(function (a, b) { return (a.published_at || '') > (b.published_at || '') ? 1 : -1; });
+  function projectCard(p) {
+    var rels = (p.releases || []).slice(0, 3);
+    var h = '<article class="pcard" data-full="' + esc(p.full) + '">';
+    h += '<div class="pc-head"><h3 class="pc-title"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.full) + '</a></h3>';
+    h += '<div class="pc-badges">' + badgeHtml(p) + '</div></div>';
+    h += '<div class="pc-meta"><span>⭐ ' + (p.stars || 0) + '</span><span>' + esc(p.date || '') +
+      (latestTs(p) ? ' · ' + esc(ago(latestTs(p))) : '') + '</span></div>';
+    if (p.desc) h += '<p class="pc-desc">' + esc(p.desc) + '</p>';
+    h += '<ul class="pc-rels">';
+    rels.forEach(function (r) { h += releaseLine(r); });
+    h += '</ul>';
+    h += '<button class="pc-open" data-open="' + esc(p.full) + '">查看详情 →</button>';
+    return h + '</article>';
+  }
+
+  function renderAll(reset) {
+    if (reset) state.visible = PAGE;
+    var list = filtered();
+    var shown = list.slice(0, state.visible);
     var groups = [[], [], [], []];
-    list.forEach(function (r) { groups[sectionOf(r)].push(r); });
+    var SECTIONS = [
+      ['⚡', '今日内有更新'], ['🔥', '7 天内有更新'],
+      ['🗓', '30 天内有更新'], ['🕰', '更早之前']
+    ];
+    shown.forEach(function (p) { groups[sectionOf(p)].push(p); });
     var html = '';
     groups.forEach(function (g, i) {
       if (!g.length) return;
       html += '<details class="tgroup"' + (i === 0 ? ' open' : '') + '><summary>' +
-        SECTIONS[i].icon + ' ' + SECTIONS[i].name + '（' + g.length + '）</summary>' +
-        '<div class="timeline">' + g.map(tlItem).join('') + '</div></details>';
+        SECTIONS[i][0] + ' ' + SECTIONS[i][1] + '（' + g.length + '）</summary>' +
+        '<div class="pcards">' + g.map(projectCard).join('') + '</div></details>';
     });
-    if (!list.length) html = '<div class="empty">没有匹配的项目</div>';
+    if (!shown.length) html = '<div class="empty">没有匹配的项目</div>';
     $('all').innerHTML = html;
-    $('allCount').textContent = '（' + list.length + ' 个版本 / ' + (state.data.all || []).length + ' 个项目）';
+
+    $('resultCount').textContent = '显示 ' + shown.length + ' / ' + list.length + ' 个项目';
+    var more = $('more');
+    if (state.visible < list.length) {
+      more.hidden = false;
+      more.textContent = '加载更多（还有 ' + (list.length - state.visible) + ' 个）';
+    } else {
+      more.hidden = true;
+    }
   }
 
-  function syncPills() {
-    var ps = $('fCatPills').querySelectorAll('.pill');
-    for (var i = 0; i < ps.length; i++) {
-      var v = ps[i].getAttribute('data-v');
-      ps[i].classList.toggle('active', v === '' ? state.cats.size === CAT_ORDER.length : state.cats.has(v));
-    }
-    var ds = document.querySelectorAll('.drawer-item[data-cat]');
-    for (var j = 0; j < ds.length; j++) {
-      ds[j].classList.toggle('active', state.cats.has(ds[j].getAttribute('data-cat')));
-    }
+  function syncCats() {
+    document.querySelectorAll('.drawer-item[data-cat]').forEach(function (el) {
+      var k = el.getAttribute('data-cat');
+      el.classList.toggle('active', state.cats.has(k));
+      el.setAttribute('aria-pressed', state.cats.has(k) ? 'true' : 'false');
+    });
   }
 
   function openDrawer(open) {
     $('drawer').classList.toggle('open', !!open);
     $('drawerMask').classList.toggle('open', !!open);
   }
-
-  function openSheet(full) {
-    var d = state.data;
-    var r = (d.fresh || []).concat(d.all || []).filter(function (x) { return x.full === full; })[0];
-    if (!r) return;
-    var releases = r.releases || [{ tag: r.tag, zh: r.zh, body: r.body, published_at: r.published_at, release_url: r.release_url }];
-    var body = releases.map(function (L) {
-      var text = L.zh || L.body;
-      return '<section style="margin-bottom:22px">' +
-        '<div style="font-size:12px;color:var(--muted);margin-bottom:6px">' + esc(L.tag || '') + ' · ' + esc(L.date || '') + '</div>' +
-        '<pre>' + esc(text || '（无文字更新说明）') + '</pre>' +
-        (L.release_url ? '<a href="' + esc(L.release_url) + '" target="_blank" rel="noopener">查看原始 Release ↗</a>' : '') +
-        '</section>';
-    }).join('');
-    $('sheetTitle').textContent = r.full;
-    $('sheetBody').innerHTML = body;
-    var link = r.release_url || releases[0] && releases[0].release_url;
-    $('sheetLink').href = link || r.url;
-    $('sheetRepo').href = r.url;
-    $('sheetMask').classList.add('open');
-    $('sheet').classList.add('open');
-  }
   function closeSheet() {
     $('sheetMask').classList.remove('open');
     $('sheet').classList.remove('open');
+  }
+  function openSheet(full) {
+    var p = (state.data.all || []).filter(function (x) { return x.full === full; })[0];
+    if (!p) return;
+    $('sheetTitle').textContent = p.full;
+    var h = '<div class="sheet-meta">' + badgeHtml(p) + '</div>';
+    if (p.desc) h += '<p class="sheet-desc">' + esc(p.desc) + '</p>';
+    h += '<div class="sheet-stats">⭐ ' + (p.stars || 0) + ' · ' + esc(p.lang || '—') + ' · ' + esc(p.date || '') + '</div>';
+    var rels = p.releases || [];
+    if (rels.length) {
+      h += '<h4 class="sheet-h">近期更新（' + rels.length + '）</h4>';
+      rels.forEach(function (rel, i) {
+        h += '<details class="sheet-rel"' + (i === 0 ? ' open' : '') + '><summary>' +
+          esc(rel.tag || '') + ' · ' + esc(rel.date || '') + '</summary>';
+        if (rel.zh) h += '<div class="sheet-zh">' + mdInline(rel.zh) + '</div>';
+        if (rel.body) h += '<details class="sheet-raw"><summary>查看原文</summary><pre>' + esc(rel.body) + '</pre></details>';
+        if (rel.release_url) h += '<a class="sheet-link" href="' + esc(rel.release_url) + '" target="_blank" rel="noopener">查看原始 Release ↗</a>';
+        h += '</details>';
+      });
+    } else {
+      h += '<p class="sheet-empty">近期无 release，详见仓库。</p>';
+    }
+    $('sheetBody').innerHTML = h;
+    $('sheetRepo').href = p.url;
+    $('sheetMask').classList.add('open');
+    $('sheet').classList.add('open');
   }
 
   function bind() {
@@ -261,30 +254,20 @@
       if (e.key === 'Escape') { closeSheet(); openDrawer(false); }
       if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('q').focus(); }
     });
-    $('q').addEventListener('input', function (e) { state.query = e.target.value.trim(); renderAll(); });
-    $('fCatPills').addEventListener('click', function (e) {
-      var b = e.target.closest('.pill');
-      if (!b) return;
-      var v = b.getAttribute('data-v');
-      if (v === '') state.cats = new Set(CAT_ORDER);
-      else if (state.cats.has(v)) state.cats.delete(v);
-      else state.cats.add(v);
-      syncPills(); renderAll();
-    });
-    $('changePills').addEventListener('click', function (e) {
-      var b = e.target.closest('.change-pill');
-      if (!b) return;
-      var v = b.getAttribute('data-v');
-      if (state.changes.has(v)) state.changes.delete(v); else state.changes.add(v);
-      var ps = this.querySelectorAll('.change-pill');
-      for (var i = 0; i < ps.length; i++) ps[i].classList.toggle('active', state.changes.has(ps[i].getAttribute('data-v')));
-      renderAll();
-    });
+    $('q').addEventListener('input', function (e) { state.query = e.target.value.trim(); renderAll(true); });
+    $('updatedOnly').addEventListener('change', function (e) { state.updatedOnly = e.target.checked; renderAll(true); });
+    $('more').addEventListener('click', function () { state.visible += PAGE; renderAll(false); });
     document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-open]');
-      if (!t) return;
-      if (e.target.closest('a')) return;
-      openSheet(t.getAttribute('data-open'));
+      var b = e.target.closest('.drawer-item[data-cat]');
+      if (!b) return;
+      var k = b.getAttribute('data-cat');
+      if (state.cats.has(k)) state.cats.delete(k); else state.cats.add(k);
+      syncCats(); renderAll(true);
+    });
+    $('all').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-open]');
+      if (!b) return;
+      openSheet(b.getAttribute('data-open'));
     });
     $('retry').addEventListener('click', load);
   }
@@ -294,9 +277,9 @@
     var d = state.data;
     $('meta').textContent = '共 ' + (d.all || []).length + ' 个项目 · 生成于 ' + (d.generatedAt || '') + ' · 每 3 小时自动更新';
     renderKpis();
-    renderFresh();
-    renderAll();
-    syncPills();
+    renderSidebarCounts();
+    syncCats();
+    renderAll(true);
   }
 
   function load() {

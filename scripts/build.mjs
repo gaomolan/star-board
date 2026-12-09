@@ -975,13 +975,9 @@ export function buildSiteData(results, fresh, startedAt) {
 }
 
 export function renderSite(results, fresh, startedAt) {
-  const pills = CAT_ORDER.map((k) => '<button class="pill' + (CAT_DEFAULT.indexOf(k) >= 0 ? ' active' : '') + '" data-v="' + k + '">' + escHtml(CAT_LABELS[k]) + '</button>').join('') + '<button class="pill" data-v="">全部</button>';
-  const changeLabels = { add: '新增', fix: '修复', improve: '改进', remove: '移出', change: '变更', adjust: '调整', other: '其他' };
-  const changePills = Object.keys(changeLabels).map((k) => '<button class="change-pill active" data-v="' + k + '">' + changeLabels[k] + '</button>').join('');
-  const nav = [
-    ['#overview', '概览'], ['#freshSec', '新增动态'], ['#allSec', '全部项目'], ['#gapSec', '译文缺口']
-  ].map(([href, label], i) => '<a class="drawer-item' + (i === 0 ? ' active' : '') + '" href="' + href + '">' + label + '</a>').join('');
-  const catNav = CAT_ORDER.map((k) => '<button class="drawer-item" data-cat="' + k + '">' + escHtml(CAT_LABELS[k]) + '</button>').join('');
+  const nav = [['#overview', '概览'], ['#allSec', '项目动态']]
+    .map(([href, label], i) => '<a class="drawer-item' + (i === 0 ? ' active' : '') + '" href="' + href + '">' + label + '</a>').join('');
+  const catNav = CAT_ORDER.map((k) => '<button class="drawer-item active" data-cat="' + k + '" aria-pressed="true">' + escHtml(CAT_LABELS[k]) + '<span class="count">0</span></button>').join('');
   const sk = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
 
   return '<!DOCTYPE html>\n'
@@ -994,12 +990,12 @@ export function renderSite(results, fresh, startedAt) {
   + '<div class="drawer-head"><div class="drawer-brand"><span class="logo">⭐</span>star-board</div>'
   + '<button class="icon-btn" id="drawerClose" aria-label="关闭菜单">✕</button></div>\n'
   + '<div class="drawer-group"><p class="drawer-label">工作区</p>' + nav + '</div>\n'
-  + '<div class="drawer-group"><p class="drawer-label">分类</p>' + catNav + '</div>\n'
+  + '<div class="drawer-group"><p class="drawer-label">分类 · 可多选</p>' + catNav + '</div>\n'
   + '<div class="drawer-foot">由 GitHub Actions 自动更新<br>数据每 3 小时刷新</div>\n</aside>\n'
   + '<div class="shell">\n'
   + '<aside class="sidebar"><div class="brand-mark"><span class="logo">⭐</span>star-board</div>'
   + '<div class="drawer-group"><p class="drawer-label">工作区</p>' + nav + '</div>'
-  + '<div class="drawer-group"><p class="drawer-label">分类</p>' + catNav + '</div>'
+  + '<div class="drawer-group"><p class="drawer-label">分类 · 可多选</p>' + catNav + '</div>'
   + '<div class="drawer-foot">由 GitHub Actions 自动更新<br>数据每 3 小时刷新</div></aside>\n'
   + '<div style="flex:1;min-width:0">\n'
   + '<header class="topbar">\n'
@@ -1009,26 +1005,24 @@ export function renderSite(results, fresh, startedAt) {
   + '<main class="main">\n'
   + '<div class="page-head" id="overview"><h1>⭐ Star 动态看板</h1><p id="meta"></p></div>\n'
   + '<section class="kpis" id="kpis">' + sk + '</section>\n'
-  + '<section class="panel" id="freshSec"><div class="panel-head"><h2>🆕 本次新增</h2><span class="hint" id="freshCount"></span></div>'
-  + '<div class="panel-body"><div class="fresh-grid" id="fresh">' + sk + '</div></div></section>\n'
-  + '<section class="panel" id="allSec"><div class="panel-head"><h2>📋 全部项目</h2><span class="hint" id="allCount"></span></div>'
+  + '<section class="panel" id="allSec"><div class="panel-head">'
+  + '<h2>📋 项目动态</h2>'
+  + '<label class="toggle"><input type="checkbox" id="updatedOnly" checked><span>仅看更新</span></label>'
+  + '</div>\n'
   + '<div class="panel-body">\n'
-  + '<div class="pills" id="fCatPills">' + pills + '</div>\n'
-  + '<div class="changes" id="changePills">' + changePills + '</div>\n'
+  + '<div class="result-row"><span class="hint" id="resultCount"></span><span class="hint">点击分类可多选筛选</span></div>\n'
   + '<div id="errorBox" class="err" style="display:none">数据加载失败：<span id="errorMsg"></span><br><button class="btn primary" id="retry">重新加载</button></div>\n'
   + '<div id="loading">' + sk + '</div>\n'
   + '<div id="all"></div>\n'
+  + '<button class="more-btn" id="more" hidden>加载更多</button>\n'
   + '</div></section>\n'
-  + '<section class="panel" id="gapSec"><div class="panel-head"><h2>译文缺口</h2><span class="hint">只读诊断</span></div>'
-  + '<div class="panel-body"><div class="desc">历史译文缺口由工作流自动生成，详见仓库内 <code>translation-gaps-summary.md</code>。</div></div></section>\n'
   + '<div class="footer">由 star-board 自动更新 · <a href="https://github.com/' + escHtml(REPO_SLUG) + '">仓库 ↗</a></div>\n'
   + '</main>\n</div>\n</div>\n'
   + '<div class="sheet-mask" id="sheetMask"></div>\n'
-  + '<section class="sheet" id="sheet" aria-label="更新详情">\n'
+  + '<section class="sheet" id="sheet" aria-label="项目详情">\n'
   + '<div class="sheet-head"><h3 id="sheetTitle"></h3><button class="icon-btn" id="sheetClose" aria-label="关闭详情">✕</button></div>\n'
   + '<div class="sheet-body" id="sheetBody"></div>\n'
-  + '<div class="sheet-actions"><a class="btn primary" id="sheetLink" target="_blank" rel="noopener">查看原始更新 ↗</a>'
-  + '<a class="btn" id="sheetRepo" target="_blank" rel="noopener">打开仓库 ↗</a></div>\n</section>\n'
+  + '<div class="sheet-actions"><a class="btn primary" id="sheetRepo" target="_blank" rel="noopener">打开仓库 ↗</a></div>\n</section>\n'
   + '<script>window.CAT_LABELS=' + JSON.stringify(CAT_LABELS) + ';window.CAT_ORDER=' + JSON.stringify(CAT_ORDER) + ';window.CAT_DEFAULT=' + JSON.stringify(CAT_DEFAULT) + ';</script>\n'
   + '<script src="./app.js"></script>\n</body>\n</html>\n';
 }
