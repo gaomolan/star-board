@@ -9,6 +9,8 @@
   const starCount = new Intl.NumberFormat('zh-TW');
   const byId = (id) => document.getElementById(id);
   const search = byId('q');
+  const themeButton = byId('themeToggle');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const sort = byId('sort');
   const cards = byId('all');
   const more = byId('more');
@@ -19,6 +21,35 @@
   let activeCard = null;
   let activeProject = null;
   const historyRequests = new Map();
+
+  try {
+    const theme = localStorage.getItem('star-board-theme');
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  } catch {
+    // The toggle still works when browser storage is unavailable.
+  }
+  function updateThemeButton() {
+    const theme = document.documentElement.dataset.theme;
+    const dark = theme ? theme === 'dark' : systemDark.matches;
+    const label = dark ? '切换到浅色模式' : '切换到深色模式';
+    themeButton.querySelector('span').textContent = dark ? '☀' : '☾';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
+    return dark;
+  }
+  themeButton.addEventListener('click', () => {
+    const theme = updateThemeButton() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    updateThemeButton();
+    try {
+      localStorage.setItem('star-board-theme', theme);
+    } catch {
+      // Keep the selected theme for the current page.
+    }
+  });
+  systemDark.addEventListener('change', updateThemeButton);
+  updateThemeButton();
+  themeButton.hidden = false;
 
   const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -45,9 +76,8 @@
   }
 
   function versionBadge(release) {
-    return release.prerelease
-      ? '<span class="badge beta"><span aria-hidden="true">🧪</span> 测试版</span>'
-      : '<span class="badge stable"><span aria-hidden="true">✅</span> 正式版</span>';
+    const type = release.prerelease ? '测试版' : '正式版';
+    return '<span class="badge version-tag">' + type + '</span>';
   }
 
   function renderCards() {
