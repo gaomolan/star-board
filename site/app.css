@@ -155,6 +155,7 @@ button { cursor: pointer; }
 }
 .more-btn { width: 100%; margin-top: 12px; }
 .notice { color: var(--muted); text-align: center; padding: 18px 0; }
+.site-footer { padding: 18px 4px 0; color: var(--muted); text-align: center; font-size: 13px; }
 
 .sheet {
   position: fixed;

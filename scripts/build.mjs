@@ -1051,7 +1051,9 @@ export function buildSiteData(results, fresh, startedAt) {
 }
 
 export function renderSite() {
-  return readFileSync(SITE_TEMPLATE, 'utf8');
+  const html = readFileSync(SITE_TEMPLATE, 'utf8');
+  if (!/^[\w.-]+\/[\w.-]+$/.test(REPO_SLUG)) return html;
+  return html.replace('href="https://github.com/gaomolan/star-board"', 'href="https://github.com/' + REPO_SLUG + '"');
 }
 
 export function serializeSiteData(data) {
