@@ -1,19 +1,67 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-12-09 05:44:06 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-12-09 06:29:27 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（2）
+## 🆕 本次新增（7）
+
+### [Koimsurai/Arke](https://github.com/Koimsurai/Arke) `✅ 正式版` `v0.12.2`
+
+发布时间：2026-12-09（7 分钟前）｜ [查看 Release](https://github.com/Koimsurai/Arke/releases/tag/v0.12.2)
+
+(2026-12-09)
+
+### 修复
+
+- exe 大约小 3 MB
+- 当另一个程序的菜单扩展在菜单打开时崩溃时，Windows 菜单中的命令仍然运行，而不是说 Windows 菜单已关闭 (#949)
+- 将超过 4 GB 的文件复制或移动到 FAT32 驱动器时显示 FAT32 无法容纳该文件，而不是错误代码 (#1015)
+- 打开“在 Arke 中打开文件夹”时，“控制字体”会打开字体页面而不是文档 (#1003)，并将 Arke 的叶子放入文件资源管理器，例如手机的文件夹，不再返回 Arke (#913)
+- 屏幕阅读器：在没有密码的情况下按“Extract”会返回到密码字段，并且会读出删除 Arke 时的错误
+- 文件上的“更多选项”还包含 Windows 从其经典菜单中删除的应用程序命令，尽管它们适用于每个文件，例如 Bitdefender 的扫描，只有文件夹才有 (#809)，或者卡巴斯基和 QQ 的 (#1047)
+- Win+E 应该在更多 PC 上打开 Arke，Windows 将其直接发送到文件资源管理器：Arke 现在也可以通过它看到的 Windows 按键来打开。如果文件资源管理器仍然打开，日志会显示 E 是否到达 Arke (#34)
+- 关闭最后一个窗口或在复制或移动过程中退出不再将其切断并留下损坏的文件：Arke 完成它，然后退出（#1078）
+- 将“语言”设置为“系统”时，Arke 遵循 Windows 显示语言而不是区域格式。如果这两者在你的电脑上不同，Arke 的语言就会改变；在“设置”中选择一个保留旧的 (#1076)
+- 您无权打开的文件夹会这样显示，而不是显示错误号 (#1069)
+- 可以使用 RSA 密钥文件（OpenSSH 或未加密的 PEM 格式，2048 位或更多）登录 SFTP 位置 (#1030)
+- Arke 使用另一个帐户的密码以管理员身份运行，会继续以该帐户的身份运行，而不是以登录帐户的身份重新启动 (#1036)
+- 自定义文件夹图标和其他图标不再有白边（#1093）
+- Windows 策略隐藏的驱动器 (NoDrives) 也隐藏在 Arke 中，如文件资源管理器中一样
+
+<details><summary>查看原文</summary>
+
+(2026-12-09)
+
+### Fixes
+
+- The exe is about 3 MB smaller
+- A command from the Windows menu still runs when another program's menu extension has crashed while the menu was open, instead of saying the Windows menu was closed (#949)
+- Copying or moving a file over 4 GB to a FAT32 drive says that FAT32 can't hold it, instead of an error code (#1015)
+- With "Open folders in Arke" on, `control fonts` opens the fonts page instead of Documents (#1003), and places Arke leaves to File Explorer, such as a phone's folders, no longer come back to Arke (#913)
+- Screen readers: pressing Extract without a password goes back to the password field, and an error when removing Arke is read out
+- "More options" on a file also has the app commands Windows leaves out of its classic menu though they are for every file, such as Bitdefender's scan, which only folders had (#809), or Kaspersky's and QQ's (#1047)
+- Win+E should open Arke on more PCs where Windows sends it straight to File Explorer: Arke now also goes by the Windows key press it saw itself. If File Explorer still opens, the log says whether the E reached Arke (#34)
+- Closing the last window or quitting during a copy or move no longer cuts it off and leaves a broken file: Arke finishes it, then quits (#1078)
+- With Language set to System, Arke follows the Windows display language instead of the regional format. If those two differ on your PC, Arke's language changes; pick one in Settings to keep the old one (#1076)
+- A folder you have no permission to open says so instead of showing an error number (#1069)
+- SFTP locations can be signed in to with an RSA key file (OpenSSH or unencrypted PEM format, 2048 bits or more) (#1030)
+- Arke run as administrator with another account's password keeps running as that account, instead of starting again as the one signed in (#1036)
+- Custom folder icons and other icons no longer have a white edge (#1093)
+- Drives hidden by the Windows policy (NoDrives) are hidden in Arke too, as in File Explor
+
+</details>
+
+---
 
 ### [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) `🧪 测试版` `pre`
 
-发布时间：2026-12-09（5 分钟前）｜ [查看 Release](https://github.com/kazeyukiro/3m-ui/releases/tag/pre)
+发布时间：2026-12-09（43 分钟前）｜ [查看 Release](https://github.com/kazeyukiro/3m-ui/releases/tag/pre)
 
 滚动开发构建，使用 THREE_M_UI_CHANNEL=pre 显式选择。
 
 该标签及其资产可能会发生变化；普通安装使用稳定版本。
 
-面板版本：40de3e6c13d3之前
-提交：40de3e6c13d35e3c40afe170429eedacd3a31976
+面板版本：cc11a2fcb9fa之前
+提交：cc11a2fcb9facf41c34713d6d3acee005949f810
 
 完整的 amd64/arm64 捆绑包包括固定的 Mihomo 核心。
 Docker 镜像：`ghcr.io/kazeyukiro/3m-ui:pre`。
@@ -24,8 +72,8 @@ Rolling development build, selected explicitly with THREE_M_UI_CHANNEL=pre.
 
 This tag and its assets may change; ordinary installs use stable releases.
 
-Panel version: pre-40de3e6c13d3
-Commit: 40de3e6c13d35e3c40afe170429eedacd3a31976
+Panel version: pre-cc11a2fcb9fa
+Commit: cc11a2fcb9facf41c34713d6d3acee005949f810
 
 Complete amd64/arm64 bundles include the pinned Mihomo core.
 Docker image: `ghcr.io/kazeyukiro/3m-ui:pre`.
@@ -34,16 +82,87 @@ Docker image: `ghcr.io/kazeyukiro/3m-ui:pre`.
 
 ---
 
-### [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) `🧪 测试版` `android/v3.5.0-build.235`
+### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `4e185fb`
 
-发布时间：2026-12-09（1 分钟前）｜ [查看 Release](https://github.com/UniClipboard/UniClipboard/releases/tag/android/v3.5.0-build.235)
+发布时间：2026-12-09（18 分钟前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/4e185fb05f90e5b9078d9d14e0e0ed47c9a9f1cb)
+
+同步引擎
+
+---
+
+### [elie222/rakazo](https://github.com/elie222/rakazo) `✅ 正式版` `v0.23.0`
+
+发布时间：2026-12-09（34 分钟前）｜ [查看 Release](https://github.com/elie222/rakazo/releases/tag/v0.23.0)
+
+### 安全
+
+- 内存工具在它们返回的存储内存文本中隐藏受保护的值，例如运行知道的密码和令牌：在“记住”错误以及“recall_memory”和“reflect_memory”结果中。记忆文本在被剪切到一定长度之前会被完整隐藏，因此剪切后不会再留下秘密的一部分可见。
+
+### 添加
+
+- **桌面：** 手机可以与始终在线的主机上桌面应用程序的 **此计算机** 服务器配对。在**设置→计算机**中打开**电话访问**，然后从移动应用程序扫描配对二维码。默认情况下它处于关闭状态，关闭它会删除配对的手机。请参阅桌面应用程序。
+- **桌面：** 符合条件的个人 Gemini 计划可以通过 Google 的官方 Antigravity CLI 从 **设置 → 模型 → 添加提供商 → Gemini (Antigravity CLI)** 运行机器人。请参阅模型订阅。
+- 设置 → 实验室中的三个新实验室功能： **集合** 保留您和您的机器人填写的跟踪器、联系人和其他记录。 **日历** 在一个视图中显示带日期的记录、例程和会议。 **邮件**是机器人电子邮件的收件箱，您可以在其中阅读、回复、标记、存档和批准他们的对话。
+- **更改日志**链接可打开发行说明：在网络和桌面上的帐户菜单中、在桌面更新设置中以及在移动设置中。
+- Grok Bot 导入可恢复群聊及其成员，并可以携带您选择的工作区文本文件。在 iOS 和 Android 上，您可以从手机导入 Grok Bot `.zip` 导出文件。请参阅导入代理。
+
+### 已更改
+
+- **自托管：** Caddy 容器的默认内存限制现在为 512 MB，由 `CADDY_MEMORY_LIMIT` 设置。
+
+### 已修复
+
+- **移动设备：** 应用程序再次打开，而不是在启动时仅显示“无法加载”。
+
+* 恢复组、可选工作区文件和移动 ZIP 导入以进行 Grok Bot 迁移
+* 添加选择加入电话配对桌面此计算机服务器
+* 在内存工具返回的内存文本中隐藏受保护的值
+* 将默认 Caddy 内存限制提高到 512m 并使其可配置
+* 使MCP交流
+
+<details><summary>查看原文</summary>
+
+### Security
+
+- Memory tools hide protected values, such as passwords and tokens the run knows, in the stored memory text they return: in `remember` errors and `recall_memory` and `reflect_memory` results. Memory text is hidden in full before it is cut to length, so a cut can no longer leave part of a secret visible.
+
+### Added
+
+- **Desktop:** Phones can pair with a desktop app's **This computer** server on an always-on host. Turn on **Phone access** in **Settings → Computers** and scan the pairing QR code from the mobile app. It stays off by default, and turning it off removes paired phones. See desktop app.
+- **Desktop:** Eligible personal Gemini plans can run bots through Google's official Antigravity CLI from **Settings → Models → Add provider → Gemini (Antigravity CLI)**. See model subscriptions.
+- Three new Labs features in Settings → Labs: **Collections** keeps trackers, contacts and other records that you and your bots fill in. **Calendar** shows dated records, routines and meetings in one view. **Mail** is an inbox for your bots' email, where you read, reply, label, archive and approve their conversations.
+- A **Changelog** link opens the release notes: in the account menu on web and desktop, in desktop update settings, and in mobile Settings.
+- Grok Bot import restores group chats and their members, and can bring along workspace text files you pick. On iOS and Android you can import a Grok Bot `.zip` export from your phone. See import an agent.
+
+### Changed
+
+- **Self-host:** The Caddy container's default memory limit is now 512 MB, and `CADDY_MEMORY_LIMIT` sets it.
+
+### Fixed
+
+- **Mobile:** The app opens again instead of showing only "Could not load" at launch.
+
+* Restore groups, optional workspace files, and mobile ZIP import for Grok Bot migration
+* Add opt-in phone pairing for desktop This computer servers
+* Hide protected values in memory text that memory tools return
+* Raise default Caddy memory limit to 512m and make it configurable
+* Make the MCP ac
+
+</details>
+
+---
+
+### [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) `🧪 测试版` `ios/v3.5.0-build.235`
+
+发布时间：2026-12-09（34 分钟前）｜ [查看 Release](https://github.com/UniClipboard/UniClipboard/releases/tag/ios/v3.5.0-build.235)
 
 *（原文，翻译暂不可用）*
 
-## 3.5.0 — Android build 235
+## 3.5.0 — iOS build 235
 
 ### Fixes
 
+- Save received images and videos directly to the Photos app. (#2832)
 - Fixed sync connectivity and offline delivery after upgrading an existing profile. (#2858)
 
 <details>
@@ -51,26 +170,34 @@ Docker image: `ghcr.io/kazeyukiro/3m-ui:pre`.
 
 ### 修复
 
+- 可以将接收的图片和视频直接保存到“照片”App。（#2832）
 - 修复已有配置升级后无法恢复同步连接和离线投递的问题。（#2858）
 
 </details>
 
-**Source**: https://github.com/UniClipboard/UniClipboard/commit/d2b3b6ceefc3e30d373273d3d63270eb6b4768e0
+Changelog files · English · 中文
 
-**Changelog Files**: English · 中文 · Updater Notes JSON
+Source commit `d2b3b6ceefc3e30d373273d3d63270eb6b4768e0`
 
-## Prerelease Warning
+`UniClipboard.ipa` is signed for App Store Connect distribution.
 
-This is an alpha release for testing.
+IPA SHA-256 `7466ccc45c2b34482ab061f392a2f16dc97a3369dd2c1d10f53aff2232f532b3`
 
-All paired devices must use v2/v3. Previous mobile history is imported offline on first launch.
+---
 
-## Verification
+### [tingaicompass/AI-Compass](https://github.com/tingaicompass/AI-Compass) `📝 提交` `9d0f353`
 
-Download `SHA256SUMS.txt` and verify the downloaded APK bytes against it before installation.
+发布时间：2026-12-09（25 分钟前）｜ [查看提交](https://github.com/tingaicompass/AI-Compass/commit/9d0f353f7ff0bcd2e90cb56af4c3c896534b2e10)
 
-Android source: `d2b3b6ceefc3e30d373273d3d63270eb6b4768e0`.
-Application ID: `app.uniclipboard.android`.
+docs: 回写资源投稿收录回执状态
+
+---
+
+### [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) `📝 提交` `e1b3768`
+
+发布时间：2026-12-09（31 分钟前）｜ [查看提交](https://github.com/1c7/chinese-independent-developer/commit/e1b37680da5a7f66627a8f7b97a1a579985d1d90)
+
+晴梢：按作者要求把「微信扫码访问引导页」改为「公开产品介绍页」
 
 ---
 
@@ -78,36 +205,37 @@ Application ID: `app.uniclipboard.android`.
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
-| [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `android/v3.5.0-build.235` | 测试版 | 2026-12-09 | 1 分钟前 |
-| [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) | `pre` | 测试版 | 2026-12-09 | 5 分钟前 |
-| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-12-09 | 14 分钟前 |
-| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-09 | 2 小时前 |
+| [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.2` | 正式版 | 2026-12-09 | 7 分钟前 |
+| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-12-09 | 18 分钟前 |
+| [tingaicompass/AI-Compass](https://github.com/tingaicompass/AI-Compass) | — | 提交 | 2026-12-09 | 25 分钟前 |
+| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-12-09 | 31 分钟前 |
+| [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `ios/v3.5.0-build.235` | 测试版 | 2026-12-09 | 34 分钟前 |
+| [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.23.0` | 正式版 | 2026-12-09 | 34 分钟前 |
+| [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) | `pre` | 测试版 | 2026-12-09 | 43 分钟前 |
+| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-12-09 | 59 分钟前 |
+| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-09 | 3 小时前 |
 | [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.136` | 正式版 | 2026-12-09 | 3 小时前 |
 | [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.40` | 正式版 | 2026-12-09 | 3 小时前 |
-| [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-12-09 | 3 小时前 |
-| [LingCore/WinShun](https://github.com/LingCore/WinShun) | `v0.77.0` | 正式版 | 2026-12-09 | 3 小时前 |
+| [LingCore/WinShun](https://github.com/LingCore/WinShun) | `v0.77.0` | 正式版 | 2026-12-09 | 4 小时前 |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v4.13.6` | 测试版 | 2026-12-09 | 4 小时前 |
-| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.4` | 正式版 | 2026-12-09 | 4 小时前 |
-| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-12-09 | 5 小时前 |
-| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-12-08 | 6 小时前 |
-| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.11.2` | 正式版 | 2026-12-08 | 7 小时前 |
-| [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.3` | 正式版 | 2026-12-08 | 9 小时前 |
-| [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.22.0` | 正式版 | 2026-12-08 | 9 小时前 |
+| [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.4` | 正式版 | 2026-12-09 | 5 小时前 |
+| [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-12-09 | 6 小时前 |
+| [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-12-08 | 7 小时前 |
+| [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.11.2` | 正式版 | 2026-12-08 | 8 小时前 |
+| [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.3` | 正式版 | 2026-12-08 | 10 小时前 |
 | [storytold/craft-anything](https://github.com/storytold/craft-anything) | `v0.7.0` | 正式版 | 2026-12-08 | 12 小时前 |
-| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.12.8-8829.g54b31f3` | 正式版 | 2026-12-08 | 13 小时前 |
-| [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) | `desktop-v0.15.8` | 正式版 | 2026-12-08 | 13 小时前 |
+| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.12.8-8829.g54b31f3` | 正式版 | 2026-12-08 | 14 小时前 |
+| [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) | `desktop-v0.15.8` | 正式版 | 2026-12-08 | 14 小时前 |
 | [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) | `v1.7.1` | 正式版 | 2026-12-08 | 15 小时前 |
-| [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) | `v1.20.4-pre1` | 测试版 | 2026-12-08 | 15 小时前 |
+| [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) | `v1.20.4-pre1` | 测试版 | 2026-12-08 | 16 小时前 |
 | [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.24` | 正式版 | 2026-12-08 | 17 小时前 |
-| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.12.09.2-release` | 正式版 | 2026-12-08 | 18 小时前 |
+| [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.12.09.2-release` | 正式版 | 2026-12-08 | 19 小时前 |
 | [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-12-08 | 19 小时前 |
-| [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) | `v0.2.9` | 正式版 | 2026-12-08 | 19 小时前 |
-| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-12-08 | 20 小时前 |
-| [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.1` | 正式版 | 2026-12-08 | 20 小时前 |
-| [SukkaW/Surge](https://github.com/SukkaW/Surge) | — | 提交 | 2026-12-08 | 20 小时前 |
-| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.4.0-released` | 正式版 | 2026-12-08 | 21 小时前 |
-| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-12-08 | 21 小时前 |
-| [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG) | — | 提交 | 2026-12-08 | 23 小时前 |
+| [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) | `v0.2.9` | 正式版 | 2026-12-08 | 20 小时前 |
+| [SukkaW/Surge](https://github.com/SukkaW/Surge) | — | 提交 | 2026-12-08 | 21 小时前 |
+| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.4.0-released` | 正式版 | 2026-12-08 | 22 小时前 |
+| [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-12-08 | 22 小时前 |
+| [aaANDkk/Qure_Style_SVG](https://github.com/aaANDkk/Qure_Style_SVG) | — | 提交 | 2026-12-08 | 1 天前 |
 | [hicccc77/WeFlow](https://github.com/hicccc77/WeFlow) | `v1.4.1` | 正式版 | 2026-12-08 | 1 天前 |
 | [kenischu/ReSource](https://github.com/kenischu/ReSource) | `3.1.0` | 正式版 | 2026-12-07 | 1 天前 |
 | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) | `v0.16.1` | 测试版 | 2026-12-07 | 1 天前 |
@@ -129,8 +257,8 @@ Application ID: `app.uniclipboard.android`.
 | [Xposed-Modules-Repo/com.tianqianguai.xtq](https://github.com/Xposed-Modules-Repo/com.tianqianguai.xtq) | `82-12.49.0-prod.01` | 正式版 | 2026-12-06 | 2 天前 |
 | [soranerai/vpnhide_next](https://github.com/soranerai/vpnhide_next) | `v3.1.1` | 正式版 | 2026-12-06 | 2 天前 |
 | [bbstom/TelegramGroup](https://github.com/bbstom/TelegramGroup) | — | 提交 | 2026-12-06 | 2 天前 |
-| [AIsouler/MyClash](https://github.com/AIsouler/MyClash) | — | 提交 | 2026-12-06 | 2 天前 |
-| [SagerNet/sing-box](https://github.com/SagerNet/sing-box) | `v1.15.0-alpha.17` | 测试版 | 2026-12-06 | 2 天前 |
+| [AIsouler/MyClash](https://github.com/AIsouler/MyClash) | — | 提交 | 2026-12-06 | 3 天前 |
+| [SagerNet/sing-box](https://github.com/SagerNet/sing-box) | `v1.15.0-alpha.17` | 测试版 | 2026-12-06 | 3 天前 |
 | [fw876/helloworld](https://github.com/fw876/helloworld) | `v198.6` | 正式版 | 2026-12-06 | 3 天前 |
 | [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS) | `backup-2026-12-05_22-33` | 正式版 | 2026-12-05 | 3 天前 |
 | [yyyyymmmmm/InkRoot](https://github.com/yyyyymmmmm/InkRoot) | `v1.2.0` | 正式版 | 2026-12-05 | 3 天前 |
@@ -143,7 +271,6 @@ Application ID: `app.uniclipboard.android`.
 | [Monica-Pass/Monica](https://github.com/Monica-Pass/Monica) | `V1.0.333` | 正式版 | 2026-12-04 | 4 天前 |
 | [liandu2024/Open-Box](https://github.com/liandu2024/Open-Box) | `v0.1.509` | 正式版 | 2026-12-04 | 4 天前 |
 | [z-mio/ParseHub](https://github.com/z-mio/ParseHub) | `v2.4.8` | 正式版 | 2026-12-04 | 4 天前 |
-| [tingaicompass/AI-Compass](https://github.com/tingaicompass/AI-Compass) | — | 提交 | 2026-12-04 | 4 天前 |
 | [myikuns/jichangtz-tuijian](https://github.com/myikuns/jichangtz-tuijian) | — | 提交 | 2026-12-04 | 5 天前 |
 | [Alpha-zua/alpha-releases](https://github.com/Alpha-zua/alpha-releases) | `v0.4.1` | 测试版 | 2026-12-04 | 5 天前 |
 | [Hannah2227/douyin-favorite-MyLike](https://github.com/Hannah2227/douyin-favorite-MyLike) | `v2.0.9` | 正式版 | 2026-12-03 | 5 天前 |
@@ -157,13 +284,13 @@ Application ID: `app.uniclipboard.android`.
 | [baocode-dev/baocode](https://github.com/baocode-dev/baocode) | `v2.0.13` | 正式版 | 2026-12-02 | 6 天前 |
 | [hsliuping/TradingAgents-CN](https://github.com/hsliuping/TradingAgents-CN) | `v3.0.3-pro` | 正式版 | 2026-12-02 | 6 天前 |
 | [Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) | `2.0.2` | 正式版 | 2026-12-02 | 6 天前 |
-| [bilibili/Index-Translate](https://github.com/bilibili/Index-Translate) | — | 提交 | 2026-12-02 | 6 天前 |
+| [bilibili/Index-Translate](https://github.com/bilibili/Index-Translate) | — | 提交 | 2026-12-02 | 7 天前 |
 | [x554960766/wechat-mp-tools](https://github.com/x554960766/wechat-mp-tools) | `v2.3.10` | 正式版 | 2026-12-02 | 7 天前 |
 | [Lotuszn/piggyhand-fish](https://github.com/Lotuszn/piggyhand-fish) | `v1.5.77` | 正式版 | 2026-12-01 | 7 天前 |
 | [Openwrt-Passwall/openwrt-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall) | `26.12.1-1` | 正式版 | 2026-12-01 | 7 天前 |
 | [leemysw/yovoice](https://github.com/leemysw/yovoice) | `v0.10.0` | 正式版 | 2026-12-01 | 7 天前 |
 | [MeiloX/MeiloX](https://github.com/MeiloX/MeiloX) | `prerelease` | 测试版 | 2026-12-01 | 7 天前 |
-| [joeytoday/obsidian-canvas-enhance](https://github.com/joeytoday/obsidian-canvas-enhance) | `1.0.14` | 正式版 | 2026-12-01 | 7 天前 |
+| [joeytoday/obsidian-canvas-enhance](https://github.com/joeytoday/obsidian-canvas-enhance) | `1.0.14` | 正式版 | 2026-12-01 | 8 天前 |
 | [microsoft/PowerToys](https://github.com/microsoft/PowerToys) | `v0.102.3290` | 正式版 | 2026-12-01 | 8 天前 |
 | [morluto/rea](https://github.com/morluto/rea) | `rea-agents-7.0.0` | 正式版 | 2026-11-30 | 9 天前 |
 | [xgit01/sgkrank](https://github.com/xgit01/sgkrank) | — | 提交 | 2026-11-29 | 9 天前 |
