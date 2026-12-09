@@ -32,7 +32,8 @@
     const theme = document.documentElement.dataset.theme;
     const dark = theme ? theme === 'dark' : systemDark.matches;
     const label = dark ? '切换到浅色模式' : '切换到深色模式';
-    themeButton.querySelector('span').textContent = dark ? '☀' : '☾';
+    themeButton.querySelector('[data-icon="moon"]').toggleAttribute('hidden', dark);
+    themeButton.querySelector('[data-icon="sun"]').toggleAttribute('hidden', !dark);
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
     return dark;
