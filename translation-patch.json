@@ -7274,5 +7274,9 @@
   "rel:473184839": {
     "zh": "修复了一些问题\nMacOS与Linux均为实验版本，未经执行优化",
     "hash": "2780615479"
+  },
+  "rel:473839095": {
+    "zh": "# Bettbox 预览版本发布\n**注意：预览版本通常包含最新的功能修复增强或不确定性，如遇问题请提交issue[[反馈]](https://github.com/appshubcc/Bettbox/issues/new?template=bug_report.yml)联系社区交流。**\n| **OS/ 系统** | **Requirements / 版本要求** | **Direct Links / 点击直链下载** |",
+    "hash": "2314893706"
   }
 }
