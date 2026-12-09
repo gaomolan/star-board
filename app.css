@@ -1,29 +1,17 @@
 :root {
   color-scheme: light dark;
-  --bg: #f6f7fb;
-  --card: #fff;
-  --fg: #172033;
-  --muted: #566176;
-  --line: #e1e5ef;
-  --accent: #4338ca;
-  --stable: #08634e;
-  --beta: #85500c;
+  --bg: light-dark(#f6f7fb, #0f131e);
+  --card: light-dark(#fff, #181e2d);
+  --fg: light-dark(#172033, #edf0fa);
+  --muted: light-dark(#566176, #aab4c9);
+  --line: light-dark(#e1e5ef, #333c50);
+  --accent: light-dark(#4338ca, #b3acff);
   --pad: clamp(12px, 3vw, 24px);
   --column: 45rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f131e;
-    --card: #181e2d;
-    --fg: #edf0fa;
-    --muted: #aab4c9;
-    --line: #333c50;
-    --accent: #b3acff;
-    --stable: #a0efcd;
-    --beta: #ffda96;
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
@@ -61,12 +49,26 @@ button { cursor: pointer; }
   font-weight: 700;
   white-space: nowrap;
 }
+.topbar-controls {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.topbar .theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  background: var(--card);
+  font-size: 20px;
+}
 .search {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 1 1 18rem;
-  max-width: 21rem;
+  flex: 0 1 10.5rem;
+  max-width: 10.5rem;
   min-height: 46px;
   padding: 0 12px;
   background: var(--card);
@@ -85,8 +87,8 @@ button { cursor: pointer; }
 .meta { margin: 2px 0 0; color: var(--muted); }
 .result-count { margin: 5px 0 12px; }
 @media (max-width: 480px) {
-  .brand-block { flex: 1 1 14rem; }
-  .search { flex-basis: 9rem; }
+  .brand-block { flex: 1 1 8rem; }
+  .topbar-controls { flex: 1 1 8.75rem; }
   .meta { font-size: 11px; }
 }
 
@@ -143,8 +145,6 @@ button { cursor: pointer; }
 .pc-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; color: var(--muted); font-size: 13px; }
 .badge { display: inline-block; font-size: 12px; line-height: 1.5; padding: 1px 7px; border: 1px solid currentColor; border-radius: 999px; white-space: nowrap; }
 .badge.version-tag { border-color: var(--line); color: var(--muted); font-variant-numeric: tabular-nums; white-space: normal; }
-.badge.stable { color: var(--stable); }
-.badge.beta { color: var(--beta); }
 .more-btn, .btn {
   min-height: 44px;
   padding: 0 12px;
@@ -156,6 +156,11 @@ button { cursor: pointer; }
 .more-btn { width: 100%; margin-top: 12px; }
 .notice { color: var(--muted); text-align: center; padding: 18px 0; }
 .site-footer { padding: 18px 4px 0; color: var(--muted); text-align: center; font-size: 13px; }
+
+@media (max-width: 600px) {
+  .pcards { gap: 12px; }
+  .pcard { gap: 7px; padding: 16px 14px; }
+}
 
 .sheet {
   position: fixed;
