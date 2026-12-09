@@ -33,6 +33,7 @@ const results = [
   ...Array.from({ length: 43 }, (_, index) => project('star/archive-' + index, '整理归档文件', [previous]))
 ];
 const data = buildSiteData(results, [], now);
+data.all.find((project) => project.full === 'star/dns-tool').secondary = '网络检测';
 const dir = mkdtempSync(join(tmpdir(), 'starboard-test-'));
 const siteRoot = resolve('site');
 const edge = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
@@ -60,17 +61,30 @@ try {
       await cards.first().waitFor();
 
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), '⭐ Star-board');
+      const brand = await page.locator('.brand').boundingBox();
+      const meta = await page.locator('#meta').boundingBox();
+      const searchBox = await page.locator('.search').boundingBox();
+      assert.equal(meta.x, brand.x);
+      if (width <= 480) {
+        assert.ok(meta.y >= searchBox.y + searchBox.height, '窄屏生成时间应单独成行');
+      } else {
+        const center = (brand.y + meta.y + meta.height) / 2;
+        assert.ok(Math.abs(searchBox.y + searchBox.height / 2 - center) <= 1, '宽屏控件应对齐左侧两行中心');
+      }
       assert.equal(await page.locator('#meta').textContent(), '共 45 项目 · 生成于 26-12-09 13:30');
       assert.equal(await cards.count(), 20);
       assert.equal(await page.locator('#kpis, .sidebar, #updatedOnly, .tgroup').count(), 0);
       assert.match(await cards.first().textContent(), /^dns-tool.*⭐ 1,200.*测试版.*v2-beta.1.*1 小时前/);
+      assert.deepEqual(await cards.first().locator('.pc-meta .badge').allTextContents(), ['测试版', '网络检测', 'v2-beta.1']);
       assert.equal(await cards.nth(1).locator('.pc-head strong').textContent(), 'another');
-      const sort = page.getByRole('combobox', { name: '项目排序' });
+      const sort = page.getByRole('combobox', { name: '排序', exact: true });
+      assert.equal(await sort.inputValue(), '');
       await sort.selectOption('stars');
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'another');
       await sort.selectOption('updated');
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
-      const categories = page.getByRole('combobox', { name: '项目分类' });
+      const categories = page.getByRole('combobox', { name: '分类', exact: true });
+      assert.equal(await categories.locator('option[value="network/网络检测"]').textContent(), '网络检测');
       await categories.selectOption('network');
       assert.equal(await cards.count(), 1);
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');

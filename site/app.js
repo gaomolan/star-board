@@ -98,10 +98,11 @@
     cards.innerHTML = results.slice(0, visible).map((project) => {
       const latest = project.releases[0];
       const description = project.summary ? '<span class="pc-desc">' + escape(project.summary) + '</span>' : '';
+      const category = project.secondary ? '<span class="badge version-tag">' + escape(project.secondary) + '</span>' : '';
       const version = latest
-        ? versionBadge(latest) + '<span class="badge version-tag">' + escape(latest.tag) + '</span>' +
+        ? versionBadge(latest) + category + '<span class="badge version-tag">' + escape(latest.tag) + '</span>' +
           '<time datetime="' + escape(latest.published_at) + '">' + ago(latest.published_at) + '</time>'
-        : '<span>暂无 Release</span>';
+        : '<span>暂无 Release</span>' + category;
       const starLabel = starCount.format(project.stars || 0);
       return '<button type="button" class="pcard" data-project="' + escape(project.full) + '" aria-haspopup="dialog">' +
         '<span class="pc-head"><strong>' + escape(project.name) + '</strong>' +
@@ -272,7 +273,7 @@
         group.append(new Option('全部' + label, key));
         const subcategories = [...new Set(matches.map((project) => project.secondary).filter(Boolean))];
         for (const subcategory of subcategories.sort((a, b) => a.localeCompare(b, 'zh-CN'))) {
-          group.append(new Option(label + ' · ' + subcategory, key + '/' + subcategory));
+          group.append(new Option(subcategory, key + '/' + subcategory));
         }
         categoryFilter.append(group);
       }
