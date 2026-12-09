@@ -70,6 +70,12 @@ try {
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'another');
       await sort.selectOption('updated');
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
+      const categories = page.getByRole('combobox', { name: '项目分类' });
+      await categories.selectOption('network');
+      assert.equal(await cards.count(), 1);
+      assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
+      await categories.selectOption('');
+      assert.equal(await cards.count(), 20);
       assert.doesNotMatch(await cards.first().textContent(), /中文发布说明|Original beta notes/);
       const cardBounds = await Promise.all([cards.first().boundingBox(), cards.nth(1).boundingBox()]);
       assert.equal(cardBounds[0].x, cardBounds[1].x);

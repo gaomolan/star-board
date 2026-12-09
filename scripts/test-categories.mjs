@@ -26,7 +26,7 @@ const cases = [
   ['zhanghai/MaterialFiles', 'system'],
   ['gedoor/legado', 'reading'],
   ['RSSHub/RSSHub', 'data'],
-  ['liuran001/mihomo', 'ai'],
+  ['liuran001/mihomo', 'proxy'],
   ['Microsoft/PowerToys', 'system'],
   ['ShareX/ShareX', 'efficiency'],
   ['example/trademark-generator', 'other'],

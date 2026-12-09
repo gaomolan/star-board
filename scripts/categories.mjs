@@ -1,3 +1,7 @@
+import { readFileSync } from 'node:fs';
+
+const reviewed = JSON.parse(readFileSync(new URL('./project-categories.json', import.meta.url), 'utf8'));
+
 function isRuleSet(full, desc) {
   const name = String(full || '').toLowerCase().split('/')[1] || '';
   if (/(^|[-_ ])rules?([-_ ]|$)/.test(name)) return true;
@@ -6,8 +10,8 @@ function isRuleSet(full, desc) {
 }
 // 项目分类：每个仓库一个主分类，辅助标签独立保存。
 const CAT_LABELS = {
-  ai:'智能', network:'网络', proxy:'代理', system:'系统', dev:'开发', efficiency:'效率',
-  knowledge:'知识', reading:'阅读', media:'媒体', social:'社交', finance:'金融',
+  ai:'AI', network:'网络', proxy:'代理', system:'系统', dev:'开发', efficiency:'效率',
+  knowledge:'笔记', reading:'阅读', media:'媒体', social:'社交', finance:'金融',
   rules:'规则', data:'数据', security:'安全', learning:'学习', other:'其他'
 };
 const CAT_ORDER = ['ai','network','proxy','system','dev','efficiency','knowledge','reading','media','social','finance','rules','data','security','learning','other'];
@@ -70,6 +74,10 @@ function classifyProject(full, desc, lang, topics = []) {
     else primary = 'other';
   }
   // 先执行通用规则，再用经过核实的例外映射修正冲突或语义不明确的项目。
+  if (Object.hasOwn(reviewed, name)) {
+    const [category, secondary] = reviewed[name];
+    return { primary: category, secondary, tags, confidence: 'reviewed' };
+  }
   const override = CATEGORY_OVERRIDES[name];
   if (override) primary = override;
   return { primary, tags, confidence: primary === 'other' ? 'review' : (override ? 'override' : 'rule') };

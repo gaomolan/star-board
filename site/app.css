@@ -125,6 +125,8 @@ button { cursor: pointer; }
   font: inherit;
   font-size: 13px;
 }
+.feed-controls { display: flex; gap: 6px; }
+.feed-controls select { max-width: min(36vw, 10rem); }
 .feed-panel-body { padding: var(--panel-pad); }
 .pcards { display: flex; flex-direction: column; gap: 8px; }
 .pcard {

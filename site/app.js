@@ -12,6 +12,7 @@
   const themeButton = byId('themeToggle');
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const sort = byId('sort');
+  const categoryFilter = byId('categoryFilter');
   const cards = byId('all');
   const more = byId('more');
   const sheet = byId('sheet');
@@ -83,10 +84,13 @@
 
   function renderCards() {
     const query = search.value.trim().toLowerCase();
-    const results = projects.filter((project) => query
+    const [primary, secondary] = categoryFilter.value.split('/');
+    const results = projects.filter((project) => (
+      (!primary || project.primary === primary) && (!secondary || project.secondary === secondary)
+    ) && (query
       ? [project.full, project.summary].some((value) => (value || '').toLowerCase().includes(query))
       : project.releases.length > 0
-    );
+    ));
     if (sort.value === 'stars') {
       results.sort((a, b) => (b.stars || 0) - (a.stars || 0));
     }
@@ -227,6 +231,10 @@
     visible = PAGE_SIZE;
     renderCards();
   });
+  categoryFilter.addEventListener('change', () => {
+    visible = PAGE_SIZE;
+    renderCards();
+  });
   more.addEventListener('click', () => {
     visible += PAGE_SIZE;
     renderCards();
@@ -256,6 +264,19 @@
       })).sort((a, b) => (Date.parse(b.releases[0]?.published_at) || 0) -
         (Date.parse(a.releases[0]?.published_at) || 0));
       const total = projects.filter((project) => project.releases.length).length;
+      for (const [key, label] of Object.entries(data.categoryLabels || {})) {
+        const matches = projects.filter((project) => project.primary === key);
+        if (!matches.length) continue;
+        const group = document.createElement('optgroup');
+        group.label = label;
+        group.append(new Option('全部' + label, key));
+        const subcategories = [...new Set(matches.map((project) => project.secondary).filter(Boolean))];
+        for (const subcategory of subcategories.sort((a, b) => a.localeCompare(b, 'zh-CN'))) {
+          group.append(new Option(label + ' · ' + subcategory, key + '/' + subcategory));
+        }
+        categoryFilter.append(group);
+      }
+      categoryFilter.disabled = categoryFilter.options.length < 2;
       const generated = (data.generatedAt || '').match(/\d{2}(\d{2}-\d{2}-\d{2} \d{2}:\d{2})/);
       const meta = byId('meta');
       meta.textContent = '共 ' + total + ' 项目' + (generated ? ' · 生成于 ' + generated[1] : '');

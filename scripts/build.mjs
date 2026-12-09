@@ -540,7 +540,15 @@ function shortProjectDescription(text) {
   return (/[\u4e00-\u9fff]/.test(cut) ? cut : cut.replace(/\s+\S*$/, '')) + '…';
 }
 
+const projectSummaries = JSON.parse(readFileSync(new URL('./project-summaries.json', import.meta.url), 'utf8'));
+
+export function curatedProjectSummary(full) {
+  return projectSummaries[full];
+}
+
 export function cachedProjectSummary(project, state) {
+  const curated = curatedProjectSummary(project.full);
+  if (curated) return curated;
   const cached = state.siteSummaries?.[project.full];
   if (cached?.description === (project.desc || '').trim()) return cached.summary;
   return shortProjectDescription(plainProjectDescription(project.desc));
@@ -590,7 +598,7 @@ export async function prepareProjectSummaries(projects, state) {
   state.siteSummaries ||= {};
   state.translations ||= {};
   await pool(projects, CONCURRENCY, async (project) => {
-    project.summary = await updateProjectSummary(project, state);
+    project.summary = curatedProjectSummary(project.full) ?? await updateProjectSummary(project, state);
   });
 }
 
@@ -971,6 +979,7 @@ export function buildSiteData(results, fresh, startedAt) {
   const data = {
     generatedAt: new Date(startedAt.getTime() + 8 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 16) + ' UTC+8',
     repoSlug: REPO_SLUG,
+    categoryLabels: CAT_LABELS,
     fresh: fresh.map((r) => {
       const Lr = r.latest, Cr = r.commit;
       const category = classifyProject(r.full, r.desc, r.lang, r.topics);
@@ -1001,7 +1010,7 @@ export function buildSiteData(results, fresh, startedAt) {
         full: r.full, url: r.url,
         desc: (r.desc || '').slice(0, 120), summary: r.summary ?? shortProjectDescription(plainProjectDescription(r.desc)),
         lang: r.lang || '—', stars: r.stars || 0, topics: r.topics || [],
-        ...(() => { const c = classifyProject(r.full, r.desc, r.lang, r.topics); return { cats: [c.primary], primary: c.primary, tags: c.tags, categoryConfidence: c.confidence }; })(),
+        ...(() => { const c = classifyProject(r.full, r.desc, r.lang, r.topics); return { cats: [c.primary], primary: c.primary, secondary: c.secondary, tags: c.tags, categoryConfidence: c.confidence }; })(),
         tag: r.latest?.tag || null, prerelease: !!r.latest?.prerelease,
         published_at: ts, date: fmtDate(ts),
         zh: (inWeek && r.zh) ? r.zh.slice(0, 2500) : null,
