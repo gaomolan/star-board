@@ -1131,40 +1131,54 @@ function telegramUrl(value) {
   }
 }
 
-export function buildTelegramDigest(projects, state, dashboard = siteUrl()) {
+export function buildTelegramDigest(projects, state, dashboard = siteUrl(), { rich = true } = {}) {
   const boardUrl = telegramUrl(dashboard);
-  const replyMarkup = boardUrl
-    ? { inline_keyboard: [[{ text: '打开完整看板 ↗', url: boardUrl }]] }
+  const replyMarkup = boardUrl && !rich
+    ? { inline_keyboard: [[{ text: '打开完整看板', url: boardUrl }]] }
     : undefined;
-  const heading = '⭐ <b>Star 更新</b> · ' + projects.length + ' 个项目';
+  const button = boardUrl && rich
+    ? '<tg-button-row><tg-button type="url" url="' + escHtml(boardUrl).replace(/"/g, '&quot;') +
+      '">打开完整看板</tg-button></tg-button-row>'
+    : '';
+  const stamps = projects.map(({ latest, commit }) => {
+    const published = Date.parse(latest?.published_at || commit?.date);
+    return Number.isFinite(published) ? new Date(published + 8 * 3600000).toISOString().slice(0, 16) : '';
+  });
+  const dates = new Set(stamps.filter(Boolean).map((stamp) => stamp.slice(0, 10)));
+  const date = dates.size === 1 ? [...dates][0].slice(5) : '';
+  const heading = '⭐ <b>Star 更新</b> · ' + projects.length + ' 个项目' + (date ? ' · ' + date : '');
+  const title = rich ? '<p>' + heading + '</p>' : heading;
   const batches = [];
-  let current = { text: heading, projects: [], replyMarkup };
+  let current = { text: title, projects: [], replyMarkup };
 
-  for (const project of projects) {
+  for (const [index, project] of projects.entries()) {
     const { latest, commit, full } = project;
     const name = escHtml(full.split('/').pop());
     const description = escHtml((project.summary ?? cachedProjectSummary(project, state)).trim());
     const type = latest ? (latest.prerelease ? '测试版' : '正式版') : '仅提交';
     const version = escHtml(latest?.tag || commit?.sha?.slice(0, 7) || '查看更新');
     const url = telegramUrl(latest?.url || commit?.url);
-    const versionLabel = url ? '<a href="' + escHtml(url).replace(/"/g, '&quot;') + '">' + version + ' ↗</a>' : version;
-    const published = Date.parse(latest?.published_at || commit?.date);
-    const time = Number.isFinite(published)
-      ? new Date(published + 8 * 3600000).toISOString().slice(5, 16).replace('T', ' ')
-      : '';
-    const entry = ['<b>' + name + '</b>', description, [type, versionLabel, time].filter(Boolean).join(' · ')]
-      .filter(Boolean).join('\n');
+    const versionLabel = url ? '<a href="' + escHtml(url).replace(/"/g, '&quot;') + '">' + version + '</a>' : version;
+    const time = date ? stamps[index].slice(11) : stamps[index].slice(5).replace('T', ' ');
+    const metadata = ['<b>' + type + '</b>', time, versionLabel].filter(Boolean).join(' · ');
+    const entry = rich
+      ? '<h3>' + name + '</h3><p>' + (description ? description + '<br/>' : '') + metadata + '</p>'
+      : ['<b>' + name + '</b>', description, metadata].filter(Boolean).join('\n');
 
     // Reserve room below Telegram's parsed-text limit by measuring the longer HTML payload.
     // Only split between projects so an entry and its link are always sent together.
-    if (current.projects.length && current.text.length + entry.length + 2 > 4000) {
+    if (current.projects.length && current.text.length + entry.length + 2 + button.length > 4000) {
+      current.text += button;
       batches.push(current);
-      current = { text: heading, projects: [], replyMarkup };
+      current = { text: title, projects: [], replyMarkup };
     }
     current.text += '\n\n' + entry;
     current.projects.push(project);
   }
-  if (current.projects.length) batches.push(current);
+  if (current.projects.length) {
+    current.text += button;
+    batches.push(current);
+  }
   return batches;
 }
 
@@ -1174,20 +1188,36 @@ async function sendDigest(projects, state) {
   for (const [index, batch] of batches.entries()) {
     if (index > 0) await sleep(1100);
     try {
-      const res = await fetchTimeout('https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage', {
+      const post = (method, body) => fetchTimeout('https://api.telegram.org/bot' + TG_TOKEN + '/' + method, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: TG_CHAT,
-          text: batch.text,
-          parse_mode: 'HTML',
-          link_preview_options: { is_disabled: true },
-          reply_markup: batch.replyMarkup
-        }),
+        body: JSON.stringify({ chat_id: TG_CHAT, ...body })
       });
-      const result = await res.json();
-      if (res.ok && result.ok) sent.push(...batch.projects);
-      else console.warn('Telegram 推送失败: HTTP ' + res.status + '，批次 ' + (index + 1));
+      let res = await post('sendRichMessage', { rich_message: { html: batch.text } });
+      let result = await res.json();
+      if (!result.ok && [400, 404].includes(res.status)) {
+        console.warn('Telegram 拒绝富消息: HTTP ' + res.status + '，批次 ' + (index + 1));
+        for (const fallback of buildTelegramDigest(batch.projects, state, siteUrl(), { rich: false })) {
+          res = await post('sendMessage', {
+            text: fallback.text,
+            parse_mode: 'HTML',
+            link_preview_options: { is_disabled: true },
+            reply_markup: fallback.replyMarkup
+          });
+          result = await res.json();
+          if (res.ok && result.ok) {
+            sent.push(...fallback.projects);
+            console.log('Telegram 普通消息已发送，项目数 ' + fallback.projects.length);
+          } else {
+            console.warn('Telegram 推送失败: HTTP ' + res.status + '，批次 ' + (index + 1));
+          }
+        }
+      } else if (res.ok && result.ok) {
+        sent.push(...batch.projects);
+        console.log('Telegram 富消息已发送，项目数 ' + batch.projects.length);
+      } else {
+        console.warn('Telegram 推送失败: HTTP ' + res.status + '，批次 ' + (index + 1));
+      }
     } catch {
       console.warn('Telegram 推送请求失败，批次 ' + (index + 1));
     }
