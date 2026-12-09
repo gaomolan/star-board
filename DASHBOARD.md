@@ -1,16 +1,76 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-12-09 05:35:07 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-12-09 05:44:06 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（1）
+## 🆕 本次新增（2）
 
-### [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) `📝 提交` `c644fba`
+### [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) `🧪 测试版` `pre`
 
-发布时间：2026-12-09（4 分钟前）｜ [查看提交](https://github.com/xiaoyaDev/xiaoya-alist/commit/c644fba4c9da6044c026cdad7ab827fad8fcf371)
+发布时间：2026-12-09（5 分钟前）｜ [查看 Release](https://github.com/kazeyukiro/3m-ui/releases/tag/pre)
+
+滚动开发构建，使用 THREE_M_UI_CHANNEL=pre 显式选择。
+
+该标签及其资产可能会发生变化；普通安装使用稳定版本。
+
+面板版本：40de3e6c13d3之前
+提交：40de3e6c13d35e3c40afe170429eedacd3a31976
+
+完整的 amd64/arm64 捆绑包包括固定的 Mihomo 核心。
+Docker 镜像：`ghcr.io/kazeyukiro/3m-ui:pre`。
+
+<details><summary>查看原文</summary>
+
+Rolling development build, selected explicitly with THREE_M_UI_CHANNEL=pre.
+
+This tag and its assets may change; ordinary installs use stable releases.
+
+Panel version: pre-40de3e6c13d3
+Commit: 40de3e6c13d35e3c40afe170429eedacd3a31976
+
+Complete amd64/arm64 bundles include the pinned Mihomo core.
+Docker image: `ghcr.io/kazeyukiro/3m-ui:pre`.
+
+</details>
+
+---
+
+### [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) `🧪 测试版` `android/v3.5.0-build.235`
+
+发布时间：2026-12-09（1 分钟前）｜ [查看 Release](https://github.com/UniClipboard/UniClipboard/releases/tag/android/v3.5.0-build.235)
 
 *（原文，翻译暂不可用）*
 
-chore: update embyserver latest version
+## 3.5.0 — Android build 235
+
+### Fixes
+
+- Fixed sync connectivity and offline delivery after upgrading an existing profile. (#2858)
+
+<details>
+<summary>中文变更日志</summary>
+
+### 修复
+
+- 修复已有配置升级后无法恢复同步连接和离线投递的问题。（#2858）
+
+</details>
+
+**Source**: https://github.com/UniClipboard/UniClipboard/commit/d2b3b6ceefc3e30d373273d3d63270eb6b4768e0
+
+**Changelog Files**: English · 中文 · Updater Notes JSON
+
+## Prerelease Warning
+
+This is an alpha release for testing.
+
+All paired devices must use v2/v3. Previous mobile history is imported offline on first launch.
+
+## Verification
+
+Download `SHA256SUMS.txt` and verify the downloaded APK bytes against it before installation.
+
+Android source: `d2b3b6ceefc3e30d373273d3d63270eb6b4768e0`.
+Application ID: `app.uniclipboard.android`.
 
 ---
 
@@ -18,31 +78,31 @@ chore: update embyserver latest version
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
-| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-12-09 | 4 分钟前 |
-| [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) | `pre` | 测试版 | 2026-12-09 | 1 小时前 |
-| [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `android/v3.5.0-build.231` | 测试版 | 2026-12-09 | 1 小时前 |
+| [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `android/v3.5.0-build.235` | 测试版 | 2026-12-09 | 1 分钟前 |
+| [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) | `pre` | 测试版 | 2026-12-09 | 5 分钟前 |
+| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-12-09 | 14 分钟前 |
 | [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-09 | 2 小时前 |
-| [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.136` | 正式版 | 2026-12-09 | 2 小时前 |
+| [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.136` | 正式版 | 2026-12-09 | 3 小时前 |
 | [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.40` | 正式版 | 2026-12-09 | 3 小时前 |
 | [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-12-09 | 3 小时前 |
 | [LingCore/WinShun](https://github.com/LingCore/WinShun) | `v0.77.0` | 正式版 | 2026-12-09 | 3 小时前 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v4.13.6` | 测试版 | 2026-12-09 | 3 小时前 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v4.13.6` | 测试版 | 2026-12-09 | 4 小时前 |
 | [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.4` | 正式版 | 2026-12-09 | 4 小时前 |
 | [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-12-09 | 5 小时前 |
 | [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-12-08 | 6 小时前 |
 | [etherfunlab/eros-engine](https://github.com/etherfunlab/eros-engine) | `v2.11.2` | 正式版 | 2026-12-08 | 7 小时前 |
 | [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.3` | 正式版 | 2026-12-08 | 9 小时前 |
 | [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.22.0` | 正式版 | 2026-12-08 | 9 小时前 |
-| [storytold/craft-anything](https://github.com/storytold/craft-anything) | `v0.7.0` | 正式版 | 2026-12-08 | 11 小时前 |
+| [storytold/craft-anything](https://github.com/storytold/craft-anything) | `v0.7.0` | 正式版 | 2026-12-08 | 12 小时前 |
 | [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.12.8-8829.g54b31f3` | 正式版 | 2026-12-08 | 13 小时前 |
 | [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) | `desktop-v0.15.8` | 正式版 | 2026-12-08 | 13 小时前 |
-| [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) | `v1.7.1` | 正式版 | 2026-12-08 | 14 小时前 |
+| [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) | `v1.7.1` | 正式版 | 2026-12-08 | 15 小时前 |
 | [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) | `v1.20.4-pre1` | 测试版 | 2026-12-08 | 15 小时前 |
-| [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.24` | 正式版 | 2026-12-08 | 16 小时前 |
+| [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.24` | 正式版 | 2026-12-08 | 17 小时前 |
 | [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.12.09.2-release` | 正式版 | 2026-12-08 | 18 小时前 |
 | [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-12-08 | 19 小时前 |
 | [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) | `v0.2.9` | 正式版 | 2026-12-08 | 19 小时前 |
-| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-12-08 | 19 小时前 |
+| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-12-08 | 20 小时前 |
 | [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.1` | 正式版 | 2026-12-08 | 20 小时前 |
 | [SukkaW/Surge](https://github.com/SukkaW/Surge) | — | 提交 | 2026-12-08 | 20 小时前 |
 | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.4.0-released` | 正式版 | 2026-12-08 | 21 小时前 |
