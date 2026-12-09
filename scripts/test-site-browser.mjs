@@ -5,95 +5,131 @@ import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { renderSite, buildSiteData } from './build.mjs';
+import { renderSite, buildSiteData, serializeSiteData } from './build.mjs';
 
-const now = new Date();
-function mk(full, desc, lang, topics, stars, tag, body, zh) {
-  const ts = now.toISOString();
+const now = new Date('2026-12-09T05:30:00Z');
+const latest = {
+  tag: 'v2-beta.1', prerelease: true, published_at: '2026-12-09T04:00:00Z',
+  url: 'https://example.com/releases/beta', zh: '中文发布说明', body: 'Original beta notes'
+};
+const previous = {
+  tag: 'v1', prerelease: false, published_at: '2026-11-12T03:30:00Z',
+  url: 'https://example.com/releases/v1', body: 'Historical notes in original language'
+};
+const releaseWithoutNotes = {
+  tag: 'v0.9', prerelease: false, published_at: '2026-10-10T03:30:00Z',
+  url: 'https://example.com/releases/v09'
+};
+function project(full, summary, releases, stars = 1) {
   return {
-    full, url: 'https://github.com/' + full, desc, lang, topics, stars,
-    latest: tag ? { tag, prerelease: false, published_at: ts, url: 'https://example.com/r' } : null,
-    releases: tag ? [{ tag, prerelease: false, published_at: ts, url: 'https://example.com/r', body, zh }] : [],
-    commit: null, zh,
+    full, summary, desc: 'Repository description', url: 'https://github.com/' + full,
+    stars, latest: releases[0], releases
   };
 }
 const results = [
-  mk('tongyi-mai/z-image', 'AI image generation', 'Python', ['ai'], 100, 'v1.0.0', 'AI release notes', 'AI 更新说明'),
-  mk('gedoor/legado', '阅读应用', 'Kotlin', ['ebook'], 200, 'v2.0.0', 'Reading notes', '阅读更新说明'),
-  mk('rootsunc/cnequity', '金融数据工具', 'Python', ['finance'], 300, 'v3.0.0', 'Finance notes', '金融更新说明'),
-  mk('quiet/repo', '无更新的项目', 'Go', [], 10, null, '', null),
+  project('star/dns-tool', '按规则分流 DNS 查询', [latest, releaseWithoutNotes, previous], 1200),
+  project('star/another', '查找 DNS 记录', [{ ...previous, published_at: '2026-12-09T03:00:00Z' }], 2300),
+  project('star/resources', '整理 DNS 学习资料', []),
+  ...Array.from({ length: 43 }, (_, index) => project('star/archive-' + index, '整理归档文件', [previous]))
 ];
-const html = renderSite(results, results.slice(0, 1), now);
-const data = buildSiteData(results, results.slice(0, 1), now);
-
+const data = buildSiteData(results, [], now);
 const dir = mkdtempSync(join(tmpdir(), 'starboard-test-'));
 const siteRoot = resolve('site');
+const edge = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
 try {
-  writeFileSync(join(dir, 'index.html'), html);
-  writeFileSync(join(dir, 'data.json'), JSON.stringify(data));
+  writeFileSync(join(dir, 'index.html'), renderSite());
+  for (const [name, content] of Object.entries(serializeSiteData(data))) {
+    writeFileSync(join(dir, name), content);
+  }
   writeFileSync(join(dir, 'app.css'), readFileSync(join(siteRoot, 'app.css')));
   writeFileSync(join(dir, 'app.js'), readFileSync(join(siteRoot, 'app.js')));
 
-  const browser = await chromium.launch({ headless: true, args: ['--allow-file-access-from-files'] });
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: edge,
+    args: ['--allow-file-access-from-files']
+  });
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    const errors = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(pathToFileURL(join(dir, 'index.html')).href, { waitUntil: 'load' });
-    await page.waitForSelector('#all .pcard', { timeout: 10000 });
+    for (const [width, height, sidePanel] of [[320, 700, false], [375, 812, false], [820, 1180, false], [1024, 768, true], [1440, 900, true]]) {
+      const page = await browser.newPage({ viewport: { width, height } });
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.clock.setFixedTime(now);
+      await page.goto(pathToFileURL(join(dir, 'index.html')).href);
+      const cards = page.locator('.pcard');
+      await cards.first().waitFor();
 
-    assert.match(await page.locator('#meta').textContent(), /4 个项目/);
-    assert.equal(await page.locator('#kpis .kpi').count(), 4, 'KPI 应渲染 4 张卡片');
-    assert.equal(await page.locator('#all .pcard').count(), 3, '默认仅看更新：3 个有 release 的项目');
-    assert.match(await page.locator('#resultCount').textContent(), /显示 3 \/ 3 个项目/);
-    assert.equal(await page.locator('.category').count(), 3, '每张项目卡应有主分类徽标');
-    assert.ok(await page.locator('.sidebar').isVisible(), '桌面端侧栏应可见');
-    assert.equal(await page.locator('#fCatPills').count(), 0, '旧分类 pill 应已移除');
-    assert.equal(await page.locator('#gapSec').count(), 0, '旧译文缺口面板应已移除');
+      assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), '⭐ Star-board');
+      assert.equal(await page.locator('#meta').textContent(), '共 45 项目 · 生成于 26-12-09 13:30');
+      assert.equal(await cards.count(), 20);
+      assert.equal(await page.locator('#kpis, .sidebar, #updatedOnly, .tgroup').count(), 0);
+      assert.match(await cards.first().textContent(), /^dns-tool.*⭐ 1,200.*测试版.*v2-beta.1.*1 小时前/);
+      assert.equal(await cards.nth(1).locator('.pc-head strong').textContent(), 'another');
+      const sort = page.getByRole('combobox', { name: '项目排序' });
+      await sort.selectOption('stars');
+      assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'another');
+      await sort.selectOption('updated');
+      assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
+      assert.doesNotMatch(await cards.first().textContent(), /中文发布说明|Original beta notes/);
+      const cardBounds = await Promise.all([cards.first().boundingBox(), cards.nth(1).boundingBox()]);
+      assert.equal(cardBounds[0].x, cardBounds[1].x);
+      assert.ok(cardBounds[0].y + cardBounds[0].height <= cardBounds[1].y);
 
-    await page.locator('#updatedOnly').uncheck();
-    assert.equal(await page.locator('#all .pcard').count(), 4, '关闭仅看更新后应显示全部 4 个项目');
-    await page.locator('#updatedOnly').check();
+      const search = page.locator('#q');
+      await search.fill('original beta notes');
+      assert.equal(await cards.count(), 0, '搜索不读取 Release 正文');
+      await search.fill('DNS');
+      assert.equal(await page.locator('#resultCount').textContent(), '找到 3 个项目');
+      assert.match(await cards.last().textContent(), /^resources.*暂无 Release/);
+      await cards.last().click();
+      assert.equal(await page.locator('#sheetRepo').getAttribute('href'), 'https://github.com/star/resources');
+      await page.locator('#sheetClose').click();
+      await page.locator('#sheet').waitFor({ state: 'hidden' });
+      await search.fill('');
+      assert.equal(await cards.count(), 20);
+      assert.equal(await page.locator('#resultCount').isVisible(), false);
 
-    await page.locator('.sidebar [data-cat="ai"]').click();
-    assert.equal(await page.locator('#all .pcard').count(), 2, '取消智能分类后应剩 2 个项目');
-    await page.locator('.sidebar [data-cat="finance"]').click();
-    assert.equal(await page.locator('#all .pcard').count(), 1, '分类为多选，再取消一个应剩 1 个');
-    await page.locator('.sidebar [data-cat="ai"]').click();
-    await page.locator('.sidebar [data-cat="finance"]').click();
+      await cards.first().click();
+      const sheet = page.locator('#sheet');
+      assert.equal(await sheet.locator('#sheetTitle').textContent(), 'dns-tool');
+      const bounds = await sheet.boundingBox();
+      assert.equal(sidePanel ? bounds.x > 0 : bounds.x === 0, true);
+      const releases = sheet.locator('.sheet-rel');
+      assert.equal(await releases.count(), 3);
+      assert.equal(await releases.first().getAttribute('open'), '');
+      assert.match(await releases.first().textContent(), /2026-12-09 12:00 UTC\+8.*中文发布说明/);
+      assert.equal(await sheet.locator('.sheet-raw pre').isVisible(), false);
+      await sheet.getByText('查看原文', { exact: true }).click();
+      assert.equal(await sheet.getByText('Original beta notes', { exact: true }).isVisible(), true);
+      await releases.nth(1).locator('summary').click();
+      await sheet.getByText(previous.body, { exact: true }).waitFor();
+      assert.equal(await sheet.locator('.sheet-rel[open]').count(), 1);
+      assert.equal(await releases.first().getAttribute('open'), null);
+      assert.equal(await sheet.getByText(previous.body, { exact: true }).isVisible(), true);
+      await releases.nth(2).locator('summary').click();
+      assert.equal(await sheet.getByText('暂无发布说明', { exact: true }).isVisible(), true);
+      await releases.nth(2).locator('summary').click();
+      assert.equal(await sheet.locator('.sheet-rel[open]').count(), 0);
+      await page.keyboard.press('Escape');
+      await sheet.waitFor({ state: 'hidden' });
 
-    await page.locator('#q').fill('rootsunc/cnequity');
-    assert.equal(await page.locator('#all .pcard').count(), 1, '搜索应命中单个项目');
-    await page.locator('#q').fill('');
-
-    await page.locator('.pcard .pc-open').first().click();
-    assert.ok(await page.locator('#sheet').evaluate(el => el.classList.contains('open')), '点击详情应打开 sheet');
-    assert.ok((await page.locator('#sheetBody').textContent()).includes('近期更新'), 'sheet 应含近期更新');
-    await page.locator('#sheetClose').click();
-    assert.ok(!(await page.locator('#sheet').evaluate(el => el.classList.contains('open'))), '关闭按钮应关闭 sheet');
-
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.waitForTimeout(120);
-    assert.ok(await page.locator('#menuBtn').isVisible(), '移动端汉堡按钮应可见');
-    assert.ok(!(await page.locator('.sidebar').isVisible()), '移动端桌面侧栏应隐藏');
-    await page.locator('#menuBtn').click();
-    assert.ok(await page.locator('#drawer').evaluate(el => el.classList.contains('open')), '点击汉堡应打开抽屉');
-    await page.locator('#drawerMask').click({ position: { x: 360, y: 400 } });
-    assert.ok(!(await page.locator('#drawer').evaluate(el => el.classList.contains('open'))), '点击遮罩应关闭抽屉');
-    const w375 = await page.evaluate(() => ({ v: document.documentElement.clientWidth, c: document.documentElement.scrollWidth }));
-    assert.ok(w375.c <= w375.v, `375px 横向溢出：${JSON.stringify(w375)}`);
-    const kpiCols = await page.locator('#kpis').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    assert.equal(kpiCols, 2, '375px 下 KPI 应为 2 列');
-    const btnBox = await page.locator('#menuBtn').boundingBox();
-    assert.ok(btnBox && btnBox.width >= 44 && btnBox.height >= 44, '移动端汉堡按钮触控区应 ≥44px');
-
-    await page.setViewportSize({ width: 320, height: 700 });
-    await page.waitForTimeout(120);
-    const w320 = await page.evaluate(() => ({ v: document.documentElement.clientWidth, c: document.documentElement.scrollWidth }));
-    assert.ok(w320.c <= w320.v, `320px 横向溢出：${JSON.stringify(w320)}`);
-
-    assert.deepEqual(errors, [], `浏览器运行时报错：${errors.join('; ')}`);
-    console.log('页面验收通过：项目卡聚合/仅看更新/侧栏多选/搜索/详情/抽屉/375+320 无溢出/触控区/无报错');
+      await page.locator('#more').click();
+      assert.equal(await cards.count(), 40);
+      await page.locator('#more').click();
+      assert.equal(await cards.count(), 45);
+      assert.equal(await page.locator('#more').isVisible(), false);
+      const last = cards.last();
+      await last.scrollIntoViewIfNeeded();
+      const position = await page.evaluate(() => window.scrollY);
+      await last.click();
+      await page.locator('#sheetClose').click();
+      assert.equal(await page.evaluate(() => window.scrollY), position);
+      assert.equal(await last.evaluate((card) => card === document.activeElement), true);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+    console.log('通过：320 / 375 / 820 / 1024 / 1440px 的动态流、搜索、历史版本、面板位置和滚动恢复');
   } finally {
     await browser.close();
   }

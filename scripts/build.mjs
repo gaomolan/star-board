@@ -20,6 +20,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
 
 // ---------------- 配置 ----------------
 const GH_USER = process.env.GH_USER || 'gaomolan';
@@ -28,6 +29,7 @@ const REPO_SLUG = process.env.REPO_SLUG || '';
 const STATE_PATH = process.env.STATE_PATH || 'state.json';
 const DASHBOARD_PATH = process.env.DASHBOARD_PATH || 'DASHBOARD.md';
 const SITE_PATH = process.env.SITE_PATH || 'site/index.html';
+const SITE_TEMPLATE = new URL('../site/index.html', import.meta.url);
 function siteUrl() {
   if (!REPO_SLUG || !REPO_SLUG.includes('/')) return '';
   const [o, r] = REPO_SLUG.split('/');
@@ -520,6 +522,78 @@ async function translateSmart(state, key, text, label = '') {
   return zh ? { zh, cached: false } : null;
 }
 
+function plainProjectDescription(text) {
+  return stripHtml(String(text || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]\n]+)\]\([^)\n]+\)/g, '$1'))
+    .replace(/https?:\/\/\S+|[*#_`]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function describesProject(text) {
+  return text.length >= (/[一-鿿]/.test(text) ? 7 : 16) &&
+    !/^(?:welcome\b|official (?:repo|repository)\b|work in progress\b|coming soon\b|欢迎使用|官方仓库)/i.test(text);
+}
+
+function shortProjectDescription(text) {
+  const sentence = text.match(/^.+?(?:[。！？](?=\s*.)|[.!?](?=\s))/)?.[0] || text;
+  if (sentence.length <= 100) return sentence;
+  const cut = sentence.slice(0, 99);
+  return (/[\u4e00-\u9fff]/.test(cut) ? cut : cut.replace(/\s+\S*$/, '')) + '…';
+}
+
+export function cachedProjectSummary(project, state) {
+  const cached = state.siteSummaries?.[project.full];
+  if (cached?.description === (project.desc || '').trim()) return cached.summary;
+  return shortProjectDescription(plainProjectDescription(project.desc));
+}
+
+async function updateProjectSummary(project, state) {
+  const description = (project.desc || '').trim();
+  const cached = state.siteSummaries[project.full];
+  if (cached?.description === description && cached.refreshAfter > Date.now()) return cached.summary;
+
+  let source = plainProjectDescription(description);
+  const usesReadme = !describesProject(source);
+  if (usesReadme) {
+    try {
+      const path = project.full.split('/').map(encodeURIComponent).join('/');
+      const raw = await fetchTimeout('https://raw.githubusercontent.com/' + path + '/HEAD/README.md', {}, 8000);
+      let readme;
+      if (raw.ok) {
+        readme = await raw.text();
+      } else if (GH_TOKEN) {
+        const response = await ghCached('/repos/' + path + '/readme', null, 0);
+        readme = Buffer.from(response?.json?.content || '', 'base64').toString('utf8');
+      }
+      const paragraphs = (readme || '').slice(0, 16000)
+        .replace(/<!--[\s\S]*?-->|```[\s\S]*?```/g, '')
+        .replace(/^#{1,6}[ \t]+.+$/gm, '')
+        .split(/\r?\n\s*\r?\n/).map((part) => part.trim())
+        .filter((part) => part && !/^(?:[#>|!-]|\[!)/.test(part));
+      source = paragraphs.map(plainProjectDescription).find(describesProject) || source;
+    } catch {
+      // README 不存在或暂时不可用时，先用仓库简介。
+    }
+  }
+
+  const short = shortProjectDescription(source);
+  const translated = short && !isChineseDominant(short)
+    ? await translateSmart(state, 'site-desc:' + project.full, short, project.full + '/site-desc')
+    : null;
+  const summary = translated ? shortProjectDescription(plainProjectDescription(translated.zh)) : short;
+  const retry = !summary || (!translated && !isChineseDominant(short));
+  const refreshDays = retry ? 1 : usesReadme ? 7 : 365;
+  state.siteSummaries[project.full] = { description, summary, refreshAfter: Date.now() + refreshDays * 86400000 };
+  return summary;
+}
+
+export async function prepareProjectSummaries(projects, state) {
+  state.siteSummaries ||= {};
+  state.translations ||= {};
+  await pool(projects, CONCURRENCY, async (project) => {
+    project.summary = await updateProjectSummary(project, state);
+  });
+}
+
 // ---------------- 主流程 ----------------
 async function main() {
   const startedAt = new Date();
@@ -759,6 +833,7 @@ async function main() {
 
   // 4. 渲染 DASHBOARD.md
   const okResults = results.filter((r) => !r.__error);
+  await prepareProjectSummaries(okResults, state);
   const md = renderDashboard(okResults, fresh, startedAt, isFirstRun);
   writeFileSync(DASHBOARD_PATH, md);
   writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
@@ -766,15 +841,16 @@ async function main() {
 
   // 5. 生成网站（骨架 + 外链数据/样式/脚本）并部署到 gh-pages
   const siteDir = dirname(SITE_PATH);
-  const siteHtml = renderSite(okResults, fresh, startedAt);
+  const siteHtml = renderSite();
   const siteData = buildSiteData(okResults, fresh, startedAt);
+  const siteFiles = serializeSiteData(siteData);
   mkdirSync(siteDir, { recursive: true });
   writeFileSync(SITE_PATH, siteHtml);
-  writeFileSync(`${siteDir}/data.json`, JSON.stringify(siteData));
-  console.log(`已写入 ${SITE_PATH}（${siteHtml.length} 字节）与 data.json（${JSON.stringify(siteData).length} 字节）`);
+  for (const [name, content] of Object.entries(siteFiles)) writeFileSync(`${siteDir}/${name}`, content);
+  console.log('已生成网页、动态数据和历史发布说明');
   await deploySite({
+    ...siteFiles,
     'index.html': siteHtml,
-    'data.json': JSON.stringify(siteData),
     'app.css': readFileSync(`${siteDir}/app.css`, 'utf8'),
     'app.js': readFileSync(`${siteDir}/app.js`, 'utf8'),
   });
@@ -811,7 +887,7 @@ async function main() {
 }
 
 // ---------------- 看板渲染 ----------------
-import { isRuleSet, CAT_LABELS, CAT_ORDER, CAT_DEFAULT, CAT_TAG_LABELS, classifyProject } from './categories.mjs';
+import { isRuleSet, CAT_LABELS, CAT_ORDER, CAT_TAG_LABELS, classifyProject } from './categories.mjs';
 function badge(r) {
   if (r.commit && !r.latest) return '`📝 提交`';
   if (!r.latest) return '`无 release`';
@@ -913,18 +989,18 @@ export function buildSiteData(results, fresh, startedAt) {
       const inWeek = !!ts && (Date.now() - new Date(ts).getTime()) <= 7 * 864e5;
       const releases = (r.releases || []).map((L) => {
         const lts = L.published_at;
-        const lw = !!lts && (Date.now() - new Date(lts).getTime()) <= 7 * 864e5;
         return {
           tag: L.tag, prerelease: !!L.prerelease,
           published_at: lts, date: fmtDate(lts),
-          zh: (lw && L.zh) ? L.zh.slice(0, 2500) : null,
-          body: (lw && L.body) ? L.body.slice(0, 2000) : null,
+          zh: L.zh || null,
+          body: L.body || null,
           release_url: L.url || null,
         };
       });
       return {
         full: r.full, url: r.url,
-        desc: (r.desc || '').slice(0, 120), lang: r.lang || '—', stars: r.stars || 0, topics: r.topics || [],
+        desc: (r.desc || '').slice(0, 120), summary: r.summary ?? shortProjectDescription(plainProjectDescription(r.desc)),
+        lang: r.lang || '—', stars: r.stars || 0, topics: r.topics || [],
         ...(() => { const c = classifyProject(r.full, r.desc, r.lang, r.topics); return { cats: [c.primary], primary: c.primary, tags: c.tags, categoryConfidence: c.confidence }; })(),
         tag: r.latest?.tag || null, prerelease: !!r.latest?.prerelease,
         published_at: ts, date: fmtDate(ts),
@@ -974,59 +1050,35 @@ export function buildSiteData(results, fresh, startedAt) {
   return data;
 }
 
-export function renderSite(results, fresh, startedAt) {
-  const nav = [['#overview', '概览'], ['#allSec', '项目动态']]
-    .map(([href, label], i) => '<a class="drawer-item' + (i === 0 ? ' active' : '') + '" href="' + href + '">' + label + '</a>').join('');
-  const catNav = CAT_ORDER.map((k) => '<button class="drawer-item active" data-cat="' + k + '" aria-pressed="true">' + escHtml(CAT_LABELS[k]) + '<span class="count">0</span></button>').join('');
-  const sk = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
-
-  return '<!DOCTYPE html>\n'
-  + '<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n'
-  + '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-  + '<meta name="theme-color" content="#4f46e5">\n'
-  + '<title>⭐ Star 动态看板</title>\n<link rel="stylesheet" href="./app.css">\n</head>\n<body>\n'
-  + '<div class="drawer-mask" id="drawerMask"></div>\n'
-  + '<aside class="drawer" id="drawer" aria-label="导航">\n'
-  + '<div class="drawer-head"><div class="drawer-brand"><span class="logo">⭐</span>star-board</div>'
-  + '<button class="icon-btn" id="drawerClose" aria-label="关闭菜单">✕</button></div>\n'
-  + '<div class="drawer-group"><p class="drawer-label">工作区</p>' + nav + '</div>\n'
-  + '<div class="drawer-group"><p class="drawer-label">分类 · 可多选</p>' + catNav + '</div>\n'
-  + '<div class="drawer-foot">由 GitHub Actions 自动更新<br>数据每 3 小时刷新</div>\n</aside>\n'
-  + '<div class="shell">\n'
-  + '<aside class="sidebar"><div class="brand-mark"><span class="logo">⭐</span>star-board</div>'
-  + '<div class="drawer-group"><p class="drawer-label">工作区</p>' + nav + '</div>'
-  + '<div class="drawer-group"><p class="drawer-label">分类 · 可多选</p>' + catNav + '</div>'
-  + '<div class="drawer-foot">由 GitHub Actions 自动更新<br>数据每 3 小时刷新</div></aside>\n'
-  + '<div style="flex:1;min-width:0">\n'
-  + '<header class="topbar">\n'
-  + '<button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>\n'
-  + '<label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="搜索项目 / 更新内容…" autocomplete="off"><span class="kbd">/</span></label>\n'
-  + '</header>\n'
-  + '<main class="main">\n'
-  + '<div class="page-head" id="overview"><h1>⭐ Star 动态看板</h1><p id="meta"></p></div>\n'
-  + '<section class="kpis" id="kpis">' + sk + '</section>\n'
-  + '<section class="panel" id="allSec"><div class="panel-head">'
-  + '<h2>📋 项目动态</h2>'
-  + '<label class="toggle"><input type="checkbox" id="updatedOnly" checked><span>仅看更新</span></label>'
-  + '</div>\n'
-  + '<div class="panel-body">\n'
-  + '<div class="result-row"><span class="hint" id="resultCount"></span><span class="hint">点击分类可多选筛选</span></div>\n'
-  + '<div id="errorBox" class="err" style="display:none">数据加载失败：<span id="errorMsg"></span><br><button class="btn primary" id="retry">重新加载</button></div>\n'
-  + '<div id="loading">' + sk + '</div>\n'
-  + '<div id="all"></div>\n'
-  + '<button class="more-btn" id="more" hidden>加载更多</button>\n'
-  + '</div></section>\n'
-  + '<div class="footer">由 star-board 自动更新 · <a href="https://github.com/' + escHtml(REPO_SLUG) + '">仓库 ↗</a></div>\n'
-  + '</main>\n</div>\n</div>\n'
-  + '<div class="sheet-mask" id="sheetMask"></div>\n'
-  + '<section class="sheet" id="sheet" aria-label="项目详情">\n'
-  + '<div class="sheet-head"><h3 id="sheetTitle"></h3><button class="icon-btn" id="sheetClose" aria-label="关闭详情">✕</button></div>\n'
-  + '<div class="sheet-body" id="sheetBody"></div>\n'
-  + '<div class="sheet-actions"><a class="btn primary" id="sheetRepo" target="_blank" rel="noopener">打开仓库 ↗</a></div>\n</section>\n'
-  + '<script>window.CAT_LABELS=' + JSON.stringify(CAT_LABELS) + ';window.CAT_ORDER=' + JSON.stringify(CAT_ORDER) + ';window.CAT_DEFAULT=' + JSON.stringify(CAT_DEFAULT) + ';</script>\n'
-  + '<script src="./app.js"></script>\n</body>\n</html>\n';
+export function renderSite() {
+  return readFileSync(SITE_TEMPLATE, 'utf8');
 }
 
+export function serializeSiteData(data) {
+  const history = Array.from({ length: 8 }, () => ({}));
+  const all = data.all.map((project) => {
+    const group = Number(simpleHash(project.full)) % history.length;
+    const historyFile = 'release-notes-' + group + '.json';
+    const notes = Object.create(null);
+    const latest = project.releases.reduce((newest, release) => (
+      !newest || Date.parse(release.published_at) > Date.parse(newest.published_at) ? release : newest
+    ), null);
+    const releases = project.releases.map((release) => {
+      if (release === latest || !(release.zh || release.body)) return release;
+      const { zh, body, ...metadata } = release;
+      notes[metadata.tag] = { zh, body };
+      return { ...metadata, hasNote: true };
+    });
+    if (!Object.keys(notes).length) return project;
+    history[group][project.full] = notes;
+    return { ...project, releases, historyFile };
+  });
+  const files = Object.fromEntries(history.map((group, index) => [
+    'release-notes-' + index + '.json', JSON.stringify(group)
+  ]));
+  files['data.json'] = JSON.stringify({ ...data, all });
+  return files;
+}
 
 // ---------------- gh-pages 部署 ----------------
 async function ghApiJson(method, path, body) {
@@ -1051,6 +1103,10 @@ async function deploySite(files) {
       const got = await ghApiJson('GET', path + '?ref=gh-pages');
       if (got.res.ok && got.j.sha) sha = got.j.sha;
     } catch { /* 分支/文件可能尚不存在 */ }
+    if (name.startsWith('release-notes-')) {
+      const hash = createHash('sha1').update('blob ' + Buffer.byteLength(content) + '\0').update(content).digest('hex');
+      if (hash === sha) continue;
+    }
     const body = {
       message: `site: 更新 ${name} ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`,
       content: Buffer.from(content, 'utf8').toString('base64'),

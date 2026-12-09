@@ -5,9 +5,14 @@ GitHub star 项目动态看板：每 3 小时自动抓取 star 列表的最新 r
 
 ## 看什么
 
-- **网站**：`https://<你的用户名>.github.io/star-board/` —— 🆕 本次新增 ＋ 📋 全部项目，支持关键词搜索、正式版/测试版/语言筛选
+- **网站**：`https://<你的用户名>.github.io/star-board/`。每个项目一张卡，按最新 Release 发布时间倒序。搜索按项目名称和用途匹配，也能找到没有 Release 的项目。详情默认展开最新版，可以继续翻阅历史版本。
 - `DASHBOARD.md`：同上内容的 Markdown 版（仓库内直接看）
 - `state.json`：运行状态缓存（已见版本、翻译缓存），请勿手动修改
+
+## 本地预览
+
+运行 `node scripts/preview.mjs`，打开 [本地看板](http://127.0.0.1:4173/)。预览读取本地 `state.json` 快照。
+如需尝试补译项目简介，可加 `--refresh-summaries`。刷新结果用于本次预览，状态缓存与线上站点均保持原样。
 
 ## 网站部署（GitHub Pages）
 
