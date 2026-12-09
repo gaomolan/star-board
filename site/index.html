@@ -16,12 +16,17 @@
     </div>
     <div class="topbar-controls">
       <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换页面主题" hidden>
-        <span aria-hidden="true">☾</span>
+        <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/>
+        </svg>
+        <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
       </button>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input id="q" type="search" aria-label="搜索项目名称或用途" placeholder="搜索" autocomplete="off" disabled>
-        <kbd aria-hidden="true">/</kbd>
       </label>
     </div>
   </header>
