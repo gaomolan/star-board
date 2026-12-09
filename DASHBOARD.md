@@ -1,195 +1,16 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-12-09 05:24:05 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-12-09 05:35:07 UTC ｜ 共 229 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（8）
+## 🆕 本次新增（1）
 
-### [LingCore/WinShun](https://github.com/LingCore/WinShun) `✅ 正式版` `v0.77.0`
+### [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) `📝 提交` `c644fba`
 
-发布时间：2026-12-09（3 小时前）｜ [查看 Release](https://github.com/LingCore/WinShun/releases/tag/v0.77.0)
-
-*（原文，翻译暂不可用）*
-
-Win顺 0.77.0：国内下载插件不再只靠 GitHub，插件库在国内有了一份副本；截图晾衣绳上只挂你送上去的图；玩游戏时误按截图键可以设成“再按一次才截”；输入 `tr` 就能开始截图翻译，译文贴图上能对照原文。截图与录屏更新到 1.1.67，翻译更新到 2.8.0。
-
-## 下载 · Downloads
-
-- **WinShun-0.77.0-x64-setup.exe** 为标准安装版，包含截图与录屏组件，增强 OCR 按需下载。覆盖升级会保留设置、索引、收藏和剪贴板历史。
-- **WinShun-0.77.0-x64-portable.zip** 为便携版。解压运行 `WinShun.exe`，升级时使用原来的 `data` 文件夹。
-- **WinShun-0.77.0-x64-offline-setup.exe** 另含增强 OCR 组件，适合离线安装。
-- **WinShun-ocr-ppocr-v6-ort1.30.0-x64.zip** 是程序按需下载的增强 OCR 组件。
-- **SHA256SUMS.txt** 提供附件的 SHA256。CNB 镜像也提供下载。
-
-The standard installer includes the screenshot and recording component and downloads enhanced OCR on demand. An upgrade keeps settings, the index, favorites and clipboard history. Keep the existing `data` folder when upgrading a portable copy. The offline installer includes enhanced OCR. Scoop users can run `scoop update winshun` after the bucket updates, and WinGet users can run `winget upgrade LingCore.WinShun` once its package is available. CNB mirror for mainland China.
-
-插件库里的截图与录屏更新到 1.1.67，翻译更新到 2.8.0，鼠标手势更新到 2.5.1，本地模型更新到 1.2.2，开发者工具更新到 1.0.20，图片文字搜索更新到 1.0.45，权限都不变，已装的会自动更新（开发者工具和图片文字搜索的新版需要 Win顺 0.77.0）。其他官方插件这一版没有变化。
-
-The plugin library has Screenshot and recording 1.1.67, Translate 2.8.0, Mouse gestures 2.5.1, Local models 1.2.2, Developer tools 1.0.20 and Picture text search 1.0.45; permissions unchanged, installed copies update by themselves (the new Developer tools and Picture text search need WinShun 0.77.0). The other official plugins are unchanged.
-
-## 新功能 · What's new
-
-- **国内下载插件：插件库有了国内副本（#603）。** 插件的安装包原先只在 GitHub 上，国内靠两个公共中转，有的网络下很慢或连不上。现在插件库里每个插件的安装包（官方的和其他作者的都算）在国内的 CNB 上各有一份，每 3 小时同步一次。Windows 区域设成中国大陆的电脑先从那里下载，取不到再试中转和 GitHub；其他地区照旧，只把它排在最后。下载来的包照样按插件库列表里的大小和 SHA256 核对，副本缺了或旧了会自动换下一个来源。GitHub 和中转都连不上时，插件列表也能从副本取到，插件库照样打得开。
-
-  **Plugins download from mainland China: the library has a copy there (#603).** A plugin's package was on GitHub alone, reached in China through two public relays that are slow or out of reach on some networks. Every package of
-
----
-
-### [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) `🧪 测试版` `pre`
-
-发布时间：2026-12-09（1 小时前）｜ [查看 Release](https://github.com/kazeyukiro/3m-ui/releases/tag/pre)
-
-滚动开发构建，使用 THREE_M_UI_CHANNEL=pre 显式选择。
-
-该标签及其资产可能会发生变化；普通安装使用稳定版本。
-
-面板版本：823674a1c8fd 之前
-提交：823674a1c8fd5be5b48a359f1025480092684ded
-
-完整的 amd64/arm64 捆绑包包括固定的 Mihomo 核心。
-Docker 镜像：`ghcr.io/kazeyukiro/3m-ui:pre`。
-
-<details><summary>查看原文</summary>
-
-Rolling development build, selected explicitly with THREE_M_UI_CHANNEL=pre.
-
-This tag and its assets may change; ordinary installs use stable releases.
-
-Panel version: pre-823674a1c8fd
-Commit: 823674a1c8fd5be5b48a359f1025480092684ded
-
-Complete amd64/arm64 bundles include the pinned Mihomo core.
-Docker image: `ghcr.io/kazeyukiro/3m-ui:pre`.
-
-</details>
-
----
-
-### [StevenBlack/hosts](https://github.com/StevenBlack/hosts) `✅ 正式版` `3.16.136`
-
-发布时间：2026-12-09（2 小时前）｜ [查看 Release](https://github.com/StevenBlack/hosts/releases/tag/3.16.136)
-
-* 来自 BigDargon 和 KADhosts 的更新。 （cf322a4e0）
-* 合并来自 JayPokale/fix-typos-20261205 (afbba88a5) 的拉取请求#3321
-* 修复评论和文档中的拼写错误 (c09dfd235)
-* 问题#3314：删除Virtualmedia.com 域。 (30ecf3ecd)
-
-<details><summary>查看原文</summary>
-
-* Updates from BigDargon and KADhosts. (cf322a4e0)
-* Merge pull request #3321 from JayPokale/fix-typos-20261205 (afbba88a5)
-* Fix typos in comments and docs (c09dfd235)
-* issue #3314: remove vibrantmedia.com domains. (30ecf3ecd)
-
-</details>
-
----
-
-### [pbakaus/impeccable](https://github.com/pbakaus/impeccable) `🧪 测试版` `skill-v4.13.6`
-
-发布时间：2026-12-09（3 小时前）｜ [查看 Release](https://github.com/pbakaus/impeccable/releases/tag/skill-v4.13.6)
-
-- **新页面的布局草图。** 将页面添加到现有站点现在可以在构建之前探索三个布局方向。
-
-- **修剪了技能参考。** 核心批评、润色、文档、新作品、现场和设置指南均在不丢失设计规则的情况下进行了修剪，并且基础保留了本地技能。
-
-- **更丰富的项目上下文。** `context` 从 `DESIGN.md` 索引组件、类型大小和构建约定，并且 `design-lookup` 直接找到它们。
-
-- **一致的评论注释。** 每个提供商现在都会收到要求编写的“运行注释”部分。
-
-- **更新后安静扫描。** 启用设计运行状况或 Foundations 上传的旧版 CLI 可能会在每次扫描时打印一次“Foundations not save to Impeccable”或“此扫描未保存”，因为这些上传已被停用；更新到 4.13.6 会停止该消息，并且不会丢失任何内容。
-
-<details><summary>查看原文</summary>
-
-- **Layout sketches for new pages.** Adding a page to an existing site now explores three layout directions before building.
-
-- **Trimmed skill references.** Core critique, polish, document, new-work, live, and setup guides were trimmed without losing design rules, and Foundations left the local skill.
-
-- **Richer project context.** `context` indexes components, type sizes, and build conventions from `DESIGN.md`, and `design-lookup` finds them directly.
-
-- **Consistent critique notes.** Every provider now receives the Run Notes section it is asked to write.
-
-- **Quiet scans after updating.** Older CLIs with design health or Foundations uploads enabled may print "Foundations not saved to Impeccable" or "This scan not saved" once per scan now that those uploads have been retired; updating to 4.13.6 stops the message, and nothing is lost.
-
-</details>
-
----
-
-### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `69cc726`
-
-发布时间：2026-12-09（3 小时前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/69cc7269bb393af1d357c16511964187a8326576)
-
-同步引擎
-
----
-
-### [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) `🧪 测试版` `android/v3.5.0-build.231`
-
-发布时间：2026-12-09（1 小时前）｜ [查看 Release](https://github.com/UniClipboard/UniClipboard/releases/tag/android/v3.5.0-build.231)
+发布时间：2026-12-09（4 分钟前）｜ [查看提交](https://github.com/xiaoyaDev/xiaoya-alist/commit/c644fba4c9da6044c026cdad7ab827fad8fcf371)
 
 *（原文，翻译暂不可用）*
 
-## 3.5.0 — Android build 231
-
-### Features
-
-- Added an ARMv7 APK for compatible 32-bit ARM Android devices.
-- You can now save received images and videos directly to your photo library from history. (#2832)
-
-### Fixes
-
-- Android now clearly tells you when a receiving device rejects content because it exceeds that device’s size limit.
-
-<details>
-<summary>中文变更日志</summary>
-
-### 新功能
-
-- 新增适用于兼容 32 位 ARM Android 设备的 ARMv7 APK。
-- 现在可以直接在历史记录中将接收到的图片和视频保存到相册。（#2832）
-
-### 修复
-
-- 当接收设备因内容超过大小限制而拒绝接收时，Android 现在会清楚地显示原因。
-
-</details>
-
-**Source**: https://github.com/UniClipboard/UniClipboard/commit/efea57223044ab638a070c224ab5fd967d98186f
-
-**Changelog Files**: English · 中文 · Updater Notes JSON
-
-## Prerelease Warning
-
-This is an alpha release for testing.
-
-All paired devices must use v2/v3. Previous mobile history is imported offline on first launch.
-
-## Verification
-
-Download `SHA256SUMS.txt` and verify the downloaded APK bytes against it before installation.
-
-Android source: `efea57223044ab638a070c224ab5fd967d98186f`.
-Application ID: `app.uniclipboard.android`.
-
----
-
-### [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) `✅ 正式版` `v0.8.40`
-
-发布时间：2026-12-09（2 小时前）｜ [查看 Release](https://github.com/EKKOLearnAI/ekko-studio/releases/tag/v0.8.40)
-
-- 使用 Hermes 1.0 时，MCP 设置现在能正确显示服务状态和工具数量。你可以查看工具参数，也可以单独重载一个服务。 (#3983)
-- 首次在桌面端启动托管的 Hermes 运行时，Studio 会直接使用随附的依赖，省去一次额外下载。 (#3983)
-- 在当前配置中更改外部技能目录或启停技能后，已有 Ekko 对话从下一条消息起就会使用新设置。移动技能后，对话也能在新目录找到它的配套文件。 (#3981)
-- 打开 Studio 满 30 分钟后，GitHub Star 邀请只显示一次。刷新页面会保留计时，窗口在后台时会等你切回来再显示。 (#3976)
-
----
-
-### [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) `📝 提交` `1686da2`
-
-发布时间：2026-12-09（2 小时前）｜ [查看提交](https://github.com/Aethersailor/Custom_OpenClash_Rules/commit/1686da2d5080e309e405f44865c9007a3bc2b307)
-
-*（原文，翻译暂不可用）*
-
-chore(rules): auto generate derived rule files
+chore: update embyserver latest version
 
 ---
 
@@ -197,11 +18,12 @@ chore(rules): auto generate derived rule files
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
+| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-12-09 | 4 分钟前 |
 | [kazeyukiro/3m-ui](https://github.com/kazeyukiro/3m-ui) | `pre` | 测试版 | 2026-12-09 | 1 小时前 |
 | [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `android/v3.5.0-build.231` | 测试版 | 2026-12-09 | 1 小时前 |
 | [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-09 | 2 小时前 |
 | [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.136` | 正式版 | 2026-12-09 | 2 小时前 |
-| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.40` | 正式版 | 2026-12-09 | 2 小时前 |
+| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.40` | 正式版 | 2026-12-09 | 3 小时前 |
 | [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) | — | 提交 | 2026-12-09 | 3 小时前 |
 | [LingCore/WinShun](https://github.com/LingCore/WinShun) | `v0.77.0` | 正式版 | 2026-12-09 | 3 小时前 |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v4.13.6` | 测试版 | 2026-12-09 | 3 小时前 |
@@ -212,16 +34,16 @@ chore(rules): auto generate derived rule files
 | [felinics/Memoh](https://github.com/felinics/Memoh) | `v1.0.3` | 正式版 | 2026-12-08 | 9 小时前 |
 | [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.22.0` | 正式版 | 2026-12-08 | 9 小时前 |
 | [storytold/craft-anything](https://github.com/storytold/craft-anything) | `v0.7.0` | 正式版 | 2026-12-08 | 11 小时前 |
-| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.12.8-8829.g54b31f3` | 正式版 | 2026-12-08 | 12 小时前 |
+| [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) | `v2026.12.8-8829.g54b31f3` | 正式版 | 2026-12-08 | 13 小时前 |
 | [jiji262/douyin-downloader](https://github.com/jiji262/douyin-downloader) | `desktop-v0.15.8` | 正式版 | 2026-12-08 | 13 小时前 |
 | [Mahmud0808/TeleDrive](https://github.com/Mahmud0808/TeleDrive) | `v1.7.1` | 正式版 | 2026-12-08 | 14 小时前 |
 | [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) | `v1.20.4-pre1` | 测试版 | 2026-12-08 | 15 小时前 |
 | [zhu1090093659/dsh-web](https://github.com/zhu1090093659/dsh-web) | `v0.4.24` | 正式版 | 2026-12-08 | 16 小时前 |
 | [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) | `v2026.12.09.2-release` | 正式版 | 2026-12-08 | 18 小时前 |
-| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-12-08 | 18 小时前 |
+| [adysec/tracker](https://github.com/adysec/tracker) | — | 提交 | 2026-12-08 | 19 小时前 |
 | [andrewngcanton-gif/MCP-SuperAssistant-G](https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G) | `v0.2.9` | 正式版 | 2026-12-08 | 19 小时前 |
 | [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 提交 | 2026-12-08 | 19 小时前 |
-| [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.1` | 正式版 | 2026-12-08 | 19 小时前 |
+| [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.1` | 正式版 | 2026-12-08 | 20 小时前 |
 | [SukkaW/Surge](https://github.com/SukkaW/Surge) | — | 提交 | 2026-12-08 | 20 小时前 |
 | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `mineru-4.4.0-released` | 正式版 | 2026-12-08 | 21 小时前 |
 | [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-12-08 | 21 小时前 |
@@ -234,7 +56,7 @@ chore(rules): auto generate derived rule files
 | [Inginnng/EditHere](https://github.com/Inginnng/EditHere) | `v0.14.15` | 正式版 | 2026-12-07 | 1 天前 |
 | [Xposed-Modules-Repo/love.nairain.hook](https://github.com/Xposed-Modules-Repo/love.nairain.hook) | `126-1.2.6` | 正式版 | 2026-12-07 | 1 天前 |
 | [1zumiii/AppOpsNext](https://github.com/1zumiii/AppOpsNext) | `v1.7.0` | 正式版 | 2026-12-07 | 1 天前 |
-| [KaringX/clashmi](https://github.com/KaringX/clashmi) | `v1.0.34.2003` | 正式版 | 2026-12-07 | 1 天前 |
+| [KaringX/clashmi](https://github.com/KaringX/clashmi) | `v1.0.34.2003` | 正式版 | 2026-12-07 | 2 天前 |
 | [zhongjitianqianguai/ScopeView-releases](https://github.com/zhongjitianqianguai/ScopeView-releases) | `26-0.5` | 正式版 | 2026-12-07 | 2 天前 |
 | [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) | — | 提交 | 2026-12-07 | 2 天前 |
 | [Claude-Guardian/Claude-Guardian](https://github.com/Claude-Guardian/Claude-Guardian) | — | 提交 | 2026-12-07 | 2 天前 |
@@ -252,7 +74,6 @@ chore(rules): auto generate derived rule files
 | [fw876/helloworld](https://github.com/fw876/helloworld) | `v198.6` | 正式版 | 2026-12-06 | 3 天前 |
 | [HenryChiao/MIHOMO_YAMLS](https://github.com/HenryChiao/MIHOMO_YAMLS) | `backup-2026-12-05_22-33` | 正式版 | 2026-12-05 | 3 天前 |
 | [yyyyymmmmm/InkRoot](https://github.com/yyyyymmmmm/InkRoot) | `v1.2.0` | 正式版 | 2026-12-05 | 3 天前 |
-| [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-12-05 | 3 天前 |
 | [HuangZhuoRui/LocationSpoofer](https://github.com/HuangZhuoRui/LocationSpoofer) | `v3.2.1-beta.1` | 测试版 | 2026-12-05 | 3 天前 |
 | [ZGMFX01A/OrigRead](https://github.com/ZGMFX01A/OrigRead) | `v1.9.0` | 正式版 | 2026-12-05 | 4 天前 |
 | [T8RIN/ImageToolbox](https://github.com/T8RIN/ImageToolbox) | `4.3.0-rc05` | 测试版 | 2026-12-04 | 4 天前 |
@@ -322,7 +143,7 @@ chore(rules): auto generate derived rule files
 | [johamwon/wechrss](https://github.com/johamwon/wechrss) | — | 提交 | 2026-11-10 | 28 天前 |
 | [paipiange/nvzhuang](https://github.com/paipiange/nvzhuang) | `v1.0.0` | 正式版 | 2026-11-10 | 28 天前 |
 | [z-mio/parse_hub_bot](https://github.com/z-mio/parse_hub_bot) | `v2.2.8` | 正式版 | 2026-11-09 | 29 天前 |
-| [XTLS/Xray-core](https://github.com/XTLS/Xray-core) | `v26.11.9` | 正式版 | 2026-11-09 | 29 天前 |
+| [XTLS/Xray-core](https://github.com/XTLS/Xray-core) | `v26.11.9` | 正式版 | 2026-11-09 | 1 个月前 |
 | [huiyadanli/RevokeMsgPatcher](https://github.com/huiyadanli/RevokeMsgPatcher) | `2.2` | 正式版 | 2026-11-08 | 1 个月前 |
 | [LibChecker/LibChecker](https://github.com/LibChecker/LibChecker) | `2.5.5.1` | 正式版 | 2026-11-08 | 1 个月前 |
 | [crimera/piko-newx](https://github.com/crimera/piko-newx) | `v3.75.0` | 正式版 | 2026-11-08 | 1 个月前 |
