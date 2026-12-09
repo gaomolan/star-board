@@ -1,298 +1,20 @@
 # ⭐ Star 动态看板
 
-> 生成时间：2026-12-09 13:57:41 UTC ｜ 共 228 个项目 ｜ 每 3 小时自动更新
+> 生成时间：2026-12-09 14:00:28 UTC ｜ 共 228 个项目 ｜ 每 3 小时自动更新
 
-## 🆕 本次新增（15）
+## 🆕 本次新增（1）
 
-### [LingCore/WinShun](https://github.com/LingCore/WinShun) `✅ 正式版` `v0.78.1`
+### [pbakaus/impeccable](https://github.com/pbakaus/impeccable) `✅ 正式版` `loop-v0.2.7`
 
-发布时间：2026-12-09（4 小时前）｜ [查看 Release](https://github.com/LingCore/WinShun/releases/tag/v0.78.1)
+发布时间：2026-12-09（2 分钟前）｜ [查看 Release](https://github.com/pbakaus/impeccable/releases/tag/loop-v0.2.7)
 
-*（原文，翻译暂不可用）*
-
-Win顺 0.78.1：修复 0.78.0 里打开过设置窗口后，搜索结果行右侧的按钮（打开位置、复制、删除等）全部叠在一起的问题。没有其他改动，建议 0.78.0 用户更新。
-
-## 下载 · Downloads
-
-- **WinShun-0.78.1-x64-setup.exe** 为标准安装版，包含截图与录屏组件，增强 OCR 按需下载。覆盖升级会保留设置、索引、收藏和剪贴板历史。
-- **WinShun-0.78.1-x64-portable.zip** 为便携版。解压运行 `WinShun.exe`，升级时使用原来的 `data` 文件夹。
-- **WinShun-0.78.1-x64-offline-setup.exe** 另含增强 OCR 组件，适合离线安装。
-- **WinShun-ocr-ppocr-v6-ort1.30.0-x64.zip** 是程序按需下载的增强 OCR 组件。
-- **SHA256SUMS.txt** 提供附件的 SHA256。CNB 镜像也提供下载。
-
-The standard installer includes the screenshot and recording component and downloads enhanced OCR on demand. An upgrade keeps settings, the index, favorites and clipboard history. Keep the existing `data` folder when upgrading a portable copy. The offline installer includes enhanced OCR. Scoop users can run `scoop update winshun` after the bucket updates, and WinGet users can run `winget upgrade LingCore.WinShun` once its package is available. CNB mirror for mainland China.
-
-官方插件这一版没有变化。
-
-The official plugins are unchanged in this release.
-
-## 新功能 · What's new
-
-- **修复：结果行右侧的按钮叠在一起（#630）。** 0.78.0 里只要打开过设置窗口（切换语言、在设置里更新后重启都算），搜索结果当前行和鼠标所在行右侧的按钮就会全部挤到同一个位置，只能点到最上面那一个。现在按钮始终一个挨一个排开。
-
-  **Fixed: a result row's buttons piled on top of each other (#630).** In 0.78.0, once the settings window had been opened (changing the language or updating from Settings included), the buttons at the right end of the current and the hovered result row all stood in one spot, and only the topmost could be clicked. They are side by side again, always.
-
-## 改进与修复 · Improvements and fixes
-
-- 没有其他改动。
-
-  No other changes.
-
----
-
-### [KKKKhazix/AIHOT](https://github.com/KKKKhazix/AIHOT) `📝 提交` `17bc9f0`
-
-发布时间：2026-12-09（3 小时前）｜ [查看提交](https://github.com/KKKKhazix/AIHOT/commit/17bc9f0cd8c0035560c19ceb9faaf255b4889e21)
-
-fix(notify): 报告推送在实际发送时避开飞书整点和半点，分卡投递记录标明第几张
-
----
-
-### [Inginnng/EditHere](https://github.com/Inginnng/EditHere) `✅ 正式版` `v0.14.16`
-
-发布时间：2026-12-09（4 小时前）｜ [查看 Release](https://github.com/Inginnng/EditHere/releases/tag/v0.14.16)
-
-**简体中文** · English
-
-# EditHere 0.14.16
-
-English
-
-- 按 Alt+Shift+3 将剪贴板中的图片贴到桌面。在「设置 → 快捷键」可改绑为 F3 或其他键，也可设置一键隐藏和显示所有贴图。
-- 在工作台按 Ctrl+T 贴出当前图片。截图和贴图窗口快捷键均可调整或清空。贴图窗口支持 Ctrl+滚轮调整透明度，普通滚轮仍用于缩放。
-- 桌面工作台保留不同大小的嵌套识别框。智能选块悬停时显示当前层级，可用滚轮切换后单击选框，也可直接拖出更细的批注框。大爆炸模式重叠处优先点选小组件。
-
----
+循环0.2.7。尚未提供更新：Loop 0.2.6 保持最新状态。
 
 <details><summary>查看原文</summary>
 
-## English
-
-# EditHere 0.14.16
-
-简体中文
-
-- Press Alt+Shift+3 to pin the clipboard image to the desktop. In Settings → Shortcuts, you can rebind it to F3 or another key and assign a shortcut to hide or show all pinned images.
-- Press Ctrl+T to pin the current workbench image. Capture and pinned image shortcuts can be changed or cleared. Ctrl+scroll adjusts a pinned image’s opacity, while scrolling alone zooms it.
-- The desktop workbench retains nested detection boxes at different sizes. Smart Select shows the current level under the pointer. Scroll to switch levels and click to select, or drag to draw a smaller annotation. In Exploded View, you can click small components even where larger ones overlap.
-
-* release: 0.14.16 (capture/pin shortcuts & nested sub-selection)
+Loop 0.2.7. Not offered as an update yet: Loop 0.2.6 stays current.
 
 </details>
-
----
-
-### [tradingeconomics/tradingeconomics](https://github.com/tradingeconomics/tradingeconomics) `📝 提交` `3dd30f1`
-
-发布时间：2026-12-09（4 小时前）｜ [查看提交](https://github.com/tradingeconomics/tradingeconomics/commit/3dd30f11a3f79a50498d411d375aff6650012e7d)
-
-*（原文，翻译暂不可用）*
-
-fix(r): use HTTPS and stop printing API keys to the console
-
----
-
-### [AIsouler/MyClash](https://github.com/AIsouler/MyClash) `📝 提交` `304a5a0`
-
-发布时间：2026-12-09（43 分钟前）｜ [查看提交](https://github.com/AIsouler/MyClash/commit/304a5a03eeaa49d51d2d57c8b9023c6d3cb11c1f)
-
-feat(concord): TUN 拥塞控制改用 bbr，按兼容性文档重写说明
-
----
-
-### [opendatalab/MinerU](https://github.com/opendatalab/MinerU) `✅ 正式版` `mineru-4.4.1-released`
-
-发布时间：2026-12-09（4 小时前）｜ [查看 Release](https://github.com/opendatalab/MinerU/releases/tag/mineru-4.4.1-released)
-
-*（原文，翻译暂不可用）*
-
-修复了 WebUI 中超长单页图片拆分为多页 PDF 后无法选择解析页码范围的问题。
-
-Fixed a WebUI issue that prevented users from choosing which pages to parse after a tall image was split into a multi-page PDF.
-
----
-
-### [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) `✅ 正式版` `v1.20.4`
-
-发布时间：2026-12-09（1 小时前）｜ [查看 Release](https://github.com/appshubcc/Bettbox/releases/tag/v1.20.4)
-
-## 新功能
-- 新增壁纸中心，支持历史记录和独立精细化设置调整
-- 以更好的方式恢复覆写 DNS，同时支持私有DNS
-- 组网节点新增启动后连接开关以自动加入组网 (#727)
-- 托管模式下落地节点可选节点库内的常规节点作为前置代理 (#718)
-- 更精准的禁用 QUIC，可选自动放行直连DIRECT流量
-- 新增按钮样式选项：圆形、分组、胶囊
-- 代理组高级设置新增测速间隔和延迟容差
-- 自定义分流支持本地规则集文件
-- 配置列表和节点列表支持自动显示搜索按钮
-- 面板可选 Zashboard、MetaCubeXD、Yacd
-- 放宽限制，注入单节点可以加入任意代理组
-
-## 优化
-- 代理组变更优化为纯事件驱动，清理原残留轮询逻辑
-- 优化节点分享链接导入的解析逻辑兼容更多链接格式
-- 桌面端开机自启并自动连接时等网络就绪再启动代理
-- 流量统计概览和吞吐量图表重新设计的UI细节
-- WebDAV 客户端兼容性增强 (123网盘)
-- 分段按钮的点击水波纹与按钮形状保持一致 (#723) by suplzzz
-- 规则覆写的拖动手柄支持触摸拖动 (#700) by SainoNamkho
-- Android 系统 DNS 改为取默认物理网络的设置 (#696) by ICEY16360
-- Android 应用升级改用兼容性更好的默认安装器
-- 分屏或失去焦点时，保持前台状态并继续刷新
-- 优化macOS跟随系统外观切换浅色/深色逻辑
-- 调整默认UA格式以兼容更多服务商 (#722) by xwxYa
-- 覆写脚本引擎升级兼容更多ES2026新语法
-
-## 修复
-- 修复桌面端连接页面偶尔变成空白 (#726) by Herselfta
-- 导入校验时忽略 external-ui 相关字段，避免导入失败 (#721) by VillagerTom
-- 覆写规则指向不存在的策略组时，自动丢弃该规则，不再导致配置加载失败
-- Windows 升级时确保优雅退出事件正常生效
-- 桌面端窗口隐藏时，不再因焦点事件恢复前台
-- 修复小窗口里提示遮罩的位置异常
-- 修复 Android TV 遥控器焦点问题
-- Tailscale 通过前置代理连接时UDP会话失效自动重建
-- 切换代理组时，不再自动重测依赖它的落地节点 (#703) by IsoLeyN
-- 更新内核至最新主线版本，更加稳定
-# Bettbox 正式版本发布
-
----
-
----
-
-| **OS/ 系统** | **Requirements / 版本要求** | **Direct Links / 点击直链下载** |
-|:---:|:---|:---|
-| | macOS 12.0+ | |
-| | Android 8.0+
-*(Compatible with Android TV)* | 
-|
-| | Windows 8.1+
-*(Compatible for Older CPU)* | 
-|
-| | Linux Kernel 5.4+
-*(Compatible for Older CPU)* | 
-|
-
----
-
----
-
----
-
-### [z-mio/ParseHub](https://github.com/z-mio/ParseHub) `✅ 正式版` `v2.4.9`
-
-发布时间：2026-12-09（4 小时前）｜ [查看 Release](https://github.com/z-mio/ParseHub/releases/tag/v2.4.9)
-
-*  fix: 修复分享短链跳转解析
-
----
-
-### [z-mio/parse_hub_bot](https://github.com/z-mio/parse_hub_bot) `✅ 正式版` `v2.2.9`
-
-发布时间：2026-12-09（4 小时前）｜ [查看 Release](https://github.com/z-mio/parse_hub_bot/releases/tag/v2.2.9)
-
-*（原文，翻译暂不可用）*
-
-*  chore: 升级 parsehub 至 2.4.2
-*  chore: 升级 kurigram 至 2.2.27 并适配移除的 loop 参数
-*  chore: 升级 parsehub 至 2.4.3
-*  chore: 升级 parsehub 至 2.4.4
-*  chore: 升级 kurigram 至 2.2.28 并更新全部依赖
-*  chore: 升级 parsehub 至 2.4.5
-*  chore: 升级 parsehub 至 2.4.6
-*  chore: 升级 parsehub 至 2.4.8
-
----
-
-### [hicccc77/WeFlow](https://github.com/hicccc77/WeFlow) `✅ 正式版` `2500`
-
-发布时间：2026-12-09（3 小时前）｜ [查看 Release](https://github.com/hicccc77/WeFlow/releases/tag/2500)
-
-*（原文，翻译暂不可用）*
-
-# 2026.12
-
-哪来的傻逼貌似没见你跟我说过呢，好像冒名顶替加蹭流量了呢小弟弟
-
-https://linux.do/t/topic/3324781
-
-<img width="542" height="248" alt="image" src="https://github.com/user-attachments/assets/d781deed-9e72-46ab-91c2-7cef466a6743" />
-
-<img width="1280" height="995" alt="image" src="https://github.com/user-attachments/assets/afacf7db-ed2b-4576-a012-20ae17546a9b" />
-
----
-
-### [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) `📝 提交` `af252cb`
-
-发布时间：2026-12-09（4 小时前）｜ [查看提交](https://github.com/1c7/chinese-independent-developer/commit/af252cb0b506b8d6436d51e5fb2def251527f5e5)
-
-更新 okdata 条目：平台和接口数量、试用额度 (#2230)
-
----
-
-### [xgit01/sgkrank](https://github.com/xgit01/sgkrank) `📝 提交` `eade885`
-
-发布时间：2026-12-09（2 小时前）｜ [查看提交](https://github.com/xgit01/sgkrank/commit/eade885a5b03d701549128cb095c391e3e98f370)
-
-修改情报局社工库
-
----
-
-### [ArvinLovegood/go-stock](https://github.com/ArvinLovegood/go-stock) `✅ 正式版` `v2026.12.10.1-release`
-
-发布时间：2026-12-09（3 小时前）｜ [查看 Release](https://github.com/ArvinLovegood/go-stock/releases/tag/v2026.12.10.1-release)
-
-*（原文，翻译暂不可用）*
-
-### 更新内容
-
-- feat: 在自选股列表添加个股异动画像弹窗功能 (fb83c3e)
-
-**完整变更**: v2026.12.09.2-release...v2026.12.10.1-release
-
----
-
-### [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub) `✅ 正式版` `v2026.12.9-8831.ga1c026c`
-
-发布时间：2026-12-09（4 小时前）｜ [查看 Release](https://github.com/DIYgod/RSSHub/releases/tag/v2026.12.9-8831.ga1c026c)
-
-*（原文，翻译暂不可用）*
-
-Source commit: a1c026c7ae0f2ca4b8fc1c164d4ba5d05ee24d0d
-
-Changes since v2026.12.9-8830.g7d95a48:
-- a1c026c fix: limit pin detail fetch concurrency (#24187)
-- c74eec1 chore: bump devenv from `a025877` to `6987ab2` in the nix group (#24193)
-- 81eb344 chore: bump knip from 6.51.1 to 6.52.0 (#24192)
-- 5f4dc3e chore: bump rate-limiter-flexible from 11.6.2 to 11.7.1 (#24191)
-- e68da27 chore: bump p-map from 7.1.1 to 7.1.2 (#24190)
-- f0849cc chore: bump tsrs (#24188)
-- fc2cb50 chore: bump tldts from 7.6.4 to 7.6.5 (#24189)
-
----
-
-### [concord-net/FlClash](https://github.com/concord-net/FlClash) `🧪 测试版` `v0.9.6-pre.1+2`
-
-发布时间：2026-12-09（40 分钟前）｜ [查看 Release](https://github.com/concord-net/FlClash/releases/tag/v0.9.6-pre.1%2B2)
-
-*（原文，翻译暂不可用）*
-
-### Features
-- **icons,site** Refreshed app and tray icons
-- **app** A new orange-red default accent, dashboard cards that rearrange in place, smoother sheets and page transitions, and starting without a profile sends all traffic direct
-- **proxies,profiles** Delay tests show each node's result as soon as it arrives, and large proxy lists sort, filter and search faster
-- **dashboard** The outbound IP gets a purity score, a second status card shows run time, profile and mode, and the start button has a new animation
-- **usage** A traffic statistics page with totals, the proxied share and rankings by app, domain and node, and an optional dashboard card for today's usage
-- **requests** The Requests page shows each connection's rule, chain and timeline, and orders connections by traffic or speed
-- **mitm** HTTPS decryption modules in the Surge, Loon and Quantumult X formats, with each module's hosts and changes shown on their pages
-- **tailscale** Join a tailnet with Tailscale from its own settings page, with live status
-- **core** Built on the new Concord core, with NaiveProxy, OpenVPN and Tailscale proxies, smart groups, inbound listeners from profiles, and profiles of hundreds of thousands of nodes
-
-### Bug Fixes
-- **config** Settings offer only the TUN stacks, congestion controls and keys the core actually uses
-- **desktop,helper** The desktop Helper reports its service state correctly, macOS and Windows stop mistaking idle network activity for a change, and the Linux tray icon and system proxy work on more desktops
-- **android** Restarting or stopping the VPN while it starts or restarts now ends in the state you asked for, and the dashboard no longer rechecks a network that did not change
 
 ---
 
@@ -300,8 +22,9 @@ Changes since v2026.12.9-8830.g7d95a48:
 
 | 项目 | 最新版本 | 类型 | 更新时间 | 距今 |
 |---|---|---|---|---|
-| [concord-net/FlClash](https://github.com/concord-net/FlClash) | `v0.9.6-pre.1+2` | 测试版 | 2026-12-09 | 40 分钟前 |
-| [AIsouler/MyClash](https://github.com/AIsouler/MyClash) | — | 提交 | 2026-12-09 | 43 分钟前 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `loop-v0.2.7` | 正式版 | 2026-12-09 | 2 分钟前 |
+| [concord-net/FlClash](https://github.com/concord-net/FlClash) | `v0.9.6-pre.1+2` | 测试版 | 2026-12-09 | 42 分钟前 |
+| [AIsouler/MyClash](https://github.com/AIsouler/MyClash) | — | 提交 | 2026-12-09 | 45 分钟前 |
 | [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) | `v1.20.4` | 正式版 | 2026-12-09 | 1 小时前 |
 | [xgit01/sgkrank](https://github.com/xgit01/sgkrank) | — | 提交 | 2026-12-09 | 2 小时前 |
 | [hicccc77/WeFlow](https://github.com/hicccc77/WeFlow) | `2500` | 正式版 | 2026-12-09 | 3 小时前 |
@@ -319,7 +42,7 @@ Changes since v2026.12.9-8830.g7d95a48:
 | [ZCShou/GoGoGo](https://github.com/ZCShou/GoGoGo) | `v2.6.3` | 正式版 | 2026-12-09 | 6 小时前 |
 | [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) | `latest` | 正式版 | 2026-12-09 | 6 小时前 |
 | [UniClipboard/UniClipboard](https://github.com/UniClipboard/UniClipboard) | `cli/v2.4.0-build.4` | 测试版 | 2026-12-09 | 6 小时前 |
-| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-09 | 6 小时前 |
+| [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | — | 提交 | 2026-12-09 | 7 小时前 |
 | [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | `v0.12.2` | 正式版 | 2026-12-09 | 7 小时前 |
 | [tingaicompass/AI-Compass](https://github.com/tingaicompass/AI-Compass) | — | 提交 | 2026-12-09 | 7 小时前 |
 | [elie222/rakazo](https://github.com/elie222/rakazo) | `v0.23.0` | 正式版 | 2026-12-09 | 8 小时前 |
@@ -327,7 +50,6 @@ Changes since v2026.12.9-8830.g7d95a48:
 | [xiaoyaDev/xiaoya-alist](https://github.com/xiaoyaDev/xiaoya-alist) | — | 提交 | 2026-12-09 | 8 小时前 |
 | [StevenBlack/hosts](https://github.com/StevenBlack/hosts) | `3.16.136` | 正式版 | 2026-12-09 | 11 小时前 |
 | [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | `v0.8.40` | 正式版 | 2026-12-09 | 11 小时前 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `skill-v4.13.6` | 测试版 | 2026-12-09 | 12 小时前 |
 | [t59688/newsnook](https://github.com/t59688/newsnook) | `v1.9.4` | 正式版 | 2026-12-09 | 12 小时前 |
 | [XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection) | — | 提交 | 2026-12-09 | 13 小时前 |
 | [ngosang/trackerslist](https://github.com/ngosang/trackerslist) | — | 提交 | 2026-12-08 | 14 小时前 |
