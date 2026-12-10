@@ -1,26 +1,26 @@
 # 历史译文缺口诊断
 
-生成时间：2026-12-09T14:19:27.845Z
+生成时间：2026-12-10T05:24:04.334Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
 - 仓库数：241
-- 缓存条目数：3075
-- Release 总数：10271
-- 符合检查条件的 Release：6204
-- 有效缓存：2597
-- 缺失译文：3594
-- 哈希过期：13
+- 缓存条目数：3094
+- Release 总数：10284
+- 符合检查条件的 Release：6215
+- 有效缓存：2608
+- 缺失译文：3593
+- 哈希过期：14
 - 无效译文：0
-- 跳过（作者已提供中文）：254
+- 跳过（作者已提供中文）：256
 - 跳过（原文过短或中文占比过高）：3813
 
 ## 缺口分类
 
-- missing：3594
-- stale_hash：13
+- missing：3593
+- stale_hash：14
 
 ## 缺失译文条目（最多 100 条）
 
@@ -106,6 +106,7 @@
 - [guangxiangdebizi/FinanceMCP — v4.7.1](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v4.7.1) — `rel:292798976`（missing）
 - [guangxiangdebizi/FinanceMCP — v1.0.0](https://github.com/guangxiangdebizi/FinanceMCP/releases/tag/v1.0.0) — `rel:228671707`（missing）
 - [wink-wink-wink555/MarkiNote — 🚀 MarkiNote v3.0.0 - The AI Agent Update](https://github.com/wink-wink-wink555/MarkiNote/releases/tag/v3.0.0) — `rel:307597085`（missing）
+- [rootSunc/CNEquity — 0.28.0 · 快讯换源、通达信恢复、升级与新湖验收修复](https://github.com/rootSunc/CNEquity/releases/tag/v0.28.0) — `rel:475938014`（missing）
 - [rootSunc/CNEquity — 0.27.0 · 日更内存和审计耗时大幅下降、通达信卡死与同花顺盘中日线修复，北向资金净额退役并删除期货分钟线](https://github.com/rootSunc/CNEquity/releases/tag/v0.27.0) — `rel:471596096`（missing）
 - [rootSunc/CNEquity — 0.26.0 · 取数全部改由统一内核完成并移除东方财富 push2，未完成 0.25 升级的湖不能再升级](https://github.com/rootSunc/CNEquity/releases/tag/v0.26.0) — `rel:463590601`（missing）
 - [rootSunc/CNEquity — 0.25.0 · 数据、修订和抓取台账全部收进湖目录，旧目录布局退役，升级需运行一次 `cne upgrade --apply`](https://github.com/rootSunc/CNEquity/releases/tag/v0.25.0) — `rel:456359173`（missing）
@@ -123,6 +124,5 @@
 - [rootSunc/CNEquity — 0.13.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.13.0) — `rel:402234458`（missing）
 - [rootSunc/CNEquity — 0.12.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.12.0) — `rel:397808016`（missing）
 - [rootSunc/CNEquity — 0.11.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.11.0) — `rel:392220733`（missing）
-- [rootSunc/CNEquity — 0.10.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.10.0) — `rel:391666108`（missing）
 
 其余 3507 条详见 Actions 工件 `translation-gaps`。
