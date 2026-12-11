@@ -1,25 +1,25 @@
 # 历史译文缺口诊断
 
-生成时间：2026-12-10T21:44:51.397Z
+生成时间：2026-12-11T11:18:36.624Z
 
 > 本报告由工作流自动生成；仅诊断，不修改 state.json。
 
 ## 统计
 
-- 仓库数：241
-- 缓存条目数：3107
-- Release 总数：10295
-- 符合检查条件的 Release：6223
-- 有效缓存：2605
-- 缺失译文：3604
+- 仓库数：243
+- 缓存条目数：3131
+- Release 总数：10311
+- 符合检查条件的 Release：6236
+- 有效缓存：2622
+- 缺失译文：3600
 - 哈希过期：14
 - 无效译文：0
 - 跳过（作者已提供中文）：259
-- 跳过（原文过短或中文占比过高）：3813
+- 跳过（原文过短或中文占比过高）：3816
 
 ## 缺口分类
 
-- missing：3604
+- missing：3600
 - stale_hash：14
 
 ## 缺失译文条目（最多 100 条）
@@ -94,6 +94,7 @@
 - [Teamper/JHS — JHS 4.5.0](https://github.com/Teamper/JHS/releases/tag/v4.5.0) — `rel:331899917`（missing）
 - [Teamper/JHS — JHS 4.4.1](https://github.com/Teamper/JHS/releases/tag/v4.4.1) — `rel:331893094`（missing）
 - [eternity4719/HowToLiveBetter — 电子书（EPUB / PDF / 离线 HTML / Anki，自动更新）](https://github.com/eternity4719/HowToLiveBetter/releases/tag/epub-latest) — `rel:391356253`（stale_hash）
+- [kenischu/ReSource — 3.1.1](https://github.com/kenischu/ReSource/releases/tag/3.1.1) — `rel:477458616`（missing）
 - [kenischu/ReSource — 2.0.8](https://github.com/kenischu/ReSource/releases/tag/2.0.8) — `rel:307880275`（missing）
 - [kenischu/ReSource — 1.8.23](https://github.com/kenischu/ReSource/releases/tag/1.8.23) — `rel:284477468`（missing）
 - [daimiaopeng/coolapk-desktop — 酷安 v1.21.0](https://github.com/daimiaopeng/coolapk-desktop/releases/tag/v1.21.0) — `rel:392071623`（missing）
@@ -123,6 +124,5 @@
 - [rootSunc/CNEquity — 0.14.1](https://github.com/rootSunc/CNEquity/releases/tag/v0.14.1) — `rel:403239441`（missing）
 - [rootSunc/CNEquity — 0.13.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.13.0) — `rel:402234458`（missing）
 - [rootSunc/CNEquity — 0.12.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.12.0) — `rel:397808016`（missing）
-- [rootSunc/CNEquity — 0.11.0](https://github.com/rootSunc/CNEquity/releases/tag/v0.11.0) — `rel:392220733`（missing）
 
-其余 3518 条详见 Actions 工件 `translation-gaps`。
+其余 3514 条详见 Actions 工件 `translation-gaps`。
