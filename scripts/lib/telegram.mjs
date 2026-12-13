@@ -1,25 +1,10 @@
 import { CAT_LABELS, classifyProject } from '../categories.mjs';
 import { fetchTimeout, sleep } from './github.mjs';
 import { cachedProjectSummary } from './summaries.mjs';
-import { escHtml, isNoisyBuild, normalizeNote } from './text.mjs';
+import { escHtml, isNoisyBuild } from './text.mjs';
 
-const CONV_ZH = {
-  feat: '新增',
-  fix: '修复',
-  perf: '优化',
-  refactor: '重构',
-  docs: '文档',
-  chore: '维护',
-  ci: 'CI',
-  build: '构建',
-  style: '样式',
-  test: '测试',
-  revert: '回退',
-};
-
-const RICH_MAX_CHARS = 28000; // Bot API 10.1+ sendRichMessage 上限 32,768，留足安全余量
+const RICH_MAX_CHARS = 28000;
 const LEGACY_MAX_CHARS = 4000;
-const RICH_NOTE_MAX_CHARS = 1400;
 
 export function telegramUrl(value) {
   try {
@@ -69,184 +54,8 @@ export function filterTelegramProjects(fresh, state, { pushCommitOnly = false, s
   return { eligible, skippedDuplicate, skippedCommitOnly, skippedNoisy };
 }
 
-// 计算清洗后发布说明的列表变更条数，生成简洁零重复的折叠标题（如「查看更新说明 · 5 条变更」）
-export function buildDetailsSummary(noteText) {
-  const cleaned = String(noteText || '').replace(/```[\s\S]*?```/g, '');
-  let bulletCount = 0;
-  for (const rawLine of cleaned.split('\n')) {
-    const line = rawLine.trim();
-    if (/^(?:[-*•◦]\s+\S|\d+\.\s+\S)/.test(line)) bulletCount++;
-  }
-  return bulletCount > 0 ? `查看更新说明 · ${bulletCount} 条变更` : '查看更新说明';
-}
-
-// 去除正文开头与卡片头部重复的纯版本号行或纯日期行（如 "0.4.26" / "2026-12-13"）
-function stripLeadingMetaLines(noteText, tag = '') {
-  const normalizedTag = String(tag || '').trim().replace(/^v/i, '').toLowerCase();
-  const lines = String(noteText || '').split('\n');
-  let i = 0;
-  while (i < lines.length) {
-    const raw = lines[i].trim();
-    if (!raw) { i++; continue; }
-    const plain = raw.replace(/^#{1,6}\s+/, '').replace(/^\*\*|\*\*$/g, '').trim();
-    const isDateOnly = /^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(plain);
-    const plainVer = plain.replace(/^v/i, '').toLowerCase();
-    const isTagOnly = (normalizedTag && plainVer === normalizedTag) ||
-      /^v?\d+(?:\.\d+){1,3}(?:[-+][\w.-]+)?(?:\s*\(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}\))?$/i.test(plain);
-    if (isDateOnly || isTagOnly) {
-      i++;
-      continue;
-    }
-    break;
-  }
-  return lines.slice(i).join('\n').trim();
-}
-function getReleaseNoteSource(project) {
-  const latest = project?.latest;
-  const raw = project?.zh
-    || latest?.zh
-    || latest?.authorZh
-    || latest?.body
-    || '';
-  return normalizeNote(raw);
-}
-
-// 从清洗后的中文发布说明中提取 1~2 条核心更新要点（约 80 字以内）；无正文时回退到项目简介
-export function extractReleaseHighlight(project, state, maxLen = 84) {
-  const cleaned = getReleaseNoteSource(project, state)
-    .replace(/```[\s\S]*?```/g, '')
-    .replace(/^\|.*\|$/gm, '');
-
-  const items = [];
-  for (const rawLine of cleaned.split('\n')) {
-    const line = rawLine.trim();
-    if (!line || /^#{1,6}\s/.test(line) || /^---+$/.test(line) || /^>\s*\[!/.test(line)) continue;
-    let text = line
-      .replace(/^>\s*/, '')
-      .replace(/^[-*•◦]\s+/, '')
-      .replace(/^\d+\.\s+/, '')
-      .replace(/\*\*([^*\n]+)\*\*/g, '$1')
-      .replace(/`([^`\n]+)`/g, '$1')
-      .replace(/https?:\/\/\S+/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!text) continue;
-    text = text.replace(/^(feat|fix|perf|refactor|docs|chore|ci|build|style|test|revert)\s*[:：]\s*/i, (_, type) => (
-      `${CONV_ZH[type.toLowerCase()] || type}：`
-    ));
-    text = text.replace(/^(新增|修复|优化|重构|文档|维护)：\1/, '$1：').replace(/[。.]$/, '');
-    if (text.length < 4) continue;
-    if (items.length >= 1 && /\p{Script=Han}/u.test(items[0]) && !/\p{Script=Han}/u.test(text)) break;
-    items.push(text);
-    if (items.length >= 2 || items.join('；').length >= 48) break;
-  }
-
-  if (!items.length) {
-    return (project.summary ?? cachedProjectSummary(project, state)).trim();
-  }
-  const joined = items.join('；');
-  if (joined.length <= maxLen) return joined;
-  return `${joined.slice(0, maxLen - 1).replace(/[，、；：,.;:\s]+$/, '')}…`;
-}
-
-function formatRichInline(text) {
-  return escHtml(text)
-    .split(/(`[^`\n]+`)/g)
-    .map((part) => {
-      if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
-        return `<code>${part.slice(1, -1)}</code>`;
-      }
-      let out = part.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
-      out = out.replace(
-        /^(feat|fix|perf|refactor|docs|chore|ci|build|style|test|revert)\s*[:：]\s*/i,
-        (_, type) => `<b>[${CONV_ZH[type.toLowerCase()] || type}]</b> `
-      );
-      out = out.replace(/(<b>\[([^\]]+)\]<\/b>) \2(?=[：:\s]|[\u4e00-\u9fff])/g, '$1 ');
-      return out;
-    })
-    .join('');
-}
-
-// 将清洗后的发布说明转为 Telegram Bot API 10.1+ Rich HTML 结构块（<ul>/<ol>/<blockquote>/<pre>/<p>）
-export function renderRichReleaseBody(noteText, maxChars = RICH_NOTE_MAX_CHARS) {
-  let src = String(noteText || '').trim();
-  if (!src) return '';
-  if (src.length > maxChars) {
-    src = `${src.slice(0, maxChars - 1).replace(/\s+\S*$/, '')}…`;
-  }
-
-  const blocks = [];
-  const segments = src.split(/(```[^\n]*\n[\s\S]*?```)/g);
-  for (const segment of segments) {
-    const codeMatch = segment.match(/^```[^\n]*\n([\s\S]*?)```$/);
-    if (codeMatch) {
-      blocks.push(`<pre><code>${escHtml(codeMatch[1].replace(/\n$/, ''))}</code></pre>`);
-      continue;
-    }
-
-    const lines = segment.split('\n');
-    let listType = null;
-    let listItems = [];
-    let quoteLines = [];
-
-    const flushList = () => {
-      if (!listItems.length) return;
-      blocks.push(`<${listType}>${listItems.map((item) => `<li>${item}</li>`).join('')}</${listType}>`);
-      listType = null;
-      listItems = [];
-    };
-    const flushQuote = () => {
-      if (!quoteLines.length) return;
-      blocks.push(`<blockquote>${quoteLines.join('<br/>')}</blockquote>`);
-      quoteLines = [];
-    };
-
-    for (const rawLine of lines) {
-      const line = rawLine.trim();
-      if (!line || /^---+$/.test(line)) {
-        flushList();
-        flushQuote();
-        continue;
-      }
-      if (/^>\s*\[!/.test(line)) continue;
-      if (line.startsWith('>')) {
-        flushList();
-        const q = line.replace(/^>\s*/, '').replace(/^#{1,6}\s+/, '');
-        if (q) quoteLines.push(formatRichInline(q));
-        continue;
-      }
-      flushQuote();
-
-      const heading = line.match(/^#{1,6}\s+(.+)$/);
-      if (heading) {
-        flushList();
-        blocks.push(`<p><b>${formatRichInline(heading[1])}</b></p>`);
-        continue;
-      }
-      const ul = line.match(/^[-*•◦]\s+(.+)$/);
-      if (ul) {
-        if (listType && listType !== 'ul') flushList();
-        listType = 'ul';
-        listItems.push(formatRichInline(ul[1]));
-        continue;
-      }
-      const ol = line.match(/^\d+\.\s+(.+)$/);
-      if (ol) {
-        if (listType && listType !== 'ol') flushList();
-        listType = 'ol';
-        listItems.push(formatRichInline(ol[1]));
-        continue;
-      }
-      flushList();
-      blocks.push(`<p>${formatRichInline(line)}</p>`);
-    }
-    flushList();
-    flushQuote();
-  }
-  return blocks.join('');
-}
-
-export function buildTelegramDigest(projects, state, dashboard = '', { rich = true, nestedButtons = true } = {}) {
+// 极简通知版式：不含折叠框与更新正文，仅通知「谁更新了、干嘛的、版本与看板直达链接」
+export function buildTelegramDigest(projects, state, dashboard = '', { rich = true } = {}) {
   const boardUrl = telegramUrl(dashboard);
   const replyMarkup = boardUrl && !rich
     ? { inline_keyboard: [[{ text: '打开完整看板', url: boardUrl }]] }
@@ -256,7 +65,6 @@ export function buildTelegramDigest(projects, state, dashboard = '', { rich = tr
     : '';
   const maxChars = rich ? RICH_MAX_CHARS : LEGACY_MAX_CHARS;
 
-  // 纯按发布时间倒序排列，最新发布的项目始终排在最上方
   const ordered = [...projects].sort((a, b) => {
     const ta = Date.parse(a.latest?.published_at || a.commit?.date || '') || 0;
     const tb = Date.parse(b.latest?.published_at || b.commit?.date || '') || 0;
@@ -286,54 +94,28 @@ export function buildTelegramDigest(projects, state, dashboard = '', { rich = tr
     const catLabel = cat.secondary || (cat.primary !== 'other' ? CAT_LABELS[cat.primary] : '');
     const titleLine = catLabel ? `${name} · ${escHtml(catLabel)}` : name;
 
-    const highlight = extractReleaseHighlight(project, state);
+    const description = escHtml((project.summary ?? cachedProjectSummary(project, state)).trim());
     const typeLabel = latest
       ? (latest.prerelease ? '🟠 <b>测试版</b>' : '🟢 <b>正式版</b>')
       : '📝 <b>仅提交</b>';
     const version = escHtml(latest?.tag || commit?.sha?.slice(0, 7) || '查看更新');
     const url = telegramUrl(latest?.url || commit?.url);
+    const versionLabel = url ? `<a href="${escHtml(url).replace(/"/g, '&quot;')}">${version}</a>` : version;
     const detailUrl = boardUrl ? `${boardUrl}?project=${encodeURIComponent(full)}` : '';
+    const detailLabel = detailUrl ? `<a href="${escHtml(detailUrl).replace(/"/g, '&quot;')}">看板详情</a>` : '';
     const time = date ? stamps[index].slice(11) : stamps[index].slice(5).replace('T', ' ');
+    const metadata = [typeLabel, time, versionLabel, detailLabel].filter(Boolean).join(' · ');
 
-    let entry;
-    if (rich) {
-      const versionChip = `<code>${version}</code>`;
-      const metaParts = [typeLabel, time, versionChip];
-      const noteSource = stripLeadingMetaLines(getReleaseNoteSource(project, state), latest?.tag);
-      const richBody = renderRichReleaseBody(noteSource);
-      const actionButtons = [];
-      if (detailUrl) actionButtons.push(`<tg-button type="url" url="${escHtml(detailUrl).replace(/"/g, '&quot;')}">在看板查看</tg-button>`);
-      if (url) actionButtons.push(`<tg-button type="url" url="${escHtml(url).replace(/"/g, '&quot;')}">GitHub Release</tg-button>`);
-      const actionLinks = [
-        detailUrl ? `<a href="${escHtml(detailUrl).replace(/"/g, '&quot;')}">在看板查看</a>` : '',
-        url ? `<a href="${escHtml(url).replace(/"/g, '&quot;')}">GitHub Release</a>` : '',
-      ].filter(Boolean).join(' · ');
+    const entry = rich
+      ? `<h3>${titleLine}</h3><p>${description ? `${description}<br/>` : ''}${metadata}</p>`
+      : [`<b>${name}</b>${catLabel ? ` · ${escHtml(catLabel)}` : ''}`, description, metadata].filter(Boolean).join('\n');
 
-      const actionsHtml = nestedButtons && actionButtons.length
-        ? `<tg-button-row>${actionButtons.join('')}</tg-button-row>`
-        : (actionLinks ? `<p>${actionLinks}</p>` : '');
-
-      const summaryText = escHtml(buildDetailsSummary(noteSource));
-      const detailsBlock = richBody
-        ? `<details><summary>${summaryText}</summary>${richBody}${actionsHtml}</details>`
-        : `<p>${escHtml(highlight || '暂无更新说明')}${actionLinks ? `<br/>${actionLinks}` : ''}</p>`;
-
-      entry = `<h3>${titleLine}</h3><p>${metaParts.join(' · ')}</p>${detailsBlock}`;
-    } else {
-      const versionLabel = url ? `<a href="${escHtml(url).replace(/"/g, '&quot;')}">${version}</a>` : version;
-      const detailLabel = detailUrl ? `<a href="${escHtml(detailUrl).replace(/"/g, '&quot;')}">看板详情</a>` : '';
-      const metadata = [typeLabel, time, versionLabel, detailLabel].filter(Boolean).join(' · ');
-      const highlightLine = highlight ? `• ${escHtml(highlight)}` : '';
-      entry = [`<b>${name}</b>${catLabel ? ` · ${escHtml(catLabel)}` : ''}`, metadata, highlightLine].filter(Boolean).join('\n');
-    }
-
-    const separator = rich ? '\n' : '\n\n';
-    if (current.projects.length && current.text.length + entry.length + separator.length + bottomButton.length > maxChars) {
+    if (current.projects.length && current.text.length + entry.length + 2 + bottomButton.length > maxChars) {
       current.text += (bottomButton ? `\n${bottomButton}` : '');
       batches.push(current);
       current = { text: title, projects: [], replyMarkup };
     }
-    current.text += `${separator}${entry}`;
+    current.text += `\n\n${entry}`;
     current.projects.push(project);
   }
   if (current.projects.length) {
@@ -388,31 +170,17 @@ export async function sendDigest(projects, state, {
     return sent;
   }
 
-  const batches = buildTelegramDigest(projects, state, dashboard, { rich: true, nestedButtons: true });
+  const batches = buildTelegramDigest(projects, state, dashboard, { rich: true });
   for (const [index, batch] of batches.entries()) {
     if (index > 0) await sleep(1100);
     const label = `批次 ${index + 1}`;
     try {
-      let res = await post('sendRichMessage', { rich_message: { html: batch.text } });
-      let result = await res.json();
+      const res = await post('sendRichMessage', { rich_message: { html: batch.text } });
+      const result = await res.json();
       if (res.ok && result.ok) {
         sent.push(...batch.projects);
         console.log(`Telegram 富消息已发送，项目数 ${batch.projects.length}${silent ? '（夜间静音）' : ''}`);
-        continue;
-      }
-      // 若服务端不接受折叠块内嵌按钮，自动降级为折叠块内链接重试一次 Rich Message
-      if (res.status === 400) {
-        console.warn(`Telegram 拒绝内嵌按钮富消息: HTTP 400，${label}，改用无内嵌按钮富消息重试`);
-        const [plainRich] = buildTelegramDigest(batch.projects, state, dashboard, { rich: true, nestedButtons: false });
-        res = await post('sendRichMessage', { rich_message: { html: plainRich.text } });
-        result = await res.json();
-        if (res.ok && result.ok) {
-          sent.push(...plainRich.projects);
-          console.log(`Telegram 富消息（链接版）已发送，项目数 ${plainRich.projects.length}${silent ? '（夜间静音）' : ''}`);
-          continue;
-        }
-      }
-      if ([400, 404].includes(res.status)) {
+      } else if ([400, 404].includes(res.status)) {
         console.warn(`Telegram 拒绝富消息: HTTP ${res.status}，${label}，回退普通消息`);
         await sendLegacy(batch.projects, label);
       } else {

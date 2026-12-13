@@ -93,17 +93,23 @@ button { cursor: pointer; }
   justify-content: flex-end;
   gap: 8px;
 }
-.topbar .theme-toggle {
+.topbar .topbar-icon {
   display: grid;
   place-items: center;
   width: 44px;
   height: 46px;
   background: var(--card);
   border-color: var(--line-strong);
+  color: var(--fg);
+  text-decoration: none;
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
-.topbar .theme-toggle:hover { border-color: var(--accent); }
-.theme-toggle svg {
+.topbar .topbar-icon:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.topbar-icon svg {
   width: 19px;
   height: 19px;
   fill: none;
@@ -183,6 +189,10 @@ button { cursor: pointer; }
 @media (max-width: 480px) {
   .brand-block { display: contents; }
   .meta { font-size: 11px; }
+  .topbar-controls { gap: 6px; }
+  .topbar .topbar-icon { width: 40px; height: 42px; flex-basis: 40px; }
+  .search { flex: 0 1 5.2rem; width: 5.2rem; min-height: 42px; padding: 0 6px; }
+  .search input { padding: 8px 0; }
 }
 
 .feed-panel {

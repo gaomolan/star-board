@@ -67,7 +67,7 @@ export function buildSiteData(results, _fresh = [], startedAt = new Date()) {
 export function renderSite(repoSlug = process.env.REPO_SLUG || '') {
   const html = readFileSync(SITE_TEMPLATE, 'utf8');
   if (!/^[\w.-]+\/[\w.-]+$/.test(repoSlug)) return html;
-  return html.replace(
+  return html.replaceAll(
     'href="https://github.com/gaomolan/star-board"',
     `href="https://github.com/${repoSlug}"`
   );

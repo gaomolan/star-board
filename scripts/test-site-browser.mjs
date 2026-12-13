@@ -69,6 +69,7 @@ try {
       await cards.first().waitFor();
 
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), '⭐ Star-board');
+      assert.equal(await page.locator('#repoLink').getAttribute('href'), 'https://github.com/gaomolan/star-board');
       const brand = await page.locator('.brand').boundingBox();
       const meta = await page.locator('#meta').boundingBox();
       const searchBox = await page.locator('.search').boundingBox();
