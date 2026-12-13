@@ -28,18 +28,18 @@ const newerStable = {
   },
 };
 
-// 1. 极简通知富消息（无折叠、无更新正文、无横线，只留简介 + 版本链接 + 看板详情直达）
+// 1. 极简通知富消息（无更新正文、无横线；折叠框「详情」展开即「在看板查看」「GitHub Release」双按钮）
 const [single] = buildTelegramDigest([betaProject], {}, board);
 assert.match(single.text, /<p>⭐ <b>Star 更新<\/b> · 1 个项目 · 12-09<\/p>/);
-assert.match(single.text, /<h3>3m-ui · 面板<\/h3><p>用于管理 Mihomo 用户、订阅和节点的自托管网页面板。<br\/>🟠 <b>测试版<\/b> · 13:39 · /);
-assert.match(single.text, /a=1&amp;b=2">pre&lt;&amp;<\/a> · <a href="https:\/\/gaomolan\.github\.io\/star-board\/\?project=kazeyukiro%2F3m-ui">看板详情<\/a>/);
-assert.doesNotMatch(single.text, /<details>|<hr\/>|冗长更新正文/, '纯通知版不应包含折叠框、横线或更新正文');
+assert.match(single.text, /<h3>3m-ui · 面板<\/h3><p>用于管理 Mihomo 用户、订阅和节点的自托管网页面板。<br\/>🟠 <b>测试版<\/b> · 13:39 · <code>pre&lt;&amp;<\/code><\/p>/);
+assert.match(single.text, /<details><summary>详情<\/summary><tg-button-row><tg-button type="url" url="https:\/\/gaomolan\.github\.io\/star-board\/\?project=kazeyukiro%2F3m-ui">在看板查看<\/tg-button><tg-button type="url" url="https:\/\/github\.com\/kazeyukiro\/3m-ui\/releases\/tag\/pre\?a=1&amp;b=2">GitHub Release<\/tg-button><\/tg-button-row><\/details>/);
+assert.doesNotMatch(single.text, /<hr\/>|冗长更新正文/, '不应包含横线或冗长更新正文');
 assert.ok(single.text.includes(`<tg-button type="url" url="${board}">打开完整看板</tg-button>`));
 
 // 1b. 标准 sendMessage 兜底格式
 const [fallback] = buildTelegramDigest([betaProject], {}, board, { rich: false });
 assert.match(fallback.text, /<b>3m-ui<\/b> · 面板\n用于管理 Mihomo 用户、订阅和节点的自托管网页面板。\n🟠 <b>测试版<\/b> · 13:39 · /);
-assert.match(fallback.text, /\?project=kazeyukiro%2F3m-ui">看板详情<\/a>/);
+assert.match(fallback.text, /\?project=kazeyukiro%2F3m-ui">在看板查看<\/a>/);
 assert.deepEqual(fallback.replyMarkup.inline_keyboard, [[{ text: '打开完整看板', url: board }]]);
 
 // 2. 按发布时间倒序 + 头部正式/测试统计
