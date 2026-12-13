@@ -46,7 +46,7 @@ assert.match(richLinkFallback.text, /<p><a href="https:\/\/gaomolan\.github\.io\
 // 1c. 标准 sendMessage 兜底格式
 const [fallback] = buildTelegramDigest([betaProject], {}, board, { rich: false });
 assert.match(fallback.text, /<b>3m-ui<\/b> · 面板\n🟠 <b>测试版<\/b> · 13:39 · /);
-assert.match(fallback.text, /\?project=kazeyukiro%2F3m-ui">中文详情<\/a>/);
+assert.match(fallback.text, /\?project=kazeyukiro%2F3m-ui">看板详情<\/a>/);
 assert.deepEqual(fallback.replyMarkup.inline_keyboard, [[{ text: '打开完整看板', url: board }]]);
 
 // 2. 纯时间倒序 + 头部正式/测试统计

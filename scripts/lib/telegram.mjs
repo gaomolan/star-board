@@ -101,12 +101,11 @@ function stripLeadingMetaLines(noteText, tag = '') {
   }
   return lines.slice(i).join('\n').trim();
 }
-function getReleaseNoteSource(project, state) {
+function getReleaseNoteSource(project) {
   const latest = project?.latest;
   const raw = project?.zh
     || latest?.zh
     || latest?.authorZh
-    || (latest?.id != null ? state?.translations?.[`rel:${latest.id}`]?.zh : '')
     || latest?.body
     || '';
   return normalizeNote(raw);
@@ -322,7 +321,7 @@ export function buildTelegramDigest(projects, state, dashboard = '', { rich = tr
       entry = `<h3>${titleLine}</h3><p>${metaParts.join(' · ')}</p>${detailsBlock}`;
     } else {
       const versionLabel = url ? `<a href="${escHtml(url).replace(/"/g, '&quot;')}">${version}</a>` : version;
-      const detailLabel = detailUrl ? `<a href="${escHtml(detailUrl).replace(/"/g, '&quot;')}">中文详情</a>` : '';
+      const detailLabel = detailUrl ? `<a href="${escHtml(detailUrl).replace(/"/g, '&quot;')}">看板详情</a>` : '';
       const metadata = [typeLabel, time, versionLabel, detailLabel].filter(Boolean).join(' · ');
       const highlightLine = highlight ? `• ${escHtml(highlight)}` : '';
       entry = [`<b>${name}</b>${catLabel ? ` · ${escHtml(catLabel)}` : ''}`, metadata, highlightLine].filter(Boolean).join('\n');

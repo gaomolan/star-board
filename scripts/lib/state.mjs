@@ -115,16 +115,9 @@ export function pruneState(state, activeFullNames, { maxReleases = DEFAULT_MAX_R
 
   for (const key of Object.keys(state.translations || {})) {
     if (key.startsWith('rel:')) {
-      if (!liveReleaseIds.has(key)) {
-        delete state.translations[key];
-        stats.removedTranslations++;
-      } else if (state.translations[key]?.zh) {
-        const nextZh = normalizeNote(state.translations[key].zh);
-        if (nextZh !== state.translations[key].zh) {
-          state.translations[key].zh = nextZh;
-          stats.normalizedNotes++;
-        }
-      }
+      // 不再对英文 Release 做机器翻译，统一清理历史 rel:* 机翻缓存（作者双语中文保留在 rel.authorZh）
+      delete state.translations[key];
+      stats.removedTranslations++;
     } else if (key.startsWith('site-desc:')) {
       const repo = key.slice('site-desc:'.length);
       if (!activeSet.has(repo)) {

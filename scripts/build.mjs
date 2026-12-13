@@ -17,11 +17,7 @@ import {
   MAX_BODY_CHARS,
   MAX_ZH_CHARS,
   cleanBody,
-  isChineseDominant,
   isPrerelease,
-  isTranslationValid,
-  needsTranslation,
-  simpleHash,
   splitBilingual,
   stripDonation,
 } from './lib/text.mjs';
@@ -33,13 +29,9 @@ export {
   cachedProjectSummary,
   curatedProjectSummary,
   filterTelegramProjects,
-  isChineseDominant,
-  isTranslationValid,
-  needsTranslation,
   prepareProjectSummaries,
   renderSite,
   serializeSiteData,
-  simpleHash,
 };
 
 // ---------------- 配置 ----------------
@@ -49,9 +41,6 @@ const REPO_SLUG = process.env.REPO_SLUG || '';
 const STATE_PATH = process.env.STATE_PATH || 'state.json';
 const SITE_OUT_DIR = process.env.SITE_OUT_DIR || 'site-dist';
 const MAX_RELEASES = Math.max(1, parseInt(process.env.MAX_RELEASES_PER_REPO || String(DEFAULT_MAX_RELEASES_PER_REPO), 10));
-const BACKFILL_DAYS = parseInt(process.env.BACKFILL_DAYS || '30', 10);
-const BACKFILL_ALL = process.env.BACKFILL_ALL === '1';
-const AUTO_BACKFILL_BUDGET = Math.max(0, parseInt(process.env.AUTO_BACKFILL_BUDGET || '15', 10));
 const TEST_LIMIT = parseInt(process.env.TEST_LIMIT || '0', 10);
 const CONCURRENCY = 5;
 
@@ -84,7 +73,6 @@ async function main() {
   });
 
   const isFirstRun = Object.keys(state.repos).length === 0;
-  const backfillCutoff = Date.now() - BACKFILL_DAYS * 86400 * 1000;
   console.log(`star-board 启动${isFirstRun ? '（首次运行，建立基线）' : ''}，用户 ${GH_USER}，每库保留最近 ${MAX_RELEASES} 个 Release`);
 
   // 1. 拉取 star 列表（分页 ETag 缓存）
@@ -216,10 +204,8 @@ async function main() {
   });
   console.log(`ETag 缓存命中 ${etagHits} 次（304，不消耗配额）`);
 
-  // 3. 判定新增 + 翻译（先处理近期/最新，再按预算自动补翻少量历史缺口）
+  // 3. 判定新增 + 整理 Release 正文（仅使用作者自带中文，纯英文直接保留清洗后原文，不做机器翻译）
   const fresh = [];
-  const backfillCandidates = [];
-  let translatedCount = 0;
 
   for (const r of results) {
     if (r.__error) {
@@ -269,31 +255,7 @@ async function main() {
         }
       }
 
-      const bodyText = L.body || '';
-      const pubTime = L.published_at ? Date.parse(L.published_at) : 0;
-      const inWeek = pubTime >= Date.now() - 7 * 864e5;
-      const withinBackfill = pubTime >= backfillCutoff;
-      let zh = null;
-
-      if (L.authorZh) {
-        zh = L.authorZh.slice(0, MAX_ZH_CHARS);
-      } else if (needsTranslation(bodyText)) {
-        const key = `rel:${L.id}`;
-        const hit = state.translations[key];
-        const hash = simpleHash(bodyText);
-        if (hit && hit.hash === hash && isTranslationValid(bodyText, hit.zh)) {
-          zh = hit.zh.slice(0, MAX_ZH_CHARS);
-        } else if (BACKFILL_ALL || idx === 0 || inWeek || (isFirstRun && withinBackfill)) {
-          const t = await translateSmart(state, key, bodyText, r.full);
-          if (t) {
-            zh = t.zh.slice(0, MAX_ZH_CHARS);
-            if (!t.cached) translatedCount++;
-          }
-        } else {
-          backfillCandidates.push({ repo: r.full, release: L, pubTime });
-        }
-      }
-      L.zh = zh;
+      L.zh = L.authorZh ? L.authorZh.slice(0, MAX_ZH_CHARS) : null;
     }
 
     r.releases = releases;
@@ -312,26 +274,7 @@ async function main() {
     if (isNew) fresh.push({ ...r, zh: r.zh });
   }
 
-  // 温和自动补翻历史缺口（按发布时间从新到旧，每轮最多 AUTO_BACKFILL_BUDGET 条）
-  if (AUTO_BACKFILL_BUDGET > 0 && backfillCandidates.length > 0) {
-    backfillCandidates.sort((a, b) => b.pubTime - a.pubTime);
-    let backfilled = 0;
-    for (const item of backfillCandidates) {
-      if (backfilled >= AUTO_BACKFILL_BUDGET) break;
-      const { repo, release } = item;
-      const t = await translateSmart(state, `rel:${release.id}`, release.body, repo);
-      if (t) {
-        release.zh = t.zh.slice(0, MAX_ZH_CHARS);
-        if (!t.cached) {
-          translatedCount++;
-          backfilled++;
-        }
-      }
-    }
-    const remaining = Math.max(0, backfillCandidates.length - backfilled);
-    console.log(`历史译文自动补翻：本轮补齐 ${backfilled} 条，剩余待补 ${remaining} 条`);
-  }
-  console.log(`新增 ${fresh.length} 条，本次新翻译 ${translatedCount} 条`);
+  console.log(`新增 ${fresh.length} 条`);
 
   // 4. 补齐项目简介 + 清理过期/已取消 Star 状态并保存紧凑 state.json
   const okResults = results.filter((r) => !r.__error);
@@ -386,13 +329,12 @@ async function main() {
   // 7. 在 GitHub Actions 运行页输出简洁战报，一眼查看运行健康度与待复核新分类
   const summaryFile = process.env.GITHUB_STEP_SUMMARY;
   if (summaryFile) {
-    const remainingBackfill = Math.max(0, backfillCandidates.length - Math.min(AUTO_BACKFILL_BUDGET, backfillCandidates.length));
     const reviewItems = siteData.all.filter((item) => item.primary === 'other').map((item) => `\`${item.full}\``);
     const lines = [
       '## ⭐ Star-board 运行战报',
       '',
       `- 监控仓库：**${okResults.length}** 个（ETag 304 命中 **${etagHits}** 次）`,
-      `- 本轮新增：**${fresh.length}** 条 | 新翻译：**${translatedCount}** 条 | 待自动补翻：**${remainingBackfill}** 条`,
+      `- 本轮新增：**${fresh.length}** 条`,
       `- Telegram 推送：**${pushedCount}** 条（跳过高频构建 ${skippedNoisy} / 仅提交 ${skippedCommitOnly} / 重复 ${skippedDuplicate}）`,
       `- 站点首屏数据：\`data.json\` **${(Buffer.byteLength(siteFiles['data.json']) / 1024).toFixed(1)} KB**`,
       reviewItems.length ? `- 待复核分类（归入「其他」）：${reviewItems.join('、')}` : '- 分类健康度：全部项目均已命中明确业务分类',

@@ -166,12 +166,12 @@ const mockState = {
 const gc = pruneState(mockState, new Set(['org/keep']), { maxReleases: 15 });
 assert.equal(gc.removedRepos, 1);
 assert.equal(gc.trimmedReleases, 10);
-assert.equal(gc.removedTranslations, 3);
+assert.equal(gc.removedTranslations, 4);
 assert.equal(gc.removedSummaries, 1);
 assert.equal(gc.removedTagMsgs, 1);
 assert.equal(gc.removedPushed, 1);
-assert.ok('rel:124' in mockState.translations);
-assert.ok(!('rel:100' in mockState.translations));
+assert.ok(!('rel:124' in mockState.translations), '应统一清理历史 rel:* 机翻缓存');
+assert.ok('site-desc:org/keep' in mockState.translations, '活跃仓库的简介翻译缓存应保留');
 assert.ok(!('org/unstarred' in mockState.repos));
 
 // 7. 精选简介大小写不敏感匹配 + 站点数据瘦身检查
