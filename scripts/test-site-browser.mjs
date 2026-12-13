@@ -38,7 +38,6 @@ const results = [
 ];
 const data = buildSiteData(results, [], now);
 data.all.find((item) => item.full === 'star/dns-tool').secondary = '网络检测';
-// 给 3 个开发类项目设置同一热门二级分类，验证 >=3 阈值展示与 <3 折叠过滤
 for (const item of data.all.filter((p) => p.primary === 'dev').slice(0, 3)) {
   item.secondary = '归档工具';
 }
@@ -70,19 +69,31 @@ try {
 
       assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), '⭐ Star-board');
       assert.equal(await page.locator('#repoLink').getAttribute('href'), 'https://github.com/gaomolan/star-board');
-      const brand = await page.locator('.brand').boundingBox();
-      const meta = await page.locator('#meta').boundingBox();
-      const searchBox = await page.locator('.search').boundingBox();
-      assert.equal(meta.x, brand.x);
-      if (width <= 480) {
-        assert.ok(meta.y >= searchBox.y + searchBox.height, '窄屏生成时间应单独成行');
+
+      // 顶栏左右严格垂直居中对齐检查（含手机与桌面）
+      const brandBlock = await page.locator('.brand-block').boundingBox();
+      const repoBox = await page.locator('#repoLink').boundingBox();
+      const leftCenter = brandBlock.y + brandBlock.height / 2;
+      assert.ok(Math.abs((repoBox.y + repoBox.height / 2) - leftCenter) <= 2, `${width}px 顶栏左右应垂直居中对齐`);
+
+      if (width < 600) {
+        assert.equal(await page.locator('#searchToggle').isVisible(), true, '手机端应显示放大镜切换钮');
+        assert.equal(await page.locator('#searchWrap').isVisible(), false, '手机端默认应折叠搜索框');
       } else {
-        const center = (brand.y + meta.y + meta.height) / 2;
-        assert.ok(Math.abs(searchBox.y + searchBox.height / 2 - center) <= 1, '宽屏控件应对齐左侧两行中心');
-      }
-      if (width >= 600) {
+        assert.equal(await page.locator('#searchToggle').isVisible(), false, '宽屏不应显示手机搜索切换钮');
+        const searchBox = await page.locator('#searchWrap').boundingBox();
         assert.ok(searchBox.width >= 180, '宽屏搜索框应加宽便于输入中文');
+        assert.ok(Math.abs((searchBox.y + searchBox.height / 2) - leftCenter) <= 2, '宽屏搜索框应对齐左侧两行中心');
       }
+
+      // 「📋 项目动态」绝不换行 + 「分类」「排序」完全等宽
+      const feedTitleBox = await page.locator('#feedTitle').boundingBox();
+      const catBtnBox = await page.locator('#categoryBtn').boundingBox();
+      const sortBtnBox = await page.locator('#sortBtn').boundingBox();
+      assert.ok(feedTitleBox.height <= 30, `${width}px 项目动态标题不应换行`);
+      assert.ok(Math.abs(catBtnBox.width - sortBtnBox.width) <= 1, '分类与排序按钮必须等宽');
+      assert.ok(Math.abs(catBtnBox.height - sortBtnBox.height) <= 1, '分类与排序按钮必须等高');
+
       assert.equal(await page.locator('#meta').textContent(), '共 45 项目 · 生成于 26-12-09 13:30');
       assert.equal(await cards.count(), 20);
       assert.equal(await page.locator('#kpis, .sidebar, #updatedOnly, .tgroup').count(), 0);
@@ -92,29 +103,47 @@ try {
       assert.deepEqual(await cards.first().locator('.pc-meta .badge').allTextContents(), ['测试版', '网络检测', 'v2-beta.1']);
       assert.equal(await cards.nth(1).locator('.pc-head strong').textContent(), 'another');
 
-      const sort = page.getByRole('combobox', { name: '排序', exact: true });
-      assert.equal(await sort.inputValue(), '');
-      await sort.selectOption('stars');
+      // 自定义排序面板交互
+      await page.locator('#sortBtn').click();
+      await page.locator('#pickerMenu').waitFor({ state: 'visible' });
+      await page.locator('#pickerList .picker-option[data-value="stars"]').click();
+      assert.equal(await page.locator('#sortBtn .picker-label').textContent(), 'Star 数量');
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'another');
-      await sort.selectOption('updated');
+      await page.locator('#sortBtn').click();
+      await page.locator('#pickerList .picker-option[data-value="updated"]').click();
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
 
-      const categories = page.getByRole('combobox', { name: '分类', exact: true });
-      assert.equal(await categories.locator('option[value="network"]').textContent(), '网络 (1)');
-      assert.equal(await categories.locator('option[value="network/网络检测"]').count(), 0, '少于 3 个项目的零碎二级分类不应塞进下拉菜单');
-      assert.equal(await categories.locator('option[value="dev/归档工具"]').textContent(), '归档工具 (3)');
-      await categories.selectOption('network');
+      // 自定义分类面板交互（验证 >=3 阈值展示 + 手机底部弹/电脑浮层）
+      await page.locator('#categoryBtn').click();
+      await page.locator('#pickerMenu').waitFor({ state: 'visible' });
+      const menuBox = await page.locator('#pickerMenu').boundingBox();
+      if (width < 600) {
+        const bodyWidth = await page.evaluate(() => document.body.clientWidth);
+        assert.ok(menuBox.x <= 1 && Math.abs(menuBox.width - bodyWidth) <= 2, `手机端分类面板应底部全宽弹出 (x=${menuBox.x}, w=${menuBox.width}, bw=${bodyWidth})`);
+      } else {
+        assert.ok(menuBox.y >= catBtnBox.y + catBtnBox.height, `电脑端分类面板应在按钮下方弹出 (menuY=${menuBox.y}, btnBottom=${catBtnBox.y + catBtnBox.height})`);
+      }
+      assert.equal(await page.locator('#pickerList .picker-option[data-value="network/网络检测"]').count(), 0, '少于 3 个项目的零碎二级分类不应塞进下拉面板');
+      assert.equal(await page.locator('#pickerList .picker-option[data-value="dev/归档工具"]').count(), 1);
+      await page.locator('#pickerList .picker-option[data-value="network"]').click();
+      assert.equal(await page.locator('#categoryBtn .picker-label').textContent(), '网络');
       assert.equal(await cards.count(), 1);
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
       assert.equal(await page.locator('#resetFilters').isVisible(), true, '筛选生效时应显示清空筛选按钮');
       await page.locator('#resetFilters').click();
-      assert.equal(await categories.inputValue(), '');
+      assert.equal(await page.locator('#categoryBtn .picker-label').textContent(), '分类');
       assert.equal(await cards.count(), 20);
+
       assert.doesNotMatch(await cards.first().textContent(), /中文发布说明|Original beta notes/);
       const cardBounds = await Promise.all([cards.first().boundingBox(), cards.nth(1).boundingBox()]);
       assert.equal(cardBounds[0].x, cardBounds[1].x);
       assert.ok(cardBounds[0].y + cardBounds[0].height <= cardBounds[1].y);
 
+      // 搜索测试（手机先点放大镜展开通栏搜索框）
+      if (width < 600) {
+        await page.locator('#searchToggle').click();
+        await page.locator('#searchWrap').waitFor({ state: 'visible' });
+      }
       const search = page.locator('#q');
       await search.fill('original beta notes');
       assert.equal(await cards.count(), 0, '搜索不读取 Release 正文');
@@ -133,6 +162,10 @@ try {
       await page.locator('#sheetClose').click();
       await page.locator('#sheet').waitFor({ state: 'hidden' });
       await search.fill('');
+      if (width < 600) {
+        await page.locator('#searchToggle').click();
+        assert.equal(await page.locator('#searchWrap').isVisible(), false, '再次点击放大镜应收起搜索框');
+      }
       assert.equal(await cards.count(), 20);
       assert.equal(await page.locator('#resultCount').isVisible(), false);
 
@@ -191,7 +224,7 @@ try {
       assert.deepEqual(errors, []);
       await page.close();
     }
-    console.log('通过：320 / 375 / 820 / 1024 / 1440px 的动态流、扩展搜索、新更新微标、历史版本、面板位置和滚动恢复');
+    console.log('通过：320 / 375 / 820 / 1024 / 1440px 的顶栏对齐、自定义分类排序面板、手机折叠搜索与抽屉交互');
   } finally {
     await browser.close();
   }

@@ -32,26 +32,29 @@
           <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
         </svg>
       </button>
-      <label class="search">
+      <button class="icon-btn topbar-icon search-toggle" id="searchToggle" type="button" aria-label="打开搜索" aria-expanded="false" aria-controls="searchWrap" title="搜索">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="q" type="search" aria-label="搜索项目名称、简介、语言或标签" placeholder="搜索" autocomplete="off" disabled>
-        <kbd class="search-kbd" aria-hidden="true">/</kbd>
-      </label>
+      </button>
     </div>
+    <label class="search" id="searchWrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" aria-label="搜索项目名称、简介、语言或标签" placeholder="搜索" autocomplete="off" disabled>
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </label>
   </header>
   <main class="main">
     <section class="feed-panel" aria-labelledby="feedTitle">
       <div class="feed-panel-head">
         <h2 id="feedTitle">📋 项目动态</h2>
         <div class="feed-controls">
-        <select id="categoryFilter" aria-label="分类" disabled>
-          <option value="">分类</option>
-        </select>
-        <select id="sort" aria-label="排序" disabled>
-          <option value="" selected hidden>排序</option>
-          <option value="updated">更新时间</option>
-          <option value="stars">Star 数量</option>
-        </select>
+          <button id="categoryBtn" class="picker-btn" type="button" aria-label="分类" aria-haspopup="listbox" aria-expanded="false" disabled>
+            <span class="picker-label">分类</span>
+            <svg class="picker-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <button id="sortBtn" class="picker-btn" type="button" aria-label="排序" aria-haspopup="listbox" aria-expanded="false" disabled>
+            <span class="picker-label">排序</span>
+            <svg class="picker-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
         </div>
       </div>
       <div class="feed-panel-body">
@@ -79,6 +82,14 @@
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
 </button>
+<div class="picker-backdrop" id="pickerBackdrop" hidden></div>
+<div class="picker-menu" id="pickerMenu" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" hidden>
+  <div class="picker-menu-head">
+    <h3 id="pickerTitle"></h3>
+    <button class="icon-btn picker-close" id="pickerClose" type="button" aria-label="关闭选择">✕</button>
+  </div>
+  <div class="picker-menu-body" id="pickerList" role="listbox"></div>
+</div>
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
   <div class="sheet-head">
     <div class="sheet-head-info">

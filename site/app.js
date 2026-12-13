@@ -4,6 +4,11 @@
 
   const PAGE_SIZE = 20;
   const LAST_VISIT_KEY = 'star-board-last-visit';
+  const CHECK_SVG = '<svg class="picker-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+  const SORT_ITEMS = [
+    { type: 'option', value: 'updated', label: '更新时间', shortLabel: '更新时间' },
+    { type: 'option', value: 'stars', label: 'Star 数量', shortLabel: 'Star 数量' },
+  ];
   const dateTime = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'short'
   });
@@ -12,10 +17,16 @@
   const topbar = byId('topbar');
   const toTop = byId('toTop');
   const search = byId('q');
+  const searchToggle = byId('searchToggle');
   const themeButton = byId('themeToggle');
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
-  const sort = byId('sort');
-  const categoryFilter = byId('categoryFilter');
+  const categoryBtn = byId('categoryBtn');
+  const sortBtn = byId('sortBtn');
+  const pickerBackdrop = byId('pickerBackdrop');
+  const pickerMenu = byId('pickerMenu');
+  const pickerTitle = byId('pickerTitle');
+  const pickerList = byId('pickerList');
+  const pickerClose = byId('pickerClose');
   const filterBar = byId('filterBar');
   const resultCount = byId('resultCount');
   const resetFilters = byId('resetFilters');
@@ -23,8 +34,13 @@
   const more = byId('more');
   const sheet = byId('sheet');
   const sheetBody = byId('sheetBody');
+
   let projects = [];
   let categoryLabels = {};
+  let categoryItems = [];
+  let selectedCategory = '';
+  let selectedSort = '';
+  let activePicker = null;
   let visible = PAGE_SIZE;
   let activeCard = null;
   let activeProject = null;
@@ -49,12 +65,31 @@
     const y = window.scrollY;
     topbar?.classList.toggle('is-scrolled', y > 4);
     if (toTop) toTop.hidden = y < 420;
+    if (activePicker && window.innerWidth >= 600) positionPickerPopover();
   }
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   updateScrollUI();
   toTop?.addEventListener('click', () => {
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  });
+
+  function setMobileSearchOpen(open) {
+    topbar?.classList.toggle('search-open', open);
+    searchToggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    searchToggle?.setAttribute('aria-label', open ? '收起搜索' : '打开搜索');
+  }
+  searchToggle?.addEventListener('click', () => {
+    const next = !topbar.classList.contains('search-open');
+    setMobileSearchOpen(next);
+    if (next) {
+      search.focus();
+    } else if (search.value) {
+      search.value = '';
+      visible = PAGE_SIZE;
+      renderCards();
+      syncUrl();
+    }
   });
 
   function syncUrl() {
@@ -66,8 +101,8 @@
         else params.delete(key);
       };
       setOrDelete('q', search.value.trim());
-      setOrDelete('cat', categoryFilter.value);
-      setOrDelete('sort', sort.value);
+      setOrDelete('cat', selectedCategory);
+      setOrDelete('sort', selectedSort);
       setOrDelete('project', activeProject?.full || '');
       const next = url.pathname + (params.toString() ? '?' + params.toString() : '') + url.hash;
       const current = location.pathname + location.search + location.hash;
@@ -159,6 +194,104 @@
     return haystacks.some((value) => (value || '').toLowerCase().includes(query));
   }
 
+  function updatePickerTriggers() {
+    const catOption = categoryItems.find((item) => item.type === 'option' && item.value === selectedCategory);
+    categoryBtn.querySelector('.picker-label').textContent = selectedCategory && catOption ? catOption.shortLabel : '分类';
+    categoryBtn.classList.toggle('is-active', Boolean(selectedCategory));
+
+    const sortOption = SORT_ITEMS.find((item) => item.value === selectedSort);
+    sortBtn.querySelector('.picker-label').textContent = selectedSort && sortOption ? sortOption.shortLabel : '排序';
+    sortBtn.classList.toggle('is-active', Boolean(selectedSort));
+  }
+
+  function positionPickerPopover() {
+    if (!activePicker) return;
+    if (window.innerWidth < 600) {
+      pickerMenu.style.top = '';
+      pickerMenu.style.left = '';
+      return;
+    }
+    const trigger = activePicker === 'category' ? categoryBtn : sortBtn;
+    const rect = trigger.getBoundingClientRect();
+    const menuWidth = pickerMenu.offsetWidth || (activePicker === 'sort' ? 176 : 248);
+    const left = Math.max(12, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 12));
+    const top = Math.min(rect.bottom + 6, window.innerHeight - 160);
+    pickerMenu.style.left = left + 'px';
+    pickerMenu.style.top = top + 'px';
+  }
+
+  function closePicker(restoreFocus = false) {
+    if (!activePicker) return;
+    const trigger = activePicker === 'category' ? categoryBtn : sortBtn;
+    activePicker = null;
+    categoryBtn.setAttribute('aria-expanded', 'false');
+    sortBtn.setAttribute('aria-expanded', 'false');
+    pickerBackdrop.hidden = true;
+    pickerMenu.hidden = true;
+    document.documentElement.classList.remove('picker-open');
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+  }
+
+  function openPicker(kind) {
+    if (activePicker === kind) {
+      closePicker(true);
+      return;
+    }
+    activePicker = kind;
+    const isSort = kind === 'sort';
+    const items = isSort ? SORT_ITEMS : categoryItems;
+    const currentValue = isSort ? selectedSort : selectedCategory;
+
+    categoryBtn.setAttribute('aria-expanded', kind === 'category' ? 'true' : 'false');
+    sortBtn.setAttribute('aria-expanded', isSort ? 'true' : 'false');
+    pickerTitle.textContent = isSort ? '排序方式' : '选择分类';
+    pickerMenu.classList.toggle('is-sort', isSort);
+
+    pickerList.innerHTML = items.map((item) => {
+      if (item.type === 'group') {
+        return '<div class="picker-group-label" role="presentation">' + escape(item.label) + '</div>';
+      }
+      const selected = item.value === currentValue;
+      const countHtml = item.count != null ? '<span>' + item.count + '</span>' : '';
+      const checkHtml = selected ? CHECK_SVG : '';
+      const cls = 'picker-option' + (item.sub ? ' is-sub' : '') + (selected ? ' is-selected' : '');
+      return '<button type="button" class="' + cls + '" role="option" aria-selected="' + selected +
+        '" data-value="' + escape(item.value) + '"><span>' + escape(item.label) + '</span>' +
+        '<span class="picker-opt-meta">' + countHtml + checkHtml + '</span></button>';
+    }).join('');
+
+    pickerBackdrop.hidden = false;
+    pickerMenu.hidden = false;
+    if (window.innerWidth < 600) {
+      document.documentElement.classList.add('picker-open');
+    }
+    positionPickerPopover();
+    const selectedEl = pickerList.querySelector('.picker-option.is-selected') || pickerList.querySelector('.picker-option');
+    selectedEl?.scrollIntoView({ block: 'nearest' });
+  }
+
+  categoryBtn.addEventListener('click', () => openPicker('category'));
+  sortBtn.addEventListener('click', () => openPicker('sort'));
+  pickerBackdrop.addEventListener('click', () => closePicker(true));
+  pickerClose.addEventListener('click', () => closePicker(true));
+  pickerList.addEventListener('click', (event) => {
+    const option = event.target.closest('.picker-option');
+    if (!option || !activePicker) return;
+    const value = option.dataset.value || '';
+    if (activePicker === 'category') selectedCategory = value;
+    else selectedSort = value;
+    visible = PAGE_SIZE;
+    updatePickerTriggers();
+    renderCards();
+    syncUrl();
+    closePicker(true);
+  });
+  window.addEventListener('resize', () => {
+    if (!activePicker) return;
+    document.documentElement.classList.toggle('picker-open', window.innerWidth < 600);
+    positionPickerPopover();
+  });
+
   function renderCard(project) {
     const latest = project.releases[0];
     const description = project.summary ? '<span class="pc-desc">' + escape(project.summary) + '</span>' : '';
@@ -182,19 +315,19 @@
 
   function renderCards() {
     const query = search.value.trim().toLowerCase();
-    const [primary, secondary] = categoryFilter.value.split('/');
+    const [primary, secondary] = selectedCategory.split('/');
     const results = projects.filter((project) => (
       (!primary || project.primary === primary) && (!secondary || project.secondary === secondary)
     ) && (query
       ? matchesQuery(project, query)
       : project.releases.length > 0
     ));
-    if (sort.value === 'stars') {
+    if (selectedSort === 'stars') {
       results.sort((a, b) => (b.stars || 0) - (a.stars || 0));
     }
 
     const slice = results.slice(0, visible);
-    const showTimeGroups = !query && sort.value !== 'stars' && slice.length > 0;
+    const showTimeGroups = !query && selectedSort !== 'stars' && slice.length > 0;
     if (showTimeGroups) {
       const bucketTotals = new Map();
       for (const item of results) {
@@ -221,7 +354,7 @@
       cards.innerHTML = slice.map(renderCard).join('');
     }
 
-    const hasActiveFilter = Boolean(query || categoryFilter.value);
+    const hasActiveFilter = Boolean(query || selectedCategory);
     filterBar.hidden = !hasActiveFilter;
     resultCount.textContent = '找到 ' + results.length + ' 个项目';
     if (!results.length) cards.innerHTML = '<p class="notice">' + (query ? '没有匹配的项目' : '暂时没有 Release') + '</p>';
@@ -317,7 +450,6 @@
           .replace(/^[ \t]{2,}[-*]\s+/gm, '    ◦ ')
           .replace(/^[-*]\s+/gm, '• ')
           .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-        // 把 conventional commit 前缀（含中英文及常见机翻误译）统一转成柔和中文语义微标（避免重复如「修复 修复...」）
         html = html.replace(
           /^([ \t]*(?:[•◦]\s+)?)(feat|fix|perf|refactor|docs|chore|ci|build|style|test|revert|新增|修复|优化|性能|重构|文档|维护|构建|样式|测试|回退|壮举|杂务|琐事)\s*[:：]\s*/gim,
           (_, prefix, type) => {
@@ -391,6 +523,7 @@
 
   function openProjectSheet(project, card = null) {
     if (!project) return;
+    closePicker(false);
     if (!seenProjects.has(project.full)) {
       seenProjects.add(project.full);
       card?.querySelector('.new-badge')?.remove();
@@ -427,7 +560,6 @@
   sheetBody.addEventListener('toggle', async (event) => {
     const details = event.target;
     if (!details.matches('.sheet-rel[open]')) return;
-    // Match the native accordion behavior in browsers without grouped details.
     sheetBody.querySelectorAll('.sheet-rel[open]').forEach((release) => {
       if (release !== details) release.open = false;
     });
@@ -462,7 +594,6 @@
     openProjectSheet(project, card);
   });
 
-  // Keep the newly chosen summary visible if closing a long release shifts it upward.
   sheetBody.addEventListener('click', (event) => {
     const summary = event.target.closest('.sheet-rel > summary');
     if (!summary || summary.parentElement.open) return;
@@ -505,23 +636,15 @@
     renderCards();
     syncUrl();
   });
-  sort.addEventListener('change', () => {
-    visible = PAGE_SIZE;
-    renderCards();
-    syncUrl();
-  });
-  categoryFilter.addEventListener('change', () => {
-    visible = PAGE_SIZE;
-    renderCards();
-    syncUrl();
-  });
   resetFilters.addEventListener('click', () => {
     search.value = '';
-    categoryFilter.value = '';
+    selectedCategory = '';
     visible = PAGE_SIZE;
+    updatePickerTriggers();
     renderCards();
     syncUrl();
-    search.focus();
+    if (window.innerWidth < 600) setMobileSearchOpen(false);
+    else search.focus();
   });
   more.addEventListener('click', () => {
     visible += PAGE_SIZE;
@@ -529,9 +652,15 @@
     cards.querySelectorAll('.pcard')[visible - PAGE_SIZE]?.focus({ preventScroll: true });
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key !== '/' || sheet.open || search.disabled ||
+    if (event.key === 'Escape' && activePicker) {
+      event.preventDefault();
+      closePicker(true);
+      return;
+    }
+    if (event.key !== '/' || sheet.open || activePicker || search.disabled ||
         event.target.closest('input, textarea, [contenteditable]')) return;
     event.preventDefault();
+    if (window.innerWidth < 600) setMobileSearchOpen(true);
     search.focus();
   });
 
@@ -556,9 +685,10 @@
         };
       }).sort((a, b) => (Date.parse(b.releases[0]?.published_at) || 0) -
         (Date.parse(a.releases[0]?.published_at) || 0));
+
       const total = projects.filter((project) => project.releases.length).length;
       const MIN_SUBCATEGORY_ITEMS = 3;
-      categoryFilter.innerHTML = '<option value="">分类</option>';
+      categoryItems = [{ type: 'option', value: '', label: '全部分类', shortLabel: '分类', count: total }];
       for (const [key, label] of Object.entries(categoryLabels)) {
         const matches = projects.filter((project) => project.primary === key && project.releases.length > 0);
         if (!matches.length) continue;
@@ -570,37 +700,39 @@
           .filter(([, count]) => count >= MIN_SUBCATEGORY_ITEMS)
           .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'));
         if (popularSubs.length) {
-          const group = document.createElement('optgroup');
-          group.label = label;
-          group.append(new Option('全部' + label + ' (' + matches.length + ')', key));
+          categoryItems.push({ type: 'group', label });
+          categoryItems.push({ type: 'option', value: key, label: '全部' + label, shortLabel: label, count: matches.length });
           for (const [subcategory, count] of popularSubs) {
-            group.append(new Option(subcategory + ' (' + count + ')', key + '/' + subcategory));
+            categoryItems.push({ type: 'option', value: key + '/' + subcategory, label: subcategory, shortLabel: subcategory, count, sub: true });
           }
-          categoryFilter.append(group);
         } else {
-          categoryFilter.append(new Option(label + ' (' + matches.length + ')', key));
+          categoryItems.push({ type: 'option', value: key, label, shortLabel: label, count: matches.length });
         }
       }
-      categoryFilter.disabled = categoryFilter.options.length < 2;
+      categoryBtn.disabled = categoryItems.length < 2;
+      sortBtn.disabled = false;
+
       const generated = (data.generatedAt || '').match(/\d{2}(\d{2}-\d{2}-\d{2} \d{2}:\d{2})/);
       const meta = byId('meta');
       meta.textContent = '共 ' + total + ' 项目' + (generated ? ' · 生成于 ' + generated[1] : '');
       meta.hidden = false;
       search.disabled = false;
-      sort.disabled = false;
 
-      // 从 URL 恢复筛选/搜索/指定项目状态
       const params = new URLSearchParams(location.search);
       const qParam = params.get('q');
       const catParam = params.get('cat');
       const sortParam = params.get('sort');
       const projectParam = params.get('project');
-      if (qParam) search.value = qParam;
-      if (catParam && [...categoryFilter.options].some((opt) => opt.value === catParam)) {
-        categoryFilter.value = catParam;
+      if (qParam) {
+        search.value = qParam;
+        if (window.innerWidth < 600) setMobileSearchOpen(true);
       }
-      if (sortParam === 'updated' || sortParam === 'stars') sort.value = sortParam;
+      if (catParam && categoryItems.some((item) => item.type === 'option' && item.value === catParam)) {
+        selectedCategory = catParam;
+      }
+      if (sortParam === 'updated' || sortParam === 'stars') selectedSort = sortParam;
 
+      updatePickerTriggers();
       renderCards();
       if (projectParam) {
         const target = projects.find((item) => item.full.toLowerCase() === projectParam.toLowerCase());
