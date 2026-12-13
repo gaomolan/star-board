@@ -69,6 +69,38 @@ export function filterTelegramProjects(fresh, state, { pushCommitOnly = false, s
   return { eligible, skippedDuplicate, skippedCommitOnly, skippedNoisy };
 }
 
+// 计算清洗后发布说明的列表变更条数，生成简洁零重复的折叠标题（如「查看更新说明 · 5 条变更」）
+export function buildDetailsSummary(noteText) {
+  const cleaned = String(noteText || '').replace(/```[\s\S]*?```/g, '');
+  let bulletCount = 0;
+  for (const rawLine of cleaned.split('\n')) {
+    const line = rawLine.trim();
+    if (/^(?:[-*•◦]\s+\S|\d+\.\s+\S)/.test(line)) bulletCount++;
+  }
+  return bulletCount > 0 ? `查看更新说明 · ${bulletCount} 条变更` : '查看更新说明';
+}
+
+// 去除正文开头与卡片头部重复的纯版本号行或纯日期行（如 "0.4.26" / "2026-12-13"）
+function stripLeadingMetaLines(noteText, tag = '') {
+  const normalizedTag = String(tag || '').trim().replace(/^v/i, '').toLowerCase();
+  const lines = String(noteText || '').split('\n');
+  let i = 0;
+  while (i < lines.length) {
+    const raw = lines[i].trim();
+    if (!raw) { i++; continue; }
+    const plain = raw.replace(/^#{1,6}\s+/, '').replace(/^\*\*|\*\*$/g, '').trim();
+    const isDateOnly = /^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(plain);
+    const plainVer = plain.replace(/^v/i, '').toLowerCase();
+    const isTagOnly = (normalizedTag && plainVer === normalizedTag) ||
+      /^v?\d+(?:\.\d+){1,3}(?:[-+][\w.-]+)?(?:\s*\(\d{4}[-/.]\d{1,2}[-/.]\d{1,2}\))?$/i.test(plain);
+    if (isDateOnly || isTagOnly) {
+      i++;
+      continue;
+    }
+    break;
+  }
+  return lines.slice(i).join('\n').trim();
+}
 function getReleaseNoteSource(project, state) {
   const latest = project?.latest;
   const raw = project?.zh
@@ -243,7 +275,7 @@ export function buildTelegramDigest(projects, state, dashboard = '', { rich = tr
   const betaCount = ordered.filter((p) => p.latest && p.latest.prerelease).length;
   const breakdown = stableCount && betaCount ? `（${stableCount} 正式 · ${betaCount} 测试）` : '';
   const heading = `⭐ <b>Star 更新</b> · ${ordered.length} 个项目${breakdown}${date ? ` · ${date}` : ''}`;
-  const title = rich ? `<h2>${heading}</h2>` : heading;
+  const title = rich ? `<p>${heading}</p>` : heading;
 
   const batches = [];
   let current = { text: title, projects: [], replyMarkup };
@@ -268,7 +300,7 @@ export function buildTelegramDigest(projects, state, dashboard = '', { rich = tr
     if (rich) {
       const versionChip = `<code>${version}</code>`;
       const metaParts = [typeLabel, time, versionChip];
-      const noteSource = getReleaseNoteSource(project, state);
+      const noteSource = stripLeadingMetaLines(getReleaseNoteSource(project, state), latest?.tag);
       const richBody = renderRichReleaseBody(noteSource);
       const actionButtons = [];
       if (detailUrl) actionButtons.push(`<tg-button type="url" url="${escHtml(detailUrl).replace(/"/g, '&quot;')}">在看板查看</tg-button>`);
@@ -282,12 +314,12 @@ export function buildTelegramDigest(projects, state, dashboard = '', { rich = tr
         ? `<tg-button-row>${actionButtons.join('')}</tg-button-row>`
         : (actionLinks ? `<p>${actionLinks}</p>` : '');
 
-      const summaryText = highlight ? escHtml(highlight) : '展开查看更新说明';
+      const summaryText = escHtml(buildDetailsSummary(noteSource));
       const detailsBlock = richBody
         ? `<details><summary>${summaryText}</summary>${richBody}${actionsHtml}</details>`
         : `<p>${escHtml(highlight || '暂无更新说明')}${actionLinks ? `<br/>${actionLinks}` : ''}</p>`;
 
-      entry = `<hr/><h3>${titleLine}</h3><p>${metaParts.join(' · ')}</p>${detailsBlock}`;
+      entry = `<h3>${titleLine}</h3><p>${metaParts.join(' · ')}</p>${detailsBlock}`;
     } else {
       const versionLabel = url ? `<a href="${escHtml(url).replace(/"/g, '&quot;')}">${version}</a>` : version;
       const detailLabel = detailUrl ? `<a href="${escHtml(detailUrl).replace(/"/g, '&quot;')}">中文详情</a>` : '';

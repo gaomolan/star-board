@@ -7,7 +7,7 @@ const betaProject = {
   full: 'kazeyukiro/3m-ui',
   desc: '忽略这段旧简介',
   summary: '用于管理 Mihomo 用户、订阅和节点的自托管网页面板。',
-  zh: '### 新功能\n- feat: 支持 `acme.sh 3.1.8` 自动续签证书\n- fix: 修复配置保存卡顿',
+  zh: '0.4.26\n2026-12-13\n### 新功能\n- feat: 支持 `acme.sh 3.1.8` 自动续签证书\n- fix: 修复配置保存卡顿',
   latest: {
     tag: 'pre<&',
     prerelease: true,
@@ -28,11 +28,13 @@ const newerStable = {
   },
 };
 
-// 1. 档位 2 + 折叠框内嵌双按钮富消息格式
+// 1. 档位 2 + 折叠框零重复标题（查看更新说明 · N 条变更）、无多余分隔线与内嵌双按钮
 const [single] = buildTelegramDigest([betaProject], {}, board);
-assert.match(single.text, /<h2>⭐ <b>Star 更新<\/b> · 1 个项目 · 12-09<\/h2>/);
-assert.match(single.text, /<hr\/><h3>3m-ui · 面板<\/h3><p>🟠 <b>测试版<\/b> · 13:39 · <code>pre&lt;&amp;<\/code><\/p>/);
-assert.match(single.text, /<details><summary>新增：支持 acme\.sh 3\.1\.8 自动续签证书；修复：配置保存卡顿<\/summary>/);
+assert.match(single.text, /<p>⭐ <b>Star 更新<\/b> · 1 个项目 · 12-09<\/p>/);
+assert.doesNotMatch(single.text, /<hr\/>/, '不应包含占空间的横线分隔符');
+assert.match(single.text, /<h3>3m-ui · 面板<\/h3><p>🟠 <b>测试版<\/b> · 13:39 · <code>pre&lt;&amp;<\/code><\/p>/);
+assert.match(single.text, /<details><summary>查看更新说明 · 2 条变更<\/summary>/);
+assert.doesNotMatch(single.text, /<p>0\.4\.26<\/p>|<p>2026-12-13<\/p>/, '展开正文开头应剔除重复的版本号与日期行');
 assert.match(single.text, /<ul><li><b>\[新增\]<\/b> 支持 <code>acme\.sh 3\.1\.8<\/code> 自动续签证书<\/li><li><b>\[修复\]<\/b> 配置保存卡顿<\/li><\/ul>/);
 assert.match(single.text, /<tg-button-row><tg-button type="url" url="https:\/\/gaomolan\.github\.io\/star-board\/\?project=kazeyukiro%2F3m-ui">在看板查看<\/tg-button><tg-button type="url" url="https:\/\/github\.com\/kazeyukiro\/3m-ui\/releases\/tag\/pre\?a=1&amp;b=2">GitHub Release<\/tg-button><\/tg-button-row><\/details>/);
 assert.ok(single.text.includes(`<tg-button type="url" url="${board}">打开完整看板</tg-button>`));
