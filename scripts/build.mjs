@@ -1,659 +1,112 @@
 #!/usr/bin/env node
 /**
- * star-board
- * 抓取 GitHub star 列表 -> 每个仓库的最新 release（含 prerelease 区分）
- * 无 release 的仓库用最新 commit 兜底 -> 新增内容翻译成中文（主备翻译源）
- * -> 生成双语 DASHBOARD.md（中文在上、原文默认折叠）-> Telegram digest 推送
- *
- * 环境变量：
- *   GH_USER / GITHUB_TOKEN(GH_TOKEN)   GitHub 用户名与 token（Actions 里自动提供）
- *   REPO_SLUG                           本仓库 slug（如 gaomolan/star-board），用于看板内链接
- *   TRANSLATE_API_URL                   主翻译源（默认 https://api.life-pulse.io/v1，OpenAI 兼容）
- *   TRANSLATE_API_KEY                   主翻译源 key（可选）
- *   TRANSLATE_MODEL                     主翻译模型（默认 tencent/Hy-MT2-30B-A3B）
- *   DEEPL_API_KEY                       兜底 DeepL key（可选，:fx 免费 key 走 api-free）
- *   TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID  推送用（可选，缺一个则跳过推送）
- *   STATE_PATH / DASHBOARD_PATH         状态与看板路径（默认 state.json / DASHBOARD.md）
- *   BACKFILL_DAYS                       首次运行时只翻译 N 天内的 release（默认 30）
- *   TEST_LIMIT                          调试用：只处理前 N 个 star 仓库（默认 0 = 全部）
+ * star-board 主构建脚本
+ * 抓取 GitHub star 列表 -> 每个仓库最近 N 个 Release（含测试版区分）
+ * -> 噪音过滤 + 双语拆分 + 智能主备翻译（含自动温和补翻）
+ * -> 裁剪并紧凑保存 state.json -> 生成精简静态站包 -> Telegram 汇总推送
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { appendFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createHash } from 'node:crypto';
+import { createGitHubClient, pool } from './lib/github.mjs';
+import { buildSiteData, renderSite, serializeSiteData, writeSiteBundle } from './lib/site.mjs';
+import { DEFAULT_MAX_RELEASES_PER_REPO, loadState, pruneState, saveState, sortAndCapReleases } from './lib/state.mjs';
+import { cachedProjectSummary, curatedProjectSummary, prepareProjectSummaries } from './lib/summaries.mjs';
+import { buildTelegramDigest, filterTelegramProjects, isQuietHours, releasePushId, sendDigest } from './lib/telegram.mjs';
+import {
+  MAX_BODY_CHARS,
+  MAX_ZH_CHARS,
+  cleanBody,
+  isChineseDominant,
+  isPrerelease,
+  isTranslationValid,
+  needsTranslation,
+  simpleHash,
+  splitBilingual,
+  stripDonation,
+} from './lib/text.mjs';
+import { createTranslator } from './lib/translate.mjs';
+
+export {
+  buildSiteData,
+  buildTelegramDigest,
+  cachedProjectSummary,
+  curatedProjectSummary,
+  filterTelegramProjects,
+  isChineseDominant,
+  isTranslationValid,
+  needsTranslation,
+  prepareProjectSummaries,
+  renderSite,
+  serializeSiteData,
+  simpleHash,
+};
 
 // ---------------- 配置 ----------------
 const GH_USER = process.env.GH_USER || 'gaomolan';
 const GH_TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const REPO_SLUG = process.env.REPO_SLUG || '';
 const STATE_PATH = process.env.STATE_PATH || 'state.json';
-const DASHBOARD_PATH = process.env.DASHBOARD_PATH || 'DASHBOARD.md';
-const SITE_PATH = process.env.SITE_PATH || 'site/index.html';
-const SITE_TEMPLATE = new URL('../site/index.html', import.meta.url);
-function siteUrl() {
-  if (!REPO_SLUG || !REPO_SLUG.includes('/')) return '';
-  const [o, r] = REPO_SLUG.split('/');
-  return `https://${o}.github.io/${r}/`;
-}
+const SITE_OUT_DIR = process.env.SITE_OUT_DIR || 'site-dist';
+const MAX_RELEASES = Math.max(1, parseInt(process.env.MAX_RELEASES_PER_REPO || String(DEFAULT_MAX_RELEASES_PER_REPO), 10));
 const BACKFILL_DAYS = parseInt(process.env.BACKFILL_DAYS || '30', 10);
 const BACKFILL_ALL = process.env.BACKFILL_ALL === '1';
+const AUTO_BACKFILL_BUDGET = Math.max(0, parseInt(process.env.AUTO_BACKFILL_BUDGET || '15', 10));
 const TEST_LIMIT = parseInt(process.env.TEST_LIMIT || '0', 10);
+const CONCURRENCY = 5;
 
-const T_API_URL = (process.env.TRANSLATE_API_URL || 'https://api.life-pulse.io/v1').replace(/\/+$/, '');
+const T_API_URL = process.env.TRANSLATE_API_URL || 'https://api.life-pulse.io/v1';
 const T_API_KEY = process.env.TRANSLATE_API_KEY || '';
 const T_MODEL = process.env.TRANSLATE_MODEL || 'tencent/Hy-MT2-30B-A3B';
 const DEEPL_KEY = process.env.DEEPL_API_KEY || '';
 const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TG_CHAT = process.env.TELEGRAM_CHAT_ID || '';
+const TG_USE_RICH = process.env.TG_USE_RICH !== '0';
+const TG_QUIET_HOURS = process.env.TG_QUIET_HOURS !== '0';
+const PUSH_COMMIT_ONLY = process.env.PUSH_COMMIT_ONLY === '1';
+const SKIP_NOISY_TG = process.env.SKIP_NOISY_TG !== '0';
 
-const FETCH_TIMEOUT = 25000;
-const CONCURRENCY = 5;
-const MAX_TRANSLATE_CHARS = 6000;
-
-const ghHeaders = { Accept: 'application/vnd.github+json', 'User-Agent': 'star-board' };
-if (GH_TOKEN) ghHeaders.Authorization = `Bearer ${GH_TOKEN}`;
-
-// ---------------- 工具 ----------------
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function fetchTimeout(url, opts = {}, timeout = FETCH_TIMEOUT) {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeout);
-  try {
-    return await fetch(url, { ...opts, signal: ctrl.signal });
-  } finally {
-    clearTimeout(t);
-  }
+function siteUrl() {
+  if (!REPO_SLUG || !REPO_SLUG.includes('/')) return '';
+  const [owner, repo] = REPO_SLUG.split('/');
+  return `https://${owner}.github.io/${repo}/`;
 }
 
-// 带 ETag 缓存的 GET：命中返回 { notModified: true }，304 不消耗 rate limit 配额
-async function ghCached(path, etag, retries = 2) {
-  for (let a = 0; a <= retries; a++) {
-    try {
-      const headers = { ...ghHeaders };
-      if (etag) headers['If-None-Match'] = etag;
-      const res = await fetchTimeout(`https://api.github.com${path}`, { headers });
-      if (res.status === 304) return { notModified: true };
-      if (res.status === 403 || res.status === 429) {
-        const wait = Math.min(60000, 5000 * (a + 1));
-        console.warn(`GitHub 限流 ${path}，等待 ${wait}ms`);
-        await sleep(wait);
-        continue;
-      }
-      if (!res.ok) throw new Error(`GitHub API ${res.status} ${path}`);
-      return { json: await res.json(), etag: res.headers.get('etag') || null };
-    } catch (e) {
-      if (a === retries) throw e;
-      await sleep(1500 * (a + 1));
-    }
-  }
-}
-
-// 简单并发池
-async function pool(items, n, fn) {
-  const out = new Array(items.length);
-  let i = 0;
-  const workers = Array.from({ length: n }, async () => {
-    while (i < items.length) {
-      const idx = i++;
-      try {
-        out[idx] = await fn(items[idx]);
-      } catch (e) {
-        out[idx] = { __error: String(e && e.message || e) };
-      }
-    }
-  });
-  await Promise.all(workers);
-  return out;
-}
-
-function escMdTable(s) {
-  return String(s ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').slice(0, 120);
-}
-function escHtml(s) {
-  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-// release 正文若是 HTML（下载表格/徽章墙）则剥离标签，避免展示乱码与浪费翻译配额
-function stripHtml(s) {
-  return String(s || '')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|div|tr|table|li|ul|ol|h[1-6]|blockquote|td|th)>/gi, '\n')
-    .replace(/<\/?[a-zA-Z][^>\n]*>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&quot;/gi, '"').replace(/&#39;/gi, "'")
-    .replace(/[ \t\xa0]+/g, ' ')
-    .replace(/\n[ \t]*/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-}
-function cleanBody(s) {
-  let t = String(s || '');
-  if ((t.match(/<\/?[a-zA-Z][^>\n]*>/g) || []).length > 8) t = stripHtml(t);
-  return stripNoise(t);
-}
-// 发布注记噪音过滤：只删确定无用的（HTML 注释、图片、哈希表、下载章节/链接），不动正文
-function stripNoise(s) {
-  let t = String(s || '');
-  // 1) HTML 注释
-  t = t.replace(/<!--[\s\S]*?-->/g, '');
-  // 2) 捐赠/赞助段落（先于链接转文本，URL 尚完整时判定）
-  t = stripDonation(t);
-  // 3) Markdown 图片（先于链接转文本，避免留下孤儿 "!"）：[![alt](img)](link) 和 ![alt](img) 整段删除
-  t = t.replace(/\[!\[([^\]\n]*)\]\([^)\n]+\)\]\([^)\n]+\)/g, '');
-  t = t.replace(/!\[([^\]\n]*)\]\([^)\n]+\)/g, '');
-  // 4) 引用式链接定义：[label]: https://...
-  t = t.replace(/^\s*\[[^\]\n]+\]:\s*https?:\/\/\S+\s*$/gm, '');
-  // 5) 内联链接只留文本：[text](url) → text，[text][ref] → text
-  t = t.replace(/\[([^\]\n]+)\]\([^)\n]+\)/g, '$1');
-  t = t.replace(/\[([^\]\n]+)\]\[[^\]\n]*\]/g, '$1');
-  // 6) 哈希/校验章节整个删除（标题含关键词且内容含长哈希串才删，防误伤）
-  t = t.replace(/^#{1,6}\s*[^\n]*(哈希|hash|checksum|sha[\s-]?256|sha[\s-]?512|\bmd5\b)[^\n]*\r?\n([\s\S]*?)(?=^#{1,6}\s|\s*\Z)/gim,
-    (m) => (/[a-fA-F0-9]{32,}/.test(m) ? '' : m));
-  // 7) 残留的孤立长哈希行
-  t = t.replace(/^\s*[a-fA-F0-9]{32,}\s*\|?\s*$/gm, '');
-  // 8) 下载章节：标题含下载/download、后面主要是平台名/链接的行，整段删除
-  t = stripDownloadSection(t);
-  // 8b) GitHub 自动生成的 release notes 噪音
-  t = t.replace(/^#{1,6}\s*what'?s changed\s*$/gim, '');  // ## What's Changed 标题
-  t = t.replace(/\s+by @\S+ in https?:\/\/[^\s]+/g, '');  // by @user in PR链接
-  t = t.replace(/^\*?\*?full changelog\*?\*?:?\s*https?:\/\/\S+\s*$/gim, '');  // Full Changelog 行
-  // 8c) 表情符号（emoji）清洗
-  t = t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE00}-\u{FE0F}]/gu, '');
-  // 8d) conventional commit 的 scope：fix(twitter): → fix:
-  t = t.replace(/\b(fix|feat|chore|docs|style|refactor|test|perf|build|ci|revert)(\([^)\n]+\)):/gi, '$1:');
-  // 8e) Docker/构建元数据：Source commit、Published images、镜像 tag 列表
-  t = t.replace(/^source commit:\s*$/gim, '');
-  t = t.replace(/^[0-9a-f]{40}\s*$/gim, '');
-  t = t.replace(/^published\s+.*images:\s*$/gim, '');
-  t = t.replace(/^[\s\-]*[\w.\/\-]+:[a-z0-9]{7,}[\w.\-]*\s*$/gim, (m) => {
-    // 只删看起来像镜像 tag 的行（ghcr.io/、docker.io/ 或含 / 的镜像名 + 长 hash tag）
-    return /ghcr\.io|docker\.io|\//.test(m) ? '' : m;
-  });
-  t = t.replace(/^use these commit-specific image tags[\s\S]*?subsequent builds\.\s*$/gim, '');
-  // 8f) Markdown 下载表格：含安装包文件名的表格整段删除
-  t = t.replace(/^\|.*\|[ \t]*\r?\n\|[\s\-|:]+\|[ \t]*\r?\n(\|.*\|[ \t]*\r?\n?)+/gm, (m) => {
-    return /\.(apk|exe|msi|dmg|pkg|zip|tar\.gz|deb|rpm|appimage)(\s|\||$)/i.test(m) ? '' : m;
-  });
-  // 8g) 推广/AFF/模板章节：状态机删除整个章节
-  {
-    const lines = t.split('\n');
-    const out = [];
-    let skip = false, skipLevel = 0;
-    // 章节过滤原则（借鉴 HarmonyX）：内容类（新增功能/改进/修复/说明）保留；元数据类（下载/安装/版本/构建）过滤
-    const isPromoHeader = (s) => /^#{1,6}\s*/.test(s) && /(推荐服务|优惠码|\bAFF\b|Telegram|中转|专线|直连|机场|Download\s*\/|\/\s*下载|下载地址|下载与安装|安装说明|安装教程|文件信息|版本与构建|构建信息|\bFAQ\b|Feedback|问题反馈|提交故障|需求建议|\bDownload\b.*\bInstall\b)/i.test(s);
-    const headerLevel = (s) => { const m = s.match(/^(#{1,6})\s+/); return m ? m[1].length : 0; };
-    for (const l of lines) {
-      const s = l.trim();
-      if (isPromoHeader(s)) { skip = true; skipLevel = headerLevel(s); continue; }
-      if (skip) {
-        const lv = headerLevel(s);
-        if (lv > 0 && lv <= skipLevel) { skip = false; }
-        else if (/^---\s*$/.test(s)) { skip = false; }
-        else continue;
-      }
-      if (/\bAFF\b/i.test(s) && s.length < 300 && /简评|注/.test(s)) continue;
-      if (/^Created at\s+/i.test(s)) continue;
-      out.push(l);
-    }
-    t = out.join('\n');
-  }
-  // 9) 整理空行
-  t = t.replace(/\n{3,}/g, '\n\n').trim();
-  return t;
-}
-// 下载章节过滤：标题行含下载/download（# 标题或 **加粗**），后续内容 70%+ 为平台名/链接/空行时整段删除
-function stripDownloadSection(s) {
-  const lines = String(s).split('\n');
-  const out = [];
-  const isDlHeader = (l) => {
-    const t = l.trim();
-    return t.length <= 60 && /(下载|download)/i.test(t) &&
-      (/^#{1,6}\s/.test(t) || /^\*{1,2}[^*]+\*{1,2}\s*:?\s*$/.test(t));
-  };
-  const isNoise = (l) => {
-    const t = l.trim();
-    return !t ||
-      /^(Android|iOS|iPadOS|watchOS|tvOS|Windows|macOS|Linux|HarmonyOS|OpenHarmony|操作系统|OS|下载|Download|x64|x86|x86_64|aarch64|arm64|armv7|armeabi-v7a|apk|exe|msi|dmg|pkg|zip|tar\.gz)$/i.test(t) ||
-      /^https?:\/\/\S+$/.test(t) ||
-      /^\|/.test(t);
-  };
-  let i = 0;
-  while (i < lines.length) {
-    if (isDlHeader(lines[i])) {
-      let j = i + 1, noise = 0, total = 0;
-      while (j < lines.length && total < 20) {
-        const t = lines[j].trim();
-        if (!t) { j++; continue; }
-        if (/^#{1,6}\s/.test(t)) break;
-        if (/^\*{1,2}[^*]+\*{1,2}\s*:/.test(t)) break;
-        if (/^[-*]\s+\S/.test(t) && !isNoise(t)) break;
-        total++;
-        if (isNoise(t)) noise++;
-        j++;
-      }
-      if (total > 0 && noise / total >= 0.7) { i = j; continue; }
-    }
-    out.push(lines[i]);
-    i++;
-  }
-  return out.join('\n');
-}
-// 作者自带中英双语：拆出中文直接用、免翻译，英文进原文
-// 模式1："## English" 章节标记；模式2："---" 分隔的中英区块
-function splitBilingual(text) {
-  const t = String(text || '');
-  const m = t.match(/^#{1,4}\s*english\b[^\n]*/im);
-  if (m) {
-    const before = t.slice(0, m.index).trim();
-    const after = t.slice(m.index).trim();
-    const cjkBefore = (before.match(/[一-鿿]/g) || []).length;
-    const cjkAfter = (after.match(/[一-鿿]/g) || []).length;
-    let zhPart, enPart;
-    if (cjkBefore >= cjkAfter && cjkBefore >= 30) { zhPart = before; enPart = after; }
-    else if (cjkAfter > cjkBefore && cjkAfter >= 30) { zhPart = after; enPart = before; }
-    else return null;
-    if ((enPart.match(/[A-Za-z]/g) || []).length < 30) return null;
-    return { zh: zhPart, en: enPart };
-  }
-  // 模式2：--- 分隔块中相邻的英文条目块 + 中文条目块
-  const parts = t.split(/^\s*---\s*$/m);
-  if (parts.length >= 2) {
-  const infos = parts.map((p) => {
-    const s = p.trim();
-    if (!s) return null;
-    const cjk = (s.match(/[一-鿿]/g) || []).length;
-    return { text: s, ratio: cjk / s.length, hasBullets: /^[-*]\s+\S/m.test(s) };
-  });
-  for (let i = 0; i < infos.length - 1; i++) {
-    const a = infos[i], b = infos[i + 1];
-    if (!a || !b || !a.hasBullets || !b.hasBullets) continue;
-    const aEN = a.ratio < 0.1, aCN = a.ratio > 0.3;
-    const bEN = b.ratio < 0.1, bCN = b.ratio > 0.3;
-    if ((aEN && bCN) || (aCN && bEN)) {
-      const zhPart = aCN ? a.text : b.text;
-      const enPart = aEN ? a.text : b.text;
-      if (zhPart.length < 30 || enPart.length < 30) continue;
-      return { zh: zhPart, en: enPart };
-    }
-  }
-  }  // 模式2结束
-  // 模式3：开头是 "简体中文 · English" 语言切换头
-  const langM = t.match(/^(\*{0,2}简体中文\*{0,2}\s*[·|/]\s*\*{0,2}English\*{0,2})/im);
-  if (langM) {
-    const rest = t.slice(langM.index + langM[0].length).trim();
-    const cjkCount = (rest.match(/[一-鿿]/g) || []).length;
-    // 如果剩余内容中文主导（CJK 占比 > 20% 且绝对数量 >= 50），直接当中文用
-    if (cjkCount >= 50 && cjkCount / rest.length > 0.2) {
-      return { zh: rest, en: '' };
-    }
-  }
-  return null;
-}
-// annotated tag message 回退：release body 为空时取 tag message（tag 不可变，state 永久缓存）
-async function getTagMessage(full, tag, state) {
-  state.tagMsgCache ||= {};
-  const ck = `${full}:${tag}`;
-  if (ck in state.tagMsgCache) return state.tagMsgCache[ck];
-  let msg = null;
-  try {
-    const ref = await ghCached(`/repos/${full}/git/refs/tags/${encodeURIComponent(tag)}`, null);
-    const obj = ref.json && ref.json.object;
-    if (obj && obj.type === 'tag' && obj.url) {
-      const tr = await fetchTimeout(obj.url, { headers: ghHeaders });
-      if (tr.ok) {
-        const tj = await tr.json();
-        if (tj.message && tj.message.trim()) msg = tj.message;
-      }
-    }
-  } catch (e) {
-    console.warn(`  tag message 获取失败 ${full}@${tag}: ${e.message}`);
-  }
-  state.tagMsgCache[ck] = msg;
-  return msg;
-}
-// 捐赠/赞助 solicitation 段落：含捐赠关键词且带支付链接/账号，非列表项/标题的段落整段删除
-function stripDonation(s) {
-  const blocks = String(s).split(/\n\s*\n/);
-  const out = blocks.filter((b) => {
-    const t = b.trim();
-    if (!t) return true;
-    if (/^[-*]\s/.test(t) || /^#{1,6}\s/.test(t)) return true;
-    const hasKw = /(donat(e|ion)s?|sponsor(ship|ed)?|afdian|爱发电|patreon|ko-fi|opencollective|打赏|捐赠|赞助|众筹)/i.test(t);
-    if (!hasKw) return true;
-    const hasPay = /(https?:\/\/\S+|账户|账号|account|微信|支付宝|wechat|alipay)/i.test(t);
-    return !hasPay;
-  });
-  return out.join('\n\n').trim();
-}
-function timeAgo(ts) {
-  if (!ts) return '—';
-  const s = Math.floor((Date.now() - new Date(ts).getTime()) / 1000);
-  if (s < 0) return '刚刚';
-  if (s < 3600) return `${Math.floor(s / 60)} 分钟前`;
-  if (s < 86400) return `${Math.floor(s / 3600)} 小时前`;
-  if (s < 86400 * 30) return `${Math.floor(s / 86400)} 天前`;
-  if (s < 86400 * 365) return `${Math.floor(s / (86400 * 30))} 个月前`;
-  return `${Math.floor(s / (86400 * 365))} 年前`;
-}
-function fmtDate(ts) {
-  if (!ts) return '—';
-  const d = new Date(ts);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-function simpleHash(s) {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; }
-  return String(h >>> 0);
-}
-function isChineseDominant(s) {
-  if (!s || !s.trim()) return true;
-  const cjk = (s.match(/[一-鿿]/g) || []).length;
-  return cjk / s.length > 0.3;
-}
-// 翻译结果校验：防止翻译机"偷懒"原样返回（中英混合输入时高发）
-function isTranslationValid(src, zh) {
-  if (!zh || !zh.trim()) return false;
-  if (zh.trim() === src.trim()) return false; // 原样回显
-  const srcEn = (src.match(/[A-Za-z]/g) || []).length;
-  const zhEn = (zh.match(/[A-Za-z]/g) || []).length;
-  // 原文英文很多时，译文英文应显著减少；技术术语/版本号允许残留（阈值 0.7）
-  if (srcEn > 200 && zhEn > srcEn * 0.7) return false;
-  return true;
-}
-
-// ---------------- 翻译（主备） ----------------
-// 主翻译源熔断：连续失败 N 次后本轮不再尝试，避免上游故障时每个条目白等超时
-let primaryFailStreak = 0;
-let primaryDead = false;
-const PRIMARY_MAX_STREAK = 3;
-const PRIMARY_TIMEOUT = 15000;
-
-async function translatePrimary(text) {
-  const res = await fetchTimeout(`${T_API_URL}/chat/completions`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${T_API_KEY}` },
-    body: JSON.stringify({
-      model: T_MODEL,
-      temperature: 0.2,
-      messages: [
-        { role: 'system', content: '你是一个翻译助手。将用户提供的 GitHub Release Notes 翻译成简体中文。必须翻译所有英文内容，即使文档中已包含部分中文，也要把英文部分完整翻译，不要遗漏任何英文句子。保留 Markdown 格式、代码块、链接、版本号、命令原文不动，只翻译自然语言部分。直接输出译文，不要加任何解释。' },
-        { role: 'user', content: text.slice(0, MAX_TRANSLATE_CHARS) },
-      ],
-    }),
-  }, PRIMARY_TIMEOUT);
-  if (!res.ok) throw new Error(`主翻译源 ${res.status}`);
-  const j = await res.json();
-  const t = j.choices?.[0]?.message?.content?.trim();
-  if (!t) throw new Error('主翻译源返回为空');
-  return t;
-}
-
-// 无密钥兜底：Google Translate 网页端公开接口。仅在主源与 DeepL 均不可用时调用。
-let googleFailStreak = 0;
-let googleDead = false;
-async function translateGoogle(text) {
-  if (googleDead) return null;
-  const params = new URLSearchParams({
-    client: 'gtx',
-    sl: 'auto',
-    tl: 'zh-CN',
-    dt: 't',
-    q: text.slice(0, MAX_TRANSLATE_CHARS),
-  });
-  const res = await fetchTimeout(`https://translate.googleapis.com/translate_a/single?${params.toString()}`, {
-    headers: { 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 star-board/translation-fallback' },
-  }, 20000);
-  if (!res.ok) throw new Error(`Google Translate ${res.status}`);
-  const j = await res.json();
-  const translated = Array.isArray(j?.[0]) ? j[0].map((part) => Array.isArray(part) ? part[0] || '' : '').join('').trim() : '';
-  if (!translated) throw new Error('Google Translate 返回为空');
-  return translated;
-}
-
-async function translateDeepL(text) {
-  const params = new URLSearchParams();
-  params.append('text', text.slice(0, MAX_TRANSLATE_CHARS));
-  params.append('target_lang', 'ZH');
-  const endpoint = DEEPL_KEY.endsWith(':fx') ? 'https://api-free.deepl.com/v2/translate' : 'https://api.deepl.com/v2/translate';
-  const res = await fetchTimeout(endpoint, {
-    method: 'POST',
-    headers: { Authorization: `DeepL-Auth-Key ${DEEPL_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: params,
-  });
-  if (!res.ok) throw new Error(`DeepL ${res.status}`);
-  const j = await res.json();
-  const t = j.translations?.[0]?.text?.trim();
-  if (!t) throw new Error('DeepL 返回为空');
-  return t;
-}
-
-// 返回 { zh, cached }；无需翻译/无可用源时返回 null
-async function translateWithRetry(fn, label) {
-  for (let a = 0; a < 2; a++) {
-    try { return await fn(); }
-    catch (e) {
-      // DeepL 456（配额用尽）不重试，直接抛出由上层处理
-      if (/\b456\b/.test(e.message)) throw e;
-      console.warn(`  翻译失败(${label}) 第${a + 1}次: ${e.message}`);
-      if (a === 0) await sleep(2000);
-    }
-  }
-  return null;
-}
-async function translateSmart(state, key, text, label = '') {
-  if (!text || !text.trim()) return null;
-  const cjkRatio = (text.match(/[一-鿿]/g) || []).length / text.length;
-  if (cjkRatio > 0.7) return null; // 几乎纯中文，无需翻译
-  const hash = simpleHash(text);
-  const cache = state.translations;
-  const hit = cache[key];
-  if (hit && hit.hash === hash) {
-    // 缓存命中也要校验质量，坏缓存重新翻译
-    if (isTranslationValid(text, hit.zh)) return { zh: hit.zh, cached: true };
-    console.warn(`  缓存翻译质量不达标(${label})，重新翻译`);
-  }
-  const isMixed = cjkRatio > 0.15; // 混合内容：DeepL 优先（专业 MT 更擅长混合文本）
-  const doPrimary = async () => {
-    if (!T_API_KEY || primaryDead) return null;
-    const t = await translateWithRetry(() => translatePrimary(text), `${label}/主源`);
-    if (t && isTranslationValid(text, t)) {
-      primaryFailStreak = 0;
-      return t;
-    }
-    primaryFailStreak++;
-    if (t) console.warn(`  主源翻译质量不达标(${label})`);
-    if (primaryFailStreak >= PRIMARY_MAX_STREAK) {
-      primaryDead = true;
-      console.warn(`  主翻译源连续失败 ${primaryFailStreak} 次，本轮剩余条目跳过主源`);
-    }
-    return null;
-  };
-  const doDeepL = async () => {
-    if (!DEEPL_KEY) return null;
-    // DeepL 配额熔断：456 后 24 小时内跳过
-    if (state.deeplQuotaExceededAt && Date.now() - state.deeplQuotaExceededAt < 24 * 3600 * 1000) {
-      return null;
-    }
-    try {
-      const t = await translateWithRetry(() => translateDeepL(text), `${label}/DeepL`);
-      if (t && isTranslationValid(text, t)) return t;
-      if (t) console.warn(`  DeepL 翻译质量不达标(${label})`);
-    } catch (e) {
-      if (/\b456\b/.test(e.message)) {
-        state.deeplQuotaExceededAt = Date.now();
-        console.warn(`  DeepL 配额用尽(456)，24 小时内跳过 DeepL`);
-      } else {
-        console.warn(`  DeepL 异常(${label}): ${e.message}`);
-      }
-    }
-    return null;
-  };
-  const doGoogle = async () => {
-    if (googleDead) return null;
-    try {
-      const t = await translateWithRetry(() => translateGoogle(text), `${label}/Google兜底`);
-      if (t && isTranslationValid(text, t)) {
-        googleFailStreak = 0;
-        await sleep(120); // 控制无密钥公共接口的请求频率
-        return t;
-      }
-      googleFailStreak++;
-      if (googleFailStreak >= 8) {
-        googleDead = true;
-        console.warn('Google Translate 连续失败，停止本轮公共接口请求');
-      }
-      if (t) console.warn(`  Google 翻译质量不达标(${label})`);
-    } catch (e) {
-      googleFailStreak++;
-      console.warn(`  Google 翻译异常(${label}): ${e.message}`);
-      if (googleFailStreak >= 8) {
-        googleDead = true;
-        console.warn('Google Translate 连续失败，停止本轮公共接口请求');
-      }
-    }
-    return null;
-  };
-  let zh = null;
-  if (isMixed) zh = await doDeepL() || await doPrimary() || await doGoogle();
-  else zh = await doPrimary() || await doDeepL() || await doGoogle();
-  if (zh) cache[key] = { zh, hash };
-  return zh ? { zh, cached: false } : null;
-}
-
-function plainProjectDescription(text) {
-  return stripHtml(String(text || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]\n]+)\]\([^)\n]+\)/g, '$1'))
-    .replace(/https?:\/\/\S+|[*#_`]/g, '').replace(/\s+/g, ' ').trim();
-}
-
-function describesProject(text) {
-  return text.length >= (/[一-鿿]/.test(text) ? 7 : 16) &&
-    !/^(?:welcome\b|official (?:repo|repository)\b|work in progress\b|coming soon\b|欢迎使用|官方仓库)/i.test(text);
-}
-
-function shortProjectDescription(text) {
-  const sentence = text.match(/^.+?(?:[。！？](?=\s*.)|[.!?](?=\s))/)?.[0] || text;
-  if (sentence.length <= 100) return sentence;
-  const cut = sentence.slice(0, 99);
-  return (/[\u4e00-\u9fff]/.test(cut) ? cut : cut.replace(/\s+\S*$/, '')) + '…';
-}
-
-const projectSummaries = JSON.parse(readFileSync(new URL('./project-summaries.json', import.meta.url), 'utf8'));
-
-export function curatedProjectSummary(full) {
-  return projectSummaries[full];
-}
-
-export function cachedProjectSummary(project, state) {
-  const curated = curatedProjectSummary(project.full);
-  if (curated) return curated;
-  const cached = state.siteSummaries?.[project.full];
-  if (cached?.description === (project.desc || '').trim()) return cached.summary;
-  return shortProjectDescription(plainProjectDescription(project.desc));
-}
-
-async function updateProjectSummary(project, state) {
-  const description = (project.desc || '').trim();
-  const cached = state.siteSummaries[project.full];
-  if (cached?.description === description && cached.refreshAfter > Date.now()) return cached.summary;
-
-  let source = plainProjectDescription(description);
-  const usesReadme = !describesProject(source);
-  if (usesReadme) {
-    try {
-      const path = project.full.split('/').map(encodeURIComponent).join('/');
-      const raw = await fetchTimeout('https://raw.githubusercontent.com/' + path + '/HEAD/README.md', {}, 8000);
-      let readme;
-      if (raw.ok) {
-        readme = await raw.text();
-      } else if (GH_TOKEN) {
-        const response = await ghCached('/repos/' + path + '/readme', null, 0);
-        readme = Buffer.from(response?.json?.content || '', 'base64').toString('utf8');
-      }
-      const paragraphs = (readme || '').slice(0, 16000)
-        .replace(/<!--[\s\S]*?-->|```[\s\S]*?```/g, '')
-        .replace(/^#{1,6}[ \t]+.+$/gm, '')
-        .split(/\r?\n\s*\r?\n/).map((part) => part.trim())
-        .filter((part) => part && !/^(?:[#>|!-]|\[!)/.test(part));
-      source = paragraphs.map(plainProjectDescription).find(describesProject) || source;
-    } catch {
-      // README 不存在或暂时不可用时，先用仓库简介。
-    }
-  }
-
-  const short = shortProjectDescription(source);
-  const translated = short && !isChineseDominant(short)
-    ? await translateSmart(state, 'site-desc:' + project.full, short, project.full + '/site-desc')
-    : null;
-  const summary = translated ? shortProjectDescription(plainProjectDescription(translated.zh)) : short;
-  const retry = !summary || (!translated && !isChineseDominant(short));
-  const refreshDays = retry ? 1 : usesReadme ? 7 : 365;
-  state.siteSummaries[project.full] = { description, summary, refreshAfter: Date.now() + refreshDays * 86400000 };
-  return summary;
-}
-
-export async function prepareProjectSummaries(projects, state) {
-  state.siteSummaries ||= {};
-  state.translations ||= {};
-  await pool(projects, CONCURRENCY, async (project) => {
-    project.summary = curatedProjectSummary(project.full) ?? await updateProjectSummary(project, state);
-  });
-}
-
-// ---------------- 主流程 ----------------
 async function main() {
   const startedAt = new Date();
-  const state = existsSync(STATE_PATH)
-    ? JSON.parse(readFileSync(STATE_PATH, 'utf8'))
-    : { repos: {}, translations: {} };
-  state.repos ||= {};
-  state.translations ||= {};
-  state.pushed ||= {}; // 已推送的 release/commit ID -> 推送时间戳（防重复推送）
+  const state = loadState(STATE_PATH);
+  const gh = createGitHubClient({ token: GH_TOKEN });
+  const { translateSmart } = createTranslator({
+    apiUrl: T_API_URL,
+    apiKey: T_API_KEY,
+    model: T_MODEL,
+    deeplKey: DEEPL_KEY,
+  });
 
-  // 可审阅的人工翻译补丁：仅在 release 原文哈希匹配时并入缓存，防止错配或覆盖有效原文。
-  const TRANSLATION_PATCH_PATH = resolve('translation-patch.json');
-  if (existsSync(TRANSLATION_PATCH_PATH)) {
-    try {
-      const patches = JSON.parse(readFileSync(TRANSLATION_PATCH_PATH, 'utf8'));
-      for (const [key, entry] of Object.entries(patches)) {
-        const id = key.match(/^rel:(\d+)$/)?.[1];
-        if (!id || !entry?.zh || !entry?.hash) continue;
-        let source = null;
-        for (const rec of Object.values(state.repos)) {
-          const release = (rec.cachedReleases || []).find((item) => String(item.id) === id);
-          if (release) { source = release.body || ''; break; }
-        }
-        if (source !== null && simpleHash(source) === entry.hash) {
-          state.translations[key] = entry;
-        } else {
-          console.warn(`  跳过人工翻译补丁 ${key}：原文不存在或哈希不匹配`);
-        }
-      }
-    } catch (e) {
-      console.warn(`人工翻译补丁读取失败：${e.message}`);
-    }
-  }
   const isFirstRun = Object.keys(state.repos).length === 0;
   const backfillCutoff = Date.now() - BACKFILL_DAYS * 86400 * 1000;
+  console.log(`star-board 启动${isFirstRun ? '（首次运行，建立基线）' : ''}，用户 ${GH_USER}，每库保留最近 ${MAX_RELEASES} 个 Release`);
 
-  console.log(`star-board 启动${isFirstRun ? '（首次运行，建立基线）' : ''}，用户 ${GH_USER}`);
-
-  // 1. star 列表（分页 ETag 缓存：无变化返回 304，不消耗配额）
-  state.starredPages ||= {};
+  // 1. 拉取 star 列表（分页 ETag 缓存）
   let starred = [];
   let maxPage = 0;
   for (let page = 1; ; page++) {
     maxPage = page;
     const ck = `p${page}`;
     const cached = state.starredPages[ck];
-    const res = await ghCached(`/users/${GH_USER}/starred?per_page=100&page=${page}`, cached?.etag);
+    const res = await gh.ghCached(`/users/${GH_USER}/starred?per_page=100&page=${page}`, cached?.etag);
     let batch;
     if (res.notModified && cached) {
       batch = cached.items;
     } else {
-      batch = res.json.map((r) => ({ full_name: r.full_name, html_url: r.html_url, description: r.description, language: r.language, topics: Array.isArray(r.topics) ? r.topics : [], stargazers_count: r.stargazers_count }));
+      batch = res.json.map((r) => ({
+        full_name: r.full_name,
+        html_url: r.html_url,
+        description: r.description,
+        language: r.language,
+        topics: Array.isArray(r.topics) ? r.topics : [],
+        stargazers_count: r.stargazers_count,
+      }));
       state.starredPages[ck] = { etag: res.etag, items: batch };
     }
     starred = starred.concat(batch);
@@ -662,20 +115,24 @@ async function main() {
   for (const k of Object.keys(state.starredPages)) {
     if (parseInt(k.slice(1), 10) > maxPage) delete state.starredPages[k];
   }
+  const activeFullNames = new Set(starred.map((r) => r.full_name));
   if (TEST_LIMIT > 0) starred = starred.slice(0, TEST_LIMIT);
   console.log(`共 ${starred.length} 个 star`);
 
-  // 2. 逐个取 release（按仓库 ETag 缓存：无变化返回 304，不消耗配额；无 release 则取最新 commit 兜底）
+  // 2. 并发拉取每个仓库的最新 Release（ETag 304 不消耗配额；无 Release 则取最新 commit 兜底）
   let etagHits = 0;
+  const perPage = Math.min(100, MAX_RELEASES);
   const results = await pool(starred, CONCURRENCY, async (repo) => {
     const full = repo.full_name;
     state.repos[full] ||= {};
     const prev = state.repos[full];
-    // Topics 缓存优先；旧 starredPages 没有 Topics 时按仓库补取一次，失败不影响 release 流程。
-    let topics = Array.isArray(repo.topics) && repo.topics.length ? repo.topics : (Array.isArray(prev.topics) ? prev.topics : []);
+
+    let topics = Array.isArray(repo.topics) && repo.topics.length
+      ? repo.topics
+      : (Array.isArray(prev.topics) ? prev.topics : []);
     if (!topics.length && !prev.topicsFetched) {
       try {
-        const metaRes = await ghCached(`/repos/${full}`, prev.repoMetaEtag);
+        const metaRes = await gh.ghCached(`/repos/${full}`, prev.repoMetaEtag);
         if (!metaRes.notModified && metaRes.json) {
           topics = Array.isArray(metaRes.json.topics) ? metaRes.json.topics : [];
           prev.repoMetaEtag = metaRes.etag || prev.repoMetaEtag;
@@ -686,554 +143,268 @@ async function main() {
         console.warn(`Topics 获取失败 ${full}: ${e.message}`);
       }
     }
-    let relRes;
+
+    const relRes = await gh.ghCached(`/repos/${full}/releases?per_page=${perPage}`, prev.releasesEtag);
     let releases;
-    if (BACKFILL_ALL) {
-      // 回填模式分页获取全部 Release，避免只处理最近 3 条造成历史覆盖缺口。
-      const all = [];
-      let page = 1;
-      while (true) {
-        const pageRes = await ghCached(`/repos/${full}/releases?per_page=100&page=${page}`, null);
-        const batch = pageRes.json || [];
-        all.push(...batch.filter((r) => !r.draft));
-        if (batch.length < 100) break;
-        page++;
-      }
-      relRes = { etag: null, json: all };
-    } else {
-      relRes = await ghCached(`/repos/${full}/releases?per_page=5`, prev.releasesEtag);
-    }
-    if (!BACKFILL_ALL && relRes.notModified && 'cachedReleases' in prev) {
-      releases = prev.cachedReleases;
+    if (relRes.notModified && Array.isArray(prev.cachedReleases)) {
+      releases = sortAndCapReleases(prev.cachedReleases, MAX_RELEASES);
       etagHits++;
     } else {
-      const Ls = (relRes.json || []).filter((r) => !r.draft);
-      const selected = BACKFILL_ALL ? Ls : Ls.slice(0, 3);
+      const freshReleases = (relRes.json || []).filter((r) => !r.draft).slice(0, MAX_RELEASES);
       releases = [];
-      for (const L of selected) {
+      for (const L of freshReleases) {
         let rawBody = L.body || '';
-        // body 为空时回退到 annotated tag message（作者把 changelog 写在 tag 里）
         if (!rawBody.trim() && L.tag_name) {
-          const tm = await getTagMessage(full, L.tag_name, state);
+          const tm = await gh.getTagMessage(full, L.tag_name, state);
           if (tm) rawBody = tm;
         }
         const cleaned = cleanBody(rawBody);
         const bi = splitBilingual(cleaned);
-        let body = '', authorZh = '';
-        if (bi) {
-          authorZh = bi.zh.slice(0, 2000);
-          body = bi.en.slice(0, 2000);
-        } else {
-          body = cleaned.slice(0, 2000);
-        }
-        const releaseLabel = `${L.tag_name || ''} ${L.name || ''}`;
-        const detectedPrerelease = !!L.prerelease || /(?:^|[.\-_\s])(?:alpha|beta|preview|pre|rc|dev|nightly|canary)(?:$|[.\-_\s\d])/i.test(releaseLabel);
-        releases.push({ id: L.id, tag: L.tag_name, name: L.name || L.tag_name, prerelease: detectedPrerelease, published_at: L.published_at, url: L.html_url, body, authorZh });
+        const authorZh = bi ? bi.zh.slice(0, MAX_BODY_CHARS) : '';
+        const body = (bi ? bi.en : cleaned).slice(0, MAX_BODY_CHARS);
+        releases.push({
+          id: L.id,
+          tag: L.tag_name,
+          name: L.name || L.tag_name,
+          prerelease: isPrerelease(L.tag_name, L.name, !!L.prerelease),
+          published_at: L.published_at,
+          url: L.html_url,
+          body,
+          authorZh,
+        });
       }
-      // 普通增量运行只请求最新版本，但必须保留此前回填的历史 Release 正文，避免缓存被截断。
-      if (!BACKFILL_ALL && Array.isArray(prev.cachedReleases) && prev.cachedReleases.length > releases.length) {
+      if (Array.isArray(prev.cachedReleases) && prev.cachedReleases.length) {
         const knownIds = new Set(releases.map((item) => String(item.id)));
         for (const old of prev.cachedReleases) {
           if (!knownIds.has(String(old.id))) releases.push(old);
         }
-        releases.sort((a, b) => new Date(b.published_at || 0).getTime() - new Date(a.published_at || 0).getTime());
       }
+      releases = sortAndCapReleases(releases, MAX_RELEASES);
       prev.releasesEtag = relRes.etag;
-      prev.cachedReleases = releases;
-      prev.cachedLatest = releases[0] || null; // 兼容旧字段
     }
+    prev.cachedReleases = releases;
+    delete prev.cachedLatest;
+
     const latest = releases[0] || null;
     let commit = null;
     if (!latest) {
-      const cRes = await ghCached(`/repos/${full}/commits?per_page=1`, prev.commitsEtag);
+      const cRes = await gh.ghCached(`/repos/${full}/commits?per_page=1`, prev.commitsEtag);
       if (cRes.notModified && 'cachedCommit' in prev) {
         commit = prev.cachedCommit;
         etagHits++;
       } else {
-        const c = cRes.json[0];
-        commit = c ? { sha: c.sha.slice(0, 7), date: c.commit.committer.date, message: (c.commit.message || '').split('\n')[0], url: c.html_url } : null;
+        const c = cRes.json?.[0];
+        commit = c
+          ? { sha: c.sha.slice(0, 7), date: c.commit.committer.date, message: (c.commit.message || '').split('\n')[0], url: c.html_url }
+          : null;
         prev.commitsEtag = cRes.etag;
         prev.cachedCommit = commit;
       }
     }
+
     return {
-      full, url: repo.html_url, desc: repo.description || '', lang: repo.language || '—', topics, stars: repo.stargazers_count || 0,
-      latest, releases, commit,
+      full,
+      url: repo.html_url,
+      desc: repo.description || '',
+      lang: repo.language || '—',
+      topics,
+      stars: repo.stargazers_count || 0,
+      latest,
+      releases,
+      commit,
     };
   });
   console.log(`ETag 缓存命中 ${etagHits} 次（304，不消耗配额）`);
 
-  // 3. 判定新增 + 翻译
+  // 3. 判定新增 + 翻译（先处理近期/最新，再按预算自动补翻少量历史缺口）
   const fresh = [];
+  const backfillCandidates = [];
   let translatedCount = 0;
+
   for (const r of results) {
-    if (r.__error) { console.warn(`跳过 ${r.full || '?'}: ${r.__error}`); continue; }
+    if (r.__error) {
+      console.warn(`跳过 ${r.full || '?'}: ${r.__error}`);
+      continue;
+    }
     const prev = state.repos[r.full] || {};
     const curKey = r.latest ? `rel:${r.latest.id}` : (r.commit ? `commit:${r.commit.sha}` : 'none');
     const isNew = !isFirstRun && prev.key && prev.key !== curKey && curKey !== 'none';
 
-    // 逐 release 处理：迁移 + 翻译（每仓库最多 3 个）
-    const releases = r.releases || (r.latest ? [r.latest] : []);
-    for (const L of releases) {
-      // 旧缓存迁移（304 命中时）：去捐赠段落 + 双语拆分 + 空 body 回退 tag message，现场一次性自愈
+    const releases = (r.releases || []).map((item) => ({ ...item }));
+    for (let idx = 0; idx < releases.length; idx++) {
+      const L = releases[idx];
+      const persisted = prev.cachedReleases?.[idx];
       if (L.body) {
         const noDon = stripDonation(L.body);
-        if (noDon !== L.body) L.body = noDon;
+        if (noDon !== L.body) {
+          L.body = noDon;
+          if (persisted && persisted.id === L.id) persisted.body = noDon;
+        }
         if (!L.authorZh) {
           const bi = splitBilingual(L.body);
           if (bi) {
-            L.authorZh = bi.zh.slice(0, 2000);
-            L.body = bi.en.slice(0, 2000);
+            L.authorZh = bi.zh.slice(0, MAX_BODY_CHARS);
+            L.body = bi.en.slice(0, MAX_BODY_CHARS);
+            if (persisted && persisted.id === L.id) {
+              persisted.authorZh = L.authorZh;
+              persisted.body = L.body;
+            }
           }
         }
       } else if (L.tag) {
-        // body 为空：试 annotated tag message
-        const tm = await getTagMessage(r.full, L.tag, state);
+        const tm = await gh.getTagMessage(r.full, L.tag, state);
         if (tm) {
           const cleaned = cleanBody(tm);
           const bi = splitBilingual(cleaned);
           if (bi) {
-            L.authorZh = bi.zh.slice(0, 2000);
-            L.body = bi.en.slice(0, 2000);
+            L.authorZh = bi.zh.slice(0, MAX_BODY_CHARS);
+            L.body = bi.en.slice(0, MAX_BODY_CHARS);
           } else {
-            L.body = cleaned.slice(0, 2000);
+            L.body = cleaned.slice(0, MAX_BODY_CHARS);
+          }
+          if (persisted && persisted.id === L.id) {
+            persisted.authorZh = L.authorZh || '';
+            persisted.body = L.body;
           }
         }
       }
-      let zh = null;
+
       const bodyText = L.body || '';
-      const pubTime = L.published_at ? new Date(L.published_at).getTime() : 0;
+      const pubTime = L.published_at ? Date.parse(L.published_at) : 0;
       const inWeek = pubTime >= Date.now() - 7 * 864e5;
       const withinBackfill = pubTime >= backfillCutoff;
+      let zh = null;
+
       if (L.authorZh) {
-        // 作者自带中文：直接用，免翻译
-        zh = L.authorZh.slice(0, 2500);
-      } else if (bodyText && bodyText.length >= 20 && (BACKFILL_ALL || inWeek || (isFirstRun && withinBackfill))) {
-        // 有正文：7 天内的走翻译流程（含缓存哈希校验）；过短正文跳过以省配额
-        const t = await translateSmart(state, `rel:${L.id}`, bodyText, r.full);
-        if (t) { zh = t.zh; if (!t.cached) translatedCount++; }
-      }
-      // 兜底读缓存：仅当译文通过质量校验才使用（防坏缓存）
-      if (!zh) {
-        const hit = state.translations[`rel:${L.id}`];
-        if (hit && bodyText && isTranslationValid(bodyText, hit.zh)) zh = hit.zh;
+        zh = L.authorZh.slice(0, MAX_ZH_CHARS);
+      } else if (needsTranslation(bodyText)) {
+        const key = `rel:${L.id}`;
+        const hit = state.translations[key];
+        const hash = simpleHash(bodyText);
+        if (hit && hit.hash === hash && isTranslationValid(bodyText, hit.zh)) {
+          zh = hit.zh.slice(0, MAX_ZH_CHARS);
+        } else if (BACKFILL_ALL || idx === 0 || inWeek || (isFirstRun && withinBackfill)) {
+          const t = await translateSmart(state, key, bodyText, r.full);
+          if (t) {
+            zh = t.zh.slice(0, MAX_ZH_CHARS);
+            if (!t.cached) translatedCount++;
+          }
+        } else {
+          backfillCandidates.push({ repo: r.full, release: L, pubTime });
+        }
       }
       L.zh = zh;
     }
-    // 兼容：latest / zh 指向最新 release
-    r.latest = releases[0] || null;
-    r.releases = releases;
-    const zh = r.latest?.zh || null;
 
+    r.releases = releases;
+    r.latest = releases[0] || null;
+    r.zh = r.latest?.zh || null;
     state.repos[r.full] = {
-      ...prev, // 保留 ETag 缓存
+      ...prev,
       key: curKey,
       tag: r.latest?.tag || null,
       prerelease: r.latest?.prerelease || false,
       published_at: r.latest?.published_at || r.commit?.date || null,
-      url: r.url, lang: r.lang, desc: r.desc,
+      url: r.url,
+      lang: r.lang,
+      desc: r.desc,
     };
-    if (isNew) fresh.push({ ...r, zh });
-    r.zh = zh;
+    if (isNew) fresh.push({ ...r, zh: r.zh });
   }
 
+  // 温和自动补翻历史缺口（按发布时间从新到旧，每轮最多 AUTO_BACKFILL_BUDGET 条）
+  if (AUTO_BACKFILL_BUDGET > 0 && backfillCandidates.length > 0) {
+    backfillCandidates.sort((a, b) => b.pubTime - a.pubTime);
+    let backfilled = 0;
+    for (const item of backfillCandidates) {
+      if (backfilled >= AUTO_BACKFILL_BUDGET) break;
+      const { repo, release } = item;
+      const t = await translateSmart(state, `rel:${release.id}`, release.body, repo);
+      if (t) {
+        release.zh = t.zh.slice(0, MAX_ZH_CHARS);
+        if (!t.cached) {
+          translatedCount++;
+          backfilled++;
+        }
+      }
+    }
+    const remaining = Math.max(0, backfillCandidates.length - backfilled);
+    console.log(`历史译文自动补翻：本轮补齐 ${backfilled} 条，剩余待补 ${remaining} 条`);
+  }
   console.log(`新增 ${fresh.length} 条，本次新翻译 ${translatedCount} 条`);
 
-  // 4. 渲染 DASHBOARD.md
+  // 4. 补齐项目简介 + 清理过期/已取消 Star 状态并保存紧凑 state.json
   const okResults = results.filter((r) => !r.__error);
-  await prepareProjectSummaries(okResults, state);
-  const md = renderDashboard(okResults, fresh, startedAt, isFirstRun);
-  writeFileSync(DASHBOARD_PATH, md);
-  writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
-  console.log(`已写入 ${DASHBOARD_PATH} / ${STATE_PATH}`);
+  await prepareProjectSummaries(okResults, state, { translateSmart, ghClient: gh, concurrency: CONCURRENCY });
 
-  // 5. 生成网站（骨架 + 外链数据/样式/脚本）并部署到 gh-pages
-  const siteDir = dirname(SITE_PATH);
-  const siteHtml = renderSite();
+  if (TEST_LIMIT === 0) {
+    const gc = pruneState(state, activeFullNames, { maxReleases: MAX_RELEASES });
+    console.log(
+      `状态清理：移除取消 Star ${gc.removedRepos} 个，裁剪历史 Release ${gc.trimmedReleases} 条，清理孤立译文 ${gc.removedTranslations} 条`
+    );
+  }
+  saveState(STATE_PATH, state);
+  console.log(`已写入紧凑 ${STATE_PATH}`);
+
+  // 5. 生成精简静态网站打包目录（由工作流原子推送至 gh-pages）
   const siteData = buildSiteData(okResults, fresh, startedAt);
   const siteFiles = serializeSiteData(siteData);
-  mkdirSync(siteDir, { recursive: true });
-  writeFileSync(SITE_PATH, siteHtml);
-  for (const [name, content] of Object.entries(siteFiles)) writeFileSync(`${siteDir}/${name}`, content);
-  console.log('已生成网页、动态数据和历史发布说明');
-  await deploySite({
-    ...siteFiles,
-    'index.html': siteHtml,
-    'app.css': readFileSync(`${siteDir}/app.css`, 'utf8'),
-    'app.js': readFileSync(`${siteDir}/app.js`, 'utf8'),
-  });
+  writeSiteBundle(SITE_OUT_DIR, { repoSlug: REPO_SLUG, siteFiles });
+  console.log(`已生成静态站资源到 ${SITE_OUT_DIR}/（data.json ${(Buffer.byteLength(siteFiles['data.json']) / 1024).toFixed(1)} KB）`);
 
-  // 6. Telegram digest（首次运行不推送，避免 171 条刷屏）
-  // 去重：过滤已推送过的 ID（防并发构建重复推送）
-  const now = Date.now();
-  // 清理 7 天前的推送记录
-  for (const k of Object.keys(state.pushed)) {
-    if (now - state.pushed[k] > 7 * 86400 * 1000) delete state.pushed[k];
-  }
-  const toPushAll = fresh.filter(r => {
-    const pid = r.latest ? `rel:${r.latest.id}` : (r.commit ? `commit:${r.commit.sha}` : null);
-    return pid && !state.pushed[pid];
+  // 6. Telegram 推送（正式版 + 测试版，跳过高频 nightly/canary 自动构建与已推送项）
+  const { eligible, skippedCommitOnly, skippedNoisy, skippedDuplicate } = filterTelegramProjects(fresh, state, {
+    pushCommitOnly: PUSH_COMMIT_ONLY,
+    skipNoisy: SKIP_NOISY_TG,
   });
-  // 试行（2026-10-27 起）：仅提交（无 release）的条目不推送 Telegram，看板端照常展示；
-  // 恢复推送时把 PUSH_COMMIT_ONLY 改回 true 即可
-  const PUSH_COMMIT_ONLY = false;
-  const toPush = PUSH_COMMIT_ONLY ? toPushAll : toPushAll.filter(r => r.latest);
-  if (toPushAll.length > toPush.length) console.log(`Telegram 试行：跳过仅提交条目 ${toPushAll.length - toPush.length} 条`);
-  if (!isFirstRun && toPush.length > 0 && TG_TOKEN && TG_CHAT) {
-    const sent = await sendDigest(toPush, state);
+  if (skippedCommitOnly) console.log(`Telegram 跳过仅提交条目 ${skippedCommitOnly} 条`);
+  if (skippedNoisy) console.log(`Telegram 跳过 nightly/canary 高频构建 ${skippedNoisy} 条`);
+
+  let pushedCount = 0;
+  if (!isFirstRun && eligible.length > 0 && TG_TOKEN && TG_CHAT) {
+    const sent = await sendDigest(eligible, state, {
+      token: TG_TOKEN,
+      chatId: TG_CHAT,
+      dashboard: siteUrl(),
+      useRich: TG_USE_RICH,
+      silent: TG_QUIET_HOURS && isQuietHours(startedAt),
+    });
+    pushedCount = sent.length;
+    const now = Date.now();
     for (const r of sent) {
-      const pid = r.latest ? `rel:${r.latest.id}` : (r.commit ? `commit:${r.commit.sha}` : null);
+      const pid = releasePushId(r);
       if (pid) state.pushed[pid] = now;
     }
-    if (sent.length) writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
-    console.log(`Telegram 已推送 ${sent.length} / ${toPush.length} 个项目`);
+    if (sent.length) saveState(STATE_PATH, state);
+    console.log(`Telegram 已推送 ${sent.length} / ${eligible.length} 个项目`);
   } else if (!TG_TOKEN || !TG_CHAT) {
     console.log('未配置 Telegram，跳过推送');
-  } else if (fresh.length > 0 && toPush.length === 0) {
-    console.log(`Telegram 跳过 ${fresh.length} 条（已推送过/仅提交试行）`);
-  }
-}
-
-// ---------------- 看板渲染 ----------------
-import { isRuleSet, CAT_LABELS, CAT_ORDER, CAT_TAG_LABELS, classifyProject } from './categories.mjs';
-function badge(r) {
-  if (r.commit && !r.latest) return '`📝 提交`';
-  if (!r.latest) return '`无 release`';
-  if (isRuleSet(r.full, r.desc)) return '`📦 规则集`';
-  return r.latest.prerelease ? '`🧪 测试版`' : '`✅ 正式版`';
-}
-
-function renderDashboard(results, fresh, startedAt, isFirstRun) {
-  const L = [];
-  const dashUrl = REPO_SLUG ? `https://github.com/${REPO_SLUG}/blob/main/DASHBOARD.md` : '';
-  L.push(`# ⭐ Star 动态看板`);
-  L.push(``);
-  L.push(`> 生成时间：${startedAt.toISOString().replace('T', ' ').slice(0, 19)} UTC ｜ 共 ${results.length} 个项目 ｜ 每 3 小时自动更新`);
-  if (isFirstRun) L.push(`> 🆕 首次运行，已建立基线。本次只翻译了 ${BACKFILL_DAYS} 天内的 release，之后的新增会自动翻译。`);
-  L.push(``);
-
-  // 本次新增
-  L.push(`## 🆕 本次新增（${fresh.length}）`);
-  L.push(``);
-  if (fresh.length === 0) {
-    L.push(isFirstRun ? '首次运行，基线已建立。' : '本轮无新增。');
-  } else {
-    for (const r of fresh) {
-      const Lr = r.latest, Cr = r.commit;
-      const verTag = Lr?.tag || Cr?.sha || '';
-      const ts = Lr?.published_at || Cr?.date;
-      const bodyText = Lr?.body || Cr?.message || '';
-      L.push(`### [${r.full}](${r.url}) ${badge(r)} \`${escMdTable(verTag)}\``);
-      L.push(``);
-      L.push(`发布时间：${fmtDate(ts)}（${timeAgo(ts)}）｜ [${Lr ? '查看 Release' : '查看提交'}](${Lr?.url || Cr?.url})`);
-      L.push(``);
-      if (r.zh) {
-        L.push(r.zh.slice(0, 3000));
-        L.push(``);
-        L.push(`<details><summary>查看原文</summary>`);
-        L.push(``);
-        L.push(bodyText.slice(0, 4000));
-        L.push(``);
-        L.push(`</details>`);
-      } else if (bodyText.trim()) {
-        if (isChineseDominant(bodyText)) { L.push(bodyText.slice(0, 3000)); }
-        else { L.push(`*（原文，翻译暂不可用）*`); L.push(``); L.push(bodyText.slice(0, 3000)); }
-      } else {
-        L.push(`*（无更新说明）*`);
-      }
-      L.push(``);
-      L.push(`---`);
-      L.push(``);
-    }
+  } else if (fresh.length > 0 && eligible.length === 0) {
+    console.log(`Telegram 跳过 ${fresh.length} 条（重复 ${skippedDuplicate} / 仅提交 ${skippedCommitOnly} / 高频构建 ${skippedNoisy}）`);
   }
 
-  // 全部项目
-  L.push(`## 📋 全部项目（按最近更新排序）`);
-  L.push(``);
-  L.push(`| 项目 | 最新版本 | 类型 | 更新时间 | 距今 |`);
-  L.push(`|---|---|---|---|---|`);
-  const sorted = [...results].sort((a, b) => {
-    const ta = a.latest?.published_at || a.commit?.date || '';
-    const tb = b.latest?.published_at || b.commit?.date || '';
-    return tb.localeCompare(ta);
-  });
-  for (const r of sorted) {
-    const ver = r.latest ? `\`${escMdTable(r.latest.tag)}\`` : '—';
-    const type = r.latest ? (r.latest.prerelease ? '测试版' : '正式版') : '提交';
-    const ts = r.latest?.published_at || r.commit?.date;
-    L.push(`| [${escMdTable(r.full)}](${r.url}) | ${ver} | ${type} | ${fmtDate(ts)} | ${timeAgo(ts)} |`);
+  // 7. 在 GitHub Actions 运行页输出简洁战报，一眼查看运行健康度与待复核新分类
+  const summaryFile = process.env.GITHUB_STEP_SUMMARY;
+  if (summaryFile) {
+    const remainingBackfill = Math.max(0, backfillCandidates.length - Math.min(AUTO_BACKFILL_BUDGET, backfillCandidates.length));
+    const reviewItems = siteData.all.filter((item) => item.primary === 'other').map((item) => `\`${item.full}\``);
+    const lines = [
+      '## ⭐ Star-board 运行战报',
+      '',
+      `- 监控仓库：**${okResults.length}** 个（ETag 304 命中 **${etagHits}** 次）`,
+      `- 本轮新增：**${fresh.length}** 条 | 新翻译：**${translatedCount}** 条 | 待自动补翻：**${remainingBackfill}** 条`,
+      `- Telegram 推送：**${pushedCount}** 条（跳过高频构建 ${skippedNoisy} / 仅提交 ${skippedCommitOnly} / 重复 ${skippedDuplicate}）`,
+      `- 站点首屏数据：\`data.json\` **${(Buffer.byteLength(siteFiles['data.json']) / 1024).toFixed(1)} KB**`,
+      reviewItems.length ? `- 待复核分类（归入「其他」）：${reviewItems.join('、')}` : '- 分类健康度：全部项目均已命中明确业务分类',
+      '',
+    ];
+    appendFileSync(summaryFile, lines.join('\n'), 'utf8');
   }
-  L.push(``);
-  L.push(`---`);
-  L.push(`*由 star-board 每 3 小时自动更新，也可在 Actions 页手动触发。*`);
-  return L.join('\n');
-}
-
-// ---------------- 网站生成 ----------------
-export function buildSiteData(results, fresh, startedAt) {
-  const sorted = [...results].sort((a, b) => {
-    const ta = a.latest?.published_at || a.commit?.date || '';
-    const tb = b.latest?.published_at || b.commit?.date || '';
-    return tb.localeCompare(ta);
-  });
-  const data = {
-    generatedAt: new Date(startedAt.getTime() + 8 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 16) + ' UTC+8',
-    repoSlug: REPO_SLUG,
-    categoryLabels: CAT_LABELS,
-    fresh: fresh.map((r) => {
-      const Lr = r.latest, Cr = r.commit;
-      const category = classifyProject(r.full, r.desc, r.lang, r.topics);
-      return {
-        full: r.full, url: r.url, primary: category.primary, tags: category.tags,
-        isCommit: !Lr,
-        tag: Lr?.tag || Cr?.sha || null, prerelease: !!Lr?.prerelease,
-        published_at: Lr?.published_at || Cr?.date, date: fmtDate(Lr?.published_at || Cr?.date),
-        zh: r.zh ? r.zh.slice(0, 3000) : null,
-        body: ((Lr?.body || '') || Cr?.message || '').slice(0, 4000),
-        release_url: Lr?.url || Cr?.url,
-      };
-    }),
-    all: sorted.map((r) => {
-      const ts = r.latest?.published_at || r.commit?.date;
-      const inWeek = !!ts && (Date.now() - new Date(ts).getTime()) <= 7 * 864e5;
-      const releases = (r.releases || []).map((L) => {
-        const lts = L.published_at;
-        return {
-          tag: L.tag, prerelease: !!L.prerelease,
-          published_at: lts, date: fmtDate(lts),
-          zh: L.zh || null,
-          body: L.body || null,
-          release_url: L.url || null,
-        };
-      });
-      return {
-        full: r.full, url: r.url,
-        desc: (r.desc || '').slice(0, 120), summary: r.summary ?? shortProjectDescription(plainProjectDescription(r.desc)),
-        lang: r.lang || '—', stars: r.stars || 0, topics: r.topics || [],
-        ...(() => { const c = classifyProject(r.full, r.desc, r.lang, r.topics); return { cats: [c.primary], primary: c.primary, secondary: c.secondary, tags: c.tags, categoryConfidence: c.confidence }; })(),
-        tag: r.latest?.tag || null, prerelease: !!r.latest?.prerelease,
-        published_at: ts, date: fmtDate(ts),
-        zh: (inWeek && r.zh) ? r.zh.slice(0, 2500) : null,
-        body: (inWeek && r.latest?.body) ? r.latest.body.slice(0, 2000) : null,
-        release_url: r.latest?.url || null,
-        releases,
-      };
-    }),
-  };
-  const stats = { today: { rel: 0, stable: 0, beta: 0 }, week: { rel: 0, stable: 0, beta: 0 } };
-  for (const r of sorted) {
-    for (const L of (r.releases || [])) {
-      if (!L.published_at) continue;
-      const d = (Date.now() - new Date(L.published_at).getTime()) / 864e5;
-      const bk = d < 1 ? 'today' : (d <= 7 ? 'week' : null);
-      if (!bk) continue;
-      const o = stats[bk]; o.rel++;
-      if (L.prerelease) o.beta++; else o.stable++;
-    }
-  }
-  data.stats = stats;
-  const categoryCounts = Object.fromEntries(CAT_ORDER.map((k) => [k, 0]));
-  let reviewCount = 0, invalidCount = 0;
-  for (const item of data.all) {
-    if (!CAT_ORDER.includes(item.primary)) invalidCount++;
-    else categoryCounts[item.primary]++;
-    if (item.categoryConfidence === 'review') reviewCount++;
-  }
-  if (invalidCount) console.warn(`分类质量检查：${invalidCount} 个项目主分类无效`);
-  if (data.all.length && categoryCounts.other / data.all.length > 0.25) console.warn(`分类质量检查：其他占比 ${Math.round(categoryCounts.other / data.all.length * 100)}%，建议检查分类规则`);
-  if (reviewCount) console.log(`分类待复核：${reviewCount} 个项目`);
-  console.log('主分类统计：' + Object.entries(categoryCounts).filter(([, n]) => n > 0).map(([k, n]) => CAT_LABELS[k] + ':' + n).join(' / '));
-
-  try {
-    const gapPath = resolve('translation-gaps-summary.md');
-    if (existsSync(gapPath)) {
-      const txt = readFileSync(gapPath, 'utf8');
-      const num = (re) => { const m = txt.match(re); return m ? parseInt(m[1].replace(/,/g, ''), 10) : 0; };
-      data.gaps = {
-        eligible: num(/符合检查条件的 Release：(\d+)/),
-        valid: num(/有效缓存：(\d+)/),
-        missing: num(/缺失译文：(\d+)/),
-      };
-    }
-  } catch (e) { console.warn('译文缺口汇总读取失败：' + e.message); }
-  return data;
-}
-
-export function renderSite() {
-  const html = readFileSync(SITE_TEMPLATE, 'utf8');
-  if (!/^[\w.-]+\/[\w.-]+$/.test(REPO_SLUG)) return html;
-  return html.replace('href="https://github.com/gaomolan/star-board"', 'href="https://github.com/' + REPO_SLUG + '"');
-}
-
-export function serializeSiteData(data) {
-  const history = Array.from({ length: 8 }, () => ({}));
-  const all = data.all.map((project) => {
-    const group = Number(simpleHash(project.full)) % history.length;
-    const historyFile = 'release-notes-' + group + '.json';
-    const notes = Object.create(null);
-    const latest = project.releases.reduce((newest, release) => (
-      !newest || Date.parse(release.published_at) > Date.parse(newest.published_at) ? release : newest
-    ), null);
-    const releases = project.releases.map((release) => {
-      if (release === latest || !(release.zh || release.body)) return release;
-      const { zh, body, ...metadata } = release;
-      notes[metadata.tag] = { zh, body };
-      return { ...metadata, hasNote: true };
-    });
-    if (!Object.keys(notes).length) return project;
-    history[group][project.full] = notes;
-    return { ...project, releases, historyFile };
-  });
-  const files = Object.fromEntries(history.map((group, index) => [
-    'release-notes-' + index + '.json', JSON.stringify(group)
-  ]));
-  files['data.json'] = JSON.stringify({ ...data, all });
-  return files;
-}
-
-// ---------------- gh-pages 部署 ----------------
-async function ghApiJson(method, path, body) {
-  const res = await fetchTimeout(`https://api.github.com${path}`, {
-    method,
-    headers: { ...ghHeaders, 'Content-Type': 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  let j = {};
-  try { j = await res.json(); } catch { /* ignore */ }
-  return { res, j };
-}
-
-async function deploySite(files) {
-  if (!GH_TOKEN || !siteUrl()) { console.log('跳过网站部署：缺少 GH_TOKEN 或 REPO_SLUG'); return; }
-  const [owner, repo] = REPO_SLUG.split('/');
-  let ok = 0, fail = 0;
-  for (const [name, content] of Object.entries(files)) {
-    const path = `/repos/${owner}/${repo}/contents/${name}`;
-    let sha = null;
-    try {
-      const got = await ghApiJson('GET', path + '?ref=gh-pages');
-      if (got.res.ok && got.j.sha) sha = got.j.sha;
-    } catch { /* 分支/文件可能尚不存在 */ }
-    if (name.startsWith('release-notes-')) {
-      const hash = createHash('sha1').update('blob ' + Buffer.byteLength(content) + '\0').update(content).digest('hex');
-      if (hash === sha) continue;
-    }
-    const body = {
-      message: `site: 更新 ${name} ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`,
-      content: Buffer.from(content, 'utf8').toString('base64'),
-      branch: 'gh-pages',
-    };
-    if (sha) body.sha = sha;
-    const { res } = await ghApiJson('PUT', path, body);
-    if (res.ok) ok++; else { fail++; console.warn(`  ${name} 部署失败 HTTP ${res.status}`); }
-  }
-  console.log(`网站部署完成：成功 ${ok} 个文件${fail ? `，失败 ${fail} 个` : ''}`);
-}
-
-// ---------------- Telegram digest ----------------
-function telegramUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
-  } catch {
-    return '';
-  }
-}
-
-export function buildTelegramDigest(projects, state, dashboard = siteUrl(), { rich = true } = {}) {
-  const boardUrl = telegramUrl(dashboard);
-  const replyMarkup = boardUrl && !rich
-    ? { inline_keyboard: [[{ text: '打开完整看板', url: boardUrl }]] }
-    : undefined;
-  const button = boardUrl && rich
-    ? '<tg-button-row><tg-button type="url" url="' + escHtml(boardUrl).replace(/"/g, '&quot;') +
-      '">打开完整看板</tg-button></tg-button-row>'
-    : '';
-  const stamps = projects.map(({ latest, commit }) => {
-    const published = Date.parse(latest?.published_at || commit?.date);
-    return Number.isFinite(published) ? new Date(published + 8 * 3600000).toISOString().slice(0, 16) : '';
-  });
-  const dates = new Set(stamps.filter(Boolean).map((stamp) => stamp.slice(0, 10)));
-  const date = dates.size === 1 ? [...dates][0].slice(5) : '';
-  const heading = '⭐ <b>Star 更新</b> · ' + projects.length + ' 个项目' + (date ? ' · ' + date : '');
-  const title = rich ? '<p>' + heading + '</p>' : heading;
-  const batches = [];
-  let current = { text: title, projects: [], replyMarkup };
-
-  for (const [index, project] of projects.entries()) {
-    const { latest, commit, full } = project;
-    const name = escHtml(full.split('/').pop());
-    const description = escHtml((project.summary ?? cachedProjectSummary(project, state)).trim());
-    const type = latest ? (latest.prerelease ? '测试版' : '正式版') : '仅提交';
-    const version = escHtml(latest?.tag || commit?.sha?.slice(0, 7) || '查看更新');
-    const url = telegramUrl(latest?.url || commit?.url);
-    const versionLabel = url ? '<a href="' + escHtml(url).replace(/"/g, '&quot;') + '">' + version + '</a>' : version;
-    const time = date ? stamps[index].slice(11) : stamps[index].slice(5).replace('T', ' ');
-    const metadata = ['<b>' + type + '</b>', time, versionLabel].filter(Boolean).join(' · ');
-    const entry = rich
-      ? '<h3>' + name + '</h3><p>' + (description ? description + '<br/>' : '') + metadata + '</p>'
-      : ['<b>' + name + '</b>', description, metadata].filter(Boolean).join('\n');
-
-    // Reserve room below Telegram's parsed-text limit by measuring the longer HTML payload.
-    // Only split between projects so an entry and its link are always sent together.
-    if (current.projects.length && current.text.length + entry.length + 2 + button.length > 4000) {
-      current.text += button;
-      batches.push(current);
-      current = { text: title, projects: [], replyMarkup };
-    }
-    current.text += '\n\n' + entry;
-    current.projects.push(project);
-  }
-  if (current.projects.length) {
-    current.text += button;
-    batches.push(current);
-  }
-  return batches;
-}
-
-async function sendDigest(projects, state) {
-  const batches = buildTelegramDigest(projects, state);
-  const sent = [];
-  for (const [index, batch] of batches.entries()) {
-    if (index > 0) await sleep(1100);
-    try {
-      const post = (method, body) => fetchTimeout('https://api.telegram.org/bot' + TG_TOKEN + '/' + method, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: TG_CHAT, ...body })
-      });
-      let res = await post('sendRichMessage', { rich_message: { html: batch.text } });
-      let result = await res.json();
-      if (!result.ok && [400, 404].includes(res.status)) {
-        console.warn('Telegram 拒绝富消息: HTTP ' + res.status + '，批次 ' + (index + 1));
-        for (const fallback of buildTelegramDigest(batch.projects, state, siteUrl(), { rich: false })) {
-          res = await post('sendMessage', {
-            text: fallback.text,
-            parse_mode: 'HTML',
-            link_preview_options: { is_disabled: true },
-            reply_markup: fallback.replyMarkup
-          });
-          result = await res.json();
-          if (res.ok && result.ok) {
-            sent.push(...fallback.projects);
-            console.log('Telegram 普通消息已发送，项目数 ' + fallback.projects.length);
-          } else {
-            console.warn('Telegram 推送失败: HTTP ' + res.status + '，批次 ' + (index + 1));
-          }
-        }
-      } else if (res.ok && result.ok) {
-        sent.push(...batch.projects);
-        console.log('Telegram 富消息已发送，项目数 ' + batch.projects.length);
-      } else {
-        console.warn('Telegram 推送失败: HTTP ' + res.status + '，批次 ' + (index + 1));
-      }
-    } catch {
-      console.warn('Telegram 推送请求失败，批次 ' + (index + 1));
-    }
-  }
-  return sent;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  main().catch((e) => { console.error('FATAL', e); process.exit(1); });
+  main().catch((e) => {
+    console.error('FATAL', e);
+    process.exit(1);
+  });
 }

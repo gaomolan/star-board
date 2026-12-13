@@ -1,0 +1,7 @@
+node_modules/
+pnpm-lock.yaml
+site-dist/
+.codex-attachments/
+translation-gaps.json
+.DS_Store
+Thumbs.db

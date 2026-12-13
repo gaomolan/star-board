@@ -10,7 +10,7 @@ import { renderSite, buildSiteData, serializeSiteData } from './build.mjs';
 const now = new Date('2026-12-09T05:30:00Z');
 const latest = {
   tag: 'v2-beta.1', prerelease: true, published_at: '2026-12-09T04:00:00Z',
-  url: 'https://example.com/releases/beta', zh: '中文发布说明', body: 'Original beta notes'
+  url: 'https://example.com/releases/beta', zh: '- 中文发布说明，支持 `dns --fast` 参数', body: 'Original beta notes'
 };
 const previous = {
   tag: 'v1', prerelease: false, published_at: '2026-11-12T03:30:00Z',
@@ -20,20 +20,28 @@ const releaseWithoutNotes = {
   tag: 'v0.9', prerelease: false, published_at: '2026-10-10T03:30:00Z',
   url: 'https://example.com/releases/v09'
 };
-function project(full, summary, releases, stars = 1) {
+function project(full, summary, releases, stars = 1, extra = {}) {
   return {
     full, summary, desc: 'Repository description', url: 'https://github.com/' + full,
-    stars, latest: releases[0], releases
+    lang: 'Go', topics: [], stars, latest: releases[0], releases, ...extra
   };
 }
 const results = [
-  project('star/dns-tool', '按规则分流 DNS 查询', [latest, releaseWithoutNotes, previous], 1200),
-  project('star/another', '查找 DNS 记录', [{ ...previous, published_at: '2026-12-09T03:00:00Z' }], 2300),
-  project('star/resources', '整理 DNS 学习资料', []),
+  project('star/dns-tool', '按规则分流 DNS 查询', [latest, releaseWithoutNotes, previous], 1200, {
+    desc: 'Smart DNS router', lang: 'Rust', topics: ['dns-proxy', 'networking']
+  }),
+  project('star/another', '查找 DNS 记录', [{ ...previous, published_at: '2026-12-09T03:00:00Z' }], 2300, {
+    desc: 'Record inspector', lang: 'TypeScript', topics: ['cli']
+  }),
+  project('star/resources', '整理 DNS 学习资料', [], 50),
   ...Array.from({ length: 43 }, (_, index) => project('star/archive-' + index, '整理归档文件', [previous]))
 ];
 const data = buildSiteData(results, [], now);
-data.all.find((project) => project.full === 'star/dns-tool').secondary = '网络检测';
+data.all.find((item) => item.full === 'star/dns-tool').secondary = '网络检测';
+// 给 3 个开发类项目设置同一热门二级分类，验证 >=3 阈值展示与 <3 折叠过滤
+for (const item of data.all.filter((p) => p.primary === 'dev').slice(0, 3)) {
+  item.secondary = '归档工具';
+}
 const dir = mkdtempSync(join(tmpdir(), 'starboard-test-'));
 const siteRoot = resolve('site');
 const edge = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
@@ -71,24 +79,35 @@ try {
         const center = (brand.y + meta.y + meta.height) / 2;
         assert.ok(Math.abs(searchBox.y + searchBox.height / 2 - center) <= 1, '宽屏控件应对齐左侧两行中心');
       }
+      if (width >= 600) {
+        assert.ok(searchBox.width >= 180, '宽屏搜索框应加宽便于输入中文');
+      }
       assert.equal(await page.locator('#meta').textContent(), '共 45 项目 · 生成于 26-12-09 13:30');
       assert.equal(await cards.count(), 20);
       assert.equal(await page.locator('#kpis, .sidebar, #updatedOnly, .tgroup').count(), 0);
+      assert.ok(await page.locator('.time-divider').count() >= 1, '按更新时间浏览时应显示时间分组');
+      assert.equal(await cards.first().locator('.new-badge').count(), 0, '首次访问不应全部标新');
       assert.match(await cards.first().textContent(), /^dns-tool.*⭐ 1,200.*测试版.*v2-beta.1.*1 小时前/);
       assert.deepEqual(await cards.first().locator('.pc-meta .badge').allTextContents(), ['测试版', '网络检测', 'v2-beta.1']);
       assert.equal(await cards.nth(1).locator('.pc-head strong').textContent(), 'another');
+
       const sort = page.getByRole('combobox', { name: '排序', exact: true });
       assert.equal(await sort.inputValue(), '');
       await sort.selectOption('stars');
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'another');
       await sort.selectOption('updated');
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
+
       const categories = page.getByRole('combobox', { name: '分类', exact: true });
-      assert.equal(await categories.locator('option[value="network/网络检测"]').textContent(), '网络检测');
+      assert.equal(await categories.locator('option[value="network"]').textContent(), '网络 (1)');
+      assert.equal(await categories.locator('option[value="network/网络检测"]').count(), 0, '少于 3 个项目的零碎二级分类不应塞进下拉菜单');
+      assert.equal(await categories.locator('option[value="dev/归档工具"]').textContent(), '归档工具 (3)');
       await categories.selectOption('network');
       assert.equal(await cards.count(), 1);
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
-      await categories.selectOption('');
+      assert.equal(await page.locator('#resetFilters').isVisible(), true, '筛选生效时应显示清空筛选按钮');
+      await page.locator('#resetFilters').click();
+      assert.equal(await categories.inputValue(), '');
       assert.equal(await cards.count(), 20);
       assert.doesNotMatch(await cards.first().textContent(), /中文发布说明|Original beta notes/);
       const cardBounds = await Promise.all([cards.first().boundingBox(), cards.nth(1).boundingBox()]);
@@ -98,6 +117,13 @@ try {
       const search = page.locator('#q');
       await search.fill('original beta notes');
       assert.equal(await cards.count(), 0, '搜索不读取 Release 正文');
+      await search.fill('Rust');
+      assert.equal(await cards.count(), 1, '应支持按编程语言搜索');
+      assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
+      await search.fill('dns-proxy');
+      assert.equal(await cards.count(), 1, '应支持按 Topics 搜索');
+      await search.fill('网络检测');
+      assert.equal(await cards.count(), 1, '应支持按分类名搜索');
       await search.fill('DNS');
       assert.equal(await page.locator('#resultCount').textContent(), '找到 3 个项目');
       assert.match(await cards.last().textContent(), /^resources.*暂无 Release/);
@@ -112,12 +138,14 @@ try {
       await cards.first().click();
       const sheet = page.locator('#sheet');
       assert.equal(await sheet.locator('#sheetTitle').textContent(), 'dns-tool');
+      assert.match(await sheet.locator('#sheetMeta').textContent(), /star · ⭐ 1,200 · Rust · 网络检测 · 共 3 个版本/);
       const bounds = await sheet.boundingBox();
       assert.equal(sidePanel ? bounds.x > 0 : bounds.x === 0, true);
       const releases = sheet.locator('.sheet-rel');
       assert.equal(await releases.count(), 3);
       assert.equal(await releases.first().getAttribute('open'), '');
       assert.match(await releases.first().textContent(), /2026-12-09 12:00 UTC\+8.*中文发布说明/);
+      assert.equal(await releases.first().locator('.inline-code').textContent(), 'dns --fast', '行内反引号应渲染为轻代码标签');
       assert.equal(await sheet.locator('.sheet-raw pre').isVisible(), false);
       await sheet.getByText('查看原文', { exact: true }).click();
       assert.equal(await sheet.getByText('Original beta notes', { exact: true }).isVisible(), true);
@@ -132,6 +160,19 @@ try {
       assert.equal(await sheet.locator('.sheet-rel[open]').count(), 0);
       await page.keyboard.press('Escape');
       await sheet.waitFor({ state: 'hidden' });
+
+      // 回访时验证「上次访问后有新更新」标记出现，且点击卡片后立即消标
+      await page.evaluate(() => {
+        localStorage.setItem('star-board-last-visit', String(Date.parse('2026-12-09T03:30:00Z')));
+      });
+      await page.reload();
+      await cards.first().waitFor();
+      assert.equal(await cards.first().locator('.new-badge').count(), 1, '新于上次访问时间的项目应显示新标');
+      assert.equal(await cards.nth(1).locator('.new-badge').count(), 0, '旧于上次访问时间的项目不应显示新标');
+      await cards.first().click();
+      await page.locator('#sheetClose').click();
+      await sheet.waitFor({ state: 'hidden' });
+      assert.equal(await cards.first().locator('.new-badge').count(), 0, '查看详情后应清除该卡片的新标');
 
       await page.locator('#more').click();
       assert.equal(await cards.count(), 40);
@@ -149,7 +190,7 @@ try {
       assert.deepEqual(errors, []);
       await page.close();
     }
-    console.log('通过：320 / 375 / 820 / 1024 / 1440px 的动态流、搜索、历史版本、面板位置和滚动恢复');
+    console.log('通过：320 / 375 / 820 / 1024 / 1440px 的动态流、扩展搜索、新更新微标、历史版本、面板位置和滚动恢复');
   } finally {
     await browser.close();
   }

@@ -33,12 +33,19 @@ const cases = [
   ['example/stockholm-weather', 'other'],
   ['example/quant-trading-dashboard', 'finance'],
   ['example/gpt-agent-tool', 'ai'],
+  ['sissbruecker/linkding', 'knowledge'],
+  ['n8n-io/n8n', 'efficiency'],
+  ['HughRyu/SignMate', 'efficiency'],
 ];
 for (const [full, expected] of cases) {
   const repo = repos[full] || {};
   const result = classifyProject(full, repo.desc || '', repo.lang || '', repo.topics || []);
   assert.equal(result.primary, expected, `${full} 预期分类 ${expected}，实际为 ${result.primary}`);
 }
+// 验证未人工标注的新 Star 也能自动推断出与既有词表一致的二级分类
+assert.equal(classifyProject('sissbruecker/linkding', repos['sissbruecker/linkding']?.desc || 'Self-hosted bookmark manager', 'Python', []).secondary, '书签');
+assert.equal(classifyProject('n8n-io/n8n', repos['n8n-io/n8n']?.desc || 'Workflow automation platform', 'TypeScript', []).secondary, '自动操作');
+assert.equal(classifyProject('HughRyu/SignMate', repos['HughRyu/SignMate']?.desc || 'Scheduled sign-in dashboard', 'TypeScript', []).secondary, '签到');
 
 console.log(`分类测试通过：${names.length} 个项目`);
 console.log('分类统计：' + Object.entries(counts).filter(([, n]) => n).map(([key, n]) => `${CAT_LABELS[key]} ${n}`).join(' / '));

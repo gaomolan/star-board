@@ -3,39 +3,41 @@ name: star-board
 on:
   push:
     branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'site/**'
+      - 'package.json'
+      - '.github/workflows/star-board.yml'
   schedule:
-    # 每 1 小时运行一次（UTC 分钟 0）
-    - cron: '0 * * * *'
-  workflow_dispatch:  # 手动触发按钮
+    # 每 3 小时运行一次（UTC 0, 3, 6, 9, 12, 15, 18, 21 时）
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
   group: star-board-state-writes
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
 
-      # 先从原文中已存在的中文段落恢复缓存，避免把双语发布说明重复送入失效翻译接口。
-      - name: 重建双语译文补丁
-        run: node scripts/rebuild-bilingual-patch.mjs
-
-      # 全量回填会先尝试现有主源/DeepL，失败后使用无密钥 Google Translate 兜底；成功译文直接写入 state.json 缓存。
-      - name: 抓取 star 动态并生成看板
+      - name: 抓取 star 动态、翻译并构建静态站
         run: node scripts/build.mjs
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
           REPO_SLUG: ${{ github.repository }}
+          SITE_OUT_DIR: site-dist
           TRANSLATE_API_URL: ${{ secrets.TRANSLATE_API_URL }}
           TRANSLATE_API_KEY: ${{ secrets.TRANSLATE_API_KEY }}
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
@@ -43,21 +45,26 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           BACKFILL_ALL: ${{ contains(github.event.head_commit.message, '[backfill-all]') && '1' || '0' }}
 
-      - name: 导出历史译文缺口（只读）
-        run: node scripts/export-translation-gaps.mjs
-
-      # [backfill-all] 触发时会扫描全部历史 Release；诊断报告不改写缓存
-      - name: 上传译文诊断报告
-        uses: actions/upload-artifact@v4
-        with:
-          name: translation-gaps
-          path: translation-gaps.json
-          if-no-files-found: error
-          retention-days: 3
-
-      - name: 提交看板与状态
+      - name: 提交精简状态缓存
         run: |
           git config user.name "star-board-bot"
           git config user.email "star-board-bot@users.noreply.github.com"
-          git add DASHBOARD.md state.json translation-gaps-summary.md translation-patch.json
-          git diff --cached --quiet || (git commit -m "chore: update dashboard $(date -u +%Y-%m-%dT%H:%M:%SZ)" && git push)
+          git add state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update state $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+
+      - name: 原子部署静态站到 gh-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd site-dist
+          git init -b gh-pages
+          git config user.name "star-board-bot"
+          git config user.email "star-board-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "site: deploy $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages

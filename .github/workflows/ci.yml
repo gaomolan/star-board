@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'site/**'
+      - 'package.json'
+      - 'state.json'
+      - '.github/workflows/ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'site/**'
+      - 'package.json'
+      - '.github/workflows/ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: 检查 JavaScript 语法
+        run: |
+          for f in scripts/*.mjs scripts/lib/*.mjs site/app.js; do
+            node --check "$f"
+          done
+
+      - name: 运行核心、分类与 Telegram 单元测试
+        run: npm test
+
+      - name: 安装浏览器测试依赖
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: 运行网页交互与响应式回归测试
+        run: npm run test:browser

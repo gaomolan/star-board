@@ -1,0 +1,20 @@
+{
+  "name": "star-board",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub star 项目动态双语看板与 Telegram 推送",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "prune": "node scripts/prune-state.mjs",
+    "test:core": "node scripts/test-core.mjs",
+    "test:categories": "node scripts/test-categories.mjs",
+    "test:telegram": "node scripts/test-telegram.mjs",
+    "test:browser": "node scripts/test-site-browser.mjs",
+    "test": "node scripts/test-core.mjs && node scripts/test-categories.mjs && node scripts/test-telegram.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

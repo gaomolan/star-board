@@ -4,18 +4,24 @@ import { buildSiteData, cachedProjectSummary, prepareProjectSummaries, renderSit
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const state = JSON.parse(read('../state.json'));
-const projects = Object.values(state.starredPages).flatMap((page) => page.items).map((repo) => {
+const projects = Object.values(state.starredPages || {}).flatMap((page) => page.items || []).map((repo) => {
   const full = repo.full_name;
   const cached = state.repos[full] || {};
   const releases = (cached.cachedReleases || (cached.cachedLatest ? [cached.cachedLatest] : [])).map((release) => ({
     ...release,
-    zh: release.authorZh || release.zh || state.translations['rel:' + release.id]?.zh
+    zh: release.authorZh || release.zh || state.translations[`rel:${release.id}`]?.zh || null,
   }));
-  releases.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
+  releases.sort((a, b) => (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
   const project = {
-    full, url: repo.html_url, desc: repo.description || '', lang: repo.language,
-    topics: repo.topics, stars: repo.stargazers_count,
-    latest: releases[0], releases, commit: cached.cachedCommit
+    full,
+    url: repo.html_url,
+    desc: repo.description || '',
+    lang: repo.language,
+    topics: repo.topics || [],
+    stars: repo.stargazers_count,
+    latest: releases[0],
+    releases,
+    commit: cached.cachedCommit,
   };
   project.summary = cachedProjectSummary(project, state);
   return project;
@@ -24,15 +30,17 @@ const projects = Object.values(state.starredPages).flatMap((page) => page.items)
 if (process.argv.includes('--refresh-summaries')) {
   await prepareProjectSummaries(projects, state);
 }
+
 const data = serializeSiteData(buildSiteData(projects, [], new Date()));
 const files = {
   '/': ['text/html', () => renderSite()],
   '/app.css': ['text/css', () => read('../site/app.css')],
   '/app.js': ['text/javascript', () => read('../site/app.js')],
   ...Object.fromEntries(Object.entries(data).map(([name, content]) => [
-    '/' + name, ['application/json', () => content]
-  ]))
+    `/${name}`, ['application/json', () => content],
+  ])),
 };
+
 const port = Number(process.env.PREVIEW_PORT || 4173);
 const server = createServer((request, response) => {
   const path = new URL(request.url, 'http://127.0.0.1').pathname;
@@ -41,7 +49,7 @@ const server = createServer((request, response) => {
     response.writeHead(404).end();
     return;
   }
-  response.writeHead(200, { 'Content-Type': file[0] + '; charset=utf-8', 'Cache-Control': 'no-store' });
+  response.writeHead(200, { 'Content-Type': `${file[0]}; charset=utf-8`, 'Cache-Control': 'no-store' });
   response.end(file[1]());
 });
-server.listen(port, '127.0.0.1', () => console.log('Star Board 本地预览 http://127.0.0.1:' + port));
+server.listen(port, '127.0.0.1', () => console.log(`Star Board 本地预览 http://127.0.0.1:${port}`));

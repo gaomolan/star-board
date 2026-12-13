@@ -9,7 +9,7 @@
 </head>
 <body>
 <div id="feed">
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="brand-block">
       <h1 class="brand">⭐ Star-board</h1>
       <p id="meta" class="meta" hidden></p>
@@ -26,7 +26,8 @@
       </button>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="q" type="search" aria-label="搜索项目名称或用途" placeholder="搜索" autocomplete="off" disabled>
+        <input id="q" type="search" aria-label="搜索项目名称、简介、语言或标签" placeholder="搜索" autocomplete="off" disabled>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </label>
     </div>
   </header>
@@ -46,8 +47,16 @@
         </div>
       </div>
       <div class="feed-panel-body">
-        <p id="resultCount" class="result-count" role="status" hidden></p>
-        <p id="loading" class="notice" role="status">正在加载项目…</p>
+        <div id="filterBar" class="filter-bar" hidden>
+          <p id="resultCount" class="result-count" role="status"></p>
+          <button id="resetFilters" class="reset-btn" type="button">清空筛选</button>
+        </div>
+        <div id="loading" class="skeleton-list" role="status" aria-label="正在加载项目…">
+          <div class="skeleton-card" aria-hidden="true"><span class="sk sk-title"></span><span class="sk sk-desc"></span><span class="sk sk-meta"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="sk sk-title"></span><span class="sk sk-desc"></span><span class="sk sk-meta"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="sk sk-title"></span><span class="sk sk-desc"></span><span class="sk sk-meta"></span></div>
+          <div class="skeleton-card" aria-hidden="true"><span class="sk sk-title"></span><span class="sk sk-desc"></span><span class="sk sk-meta"></span></div>
+        </div>
         <div id="errorBox" class="notice" role="alert" hidden>
           <p>数据加载失败：<span id="errorMsg"></span></p>
           <button class="btn" id="retry" type="button">重新加载</button>
@@ -59,10 +68,14 @@
     <footer class="site-footer">由 star-board 自动更新 · <a href="https://github.com/gaomolan/star-board">仓库 ↗</a></footer>
   </main>
 </div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+</button>
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
   <div class="sheet-head">
-    <div>
+    <div class="sheet-head-info">
       <h2 id="sheetTitle"></h2>
+      <p id="sheetMeta" class="sheet-meta" hidden></p>
       <p id="sheetDesc" hidden></p>
       <a id="sheetRepo" target="_blank" rel="noopener">打开仓库 ↗</a>
     </div>
