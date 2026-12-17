@@ -33,8 +33,13 @@
   const resetFilters = byId('resetFilters');
   const cards = byId('all');
   const more = byId('more');
+  const catRailList = byId('catRailList');
+  const detailEmpty = byId('detailEmpty');
+  const detailView = byId('detailView');
+  const detailBody = byId('detailBody');
   const sheet = byId('sheet');
   const sheetBody = byId('sheetBody');
+  const isDesktopSplit = () => window.innerWidth >= 1024;
 
   let projects = [];
   let categoryLabels = {};
@@ -202,7 +207,33 @@
     const sortOption = SORT_ITEMS.find((item) => item.value === selectedSort);
     sortBtn.querySelector('.picker-label').textContent = selectedSort && sortOption ? sortOption.shortLabel : '排序';
     sortBtn.classList.toggle('is-active', Boolean(selectedSort));
+    renderCatRail();
   }
+
+  function renderCatRail() {
+    if (!catRailList || !categoryItems.length) return;
+    catRailList.innerHTML = categoryItems.map((item) => {
+      if (item.type === 'group') {
+        return '<div class="cat-rail-group">' + escape(item.label) + '</div>';
+      }
+      const selected = item.value === selectedCategory;
+      const cls = 'cat-rail-item' + (item.sub ? ' is-sub' : '') + (selected ? ' is-selected' : '');
+      const countHtml = item.count != null ? '<span class="cat-rail-count">' + item.count + '</span>' : '';
+      return '<button type="button" class="' + cls + '" data-value="' + escape(item.value) + '"' +
+        (selected ? ' aria-current="true"' : '') + '><span>' + escape(item.label) + '</span>' + countHtml + '</button>';
+    }).join('');
+  }
+
+  catRailList?.addEventListener('click', (event) => {
+    const btn = event.target.closest('.cat-rail-item');
+    if (!btn) return;
+    selectedCategory = btn.dataset.value || '';
+    visible = PAGE_SIZE;
+    updatePickerTriggers();
+    renderCards();
+    syncUrl();
+    byId('feedMain')?.scrollTo({ top: 0 });
+  });
 
   function positionPickerPopover() {
     if (!activePicker) return;
@@ -286,10 +317,38 @@
     syncUrl();
     closePicker(true);
   });
+  function updateSelectedCardHighlight() {
+    const activeFull = activeProject?.full || '';
+    cards.querySelectorAll('.pcard').forEach((card) => {
+      const selected = Boolean(activeFull) && card.dataset.project === activeFull;
+      card.classList.toggle('is-selected', selected);
+      if (selected) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
+    });
+  }
+
+  function clearDesktopDetail() {
+    activeProject = null;
+    activeCard = null;
+    if (detailView) detailView.hidden = true;
+    if (detailEmpty) detailEmpty.hidden = false;
+    updateSelectedCardHighlight();
+    syncUrl();
+  }
+
   window.addEventListener('resize', () => {
-    if (!activePicker) return;
-    document.documentElement.classList.toggle('picker-open', window.innerWidth < 600);
-    positionPickerPopover();
+    if (activePicker) {
+      document.documentElement.classList.toggle('picker-open', window.innerWidth < 600);
+      positionPickerPopover();
+    }
+    if (isDesktopSplit() && sheet.open && activeProject) {
+      const target = activeProject;
+      sheet.close();
+      openProjectSheet(target, cards.querySelector('[data-project="' + CSS.escape(target.full) + '"]'));
+    } else if (!isDesktopSplit() && detailView && !detailView.hidden) {
+      detailView.hidden = true;
+      detailEmpty.hidden = false;
+    }
   });
 
   function renderCard(project) {
@@ -360,6 +419,7 @@
     if (!results.length) cards.innerHTML = '<p class="notice">' + (query ? '没有匹配的项目' : '暂时没有 Release') + '</p>';
     more.hidden = visible >= results.length;
     more.textContent = '加载更多（还有 ' + Math.max(0, results.length - visible) + ' 个）';
+    updateSelectedCardHighlight();
   }
 
   function highlightCodeBlock(rawCode) {
@@ -521,6 +581,32 @@
       '</div></details>';
   }
 
+  function populateProjectDetail(prefix, project) {
+    byId(prefix + 'Title').textContent = project.name;
+    const metaEl = byId(prefix + 'Meta');
+    const metaParts = [
+      project.owner,
+      '★ ' + starCount.format(project.stars || 0),
+      project.lang && project.lang !== '—' ? project.lang : '',
+      project.secondary || categoryLabels[project.primary] || '',
+      project.releases.length ? '共 ' + project.releases.length + ' 个版本' : '',
+    ].filter(Boolean);
+    metaEl.textContent = metaParts.join(' · ');
+    metaEl.hidden = !metaParts.length;
+    const desc = byId(prefix + 'Desc');
+    desc.textContent = project.summary || '';
+    desc.hidden = !project.summary;
+    const repo = byId(prefix + 'Repo');
+    const url = httpsUrl(project.url);
+    repo.hidden = !url;
+    if (url) repo.href = url;
+    const body = byId(prefix + 'Body');
+    body.innerHTML = project.releases.length
+      ? project.releases.map(renderRelease).join('')
+      : '<p class="notice">暂无 Release</p>';
+    body.scrollTop = 0;
+  }
+
   function openProjectSheet(project, card = null) {
     if (!project) return;
     closePicker(false);
@@ -531,77 +617,72 @@
 
     activeCard = card;
     activeProject = project;
-    byId('sheetTitle').textContent = project.name;
-    const metaEl = byId('sheetMeta');
-    const metaParts = [
-      project.owner,
-      '★ ' + starCount.format(project.stars || 0),
-      project.lang && project.lang !== '—' ? project.lang : '',
-      project.secondary || categoryLabels[project.primary] || '',
-      project.releases.length ? '共 ' + project.releases.length + ' 个版本' : '',
-    ].filter(Boolean);
-    metaEl.textContent = metaParts.join(' · ');
-    metaEl.hidden = !metaParts.length;
-    const desc = byId('sheetDesc');
-    desc.textContent = project.summary || '';
-    desc.hidden = !project.summary;
-    const repo = byId('sheetRepo');
-    const url = httpsUrl(project.url);
-    repo.hidden = !url;
-    if (url) repo.href = url;
-    sheetBody.innerHTML = project.releases.length
-      ? project.releases.map(renderRelease).join('')
-      : '<p class="notice">暂无 Release</p>';
+    if (isDesktopSplit() && detailView && detailEmpty) {
+      if (sheet.open) sheet.close();
+      populateProjectDetail('detail', project);
+      detailEmpty.hidden = true;
+      detailView.hidden = false;
+      updateSelectedCardHighlight();
+      syncUrl();
+      return;
+    }
+    populateProjectDetail('sheet', project);
     sheet.showModal();
-    sheetBody.scrollTop = 0;
     syncUrl();
   }
 
-  sheetBody.addEventListener('toggle', async (event) => {
-    const details = event.target;
-    if (!details.matches('.sheet-rel[open]')) return;
-    sheetBody.querySelectorAll('.sheet-rel[open]').forEach((release) => {
-      if (release !== details) release.open = false;
+  function bindReleaseContainer(container) {
+    if (!container) return;
+    container.addEventListener('toggle', async (event) => {
+      const details = event.target;
+      if (!details.matches('.sheet-rel[open]')) return;
+      container.querySelectorAll('.sheet-rel[open]').forEach((release) => {
+        if (release !== details) release.open = false;
+      });
+      const target = details.querySelector('[data-note]');
+      const project = activeProject;
+      if (!target || !project || !/^release-notes-[0-7]\.json$/.test(project.historyFile)) return;
+      const filename = project.historyFile;
+      if (!historyRequests.has(filename)) {
+        historyRequests.set(filename, fetch('./' + filename, { cache: 'no-store' }).then((response) => {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        }).catch((error) => {
+          historyRequests.delete(filename);
+          throw error;
+        }));
+      }
+      target.textContent = '正在加载发布说明…';
+      try {
+        const notes = (await historyRequests.get(filename))[project.full];
+        const tag = details.dataset.version;
+        if (!notes || !Object.hasOwn(notes, tag)) throw new Error('发布说明暂不可用');
+        target.outerHTML = renderNote(notes[tag]);
+      } catch {
+        target.textContent = '发布说明加载失败。重新展开可重试，或打开原始 Release。';
+      }
+    }, true);
+
+    container.addEventListener('click', (event) => {
+      const summary = event.target.closest('.sheet-rel > summary');
+      if (!summary || summary.parentElement.open) return;
+      requestAnimationFrame(() => {
+        if (summary.getBoundingClientRect().top < container.getBoundingClientRect().top) {
+          summary.scrollIntoView({ block: 'start' });
+        }
+      });
     });
-    const target = details.querySelector('[data-note]');
-    const project = activeProject;
-    if (!target || !project || !/^release-notes-[0-7]\.json$/.test(project.historyFile)) return;
-    const filename = project.historyFile;
-    if (!historyRequests.has(filename)) {
-      historyRequests.set(filename, fetch('./' + filename, { cache: 'no-store' }).then((response) => {
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        return response.json();
-      }).catch((error) => {
-        historyRequests.delete(filename);
-        throw error;
-      }));
-    }
-    target.textContent = '正在加载发布说明…';
-    try {
-      const notes = (await historyRequests.get(filename))[project.full];
-      const tag = details.dataset.version;
-      if (!notes || !Object.hasOwn(notes, tag)) throw new Error('发布说明暂不可用');
-      target.outerHTML = renderNote(notes[tag]);
-    } catch {
-      target.textContent = '发布说明加载失败。重新展开可重试，或打开原始 Release。';
-    }
-  }, true);
+  }
+
+  bindReleaseContainer(sheetBody);
+  bindReleaseContainer(detailBody);
+  byId('detailClose')?.addEventListener('click', clearDesktopDetail);
 
   cards.addEventListener('click', (event) => {
     const card = event.target.closest('[data-project]');
     if (!card) return;
     const project = projects.find((item) => item.full === card.dataset.project);
     openProjectSheet(project, card);
-  });
-
-  sheetBody.addEventListener('click', (event) => {
-    const summary = event.target.closest('.sheet-rel > summary');
-    if (!summary || summary.parentElement.open) return;
-    requestAnimationFrame(() => {
-      if (summary.getBoundingClientRect().top < sheetBody.getBoundingClientRect().top) {
-        summary.scrollIntoView({ block: 'start' });
-      }
-    });
   });
 
   byId('sheetClose').addEventListener('click', () => {
@@ -657,8 +738,31 @@
       closePicker(true);
       return;
     }
-    if (event.key !== '/' || sheet.open || activePicker || search.disabled ||
-        event.target.closest('input, textarea, [contenteditable]')) return;
+    const inInput = Boolean(event.target.closest('input, textarea, [contenteditable]'));
+    if (event.key === 'Escape' && isDesktopSplit() && activeProject && !sheet.open && !inInput) {
+      event.preventDefault();
+      clearDesktopDetail();
+      return;
+    }
+    if (isDesktopSplit() && !sheet.open && !activePicker && !inInput &&
+        (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'j' || event.key === 'k')) {
+      const list = [...cards.querySelectorAll('.pcard')];
+      if (!list.length) return;
+      event.preventDefault();
+      const idx = activeProject ? list.findIndex((el) => el.dataset.project === activeProject.full) : -1;
+      const forward = event.key === 'ArrowDown' || event.key === 'j';
+      const nextIdx = idx < 0
+        ? (forward ? 0 : list.length - 1)
+        : Math.max(0, Math.min(list.length - 1, idx + (forward ? 1 : -1)));
+      const nextCard = list[nextIdx];
+      const project = projects.find((item) => item.full === nextCard.dataset.project);
+      if (project) {
+        openProjectSheet(project, nextCard);
+        nextCard.scrollIntoView({ block: 'nearest' });
+      }
+      return;
+    }
+    if (event.key !== '/' || sheet.open || activePicker || search.disabled || inInput) return;
     event.preventDefault();
     if (window.innerWidth < 600) setMobileSearchOpen(true);
     search.focus();

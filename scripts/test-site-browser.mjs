@@ -86,13 +86,32 @@ try {
         assert.ok(Math.abs((searchBox.y + searchBox.height / 2) - leftCenter) <= 2, '宽屏搜索框应对齐左侧两行中心');
       }
 
-      // 「📋 项目动态」绝不换行 + 「分类」「排序」完全等宽
+      const isSplit = width >= 1024;
+      const isThreeCol = width >= 1280;
+      const detailRoot = isSplit ? page.locator('#detailPane') : page.locator('#sheet');
+      const detailTitleSel = isSplit ? '#detailTitle' : '#sheetTitle';
+      const detailMetaSel = isSplit ? '#detailMeta' : '#sheetMeta';
+      const detailRepoSel = isSplit ? '#detailRepo' : '#sheetRepo';
+      const detailCloseSel = isSplit ? '#detailClose' : '#sheetClose';
+
+      assert.equal(await page.locator('#catRail').isVisible(), isThreeCol, `${width}px 左侧分类栏显示状态`);
+      assert.equal(await page.locator('#detailPane').isVisible(), isSplit, `${width}px 右侧常驻详情区显示状态`);
+      if (isSplit) {
+        assert.equal(await page.locator('#detailEmpty').isVisible(), true, '桌面端初次打开应显示简洁空态提示');
+        assert.equal(await page.locator('#detailView').isVisible(), false);
+      }
+
+      // 「项目动态」绝不换行 + 按钮布局检查
       const feedTitleBox = await page.locator('#feedTitle').boundingBox();
-      const catBtnBox = await page.locator('#categoryBtn').boundingBox();
-      const sortBtnBox = await page.locator('#sortBtn').boundingBox();
       assert.ok(feedTitleBox.height <= 30, `${width}px 项目动态标题不应换行`);
-      assert.ok(Math.abs(catBtnBox.width - sortBtnBox.width) <= 1, '分类与排序按钮必须等宽');
-      assert.ok(Math.abs(catBtnBox.height - sortBtnBox.height) <= 1, '分类与排序按钮必须等高');
+      const sortBtnBox = await page.locator('#sortBtn').boundingBox();
+      if (isThreeCol) {
+        assert.equal(await page.locator('#categoryBtn').isVisible(), false, '三栏宽屏已有左侧分类栏，列表顶不再重复显示分类按钮');
+      } else {
+        const catBtnBox = await page.locator('#categoryBtn').boundingBox();
+        assert.ok(Math.abs(catBtnBox.width - sortBtnBox.width) <= 1, '分类与排序按钮必须等宽');
+        assert.ok(Math.abs(catBtnBox.height - sortBtnBox.height) <= 1, '分类与排序按钮必须等高');
+      }
 
       assert.equal(await page.locator('#meta').textContent(), '共 45 项目 · 生成于 26-12-09 13:30');
       assert.equal(await cards.count(), 20);
@@ -114,25 +133,32 @@ try {
       await page.locator('#pickerList .picker-option[data-value="updated"]').click();
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
 
-      // 自定义分类面板交互（验证 >=3 阈值展示 + 手机底部弹/电脑浮层）
-      await page.locator('#categoryBtn').click();
-      await page.locator('#pickerMenu').waitFor({ state: 'visible' });
-      const menuBox = await page.locator('#pickerMenu').boundingBox();
-      if (width < 600) {
-        const bodyWidth = await page.evaluate(() => document.body.clientWidth);
-        assert.ok(menuBox.x <= 1 && Math.abs(menuBox.width - bodyWidth) <= 2, `手机端分类面板应底部全宽弹出 (x=${menuBox.x}, w=${menuBox.width}, bw=${bodyWidth})`);
+      // 分类筛选交互（>=1280px 用左侧分类栏；<1280px 用自定义分类面板）
+      if (isThreeCol) {
+        assert.equal(await page.locator('#catRailList .cat-rail-item[data-value="network/网络检测"]').count(), 0);
+        assert.equal(await page.locator('#catRailList .cat-rail-item[data-value="dev/归档工具"]').count(), 1);
+        await page.locator('#catRailList .cat-rail-item[data-value="network"]').click();
       } else {
-        assert.ok(menuBox.y >= catBtnBox.y + catBtnBox.height, `电脑端分类面板应在按钮下方弹出 (menuY=${menuBox.y}, btnBottom=${catBtnBox.y + catBtnBox.height})`);
+        const catBtnBox = await page.locator('#categoryBtn').boundingBox();
+        await page.locator('#categoryBtn').click();
+        await page.locator('#pickerMenu').waitFor({ state: 'visible' });
+        const menuBox = await page.locator('#pickerMenu').boundingBox();
+        if (width < 600) {
+          const bodyWidth = await page.evaluate(() => document.body.clientWidth);
+          assert.ok(menuBox.x <= 1 && Math.abs(menuBox.width - bodyWidth) <= 2, `手机端分类面板应底部全宽弹出 (x=${menuBox.x}, w=${menuBox.width}, bw=${bodyWidth})`);
+        } else {
+          assert.ok(menuBox.y >= catBtnBox.y + catBtnBox.height, `电脑端分类面板应在按钮下方弹出 (menuY=${menuBox.y}, btnBottom=${catBtnBox.y + catBtnBox.height})`);
+        }
+        assert.equal(await page.locator('#pickerList .picker-option[data-value="network/网络检测"]').count(), 0, '少于 3 个项目的零碎二级分类不应塞进下拉面板');
+        assert.equal(await page.locator('#pickerList .picker-option[data-value="dev/归档工具"]').count(), 1);
+        await page.locator('#pickerList .picker-option[data-value="network"]').click();
+        assert.equal(await page.locator('#categoryBtn .picker-label').textContent(), '网络');
       }
-      assert.equal(await page.locator('#pickerList .picker-option[data-value="network/网络检测"]').count(), 0, '少于 3 个项目的零碎二级分类不应塞进下拉面板');
-      assert.equal(await page.locator('#pickerList .picker-option[data-value="dev/归档工具"]').count(), 1);
-      await page.locator('#pickerList .picker-option[data-value="network"]').click();
-      assert.equal(await page.locator('#categoryBtn .picker-label').textContent(), '网络');
       assert.equal(await cards.count(), 1);
       assert.equal(await cards.first().locator('.pc-head strong').textContent(), 'dns-tool');
       assert.equal(await page.locator('#resetFilters').isVisible(), true, '筛选生效时应显示清空筛选按钮');
       await page.locator('#resetFilters').click();
-      assert.equal(await page.locator('#categoryBtn .picker-label').textContent(), '分类');
+      if (!isThreeCol) assert.equal(await page.locator('#categoryBtn .picker-label').textContent(), '分类');
       assert.equal(await cards.count(), 20);
 
       assert.doesNotMatch(await cards.first().textContent(), /中文发布说明|Original beta notes/);
@@ -159,9 +185,10 @@ try {
       assert.equal(await page.locator('#resultCount').textContent(), '找到 3 个项目');
       assert.match(await cards.last().textContent(), /^resources.*暂无 Release/);
       await cards.last().click();
-      assert.equal(await page.locator('#sheetRepo').getAttribute('href'), 'https://github.com/star/resources');
-      await page.locator('#sheetClose').click();
-      await page.locator('#sheet').waitFor({ state: 'hidden' });
+      assert.equal(await page.locator(detailRepoSel).getAttribute('href'), 'https://github.com/star/resources');
+      await page.locator(detailCloseSel).click();
+      if (isSplit) await page.locator('#detailEmpty').waitFor({ state: 'visible' });
+      else await page.locator('#sheet').waitFor({ state: 'hidden' });
       await search.fill('');
       if (width < 600) {
         await page.locator('#searchToggle').click();
@@ -171,30 +198,43 @@ try {
       assert.equal(await page.locator('#resultCount').isVisible(), false);
 
       await cards.first().click();
-      const sheet = page.locator('#sheet');
-      assert.equal(await sheet.locator('#sheetTitle').textContent(), 'dns-tool');
-      assert.match(await sheet.locator('#sheetMeta').textContent(), /star · ★ 1,200 · Rust · 网络检测 · 共 3 个版本/);
-      const bounds = await sheet.boundingBox();
-      assert.equal(sidePanel ? bounds.x > 0 : bounds.x === 0, true);
-      const releases = sheet.locator('.sheet-rel');
+      assert.equal(await detailRoot.locator(detailTitleSel).textContent(), 'dns-tool');
+      assert.match(await detailRoot.locator(detailMetaSel).textContent(), /star · ★ 1,200 · Rust · 网络检测 · 共 3 个版本/);
+      if (!isSplit) {
+        const bounds = await detailRoot.boundingBox();
+        assert.equal(sidePanel ? bounds.x > 0 : bounds.x === 0, true);
+      } else {
+        assert.equal(await page.locator('#sheet').isVisible(), false, '桌面分屏不应再弹出模态弹窗');
+      }
+      const releases = detailRoot.locator('.sheet-rel');
       assert.equal(await releases.count(), 3);
       assert.equal(await releases.first().getAttribute('open'), '');
       assert.match(await releases.first().textContent(), /2026-12-09 12:00 UTC\+8.*中文发布说明/);
       assert.equal(await releases.first().locator('.inline-code').textContent(), 'dns --fast', '行内反引号应渲染为轻代码标签');
-      assert.equal(await sheet.locator('.sheet-raw pre').isVisible(), false);
-      await sheet.getByText('查看原文', { exact: true }).click();
-      assert.equal(await sheet.getByText('Original beta notes', { exact: true }).isVisible(), true);
+      assert.equal(await detailRoot.locator('.sheet-raw pre').isVisible(), false);
+      await detailRoot.getByText('查看原文', { exact: true }).click();
+      assert.equal(await detailRoot.getByText('Original beta notes', { exact: true }).isVisible(), true);
       await releases.nth(1).locator('summary').click();
-      await sheet.getByText(previous.body, { exact: true }).waitFor();
-      assert.equal(await sheet.locator('.sheet-rel[open]').count(), 1);
+      await detailRoot.getByText(previous.body, { exact: true }).waitFor();
+      assert.equal(await detailRoot.locator('.sheet-rel[open]').count(), 1);
       assert.equal(await releases.first().getAttribute('open'), null);
-      assert.equal(await sheet.getByText(previous.body, { exact: true }).isVisible(), true);
+      assert.equal(await detailRoot.getByText(previous.body, { exact: true }).isVisible(), true);
       await releases.nth(2).locator('summary').click();
-      assert.equal(await sheet.getByText('暂无发布说明', { exact: true }).isVisible(), true);
+      assert.equal(await detailRoot.getByText('暂无发布说明', { exact: true }).isVisible(), true);
       await releases.nth(2).locator('summary').click();
-      assert.equal(await sheet.locator('.sheet-rel[open]').count(), 0);
-      await page.keyboard.press('Escape');
-      await sheet.waitFor({ state: 'hidden' });
+      assert.equal(await detailRoot.locator('.sheet-rel[open]').count(), 0);
+
+      // 桌面分屏验证键盘 ↓ 切换下一项与 Esc 回到空态
+      if (isSplit) {
+        await page.locator('#detailPane').click({ position: { x: 10, y: 10 } });
+        await page.keyboard.press('ArrowDown');
+        assert.equal(await page.locator('#detailTitle').textContent(), 'another', '桌面分屏按 ↓ 应切到下一个项目');
+        await page.keyboard.press('Escape');
+        await page.locator('#detailEmpty').waitFor({ state: 'visible' });
+      } else {
+        await page.keyboard.press('Escape');
+        await page.locator('#sheet').waitFor({ state: 'hidden' });
+      }
 
       // 回访时验证「上次访问后有新更新」标记出现，且点击卡片后立即消标
       await page.evaluate(() => {
@@ -205,8 +245,9 @@ try {
       assert.equal(await cards.first().locator('.new-badge').count(), 1, '新于上次访问时间的项目应显示新标');
       assert.equal(await cards.nth(1).locator('.new-badge').count(), 0, '旧于上次访问时间的项目不应显示新标');
       await cards.first().click();
-      await page.locator('#sheetClose').click();
-      await sheet.waitFor({ state: 'hidden' });
+      await page.locator(detailCloseSel).click();
+      if (isSplit) await page.locator('#detailEmpty').waitFor({ state: 'visible' });
+      else await page.locator('#sheet').waitFor({ state: 'hidden' });
       assert.equal(await cards.first().locator('.new-badge').count(), 0, '查看详情后应清除该卡片的新标');
 
       await page.locator('#more').click();
@@ -216,16 +257,22 @@ try {
       assert.equal(await page.locator('#more').isVisible(), false);
       const last = cards.last();
       await last.scrollIntoViewIfNeeded();
-      const position = await page.evaluate(() => window.scrollY);
-      await last.click();
-      await page.locator('#sheetClose').click();
-      assert.equal(await page.evaluate(() => window.scrollY), position);
-      assert.equal(await last.evaluate((card) => card === document.activeElement), true);
+      if (!isSplit) {
+        const position = await page.evaluate(() => window.scrollY);
+        await last.click();
+        await page.locator('#sheetClose').click();
+        assert.equal(await page.evaluate(() => window.scrollY), position);
+        assert.equal(await last.evaluate((card) => card === document.activeElement), true);
+      } else {
+        await last.click();
+        assert.equal(await page.locator('#detailView').isVisible(), true);
+        await page.locator('#detailClose').click();
+      }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
       assert.deepEqual(errors, []);
       await page.close();
     }
-    console.log('通过：320 / 375 / 820 / 1024 / 1440px 的顶栏对齐、自定义分类排序面板、手机折叠搜索与抽屉交互');
+    console.log('通过：320 / 375 / 820 / 1024 / 1440px 的移动单列、两栏分屏与三栏 Linear 工作台回归');
   } finally {
     await browser.close();
   }
