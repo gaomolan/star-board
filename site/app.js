@@ -5,6 +5,7 @@
   const PAGE_SIZE = 20;
   const LAST_VISIT_KEY = 'star-board-last-visit';
   const CHECK_SVG = '<svg class="picker-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+  const STAR_SVG = '<svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L12 16.52 6.9 19.2l.97-5.68-4.12-4.02 5.7-.83L12 3.5Z"/></svg>';
   const SORT_ITEMS = [
     { type: 'option', value: 'updated', label: '更新时间', shortLabel: '更新时间' },
     { type: 'option', value: 'stars', label: 'Star 数量', shortLabel: 'Star 数量' },
@@ -19,7 +20,7 @@
   const search = byId('q');
   const searchToggle = byId('searchToggle');
   const themeButton = byId('themeToggle');
-  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const categoryBtn = byId('categoryBtn');
   const sortBtn = byId('sortBtn');
   const pickerBackdrop = byId('pickerBackdrop');
@@ -50,9 +51,9 @@
 
   try {
     const theme = localStorage.getItem('star-board-theme');
-    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
   } catch {
-    // The toggle still works when browser storage is unavailable.
+    document.documentElement.dataset.theme = 'dark';
   }
   try {
     const savedVisit = Number(localStorage.getItem(LAST_VISIT_KEY));
@@ -113,13 +114,13 @@
   }
 
   function updateThemeButton() {
-    const theme = document.documentElement.dataset.theme;
-    const dark = theme ? theme === 'dark' : systemDark.matches;
+    const dark = document.documentElement.dataset.theme !== 'light';
     const label = dark ? '切换到浅色模式' : '切换到深色模式';
     themeButton.querySelector('[data-icon="moon"]').toggleAttribute('hidden', dark);
     themeButton.querySelector('[data-icon="sun"]').toggleAttribute('hidden', !dark);
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
+    if (themeColorMeta) themeColorMeta.content = dark ? '#08090a' : '#e4e7ec';
     return dark;
   }
   themeButton.addEventListener('click', () => {
@@ -132,7 +133,6 @@
       // Keep the selected theme for the current page.
     }
   });
-  systemDark.addEventListener('change', updateThemeButton);
   updateThemeButton();
   themeButton.hidden = false;
 
@@ -303,13 +303,13 @@
       ? '<span class="new-badge" aria-label="上次访问后有新更新">新</span>'
       : '';
     const version = latest
-      ? versionBadge(latest) + category + '<span class="badge version-tag">' + escape(latest.tag) + '</span>' +
+      ? versionBadge(latest) + category + '<span class="badge version-tag version-mono">' + escape(latest.tag) + '</span>' +
         '<time datetime="' + escape(latest.published_at) + '">' + ago(latest.published_at) + '</time>'
-      : '<span>暂无 Release</span>' + category;
+      : '<span class="no-release">暂无 Release</span>' + category;
     const starLabel = starCount.format(project.stars || 0);
     return '<button type="button" class="pcard" data-project="' + escape(project.full) + '" aria-haspopup="dialog">' +
       '<span class="pc-head"><span class="pc-title"><strong>' + escape(project.name) + '</strong>' + owner + freshBadge + '</span>' +
-      '<span class="pc-stars" aria-label="' + starLabel + ' 个 Star">⭐ ' + starLabel + '</span></span>' +
+      '<span class="pc-stars" aria-label="' + starLabel + ' 个 Star">' + STAR_SVG + starLabel + '</span></span>' +
       description + '<span class="pc-meta">' + version + '</span></button>';
   }
 
@@ -515,7 +515,7 @@
     const url = httpsUrl(release.release_url);
     const note = release.hasNote ? '<div class="release-note" data-note>正在加载发布说明…</div>' : renderNote(release);
     return '<details class="sheet-rel" name="release-history" data-version="' + escape(release.tag) + '"' + (index === 0 ? ' open' : '') + '>' +
-      '<summary><span class="badge version-tag">' + escape(release.tag) + '</span>' + versionBadge(release) + time + '</summary>' +
+      '<summary><span class="badge version-tag version-mono">' + escape(release.tag) + '</span>' + versionBadge(release) + time + '</summary>' +
       '<div class="release-content"><time datetime="' + escape(release.published_at) + '">' + exact + ' UTC+8</time>' +
       note + (url ? '<a class="sheet-link" href="' + escape(url) + '" target="_blank" rel="noopener">查看原始 Release ↗</a>' : '') +
       '</div></details>';
@@ -535,7 +535,7 @@
     const metaEl = byId('sheetMeta');
     const metaParts = [
       project.owner,
-      '⭐ ' + starCount.format(project.stars || 0),
+      '★ ' + starCount.format(project.stars || 0),
       project.lang && project.lang !== '—' ? project.lang : '',
       project.secondary || categoryLabels[project.primary] || '',
       project.releases.length ? '共 ' + project.releases.length + ' 个版本' : '',

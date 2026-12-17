@@ -67,7 +67,7 @@ try {
       const cards = page.locator('.pcard');
       await cards.first().waitFor();
 
-      assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), '⭐ Star-board');
+      assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'Star-board');
       assert.equal(await page.locator('#repoLink').getAttribute('href'), 'https://github.com/gaomolan/star-board');
 
       // 顶栏左右严格垂直居中对齐检查（含手机与桌面）
@@ -99,7 +99,8 @@ try {
       assert.equal(await page.locator('#kpis, .sidebar, #updatedOnly, .tgroup').count(), 0);
       assert.ok(await page.locator('.time-divider').count() >= 1, '按更新时间浏览时应显示时间分组');
       assert.equal(await cards.first().locator('.new-badge').count(), 0, '首次访问不应全部标新');
-      assert.match(await cards.first().textContent(), /^dns-tool.*⭐ 1,200.*测试版.*v2-beta.1.*1 小时前/);
+      assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark', '默认应为 Linear Precision Dark 深色主题');
+      assert.match(await cards.first().textContent(), /^dns-tool.*1,200.*测试版.*v2-beta.1.*1 小时前/);
       assert.deepEqual(await cards.first().locator('.pc-meta .badge').allTextContents(), ['测试版', '网络检测', 'v2-beta.1']);
       assert.equal(await cards.nth(1).locator('.pc-head strong').textContent(), 'another');
 
@@ -172,7 +173,7 @@ try {
       await cards.first().click();
       const sheet = page.locator('#sheet');
       assert.equal(await sheet.locator('#sheetTitle').textContent(), 'dns-tool');
-      assert.match(await sheet.locator('#sheetMeta').textContent(), /star · ⭐ 1,200 · Rust · 网络检测 · 共 3 个版本/);
+      assert.match(await sheet.locator('#sheetMeta').textContent(), /star · ★ 1,200 · Rust · 网络检测 · 共 3 个版本/);
       const bounds = await sheet.boundingBox();
       assert.equal(sidePanel ? bounds.x > 0 : bounds.x === 0, true);
       const releases = sheet.locator('.sheet-rel');
