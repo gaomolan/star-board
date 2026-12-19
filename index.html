@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090a">
+<title>Star 动态看板</title>
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div id="feed" class="app-shell">
+  <header class="topbar" id="topbar">
+    <div class="brand-block">
+      <h1 class="brand"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25 14.45 9.55 20.75 12l-6.3 2.45L12 20.75l-2.45-6.3L3.25 12l6.3-2.45L12 3.25Z"/></svg><span>Star-board</span></h1>
+      <p id="meta" class="meta" hidden></p>
+    </div>
+    <div class="topbar-controls">
+      <a class="icon-btn topbar-icon" id="repoLink" href="https://github.com/gaomolan/star-board" target="_blank" rel="noopener" aria-label="打开 GitHub 仓库" title="打开 GitHub 仓库">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="6" cy="6" r="2.5"/>
+          <circle cx="18" cy="6" r="2.5"/>
+          <circle cx="6" cy="18" r="2.5"/>
+          <path d="M6 8.5v7M18 8.5a6 6 0 0 1-6 6H6"/>
+        </svg>
+      </a>
+      <button class="icon-btn topbar-icon theme-toggle" id="themeToggle" type="button" aria-label="切换页面主题" hidden>
+        <svg data-icon="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/>
+        </svg>
+        <svg data-icon="sun" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+      </button>
+      <button class="icon-btn topbar-icon search-toggle" id="searchToggle" type="button" aria-label="打开搜索" aria-expanded="false" aria-controls="searchWrap" title="搜索">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </button>
+    </div>
+    <label class="search" id="searchWrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" aria-label="搜索项目名称、简介、语言或标签" placeholder="搜索" autocomplete="off" disabled>
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </label>
+  </header>
+  <div class="workspace">
+    <aside class="cat-rail" id="catRail" aria-label="分类导航">
+      <div class="cat-rail-head">分类</div>
+      <nav class="cat-rail-list" id="catRailList"></nav>
+    </aside>
+    <main class="main" id="feedMain">
+      <section class="feed-panel" aria-labelledby="feedTitle">
+        <div class="feed-panel-head">
+          <h2 id="feedTitle"><svg class="feed-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>项目动态</span></h2>
+          <div class="feed-controls">
+            <button id="categoryBtn" class="picker-btn" type="button" aria-label="分类" aria-haspopup="listbox" aria-expanded="false" disabled>
+              <span class="picker-label">分类</span>
+              <svg class="picker-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button id="sortBtn" class="picker-btn" type="button" aria-label="排序" aria-haspopup="listbox" aria-expanded="false" disabled>
+              <span class="picker-label">排序</span>
+              <svg class="picker-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="feed-panel-body">
+          <div id="filterBar" class="filter-bar" hidden>
+            <p id="resultCount" class="result-count" role="status"></p>
+            <button id="resetFilters" class="reset-btn" type="button">清空筛选</button>
+          </div>
+          <div id="loading" class="skeleton-list" role="status" aria-label="正在加载项目…">
+            <div class="skeleton-card" aria-hidden="true"><span class="sk sk-title"></span><span class="sk sk-desc"></span><span class="sk sk-meta"></span></div>
+            <div class="skeleton-card" aria-hidden="true"><span class="sk sk-title"></span><span class="sk sk-desc"></span><span class="sk sk-meta"></span></div>
+            <div class="skeleton-card" aria-hidden="true"><span class="sk sk-title"></span><span class="sk sk-desc"></span><span class="sk sk-meta"></span></div>
+            <div class="skeleton-card" aria-hidden="true"><span class="sk sk-title"></span><span class="sk sk-desc"></span><span class="sk sk-meta"></span></div>
+          </div>
+          <div id="errorBox" class="notice" role="alert" hidden>
+            <p>数据加载失败：<span id="errorMsg"></span></p>
+            <button class="btn" id="retry" type="button">重新加载</button>
+          </div>
+          <div id="all" class="pcards"></div>
+          <button class="more-btn" id="more" type="button" hidden>加载更多</button>
+        </div>
+      </section>
+      <footer class="site-footer">由 star-board 自动更新 · <a href="https://github.com/gaomolan/star-board">仓库 ↗</a></footer>
+    </main>
+    <aside class="detail-pane" id="detailPane" aria-label="项目更新详情">
+      <div class="detail-empty" id="detailEmpty">
+        <svg class="detail-empty-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.25 14.45 9.55 20.75 12l-6.3 2.45L12 20.75l-2.45-6.3L3.25 12l6.3-2.45L12 3.25Z"/></svg>
+        <p class="detail-empty-title">点击列表中的项目查看更新说明</p>
+        <p class="detail-empty-hint"><kbd>↑</kbd> <kbd>↓</kbd> 切换项目 · <kbd>/</kbd> 搜索</p>
+      </div>
+      <div class="detail-view" id="detailView" hidden>
+        <div class="sheet-head detail-head">
+          <div class="sheet-head-info">
+            <h2 id="detailTitle"></h2>
+            <p id="detailMeta" class="sheet-meta" hidden></p>
+            <p id="detailDesc" hidden></p>
+            <a id="detailRepo" target="_blank" rel="noopener">打开仓库 ↗</a>
+          </div>
+          <button class="icon-btn" id="detailClose" type="button" aria-label="关闭详情" title="关闭详情 (Esc)">✕</button>
+        </div>
+        <div class="sheet-body detail-body" id="detailBody"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+</button>
+<div class="picker-backdrop" id="pickerBackdrop" hidden></div>
+<div class="picker-menu" id="pickerMenu" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" hidden>
+  <div class="picker-menu-head">
+    <h3 id="pickerTitle"></h3>
+    <button class="icon-btn picker-close" id="pickerClose" type="button" aria-label="关闭选择">✕</button>
+  </div>
+  <div class="picker-menu-body" id="pickerList" role="listbox"></div>
+</div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <div class="sheet-head-info">
+      <h2 id="sheetTitle"></h2>
+      <p id="sheetMeta" class="sheet-meta" hidden></p>
+      <p id="sheetDesc" hidden></p>
+      <a id="sheetRepo" target="_blank" rel="noopener">打开仓库 ↗</a>
+    </div>
+    <button class="icon-btn" id="sheetClose" type="button" aria-label="关闭详情" autofocus>✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</dialog>
+<script src="./app.js" defer></script>
+</body>
+</html>
