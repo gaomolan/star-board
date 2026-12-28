@@ -288,7 +288,7 @@ async function main() {
     r.releases = releases;
     r.latest = releases[0] || null;
     r.zh = r.latest?.zh || null;
-    const cat = classifyProject(r.full, r.desc, r.lang, topics);
+    const cat = classifyProject(r.full, r.desc, r.lang, r.topics);
     r.category = `${CAT_LABELS[cat.primary]}${cat.secondary ? ' / ' + cat.secondary : ''}`;
     r.categoryKey = cat.primary;
     state.repos[r.full] = {
