@@ -1,7 +1,7 @@
 {
   "1c7/chinese-independent-developer": [
     "learning",
-    "项目索引"
+    "工具与项目导航"
   ],
   "1zumiii/appopsnext": [
     "system",
@@ -9,11 +9,11 @@
   ],
   "7723mod/npatch": [
     "system",
-    "模块管理"
+    "模块与增强"
   ],
   "aaandkk/qure_style_svg": [
     "dev",
-    "UI 素材"
+    "UI 工具"
   ],
   "adysec/tracker": [
     "network",
@@ -29,19 +29,15 @@
   ],
   "ajaxc/wechatlist": [
     "data",
-    "文章采集"
+    "文章与媒体采集"
   ],
   "alpha-zua/alpha-releases": [
     "data",
-    "微信备份"
+    "微信备份与分析"
   ],
   "andrewngcanton-gif/mcp-superassistant-g": [
     "ai",
     "编程"
-  ],
-  "appshubcc/bett-rules": [
-    "rules",
-    "分流"
   ],
   "appshubcc/bettbox": [
     "proxy",
@@ -49,7 +45,7 @@
   ],
   "arnold117/ios-noir": [
     "security",
-    "应用审计"
+    "应用与账号审计"
   ],
   "arvinlovegood/go-stock": [
     "finance",
@@ -81,11 +77,11 @@
   ],
   "bojieli/ai-agent-book": [
     "learning",
-    "AI 教程"
+    "AI 与开发学习"
   ],
   "bozhoudev/codex-orange-book": [
     "learning",
-    "AI 教程"
+    "AI 与开发学习"
   ],
   "callmegulab/dsh-purge-safe": [
     "ai",
@@ -97,23 +93,19 @@
   ],
   "cinit/qauxiliary": [
     "social",
-    "QQ"
-  ],
-  "clash-verge-rev/clash-verge-rev": [
-    "proxy",
-    "客户端"
+    "微信与 QQ"
   ],
   "clashproxy/clash-download": [
     "learning",
-    "工具导航"
+    "工具与项目导航"
   ],
   "claude-guardian/claude-guardian": [
     "security",
-    "账号风险"
+    "应用与账号审计"
   ],
   "clearw5/auto.js": [
     "dev",
-    "脚本开发"
+    "命令行与工具"
   ],
   "cmliu/edgetunnel": [
     "proxy",
@@ -121,11 +113,11 @@
   ],
   "codeman008/financial_freedom": [
     "learning",
-    "理财"
+    "生活与理财"
   ],
   "comewhy/com.comewhy.gtext": [
     "system",
-    "界面修改"
+    "模块与增强"
   ],
   "concord-net/flclash": [
     "proxy",
@@ -141,7 +133,7 @@
   ],
   "coolpace/v2ex_polish": [
     "social",
-    "V2EX"
+    "V2EX 与论坛"
   ],
   "cq0206/wechat2rss": [
     "reading",
@@ -149,13 +141,9 @@
   ],
   "create-codeless/spider2023": [
     "data",
-    "网页采集"
+    "网页与资讯采集"
   ],
   "crimera/piko": [
-    "social",
-    "X"
-  ],
-  "crimera/piko-newx": [
     "social",
     "X"
   ],
@@ -165,7 +153,7 @@
   ],
   "daimiaopeng/coolapk-desktop": [
     "social",
-    "酷安"
+    "其他平台"
   ],
   "devriesl/wish": [
     "ai",
@@ -185,7 +173,7 @@
   ],
   "duartesantos8/opengym": [
     "efficiency",
-    "健身"
+    "生活与应用"
   ],
   "echs-top/proxy": [
     "rules",
@@ -201,7 +189,7 @@
   ],
   "eternity4719/howtolivebetter": [
     "learning",
-    "生活指南"
+    "生活与理财"
   ],
   "etherfunlab/eros-engine": [
     "ai",
@@ -213,7 +201,7 @@
   ],
   "fankes/tsbattery": [
     "system",
-    "电池"
+    "模块与增强"
   ],
   "felinics/memoh": [
     "ai",
@@ -221,7 +209,7 @@
   ],
   "firesahc/xposed-godmode-pro": [
     "system",
-    "界面修改"
+    "模块与增强"
   ],
   "flaresocialapp/flare": [
     "social",
@@ -233,11 +221,11 @@
   ],
   "foru17/neko-master": [
     "network",
-    "流量监控"
+    "流量与 IP"
   ],
   "freestylefly/awesome-gpt-image-2": [
     "learning",
-    "提示词"
+    "AI 与开发学习"
   ],
   "fw876/helloworld": [
     "proxy",
@@ -253,7 +241,7 @@
   ],
   "gravitypoet/chordvox": [
     "efficiency",
-    "语音输入"
+    "桌面与搜索"
   ],
   "guangxiangdebizi/financemcp": [
     "finance",
@@ -261,11 +249,11 @@
   ],
   "gvkhosla/open-cli": [
     "dev",
-    "命令行"
+    "命令行与工具"
   ],
   "hackl0us/geoip2-cn": [
     "network",
-    "IP 数据"
+    "流量与 IP"
   ],
   "hamibot/hamibot": [
     "efficiency",
@@ -273,7 +261,7 @@
   ],
   "hannah2227/douyin-favorite-mylike": [
     "media",
-    "短视频"
+    "视频下载"
   ],
   "henrychiao/mihomo_yamls": [
     "rules",
@@ -281,7 +269,7 @@
   ],
   "hicccc77/weflow": [
     "data",
-    "微信备份"
+    "微信备份与分析"
   ],
   "hiddify/hiddify-app": [
     "proxy",
@@ -289,7 +277,7 @@
   ],
   "hifengzy/ima-sync": [
     "knowledge",
-    "笔记导出"
+    "文档与知识库"
   ],
   "hmndev-tech/shevery": [
     "system",
@@ -297,7 +285,7 @@
   ],
   "hoothin/userscripts": [
     "efficiency",
-    "用户脚本"
+    "自动操作"
   ],
   "hsliuping/tradingagents-cn": [
     "finance",
@@ -313,7 +301,7 @@
   ],
   "huiyadanli/revokemsgpatcher": [
     "social",
-    "微信"
+    "微信与 QQ"
   ],
   "hynetworks/hysteria": [
     "proxy",
@@ -321,11 +309,11 @@
   ],
   "hzlzh/best-app": [
     "learning",
-    "工具导航"
+    "工具与项目导航"
   ],
   "imharryzhu/androidcontrol": [
     "system",
-    "设备控制"
+    "系统工具"
   ],
   "inginnng/edithere": [
     "dev",
@@ -337,7 +325,7 @@
   ],
   "jasonzhu1207/zenconverter": [
     "efficiency",
-    "文件转换"
+    "文件与网盘"
   ],
   "jaywcjlove/quick-rss": [
     "reading",
@@ -349,23 +337,23 @@
   ],
   "jhihhe/doula-douyin-lsposed": [
     "social",
-    "抖音"
+    "其他平台"
   ],
   "jiangrui1994/cloudsaver": [
     "efficiency",
-    "网盘"
+    "文件与网盘"
   ],
   "jiji262/douyin-downloader": [
     "media",
-    "短视频"
+    "视频下载"
   ],
   "jm199504/financial-time-series": [
     "finance",
-    "市场研究"
+    "投研"
   ],
   "joeytoday/obsidian-canvas-enhance": [
     "knowledge",
-    "白板"
+    "文档与知识库"
   ],
   "johamwon/wechrss": [
     "reading",
@@ -377,11 +365,7 @@
   ],
   "ka-pi-ba-la/awesome-ai-tools": [
     "learning",
-    "项目索引"
-  ],
-  "karingx/clashmi": [
-    "proxy",
-    "客户端"
+    "工具与项目导航"
   ],
   "kazeyukiro/3m-ui": [
     "proxy",
@@ -397,7 +381,7 @@
   ],
   "kkkkhazix/aihot": [
     "data",
-    "资讯采集"
+    "网页与资讯采集"
   ],
   "koimsurai/arke": [
     "system",
@@ -405,11 +389,11 @@
   ],
   "komi-store/komi-store": [
     "efficiency",
-    "应用商店"
+    "生活与应用"
   ],
   "koolshare/koolshare.github.io": [
     "network",
-    "路由固件"
+    "路由优化"
   ],
   "kyant0/androidliquidglass": [
     "dev",
@@ -425,11 +409,11 @@
   ],
   "leemysw/yovoice": [
     "media",
-    "音频制作"
+    "音乐与音频"
   ],
   "lfnovo/open-notebook": [
     "knowledge",
-    "知识库"
+    "文档与知识库"
   ],
   "liandu2024/open-box": [
     "proxy",
@@ -437,11 +421,11 @@
   ],
   "liaoliao666/v2ex": [
     "social",
-    "V2EX"
+    "V2EX 与论坛"
   ],
   "libchecker/libchecker": [
     "system",
-    "应用检查"
+    "系统工具"
   ],
   "libchecker/tgbot": [
     "dev",
@@ -449,23 +433,23 @@
   ],
   "lifearchiveproject/wechatdataanalysis": [
     "data",
-    "微信备份"
+    "微信备份与分析"
   ],
   "likeflyme/cloudbak": [
     "efficiency",
-    "文件同步"
+    "文件与网盘"
   ],
   "linesoft2/taskmonitor": [
     "system",
-    "进程监控"
+    "系统工具"
   ],
   "lingcore/winshun": [
     "efficiency",
-    "搜索"
+    "桌面与搜索"
   ],
   "lingyan000/fluxdo": [
     "social",
-    "论坛"
+    "V2EX 与论坛"
   ],
   "liuran001/mihomo": [
     "proxy",
@@ -481,19 +465,15 @@
   ],
   "mahmud0808/teledrive": [
     "efficiency",
-    "文件同步"
-  ],
-  "mason173/aira-browser": [
-    "efficiency",
-    "浏览器"
+    "文件与网盘"
   ],
   "max-tortoise/douyinliverecorder": [
     "media",
-    "直播录制"
+    "视频下载"
   ],
   "meilox/meilox": [
     "media",
-    "音乐播放"
+    "音乐与音频"
   ],
   "metacubex/mihomo": [
     "proxy",
@@ -509,7 +489,7 @@
   ],
   "monica-pass/monica": [
     "security",
-    "密码"
+    "隐私与密码"
   ],
   "morluto/rea": [
     "dev",
@@ -517,7 +497,7 @@
   ],
   "moyuweiqing/a-stock-prediction-algorithm-based-on-machine-learning": [
     "finance",
-    "市场研究"
+    "投研"
   ],
   "mpquant/ashare": [
     "finance",
@@ -525,11 +505,7 @@
   ],
   "mustangym/wechatextension-formac": [
     "social",
-    "微信"
-  ],
-  "myikuns/jichangtz-tuijian": [
-    "learning",
-    "工具导航"
+    "微信与 QQ"
   ],
   "nastool/nas-tools": [
     "media",
@@ -537,7 +513,7 @@
   ],
   "nerkeler/exam2pdf": [
     "learning",
-    "试卷"
+    "生活与理财"
   ],
   "ngosang/trackerslist": [
     "network",
@@ -553,7 +529,7 @@
   ],
   "op7418/humanizer-zh": [
     "ai",
-    "写作"
+    "提示词"
   ],
   "opendatalab/mineru": [
     "data",
@@ -563,13 +539,9 @@
     "proxy",
     "路由插件"
   ],
-  "paipiange/nvzhuang": [
-    "media",
-    "图片生成"
-  ],
   "panniantong/agent-reach": [
     "dev",
-    "工具接入"
+    "命令行与工具"
   ],
   "pbakaus/impeccable": [
     "dev",
@@ -581,11 +553,11 @@
   ],
   "pengchujin/livecanvas": [
     "media",
-    "图片生成"
+    "图片处理"
   ],
   "pgntgz/clipbait": [
     "security",
-    "剪贴板"
+    "隐私与密码"
   ],
   "privacy-protection-tools/anti-ad": [
     "rules",
@@ -633,7 +605,7 @@
   ],
   "sharex/sharex": [
     "efficiency",
-    "截图录屏"
+    "桌面与搜索"
   ],
   "shufflewzc/faker2": [
     "efficiency",
@@ -649,7 +621,7 @@
   ],
   "smartrouterzone/clx-s20p": [
     "network",
-    "路由固件"
+    "路由优化"
   ],
   "smnetstudio/wechat-ai": [
     "ai",
@@ -665,7 +637,7 @@
   ],
   "storytold/craft-anything": [
     "learning",
-    "软件实践"
+    "AI 与开发学习"
   ],
   "sukkaw/surge": [
     "rules",
@@ -677,15 +649,11 @@
   ],
   "sunisup666/tiktools": [
     "social",
-    "TikTok"
+    "其他平台"
   ],
   "sunnyswag/stockrl": [
     "finance",
     "量化"
-  ],
-  "t59688/newsnook": [
-    "reading",
-    "RSS 阅读"
   ],
   "t8rin/imagetoolbox": [
     "media",
@@ -713,7 +681,7 @@
   ],
   "tingaicompass/ai-compass": [
     "learning",
-    "AI 教程"
+    "AI 与开发学习"
   ],
   "tongyi-mai/z-image": [
     "ai",
@@ -741,11 +709,11 @@
   ],
   "uniclipboard/uniclipboard": [
     "efficiency",
-    "剪贴板"
+    "桌面与搜索"
   ],
   "uxgnod/yaf": [
     "knowledge",
-    "随手记"
+    "随手记与日记"
   ],
   "waditu/czsc": [
     "finance",
@@ -755,33 +723,37 @@
     "finance",
     "行情"
   ],
+  "water-run/deepseek-harness-uncensored": [
+    "ai",
+    "提示词"
+  ],
   "wcq-glhf/prex-quant": [
     "finance",
     "量化"
   ],
   "wink-wink-wink555/markinote": [
     "knowledge",
-    "文档管理"
+    "文档与知识库"
   ],
   "woijfwefw/zsxqcrawler": [
     "data",
-    "社群采集"
+    "文章与媒体采集"
   ],
   "x554960766/wechat-mp-tools": [
     "data",
-    "媒体采集"
+    "文章与媒体采集"
   ],
   "xaoyaoo/pywxdump": [
     "data",
-    "微信备份"
+    "微信备份与分析"
   ],
   "xgit01/sgkrank": [
     "security",
-    "安全资料"
+    "应用与账号审计"
   ],
   "xiaodou0416/beans-music": [
     "media",
-    "音乐播放"
+    "音乐与音频"
   ],
   "xiaoyadev/xiaoya-alist": [
     "media",
@@ -789,7 +761,7 @@
   ],
   "xigua222/photoo": [
     "media",
-    "照片整理"
+    "图片处理"
   ],
   "xiu2/trackerslistcollection": [
     "network",
@@ -797,7 +769,7 @@
   ],
   "xposed-modules-repo/com.skyhand.sinahelper": [
     "social",
-    "微博"
+    "其他平台"
   ],
   "xposed-modules-repo/com.tianqianguai.xtq": [
     "social",
@@ -805,7 +777,7 @@
   ],
   "xposed-modules-repo/love.nairain.hook": [
     "system",
-    "界面修改"
+    "模块与增强"
   ],
   "xtls/xray-core": [
     "proxy",
@@ -825,15 +797,15 @@
   ],
   "yagay/listcleaner": [
     "system",
-    "系统菜单"
+    "系统工具"
   ],
   "yaozeyuan/stablog": [
     "data",
-    "动态备份"
+    "文章与媒体采集"
   ],
   "yeximm/access_wechat_article": [
     "data",
-    "文章采集"
+    "文章与媒体采集"
   ],
   "yijixiuxin/chanlun-pro": [
     "finance",
@@ -841,11 +813,11 @@
   ],
   "yt1988/who-are-you": [
     "security",
-    "隐私检测"
+    "隐私与密码"
   ],
   "yu-core/swashbucklerdiary": [
     "knowledge",
-    "日记"
+    "随手记与日记"
   ],
   "yuanzl77/iptv": [
     "media",
@@ -853,7 +825,7 @@
   ],
   "yyyyymmmmm/inkroot": [
     "knowledge",
-    "随手记"
+    "随手记与日记"
   ],
   "z-mio/parse_hub_bot": [
     "data",
@@ -889,7 +861,7 @@
   ],
   "zhongjitianqianguai/scopeview-releases": [
     "system",
-    "模块管理"
+    "模块与增强"
   ],
   "zhu1090093659/dsh-web": [
     "ai",
@@ -897,7 +869,7 @@
   ],
   "zjp1997720/wechat-radar": [
     "data",
-    "聊天分析"
+    "微信备份与分析"
   ],
   "zjssun/trademirror": [
     "finance",
@@ -905,19 +877,11 @@
   ],
   "zlmediakit/github-ai-assistant": [
     "dev",
-    "仓库管理"
+    "命令行与工具"
   ],
   "zmqcherish/proxy-script": [
     "rules",
-    "脚本"
-  ],
-  "mustangym/wechextension-formac": [
-    "social",
-    "微信增强"
-  ],
-  "rsshub/rsshub": [
-    "data",
-    "信息聚合"
+    "分流"
   ],
   "zzzgydi/clash-verge": [
     "proxy",

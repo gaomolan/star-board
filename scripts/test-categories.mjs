@@ -6,6 +6,7 @@ const state = JSON.parse(readFileSync(new URL('../state.json', import.meta.url),
 const repos = state.repos || {};
 const names = Object.keys(repos);
 assert.ok(names.length > 0, 'state.json 中没有仓库记录');
+assert.equal(names.length, 254, '有效仓库数量应为 254');
 
 const counts = Object.fromEntries(CAT_ORDER.map((key) => [key, 0]));
 const review = [];
@@ -18,6 +19,8 @@ for (const full of names) {
   counts[result.primary]++;
   if (result.confidence === 'review') review.push(full);
 }
+assert.equal(counts.other, 0, '不应存在 other（待复核）项目');
+assert.equal(review.length, 0, '不应存在待复核项目');
 
 // 针对曾发现的误分类设定回归测试。
 const cases = [
@@ -25,7 +28,7 @@ const cases = [
   ['rootSunc/CNEquity', 'finance'],
   ['zhanghai/MaterialFiles', 'system'],
   ['gedoor/legado', 'reading'],
-  ['RSSHub/RSSHub', 'data'],
+  ['DIYgod/RSSHub', 'reading'],
   ['liuran001/mihomo', 'proxy'],
   ['Microsoft/PowerToys', 'system'],
   ['ShareX/ShareX', 'efficiency'],
@@ -47,9 +50,44 @@ assert.equal(classifyProject('sissbruecker/linkding', repos['sissbruecker/linkdi
 assert.equal(classifyProject('n8n-io/n8n', repos['n8n-io/n8n']?.desc || 'Workflow automation platform', 'TypeScript', []).secondary, '自动操作');
 assert.equal(classifyProject('HughRyu/SignMate', repos['HughRyu/SignMate']?.desc || 'Scheduled sign-in dashboard', 'TypeScript', []).secondary, '签到');
 
+// 曾被误判的新 Star：一级与二级分类双重回归断言
+const newStarCases = [
+  ['blinkospace/blinko', 'knowledge', '随手记与日记'],
+  ['czg86389-hub/muse2api', 'ai', '接口网关'],
+  ['linguo2625469/workbuddy2api-panel', 'ai', '接口网关'],
+  ['misakano7545/workbuddy2api-panel', 'ai', '接口网关'],
+  ['M87shaonv/workdaddy-M87', 'ai', '编程'],
+  ['jlcodes99/cockpit-tools', 'ai', '编程'],
+  ['GHSaiMo/antigravity-mobile', 'ai', '编程'],
+  ['yetone/magpie', 'ai', '编程'],
+  ['DayuanJiang/PecoFence', 'efficiency', '桌面与搜索'],
+  ['markverse-app/markverse', 'knowledge', '文档与知识库'],
+  ['nxtrace/ECMPilot', 'network', '路由优化'],
+  ['frankt-dev/newsnook', 'reading', 'RSS 阅读'],
+  ['jay3-yy/BiliPai', 'media', '影视播放'],
+  ['KorenKrita/simul-subtitle', 'media', '字幕'],
+  ['togg53192-cmd/jailbreaks', 'ai', '提示词'],
+  ['Ikaleio/dubias', 'ai', '模型'],
+  ['Water-Run/deepseek-harness-uncensored', 'ai', '提示词'],
+];
+for (const [full, primary, secondary] of newStarCases) {
+  const repo = repos[full];
+  assert.ok(repo, `${full} 应存在于 state.json`);
+  const result = classifyProject(full, repo.desc || '', repo.lang || '', repo.topics || []);
+  assert.equal(result.primary, primary, `${full} 预期一级分类 ${primary}，实际为 ${result.primary}`);
+  assert.equal(result.secondary, secondary, `${full} 预期二级分类 ${secondary}，实际为 ${result.secondary}`);
+}
+
+// 精选分类表与精选简介表不得残留已取消 Star 的死条目（大小写不敏感）
+const stateLower = new Set(names.map((k) => k.toLowerCase()));
+for (const file of ['./project-categories.json', './project-summaries.json']) {
+  const data = JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
+  for (const key of Object.keys(data)) {
+    assert.ok(stateLower.has(key.toLowerCase()), `${file} 存在已取消 Star 的死条目：${key}`);
+  }
+}
+assert.ok(stateLower.has('mustangym/wechatextension-formac'), '应保留有效仓库 MustangYM/WeChatExtension-ForMac 的小写键');
+
 console.log(`分类测试通过：${names.length} 个项目`);
 console.log('分类统计：' + Object.entries(counts).filter(([, n]) => n).map(([key, n]) => `${CAT_LABELS[key]} ${n}`).join(' / '));
 console.log(`其他：${counts.other}（${(counts.other / names.length * 100).toFixed(1)}%）；待复核：${review.length}`);
-if (counts.other / names.length > 0.25) {
-  console.warn('警告：其他分类超过 25%，需要复核分类规则。');
-}
