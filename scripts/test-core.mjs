@@ -10,6 +10,9 @@ import {
   normalizeNote,
   simpleHash,
   splitBilingual,
+  stripTechnicalTokens,
+  stripThirdLangMirror,
+  truncateAtLineBoundary,
 } from './lib/text.mjs';
 import { pruneState, sortAndCapReleases } from './lib/state.mjs';
 import {
@@ -283,7 +286,7 @@ assert.equal(restoreCodeBlocks('修复问题。\n\n{v0}\n\n完成。', maskedSam
 
 const glossaryText = 'feat: add sandbox support\nfix: resolve memory leak\nBreaking change: upstream wire change and rate limit fallback.';
 const terms = pickGlossaryTerms(glossaryText, { repoName: 'eros-engine' });
-assert.ok(terms.includes('feat:→feat:') && terms.includes('fix:→fix:'));
+assert.ok(!terms.includes('feat:→feat:') && !terms.includes('fix:→fix:'), '提交前缀不应放进专名/术语对照');
 assert.ok(!terms.includes('docs:→docs:'), '未出现的提交前缀不应加入');
 assert.ok(terms.includes('breaking change→破坏性变更'));
 assert.ok(terms.includes('memory leak→内存泄漏'));
@@ -469,6 +472,265 @@ assert.ok(releasePrompt.endsWith('只输出译文，不要有任何额外说明�
   assert.ok(rChunk?.zh, '长文单条失败后应切块翻译成功');
   assert.ok(chunkCalls.length > 2, '应拆分为多个段落块');
   assert.equal(chunkCalls[0], longSrc.length, '首次为整段请求');
+}
+
+// 9. 真实抽样修复专项测试（8 项）
+
+// 9.1 impeccable URL 掩码、尾部标点保留、占位符提示折叠与含汉字 URL 译文拦截
+{
+  const urlSrc = 'Impeccable: https://impeccable.example.com/release/v1.2.3, see [notes](https://example.com/notes) and https://en.wikipedia.org/wiki/Foo_(bar).';
+  const { masked, blocks } = maskCodeBlocks(urlSrc);
+  assert.equal(blocks.length, 3);
+  assert.equal(blocks[0], 'https://impeccable.example.com/release/v1.2.3');
+  assert.equal(blocks[1], 'https://example.com/notes');
+  assert.equal(blocks[2], 'https://en.wikipedia.org/wiki/Foo_(bar)', 'Wikipedia 这类成对括号应保持完整');
+  assert.equal(masked, 'Impeccable: {v0}, see [notes]({v1}) and {v2}.', '剥离的尾部标点与 Markdown 右括号必须原样拼回');
+  assert.equal(restoreCodeBlocks(masked, blocks), urlSrc);
+  assert.match(buildInstTransPrompt(masked), /保留源文中的占位符 \{v0\}、\{v1\}、\{v2\} 原样不变/);
+
+  const manyUrls = Array.from({ length: 13 }, (_, i) => `https://example.com/path-${i}`).join(' ');
+  const manyMasked = maskCodeBlocks(manyUrls).masked;
+  assert.match(buildInstTransPrompt(manyMasked), /保留源文中的占位符 从 \{v0\} 到 \{v12\} 的全部 \{vN\} 占位符 原样不变/);
+
+  assert.equal(isTranslationValid('See https://example.com/docs for details.', '详见 https://example.com/文档 了解详情。'), false, '译文 URL 含汉字而源文不含时应拦截');
+  assert.equal(isTranslationValid('详见 https://example.com/文档。', 'See https://example.com/文档 for details.'), true, '源文 URL 本就含汉字时不应误杀');
+}
+
+// 9.2 PecoFence / rakazo 多行加粗不吃空格、不跨块匹配
+assert.equal(
+  normalizeNote('choose ** Windows 11 ** under ** Menu style ** in Settings'),
+  'choose **Windows 11** under **Menu style** in Settings',
+  '同一行多个加粗块不应互相吞掉空格'
+);
+assert.equal(
+  normalizeNote('Choose ** Windows 11 **under ** Menu style ** in Settings'),
+  'Choose **Windows 11** under **Menu style** in Settings',
+  '加粗外侧缺失空格时应补齐，避免与前后文字粘连'
+);
+
+// 9.3 UniClipboard / LibChecker / ECMPilot / openwrt-passwall / yaf 双语拆分与去重
+{
+  const uniClipboard = [
+    '## Release Notes',
+    '- Added new clipboard history search and improved screenshot annotation.',
+    '- Fixed a crash when pasting large images from remote desktop sessions.',
+    '- Updated keyboard shortcuts for quick access to pinned items.',
+    '',
+    '中文变更日志',
+    '- 新增剪贴板历史搜索，并改进截图标注体验。',
+    '- 修复从远程桌面粘贴大图片时的崩溃问题。',
+    '- 更新固定项快速访问的键盘快捷键。',
+    '',
+    '## Prerelease Warning',
+    'This is a prerelease build and may contain unfinished features.',
+  ].join('\n');
+  const uni = splitBilingual(uniClipboard);
+  assert.ok(uni, 'UniClipboard 式英文在前 + 中文变更日志应拆分');
+  assert.match(uni.zh, /新增剪贴板历史搜索/);
+  assert.doesNotMatch(uni.zh, /Prerelease Warning/);
+  assert.match(uni.en, /Added new clipboard history/);
+  assert.match(uni.en, /Prerelease Warning/);
+}
+{
+  const libChecker = [
+    '## 更新内容',
+    '- 新增对 Android 15 目标 SDK 的检测与展示，并优化应用列表加载速度。',
+    '- 修复部分设备上无法正确读取原生库依赖的问题，提升兼容性表现。',
+    '- 更新了依赖库版本与界面文案，改进深色主题下的对比度。',
+    '',
+    "## What's New",
+    '- Added detection and display for Android 15 target SDK and improved app list loading speed.',
+    '- Fixed an issue where native library dependencies could not be read correctly on some devices.',
+    '- Updated dependencies and UI strings for better contrast in dark theme.',
+  ].join('\n');
+  const lc = splitBilingual(libChecker);
+  assert.ok(lc, 'LibChecker 式中文在前 + ## What\'s New 应拆分');
+  assert.match(lc.zh, /新增对 Android 15/);
+  assert.doesNotMatch(lc.zh, /What's New/);
+  assert.match(lc.en, /Added detection and display/);
+}
+{
+  const ecmpilot = [
+    '## 更新亮点 · Highlights',
+    '本次更新优化了多线路负载均衡策略，显著降低了高并发场景下的延迟波动，并修复了若干路由同步异常。',
+    '',
+    '## Highlights',
+    'This update optimizes the multi-wan load balancing strategy, significantly reduces latency jitter under high concurrency, and fixes several route synchronization issues.',
+    '',
+    '## 功能改进 · Improvements',
+    '新增对 IPv6 双栈环境的健康检查支持，改进了故障切换判定逻辑，同时完善了 Web 控制台的状态展示。',
+    '',
+    '## Improvements',
+    'Added health check support for IPv6 dual-stack environments, improved failover decision logic, and enhanced status display in the web console.',
+    '',
+    '## 问题修复 · Fixes',
+    '修复了配置文件热重载时偶发的内存泄漏问题，并解决了日志记录在重启后丢失的缺陷。',
+    '',
+    '## Fixes',
+    'Fixed an occasional memory leak during hot reload of configuration files and resolved lost log entries after restart.',
+  ].join('\n');
+  const ec = splitBilingual(ecmpilot);
+  assert.ok(ec, 'ECMPilot 式双语标题 + 交错镜像段落应拆出纯中文');
+  assert.match(ec.zh, /多线路负载均衡策略/);
+  assert.doesNotMatch(ec.zh, /This update optimizes|· Highlights|· Improvements|· Fixes/);
+  assert.equal(ec.en, ecmpilot);
+}
+{
+  const passwall = [
+    '## 更新说明',
+    '本版本重构了代理节点的测速与自动切换机制，大幅改善了弱网环境下的连接稳定性，并修复了订阅链接解析失败的问题。',
+    '',
+    'This release refactored node latency testing and automatic switching, improving stability on unstable networks and fixing subscription parsing failures.',
+    '',
+    '新增对最新内核模块的支持，优化了 DNS 分流策略与域名缓存命中率，减少了启动阶段的等待时间。',
+    '',
+    'Added support for the latest kernel modules, optimized DNS routing and domain cache hit rate, and reduced startup wait time.',
+    '',
+    '改进了客户端配置导入流程，补充了多语言界面提示，并解决若干偶发的面板刷新异常。',
+    '',
+    'Improved client configuration import, added multilingual UI hints, and resolved intermittent dashboard refresh errors.',
+  ].join('\n');
+  const pw = splitBilingual(passwall);
+  assert.ok(pw, 'openwrt-passwall 式中文/纯英文段落交替应拆出纯中文');
+  assert.match(pw.zh, /重构了代理节点的测速/);
+  assert.doesNotMatch(pw.zh, /Refactored proxy node latency|Added support for the latest kernel modules/);
+}
+{
+  const yaf = [
+    '## 新功能 · Features',
+    '- 新增波形预览与音频导出 / Added waveform preview and audio export',
+    '- 改进插件加载流程与错误提示 / Improved plugin loading and error messages',
+    '- 支持自定义主题配色与快捷键 / Support custom theme colors and shortcuts',
+    '- 新增批量重命名与标签管理 / Added batch rename and tag management',
+    '',
+    '## 修复 · Fixes',
+    '- 修复启动时偶发崩溃 / Fixed occasional crash on startup',
+    '- 修复中文路径下无法保存的问题 / Fixed saving failure under Chinese paths',
+    '- 修复导出文件损坏 / Fixed corrupted export files',
+    '- 修复界面缩放异常 / Fixed UI scaling glitches',
+  ].join('\n');
+  assert.equal(isChineseDominant(yaf), true, 'yaf 式同行双语 + 多个双语标题应判为中文主导，避免重复翻译');
+}
+
+// 9.4 ScopeView / dsh-purge-safe 第三语种镜像清理与纯外文日志保护
+{
+  const scopeView = [
+    '## 更新日志',
+    '- 新增作用域视图的层级筛选与缓存优化，修复了大型项目下的渲染卡顿问题，并改进了键盘导航体验。',
+    '- 调整了状态栏信息展示与主题配色，同时更新了依赖版本以提升整体稳定性与启动速度。',
+    '',
+    '## Русский',
+    'Добавлена фильтрация и оптимизация кэша, исправлены ошибки отображения.',
+  ].join('\n');
+  assert.doesNotMatch(cleanBody(scopeView), /Русский|Добавлена/, '主正文已有充足内容时应删掉第三语种镜像章节');
+  const dsh = [
+    '## 更新内容',
+    '- 新增安全清理模式与交互式确认提示，避免误删受保护目录，并改进了日志输出的可读性。',
+    '- 修复了符号链接处理不当导致的清理失败问题，补充了对应的自动化回归测试用例。',
+    '',
+    '## 日本語',
+    '安全な削除モードを追加し、シンボリックリンクの処理を修正しました。',
+  ].join('\n');
+  assert.doesNotMatch(normalizeNote(dsh), /日本語|安全な削除モード/);
+  const pureJapanese = '## 日本語\n安全な削除モードを追加し、シンボリックリンクの処理を修正しました。設定画面も改善しました。';
+  assert.equal(stripThirdLangMirror(pureJapanese), pureJapanese.trim(), '纯日文日志前面不足 80 字符，不应被误删');
+  const pureRussian = '## Русский\nДобавлена новая функция и исправлены ошибки в обработке конфигурации.';
+  assert.equal(stripThirdLangMirror(pureRussian), pureRussian.trim(), '纯俄文日志前面不足 80 字符，不应被误删');
+}
+
+// 9.5 MIHOMO_YAMLS 纯文件清单表直接跳过，不再死循环调用翻译
+{
+  assert.equal(stripTechnicalTokens('config.yaml 1.5 MB').includes('MB'), false, '文件大小单位应作为技术 token 剥离');
+  const yamlList = [
+    '## YAML Files',
+    '| File | Size |',
+    '| --- | --- |',
+    ...Array.from({ length: 8 }, (_, i) => `| \`config-${i}.yaml\` | ${(i + 1) * 12} KB |`),
+  ].join('\n');
+  assert.equal(needsTranslation(yamlList), false, '纯代码/文件/大小清单表无需翻译');
+  assert.equal(
+    needsTranslation('| File | Size |\n| --- | --- |\n| `a.yaml` | 12 KB |\n\nFixed the memory leak in worker pool and improved startup stability.'),
+    true,
+    '表格行数不足且含自然语言时仍按常规判定'
+  );
+  // 真实 MIHOMO_YAMLS 头部约 80 个非技术英文字母，同样应跳过
+  const mihomoYaml = [
+    '## Auto Backup',
+    '> **Time:** 2026-12-27_22-34',
+    '> **This release contains configs from:** THEYAMLS, THEINI, THEOPENCLASH',
+    '### YAML 配置目录 (THEYAMLS)',
+    '| Path | Size |',
+    '|:--- |:--- |',
+    ...Array.from({ length: 12 }, (_, i) => `| \`General_Config/cfg_${i}.yaml\` | ${12 + i}.5 KB |`),
+  ].join('\n');
+  assert.equal(needsTranslation(mihomoYaml), false, 'MIHOMO_YAMLS 风格备份文件清单应跳过翻译');
+  // 标点紧贴正常加粗不被误插空格
+  assert.equal(normalizeNote('支持(**核心功能**)与**自定义规则**：立即可用。'), '支持(**核心功能**)与**自定义规则**：立即可用。');
+  // TVBoxOSC 风格：中文更新日志写在代码块里，外部仅英文元数据
+  const tvbox = 'Credit: q215613905\nCommit: 89ec1b7504426b3f\nChangelog:\n```\n优化播放界面快进手势体验，修复部分片源切集后画面黑屏与字幕不同步问题，增强网络抖动时的自动重连能力。\n```';
+  assert.equal(isChineseDominant(tvbox), true, '中文更新说明写在代码块内的日志应判定为中文主导');
+}
+
+// 9.6 4000 字按换行边界截断并清理末尾孤立标题
+{
+  const short = '## 说明\n- 完整内容';
+  assert.equal(truncateAtLineBoundary(short, 4000), short);
+  const lines = ['## 更新日志', '第一条完整更新说明内容。', '第二条完整更新说明内容。', '', '### Preview', '下一节详细内容'];
+  const full = lines.join('\n');
+  const limit = full.indexOf('### Preview') + '### Preview'.length;
+  const cut = truncateAtLineBoundary(full, limit);
+  assert.equal(cut, ['## 更新日志', '第一条完整更新说明内容。', '第二条完整更新说明内容。'].join('\n'));
+  assert.ok(cut.length <= limit);
+  const withTrailingHead = ['## Notes', 'Intro line.', '', '### Preview', 'Detailed preview text here.'].join('\n');
+  const out = truncateAtLineBoundary(withTrailingHead, withTrailingHead.indexOf('### Preview') + 12);
+  assert.doesNotMatch(out, /### Preview/, '末尾悬空的孤立标题应清理');
+  assert.match(out, /Intro line\./, '不得在半句处硬切');
+}
+
+// 9.7 小写提交前缀硬约束不误伤 homepage 的 ## Fixes
+{
+  const prompt = buildInstTransPrompt('## Fixes\n- fix: resolve startup crash\n- perf: speed up indexing');
+  assert.doesNotMatch(prompt, /fix:→fix:/, '不得把提交前缀放入专名/术语对照');
+  assert.match(prompt, /【硬性要求】仅行首小写常规提交前缀（fix:、perf:）保持原样不翻译，章节标题（如 ## Fixes）照常译为中文/);
+  assert.equal(pickGlossaryTerms('## Fixes\n- Fix: uppercase header').some((t) => t.startsWith('fix:→')), false, '大写 Fix: 不应被当作提交前缀');
+}
+
+// 9.8 MeiloX 贡献者章节、紧贴标题的 emoji 短码与嵌套方括号链接清洗
+{
+  const meilox = [
+    '##:mega: 获取其他软件包',
+    '- 修复启动错误',
+    '',
+    '###:fire: OpenWrtAction',
+    '- @[dependabot[bot]](https://github.com/apps/dependabot) updated dependencies',
+    '',
+    '## Contributors',
+    '- @alice made their first contribution',
+  ].join('\n');
+  const mx = cleanBody(meilox);
+  assert.match(mx, /## 获取其他软件包/);
+  assert.match(mx, /### OpenWrtAction/);
+  assert.match(mx, /@dependabot\[bot\]/);
+  assert.doesNotMatch(mx, /Contributors|:mega:|:fire:|dependabot\[bot\]\]\(/);
+  assert.doesNotMatch(normalizeNote('## 修复内容\n- 修复崩溃\n\n## Thanks to our contributors\n- @alice'), /Thanks to our contributors/);
+  assert.doesNotMatch(normalizeNote('## 修复内容\n- 修复崩溃\n\n## 贡献者\n- @alice'), /贡献者/);
+}
+
+// 9.9 术语表高频漏词
+{
+  const terms = pickGlossaryTerms('Manage secrets and rollback the docker image after smoke test. Breaking changes in container image.');
+  for (const pair of ['secrets→密钥', 'breaking changes→破坏性变更', 'rollback→回滚', 'docker image→Docker 镜像', 'container image→容器镜像', 'smoke test→冒烟测试']) {
+    assert.ok(terms.includes(pair), `术语表应命中 ${pair}`);
+  }
+  // 9.10 n8n <picture>/<source> 徽章标签、孤立 Full Changelog 行与品牌大小写保留
+  assert.doesNotMatch(
+    cleanBody('### Bug Fixes\n* fix bug\n\n<picture><source srcset="https://a.svg"></picture>\n\nFull Changelog'),
+    /<picture|<source|Full Changelog/i
+  );
+  assert.ok(
+    pickGlossaryTerms('Thank you for using daisyUI!', { repoName: 'daisyui' }).includes('daisyUI→daisyUI'),
+    '项目品牌术语应保留源文大小写（daisyUI 而非小写 daisyui）'
+  );
 }
 
 console.log('核心单元测试通过：中文判定、译文质检、噪音清洗、双语拆分、nightly 过滤、状态裁剪 GC、数据瘦身与 B 站 SSE 翻译管线');

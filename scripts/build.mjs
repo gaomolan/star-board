@@ -30,6 +30,7 @@ import {
   simpleHash,
   splitBilingual,
   stripDonation,
+  truncateAtLineBoundary,
 } from './lib/text.mjs';
 import {
   DEFAULT_API_URL,
@@ -171,8 +172,8 @@ async function main() {
         const cleaned = cleanBody(rawBody);
         // normalizeNote 会清理孤立语言头，先对原文尝试双语拆分以保留 ## English 结构
         const bi = splitBilingual(rawBody) || splitBilingual(cleaned);
-        const authorZh = bi ? cleanBody(bi.zh).slice(0, MAX_BODY_CHARS) : '';
-        const body = (bi ? cleanBody(bi.en) : cleaned).slice(0, MAX_BODY_CHARS);
+        const authorZh = bi ? truncateAtLineBoundary(cleanBody(bi.zh), MAX_BODY_CHARS) : '';
+        const body = truncateAtLineBoundary(bi ? cleanBody(bi.en) : cleaned, MAX_BODY_CHARS);
         releases.push({
           id: L.id,
           tag: L.tag_name,
@@ -253,8 +254,8 @@ async function main() {
         if (!L.authorZh) {
           const bi = splitBilingual(L.body);
           if (bi) {
-            L.authorZh = bi.zh.slice(0, MAX_BODY_CHARS);
-            L.body = bi.en.slice(0, MAX_BODY_CHARS);
+            L.authorZh = truncateAtLineBoundary(bi.zh, MAX_BODY_CHARS);
+            L.body = truncateAtLineBoundary(bi.en, MAX_BODY_CHARS);
             if (persisted && persisted.id === L.id) {
               persisted.authorZh = L.authorZh;
               persisted.body = L.body;
@@ -267,10 +268,10 @@ async function main() {
           const cleaned = cleanBody(tm);
           const bi = splitBilingual(tm) || splitBilingual(cleaned);
           if (bi) {
-            L.authorZh = bi.zh.slice(0, MAX_BODY_CHARS);
-            L.body = bi.en.slice(0, MAX_BODY_CHARS);
+            L.authorZh = truncateAtLineBoundary(bi.zh, MAX_BODY_CHARS);
+            L.body = truncateAtLineBoundary(bi.en, MAX_BODY_CHARS);
           } else {
-            L.body = cleaned.slice(0, MAX_BODY_CHARS);
+            L.body = truncateAtLineBoundary(cleaned, MAX_BODY_CHARS);
           }
           if (persisted && persisted.id === L.id) {
             persisted.authorZh = L.authorZh || '';

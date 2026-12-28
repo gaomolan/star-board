@@ -93,7 +93,7 @@ export function stripSafeHtmlTags(text) {
         .replace(/<img\b[^>]*>/gi, '')
         .replace(/<br\s*\/?>/gi, '\n')
         .replace(/<hr\s*\/?>/gi, '\n')
-        .replace(/<\/?(?:sub|sup|details|summary|div|p|span|a|b|strong|i|em|u|s|del|kbd|small|center|font|table|thead|tbody|tr|td|th|ul|ol|li|h[1-6]|blockquote)\b[^>]*>/gi, '')
+        .replace(/<\/?(?:picture|source|sub|sup|details|summary|div|p|span|a|b|strong|i|em|u|s|del|kbd|small|center|font|table|thead|tbody|tr|td|th|ul|ol|li|h[1-6]|blockquote)\b[^>]*>/gi, '')
         .replace(/&nbsp;/gi, ' ')
         .replace(/&amp;/gi, '&')
         .replace(/&lt;/gi, '<')
@@ -104,9 +104,36 @@ export function stripSafeHtmlTags(text) {
     .join('');
 }
 
+const countHan = (s) => (String(s || '').match(/\p{Script=Han}/gu) || []).length;
+const countEn = (s) => (String(s || '').match(/[A-Za-z]/g) || []).length;
+const THIRD_LANG_HEAD_RE = /^#{1,4}\s*(?:Русский|Russian|日本語|Japanese|한국어|Korean|Français|Deutsch|Español|Português|Italiano|Türkçe|Tiếng Việt|فارسی)\s*$/i;
+const HEADING_EMOJI_RE = /^[ \t]*(#{1,6})[ \t]*(?::[a-z0-9_+-]+:[ \t]*)+/gim;
+
+// 正文已有 >= 80 字符内容时，删除紧随其后的独立非中英第三语种镜像章节
+export function stripThirdLangMirror(s) {
+  let lines = String(s || '').replace(/\r\n?/g, '\n').split('\n');
+  for (let guard = 0; guard < lines.length; guard++) {
+    const idx = lines.findIndex((l) => THIRD_LANG_HEAD_RE.test(l.trim()));
+    if (idx < 0) break;
+    if (lines.slice(0, idx).join('\n').trim().length < 80) break;
+    const level = lines[idx].trim().match(/^(#{1,4})/)[1].length;
+    let end = idx + 1;
+    while (end < lines.length) {
+      const m = lines[end].trim().match(/^(#{1,6})\s+/);
+      if (m && m[1].length <= level) break;
+      end++;
+    }
+    lines = lines.slice(0, idx).concat(lines.slice(end));
+  }
+  return lines.join('\n').trim();
+}
+
 // 发布注记噪音过滤：只删确定无用的（HTML 注释、图片、哈希表、下载/贡献者章节/链接），不动正文
 export function stripNoise(s) {
   let t = String(s || '').replace(/\r\n?/g, '\n');
+  // 0) 紧贴标题的 GitHub emoji 短码与第三语种镜像章节
+  t = t.replace(HEADING_EMOJI_RE, '$1 ');
+  t = stripThirdLangMirror(t);
   // 1) HTML 注释与零散 HTML 标签
   t = stripSafeHtmlTags(t);
   // 2) 捐赠/赞助段落（先于链接转文本，URL 尚完整时判定）
@@ -118,8 +145,8 @@ export function stripNoise(s) {
   t = t.replace(/^\s*(?:\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語)\]?(?:\([^)\n]*\))?\s*[·|/]\s*){1,4}\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語)\]?(?:\([^)\n]*\))?\s*$/gim, '');
   // 5) 引用式链接定义：[label]: https://...
   t = t.replace(/^\s*\[[^\]\n]+\]:\s*https?:\/\/\S+\s*$/gm, '');
-  // 6) 内联链接只留文本：[text](url) -> text，[text][ref] -> text
-  t = t.replace(/\[([^\]\n]+)\]\([^)\n]+\)/g, '$1');
+  // 6) 内联链接只留文本：[text](url) -> text（支持一层嵌套方括号，如 @[dependabot[bot]](...)），[text][ref] -> text
+  t = t.replace(/\[((?:[^\[\]\n]|\[[^\]\n]*\])+)\]\([^)\n]+\)/g, '$1');
   t = t.replace(/\[([^\]\n]+)\]\[[^\]\n]*\]/g, '$1');
   // 7) 哈希/校验章节整个删除（标题含关键词且内容含长哈希串才删，防误伤）
   t = t.replace(/^#{1,6}\s*[^\n]*(哈希|hash|checksum|sha[\s-]?256|sha[\s-]?512|\bmd5\b)[^\n]*\n([\s\S]*?)(?=^#{1,6}\s|\s*$)/gim,
@@ -131,7 +158,7 @@ export function stripNoise(s) {
   // 10) GitHub 自动生成的 release notes 噪音
   t = t.replace(/^#{1,6}\s*\*{0,2}what'?s changed\*{0,2}\s*$/gim, '');
   t = t.replace(/(?:\s*[-–—]\s*|\s+)by @[^\n]+?\s+in\s+https?:\/\/\S+/gi, '');
-  t = t.replace(/^\s*\*?\*?(?:full changelog|完整变更记录|完整变更|完整更新日志|完整改动)\*?\*?\s*[:：]?\s*(?:https?:\/\/\S+|v?\d[\w.-]*\.\.\.v?\d[\w.-]*)\s*$/gim, '');
+  t = t.replace(/^\s*\*?\*?(?:full changelog|完整变更记录|完整变更|完整更新日志|完整改动)\*?\*?\s*(?:[:：]?\s*(?:https?:\/\/\S+|v?\d[\w.-]*\.\.\.v?\d[\w.-]*))?\s*$/gim, '');
   t = t.replace(/^\s*https?:\/\/github\.com\/[^\s]+\/compare\/\S+\s*$/gim, '');
   t = t.replace(/^\s*#\d+\s*[·|]\s*full changelog\s*$/gim, '');
   // 11) 表情符号清洗
@@ -159,7 +186,7 @@ export function stripNoise(s) {
     const out = [];
     let skip = false;
     let skipLevel = 0;
-    const isSkipHeader = (line) => /^#{1,6}\s*/.test(line) && /(推荐服务|优惠码|\bAFF\b|Telegram|中转|专线|直连|机场|Download\s*\/|\/\s*下载|下载地址|下载与安装|安装说明|安装教程|文件信息|版本与构建|构建信息|\bFAQ\b|Feedback|问题反馈|提交故障|需求建议|\bDownload\b.*\bInstall\b|new contributors?|新贡献者|首次贡献者)/i.test(line);
+    const isSkipHeader = (line) => /^#{1,6}\s*/.test(line) && /(推荐服务|优惠码|\bAFF\b|Telegram|中转|专线|直连|机场|Download\s*\/|\/\s*下载|下载地址|下载与安装|安装说明|安装教程|文件信息|版本与构建|构建信息|\bFAQ\b|Feedback|问题反馈|提交故障|需求建议|\bDownload\b.*\bInstall\b|\bcontributors?\b|贡献者)/i.test(line);
     const headerLevel = (line) => { const m = line.match(/^(#{1,6})\s+/); return m ? m[1].length : 0; };
     for (const l of lines) {
       const trimmed = l.trim();
@@ -179,10 +206,46 @@ export function stripNoise(s) {
   return normalizeNote(t);
 }
 
+// 清理无实质内容的孤立标题（某标题下方直到下一个同级/更高级标题或文末都没有内容）
+function stripEmptyHeadings(text) {
+  const lines = String(text || '').split('\n');
+  const kept = [];
+  for (let i = 0; i < lines.length; i++) {
+    const cur = lines[i];
+    if (/^\s*#{1,6}\s+/.test(cur)) {
+      let nextIdx = i + 1;
+      while (nextIdx < lines.length && (!lines[nextIdx].trim() || /^\s*---+\s*$/.test(lines[nextIdx]))) nextIdx++;
+      if (nextIdx >= lines.length || /^\s*#{1,6}\s+/.test(lines[nextIdx])) continue;
+    }
+    kept.push(cur);
+  }
+  return kept.join('\n');
+}
+
+// 按换行符边界优雅截断超长正文，不在半句/半个标题处硬切
+export function truncateAtLineBoundary(text, maxChars = MAX_BODY_CHARS) {
+  const s = String(text || '');
+  if (s.length <= maxChars) return s;
+  const minBoundary = Math.floor(maxChars * 0.75);
+  const nl = s.lastIndexOf('\n', maxChars - 1);
+  let cut;
+  if (nl >= minBoundary) {
+    cut = nl;
+  } else {
+    cut = maxChars;
+    for (let i = maxChars - 1; i >= 0; i--) {
+      if (/\s/.test(s[i])) { cut = i; break; }
+    }
+  }
+  return stripEmptyHeadings(s.slice(0, cut).trimEnd()).trimEnd();
+}
+
 // 统一正文与译后排版修复：清理残留元数据/HTML/下载表/PR号/提交哈希/署名残片/空标题/孤立星号，不改语义
 export function normalizeNote(s) {
   let t = String(s || '').replace(/\r\n?/g, '\n');
   if (!t.trim()) return '';
+  t = t.replace(HEADING_EMOJI_RE, '$1 ');
+  t = stripThirdLangMirror(t);
 
   // 1) 再次清理译文或旧缓存中残留的 HTML 标签、下载表格、贡献者章节与完整变更链接
   t = stripSafeHtmlTags(t);
@@ -195,8 +258,8 @@ export function normalizeNote(s) {
     return isDlTable ? '' : m;
   });
   t = t.replace(/^\s*(?:\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語)\]?(?:\([^)\n]*\))?\s*[·|/]\s*){1,4}\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語)\]?(?:\([^)\n]*\))?\s*$/gim, '');
-  t = t.replace(/^#{1,6}\s*\*{0,2}(?:new contributors?|新贡献者|首次贡献者)\*{0,2}\s*\n[\s\S]*?(?=^#{1,6}\s|\s*$)/gim, '');
-  t = t.replace(/^\s*\*?\*?(?:full changelog|完整变更记录|完整变更|完整更新日志|完整改动)\*?\*?\s*[:：]?\s*(?:https?:\/\/\S+|v?\d[\w.-]*\.\.\.v?\d[\w.-]*)\s*$/gim, '');
+  t = t.replace(/^#{1,6}\s*\*{0,2}(?:\b(?:new\s+)?contributors?\b|thanks\s+to\s+our\s+contributors|(?:新|首次)?贡献者)\*{0,2}\s*\n[\s\S]*?(?=^#{1,6}\s|\s*$)/gim, '');
+  t = t.replace(/^\s*\*?\*?(?:full changelog|完整变更记录|完整变更|完整更新日志|完整改动)\*?\*?\s*(?:[:：]?\s*(?:https?:\/\/\S+|v?\d[\w.-]*\.\.\.v?\d[\w.-]*))?\s*$/gim, '');
   t = t.replace(/^\s*https?:\/\/github\.com\/[^\s]+\/compare\/\S+\s*$/gim, '');
 
   // 2) 行级清洗（保护代码块内部不动）
@@ -238,26 +301,30 @@ export function normalizeNote(s) {
     if (boldCount === 1) {
       l = l.replace(/\*\*/, '');
     } else if (boldCount > 0 && boldCount % 2 === 0) {
-      l = l.replace(/\*\*[ \t]+([^*\n]+?)[ \t]+\*\*/g, '**$1**');
+      const parts = l.split('**');
+      let rebuilt = parts[0];
+      for (let i = 1; i < parts.length; i += 2) {
+        const rawInner = parts[i];
+        const inner = rawInner.replace(/^[ \t]+|[ \t]+$/g, '');
+        const next = parts[i + 1] ?? '';
+        if (!inner || rawInner === inner) {
+          rebuilt += `**${rawInner}**${next}`;
+          continue;
+        }
+        const hadLead = /^[ \t]+/.test(rawInner);
+        const hadTrail = /[ \t]+$/.test(rawInner);
+        if (hadLead && rebuilt && !/[ \t(\[（【]$/.test(rebuilt)) rebuilt += ' ';
+        rebuilt += `**${inner}**`;
+        if (hadTrail && next && !/^[ \t.,;:!?)}\]]|^[，。；：！？）】→]/.test(next)) rebuilt += ' ';
+        rebuilt += next;
+      }
+      l = rebuilt;
     }
     return l.replace(/[ \t]+$/g, '');
   });
 
-  // 3) 清理空标题（某标题下方直到下一个同级/更高级标题或文末都没有实质内容）
-  const kept = [];
-  for (let i = 0; i < lines.length; i++) {
-    const cur = lines[i];
-    if (/^\s*#{1,6}\s+/.test(cur)) {
-      let nextIdx = i + 1;
-      while (nextIdx < lines.length && (!lines[nextIdx].trim() || /^\s*---+\s*$/.test(lines[nextIdx]))) nextIdx++;
-      if (nextIdx >= lines.length || /^\s*#{1,6}\s+/.test(lines[nextIdx])) {
-        continue;
-      }
-    }
-    kept.push(cur);
-  }
-
-  t = kept.join('\n');
+  // 3) 清理空标题
+  t = stripEmptyHeadings(lines.join('\n'));
   // 4) 清理首尾孤立分隔线与连续分隔线、收敛空行
   t = t.replace(/^(?:\s*---+\s*\n)+/, '');
   t = t.replace(/(?:\n\s*---+\s*)+$/, '');
@@ -270,6 +337,100 @@ export function cleanBody(s) {
   let t = String(s || '');
   if ((t.match(/<\/?[a-zA-Z][^>\n]*>/g) || []).length > 8) t = stripHtml(t);
   return stripNoise(t);
+}
+
+// 双语标题形如 "## 新增功能 · New Features" / "## Features / 新增功能"，返回仅含汉字的一侧
+function chineseSideOfBilingualHeading(line) {
+  const cleaned = String(line || '').trim().replace(HEADING_EMOJI_RE, '$1 ');
+  const m = cleaned.match(/^(#{1,6})\s+(.+?)\s+[·/|]\s+(.+?)\s*$/);
+  if (!m) return null;
+  const [, hashes, a, b] = m;
+  const aHan = countHan(a), bHan = countHan(b), aEn = countEn(a), bEn = countEn(b);
+  const aCN = aHan >= 2 && aHan * 2 >= aEn;
+  const bCN = bHan >= 2 && bHan * 2 >= bEn;
+  if (aCN && !bCN && bEn >= 3) return `${hashes} ${a}`;
+  if (bCN && !aCN && aEn >= 3) return `${hashes} ${b}`;
+  return null;
+}
+
+function countBilingualHeadings(text) {
+  return String(text || '').split('\n')
+    .filter((l) => chineseSideOfBilingualHeading(l) !== null).length;
+}
+
+// 按空行切块，代码块整体保留为一个块
+function splitBlocksOutsideFences(text) {
+  const lines = String(text || '').split('\n');
+  const blocks = [];
+  let cur = [];
+  let inFence = false;
+  const flush = () => {
+    const b = cur.join('\n').trim();
+    if (b) blocks.push(b);
+    cur = [];
+  };
+  for (const line of lines) {
+    if (/^\s*```/.test(line)) {
+      if (!inFence) { flush(); inFence = true; cur = [line]; }
+      else { cur.push(line); flush(); inFence = false; }
+      continue;
+    }
+    if (inFence) { cur.push(line); continue; }
+    if (!line.trim()) { flush(); continue; }
+    cur.push(line);
+  }
+  flush();
+  return blocks;
+}
+
+// 剥离中文正文尾部纯英文固定章节（如 ## Prerelease Warning），并入英文侧
+function splitTrailingEnglishSections(text) {
+  const trimmed = String(text || '').trim();
+  const lines = trimmed.split('\n');
+  const heads = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (/^#{1,4}\s+\S/.test(lines[i].trim())) heads.push(i);
+  }
+  for (let k = heads.length - 1; k >= 0; k--) {
+    const tail = lines.slice(heads[k]).join('\n').trim();
+    if (countHan(tail) === 0 && countEn(tail) >= 15) {
+      return { zh: lines.slice(0, heads[k]).join('\n').trim(), enTail: tail };
+    }
+    if (countHan(tail) > 0) break;
+  }
+  return { zh: trimmed, enTail: '' };
+}
+
+// 逐块滤除纯英文镜像块，双语标题只保留汉字一侧，代码块与表格原样保留
+function extractChineseMirror(text) {
+  const lines = String(text || '').split('\n');
+  const normalized = [];
+  let inFence = false, fence = [];
+  for (const line of lines) {
+    if (/^\s*```/.test(line)) {
+      if (!inFence) { inFence = true; fence = [line]; }
+      else { fence.push(line); normalized.push(fence.join('\n')); fence = []; inFence = false; }
+      continue;
+    }
+    if (inFence) { fence.push(line); continue; }
+    const head = chineseSideOfBilingualHeading(line);
+    if (head) { normalized.push(head); continue; }
+    normalized.push(line);
+  }
+  if (fence.length) normalized.push(fence.join('\n'));
+  return splitBlocksOutsideFences(normalized.join('\n'))
+    .filter((b) => /^```/.test(b) || /^\|/.test(b) || countHan(b) >= 1)
+    .filter((b) => !(/^#{1,6}\s/.test(b) && countHan(b) === 0))
+    .map((b) => {
+      // 列表块内若紧跟纯英文镜像续行（如 openwrt-passwall 的 "* 中文...\n  English..."），滤除该纯英文续行
+      if (/^```/.test(b) || /^\|/.test(b)) return b;
+      const blines = b.split('\n');
+      if (blines.length < 2) return b;
+      const kept = blines.filter((bl) => !(countHan(bl) === 0 && countEn(bl) >= 25 && !/^\s*[-*•]\s/.test(bl)));
+      return kept.join('\n').trim();
+    })
+    .filter(Boolean)
+    .join('\n\n').trim();
 }
 
 // 作者自带中英双语：拆出中文直接用、免翻译，英文进原文
@@ -312,9 +473,79 @@ export function splitBilingual(text) {
   const langM = t.match(/^(\*{0,2}简体中文\*{0,2}\s*[·|/]\s*\*{0,2}English\*{0,2})/im);
   if (langM) {
     const rest = t.slice(langM.index + langM[0].length).trim();
-    const cjkCount = (rest.match(/\p{Script=Han}/gu) || []).length;
+    const cjkCount = countHan(rest);
     if (cjkCount >= 50 && cjkCount / rest.length > 0.2) {
       return { zh: rest, en: '' };
+    }
+  }
+
+  // 新规则 (a)：英文在前 + 独立中文标题行（如 UniClipboard 的「中文变更日志」）
+  const zhHeadM = t.match(/^(?:#{1,4}\s*)?(?:中文(?:变更日志|更新日志|发布说明|说明|版本说明)?|简体中文)\s*$/im);
+  if (zhHeadM) {
+    const before = t.slice(0, zhHeadM.index).trim();
+    const after = t.slice(zhHeadM.index + zhHeadM[0].length).trim();
+    if (countEn(before) >= 30 && countHan(after) >= 30) {
+      const { zh, enTail } = splitTrailingEnglishSections(after);
+      if (countHan(zh) >= 30) {
+        return { zh, en: enTail ? `${before}\n\n${enTail}` : before };
+      }
+    }
+  }
+
+  // 新规则 (b)：中文在前 + 英文更新标题行（如 LibChecker 的「## 更新内容 ... ## What's New」）
+  const enHeadM = t.match(/^#{1,4}\s*(?:what'?s new|release notes|changelog|english version)\b[^\n]*/im);
+  if (enHeadM) {
+    const before = t.slice(0, enHeadM.index).trim();
+    const after = t.slice(enHeadM.index).trim();
+    const bHan = countHan(before), aHan = countHan(after);
+    if (bHan >= 40 && bHan / Math.max(1, before.length) >= 0.12 &&
+        countEn(after) >= 60 && aHan < bHan * 0.2) {
+      return { zh: before, en: after };
+    }
+  }
+
+  // 新规则 (c)：逐段/逐行交错中英双语（如 ECMPilot、openwrt-passwall、ChordVox、yaf）
+  const totalHan = countHan(t);
+  const biHeadings = countBilingualHeadings(t);
+  let alternating = false;
+  if (biHeadings < 2) {
+    const kinds = splitBlocksOutsideFences(t).map((b) => {
+      if (/^```/.test(b)) return 'code';
+      if (/^\|/.test(b)) return 'table';
+      const han = countHan(b), en = countEn(b);
+      if (han >= 10 && han / Math.max(1, han + en) >= 0.25) return 'cn';
+      if (han === 0 && en >= 20) return 'en';
+      return 'other';
+    }).filter((k) => k === 'cn' || k === 'en');
+    let cn = 0, en = 0, switches = 0, prev = null;
+    for (const k of kinds) {
+      if (k !== prev) { if (prev !== null) switches++; prev = k; }
+      if (k === 'cn') cn++; else en++;
+    }
+    alternating = cn >= 3 && en >= 3 && switches >= 4;
+  }
+  if (totalHan >= 100 && (biHeadings >= 2 || alternating)) {
+    const zh = extractChineseMirror(t);
+    if (countHan(zh) >= 80 && countEn(t) - countEn(zh) >= 120) {
+      return { zh, en: t };
+    }
+  }
+
+  // 新规则 (d)：无分隔线的上下两段式英中对照（如 yovoice / magpie：先一整段英文列表，紧跟一整段中文列表）
+  if (totalHan >= 60) {
+    const blocks = splitBlocksOutsideFences(t);
+    const zhBlocks = [];
+    const enBlocks = [];
+    for (const b of blocks) {
+      if (/^```/.test(b) || /^\|/.test(b)) continue;
+      const han = countHan(b), en = countEn(b);
+      if (han >= 15 && han * 2 >= en) zhBlocks.push(b);
+      else if (han === 0 && en >= 40) enBlocks.push(b);
+    }
+    const zhText = zhBlocks.join('\n\n').trim();
+    const enText = enBlocks.join('\n\n').trim();
+    if (countHan(zhText) >= 60 && countEn(enText) >= 180 && /^[-*]\s+\S/m.test(zhText) && /^[-*]\s+\S/m.test(enText)) {
+      return { zh: zhText, en: enText };
     }
   }
   return null;
@@ -339,6 +570,7 @@ export function stripTechnicalTokens(text) {
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/`[^`\n]+`/g, ' ')
     .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/\b\d+(?:\.\d+)?\s*(?:B|KB|MB|GB|TB|KiB|MiB|GiB)\b/gi, ' ')
     .replace(/@[a-zA-Z0-9_-]+/g, ' ')
     .replace(/\b[0-9a-f]{7,64}\b/gi, ' ')
     .replace(/\bv?\d+(?:\.\d+){1,3}(?:[-+][\w.-]+)?\b/gi, ' ')
@@ -356,11 +588,28 @@ export function languageProfile(text) {
   return { nl, cjk, kana, otherForeign, en };
 }
 
+// 纯代码/文件/大小 Markdown 表格行（去掉反引号代码、分隔标记、数字与文件大小单位后英文字母 < 8）
+function isPureFileTableRow(line) {
+  const t = String(line || '').trim();
+  if (!/^\|.*\|$/.test(t)) return false;
+  if (/^\|[\s\-|:]+\|$/.test(t)) return true;
+  const stripped = t
+    .replace(/`[^`\n]*`/g, ' ')
+    .replace(/\b\d+(?:\.\d+)?\s*(?:B|KB|MB|GB|TB|KiB|MiB|GiB)\b/gi, ' ')
+    .replace(/\d/g, ' ')
+    .replace(/[\s|:：\-_./\\()[\]*,+]/g, ' ');
+  return countEn(stripped) < 8;
+}
+
 // 统一中文主导判定：排除日文假名文本；按自然语言字数比例（而非原始全文）计算，避免含命令/库名的中文文档被误判
 export function isChineseDominant(text) {
   if (!text || !String(text).trim()) return true;
   const { cjk, kana, otherForeign, en } = languageProfile(text);
   if (kana >= 4 && (cjk === 0 || kana / (cjk + kana) >= 0.08)) return false;
+  // 中文更新日志被包在代码块里、外部仅剩少量英文元数据（如 TVBoxOSC 的 Credit/Commit/Changelog）
+  if (cjk === 0 && en < 40 && otherForeign === 0 && countHan(text) >= 40) return true;
+  // yaf 式同行中英混写的双语更新日志：已有大量汉字且含多个双语标题，不再重复翻译
+  if (cjk >= 100 && countBilingualHeadings(text) >= 2) return true;
   if (cjk === 0) return en === 0 && otherForeign === 0;
   const foreign = en + otherForeign;
   if (foreign === 0) return true;
@@ -374,6 +623,14 @@ export function needsTranslation(text) {
   const s = String(text || '').trim();
   if (s.length < 20) return false;
   if (isChineseDominant(s)) return false;
+  const lines = s.split('\n').map((l) => l.trim()).filter(Boolean);
+  const tableRows = lines.filter((l) => /^\|.*\|$/.test(l));
+  if (tableRows.length >= 6 && tableRows.length / lines.length >= 0.6) {
+    const pureRows = tableRows.filter(isPureFileTableRow).length;
+    const otherLines = lines.filter((l) => !/^\|.*\|$/.test(l)).join('\n');
+    const otherEn = countEn(stripTechnicalTokens(otherLines));
+    if (pureRows / tableRows.length >= 0.7 && otherEn < 120) return false;
+  }
   const { kana, otherForeign, en } = languageProfile(s);
   return (en + kana + otherForeign) >= 16;
 }
@@ -395,6 +652,9 @@ export function isTranslationValid(src, zh) {
   if (zhHan === 0) return false;
   const zhKana = (z.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu) || []).length;
   if (zhKana >= 6 && zhKana > zhHan * 0.25) return false;
+  // 拦截模型把汉字写进 URL（如翻译链接路径）而源文 URL 不含汉字的情况
+  const hanUrlRe = /https?:\/\/[^\s<>`"'()[\]，。；：！？、（）【】《》「」『』“”‘’]*\p{Script=Han}/u;
+  if (hanUrlRe.test(z) && !hanUrlRe.test(src)) return false;
   // 先剥离代码块、URL、命令、版本号、文件名等非自然语言 token，避免代码密集型高质量译文被误杀
   const srcNlEn = (stripTechnicalTokens(src).match(/[A-Za-z]/g) || []).length;
   const zhNlEn = (stripTechnicalTokens(z).match(/[A-Za-z]/g) || []).length;

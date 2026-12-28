@@ -21,9 +21,20 @@ const MAX_GLOSSARY_TERMS = 15;
 const USER_AGENT = 'Index-Translate-Client/1.0';
 
 const COMMIT_PREFIXES = ['feat', 'fix', 'perf', 'refactor', 'docs', 'chore'];
+// 仅匹配行首/列表项/短哈希后的小写常规提交前缀，避免误伤章节标题（如 ## Fixes）
+const COMMIT_PREFIX_RE = new RegExp(
+  `(?:^|\\n)[ \\t]*(?:[-*•]\\s+)?(?:[0-9a-f]{7,10}\\s+)?(${COMMIT_PREFIXES.join('|')}):`,
+  'g'
+);
 
 const OSS_GLOSSARY = [
   ['breaking change', '破坏性变更'],
+  ['breaking changes', '破坏性变更'],
+  ['secrets', '密钥'],
+  ['rollback', '回滚'],
+  ['docker image', 'Docker 镜像'],
+  ['container image', '容器镜像'],
+  ['smoke test', '冒烟测试'],
   ['regression', '回归问题'],
   ['upstream', '上游'],
   ['downstream', '下游'],
@@ -66,13 +77,48 @@ export function stripThink(text) {
   return s.replace(/^\s*<think>/, '').trim();
 }
 
-// 大段代码块掩码：避免模型翻译或破坏代码，逐块替换为 {v0}、{v1}...
+// 剥离 URL 末尾句末标点与未成对的右括号/右方括号（保留 Foo_(bar) 这类成对括号）
+function trimUrlTail(url) {
+  let u = String(url || '');
+  while (u) {
+    const last = u.slice(-1);
+    if (/[.,;:!?'"]/.test(last)) {
+      u = u.slice(0, -1);
+      continue;
+    }
+    if (last === ')' || last === ']') {
+      const open = last === ')' ? '(' : '[';
+      let opens = 0, closes = 0;
+      for (const ch of u) {
+        if (ch === open) opens++;
+        else if (ch === last) closes++;
+      }
+      if (closes > opens) {
+        u = u.slice(0, -1);
+        continue;
+      }
+    }
+    break;
+  }
+  return u;
+}
+
+// 代码块与 URL 掩码：避免模型翻译或破坏代码/链接，统一替换为顺序占位符 {v0}、{v1}...
+const URL_IN_TEXT_RE = /https?:\/\/[^\s<>`"'，。；：！？、（）【】《》「」『』“”‘’]+/g;
+
 export function maskCodeBlocks(text) {
   const blocks = [];
-  const masked = String(text || '').replace(/```[\s\S]*?```/g, (m) => {
+  let masked = String(text || '').replace(/```[\s\S]*?```/g, (m) => {
     const i = blocks.length;
     blocks.push(m);
     return `{v${i}}`;
+  });
+  masked = masked.replace(URL_IN_TEXT_RE, (m) => {
+    const url = trimUrlTail(m);
+    if (!url) return m;
+    const i = blocks.length;
+    blocks.push(url);
+    return `{v${i}}${m.slice(url.length)}`;
   });
   return { masked, blocks };
 }
@@ -97,12 +143,10 @@ export function pickGlossaryTerms(text, { repoName = '' } = {}) {
   };
 
   const name = String(repoName || '').trim();
-  if (name.length >= 3 && hasTerm(src, name)) add(name, name);
-
-  const prefixRe = new RegExp(`(?<![A-Za-z0-9_])(${COMMIT_PREFIXES.join('|')}):`, 'gi');
-  for (const m of src.matchAll(prefixRe)) {
-    const prefix = `${m[1].toLowerCase()}:`;
-    add(prefix, prefix);
+  if (name.length >= 3) {
+    // 沿用源文中实际出现的品牌大小写（如 daisyUI / Homepage / Activepieces），避免仓库小写 slug 覆盖品牌名
+    const nameMatch = src.match(new RegExp(`(?<![A-Za-z0-9_])${escapeRe(name)}(?![A-Za-z0-9_])`, 'i'));
+    if (nameMatch) add(nameMatch[0], nameMatch[0]);
   }
 
   for (const [en, zh] of OSS_GLOSSARY) {
@@ -140,9 +184,17 @@ export function buildInstTransPrompt(text, context = {}) {
 
   constraints.push('【硬性要求】保留源文中的 Markdown 格式标记不变（标题、列表层级、加粗、表格、链接等）');
   constraints.push('【硬性要求】反引号（`）内的代码片段、文件路径、版本号、命令行参数和 @用户名 保持原样，不要翻译');
-  const placeholders = unique(maskedText.match(/\{v\d+\}/g) || []);
+  const placeholders = unique(maskedText.match(/\{v\d+\}/g) || [])
+    .sort((a, b) => Number(a.slice(2, -1)) - Number(b.slice(2, -1)));
   if (placeholders.length) {
-    constraints.push(`【硬性要求】保留源文中的占位符 ${placeholders.join('、')} 原样不变`);
+    const desc = placeholders.length <= 12
+      ? placeholders.join('、')
+      : `从 ${placeholders[0]} 到 ${placeholders[placeholders.length - 1]} 的全部 {vN} 占位符`;
+    constraints.push(`【硬性要求】保留源文中的占位符 ${desc} 原样不变`);
+  }
+  const commitPrefixes = unique([...maskedText.matchAll(COMMIT_PREFIX_RE)].map((m) => `${m[1].toLowerCase()}:`));
+  if (commitPrefixes.length) {
+    constraints.push(`【硬性要求】仅行首小写常规提交前缀（${commitPrefixes.join('、')}）保持原样不翻译，章节标题（如 ## Fixes）照常译为中文`);
   }
   const terms = pickGlossaryTerms(maskedText, context);
   if (terms.length) {
