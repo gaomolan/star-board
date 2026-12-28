@@ -7,9 +7,10 @@ import {
 } from './text.mjs';
 
 export const DEFAULT_API_URL = 'https://index-translate.bilibili.com/v1';
-export const DEFAULT_MODEL = 'Index-Translate-9B';
+export const DEFAULT_MODEL = 'Index-Translate-35B-A3B';
+export const DEFAULT_FALLBACK_MODEL = 'Index-Translate-9B';
 export const DEFAULT_LONG_MODEL = 'Index-Nailong-9B';
-export const DEFAULT_FALLBACK_MODEL = 'Index-Translate-35B-A3B';
+export const PROMPT_VERSION = 3;
 
 export const MAX_TRANSLATE_CHARS = 6000;
 const REQUEST_TIMEOUT = 90000;
@@ -17,7 +18,7 @@ const SERVICE_FAIL_CIRCUIT = 4;
 const LONG_RELEASE_CHARS = 2000;
 const CHUNK_FALLBACK_CHARS = 2200;
 const CHUNK_MAX_CHARS = 1800;
-const MAX_GLOSSARY_TERMS = 15;
+const MAX_GLOSSARY_TERMS = 18;
 const USER_AGENT = 'Index-Translate-Client/1.0';
 
 const COMMIT_PREFIXES = ['feat', 'fix', 'perf', 'refactor', 'docs', 'chore'];
@@ -63,10 +64,83 @@ const OSS_GLOSSARY = [
   ['sandbox', '沙箱'],
   ['monorepo', '单仓库'],
   ['pull request', 'PR'],
+  ['pull requests', 'PR'],
+  ['prewarm', '预热'],
+  ['prewarming', '预热'],
+  ['context menu', '右键菜单'],
+  ['inbound', '入站'],
+  ['outbound', '出站'],
+  ['text-to-speech', '文本转语音'],
+  ['speech-to-text', '语音转文本'],
+  ['contact sheet', '缩略图索引表'],
+];
+
+// 按项目领域动态激活的垂类微词表：仅在项目符合领域且源文命中术语时注入，避免跨领域误伤
+const topicMatches = (context, pattern) => pattern.test(
+  (Array.isArray(context.topics) ? context.topics : []).join(' ')
+);
+const DOMAIN_GLOSSARIES = [
+  {
+    match: (context) => ['proxy', 'network', 'rules'].includes(context.categoryKey) ||
+      topicMatches(context, /(?:^|[_\-\s])(?:proxy|clash|mihomo|v2ray|xray|sing-box|vpn|tailscale)(?:$|[_\-\s])/i),
+    terms: [
+      ['fake-ip', 'Fake-IP'],
+      ['dialer-proxy', '前置代理(dialer-proxy)'],
+      ['split-tunnel', '分流'],
+      ['tailnet', 'Tailnet'],
+      ['inbound', '入站'],
+      ['outbound', '出站'],
+    ],
+  },
+  {
+    match: (context) => context.categoryKey === 'ai' ||
+      topicMatches(context, /(?:^|[_\-\s])(?:ai|llm|agent|mcp|rag|openai|claude)(?:$|[_\-\s])/i),
+    terms: [
+      ['prompt', '提示词'],
+      ['prompts', '提示词'],
+      ['embedding', '向量嵌入'],
+      ['embeddings', '向量嵌入'],
+      ['context window', '上下文窗口'],
+      ['tool call', '工具调用'],
+      ['tool calling', '工具调用'],
+      ['agent', '智能体'],
+      ['agents', '智能体'],
+      ['hallucination', '幻觉'],
+      ['fine-tuning', '微调'],
+    ],
+  },
+  {
+    match: (context) => ['Kotlin', 'Java', 'Swift', 'Dart', 'Objective-C'].includes(context.lang) ||
+      topicMatches(context, /(?:^|[_\-\s])(?:android|ios|flutter|compose|material)(?:$|[_\-\s])/i),
+    terms: [
+      ['Room', 'Room', true], // 仅匹配大写 Jetpack Room，不误伤小写 room
+      ['Material You', 'Material You'],
+      ['sideload', '侧载'],
+      ['sideloaded', '侧载'],
+      ['launcher', '桌面启动器'],
+      ['splash screen', '启动页'],
+      ['bottom sheet', '底部面板'],
+      ['quick settings tile', '快捷设置磁贴'],
+    ],
+  },
+  {
+    match: (context) => context.lang === 'Rust',
+    terms: [
+      ['crate', 'crate'],
+      ['crates', 'crate'],
+    ],
+  },
+  {
+    match: (context) => context.categoryKey === 'social',
+    terms: [
+      ['stories', '快拍'],
+    ],
+  },
 ];
 
 const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const hasTerm = (text, term) => new RegExp(`(?<![A-Za-z0-9_])${escapeRe(term)}(?![A-Za-z0-9_])`, 'i').test(text);
+const hasTerm = (text, term, caseSensitive = false) =>
+  new RegExp(`(?<![A-Za-z0-9_])${escapeRe(term)}(?![A-Za-z0-9_])`, caseSensitive ? '' : 'i').test(text);
 const unique = (arr) => [...new Set(arr.filter(Boolean))];
 
 // 安全网：模型意外输出 <think>...</think> 时只保留最终译文
@@ -134,7 +208,7 @@ export function restoreCodeBlocks(zh, blocks) {
 }
 
 // 仅提取当前待译文本中实际出现的术语，避免长词表稀释模型注意力
-export function pickGlossaryTerms(text, { repoName = '' } = {}) {
+export function pickGlossaryTerms(text, context = {}) {
   const src = String(text || '');
   const terms = [];
   const add = (key, value) => {
@@ -142,7 +216,7 @@ export function pickGlossaryTerms(text, { repoName = '' } = {}) {
     if (terms.length < MAX_GLOSSARY_TERMS && !terms.includes(pair)) terms.push(pair);
   };
 
-  const name = String(repoName || '').trim();
+  const name = String(context.repoName || '').trim();
   if (name.length >= 3) {
     // 沿用源文中实际出现的品牌大小写（如 daisyUI / Homepage / Activepieces），避免仓库小写 slug 覆盖品牌名
     const nameMatch = src.match(new RegExp(`(?<![A-Za-z0-9_])${escapeRe(name)}(?![A-Za-z0-9_])`, 'i'));
@@ -153,22 +227,53 @@ export function pickGlossaryTerms(text, { repoName = '' } = {}) {
     if (terms.length >= MAX_GLOSSARY_TERMS) break;
     if (hasTerm(src, en)) add(en, zh);
   }
+  for (const domain of DOMAIN_GLOSSARIES) {
+    if (terms.length >= MAX_GLOSSARY_TERMS) break;
+    if (!domain.match(context)) continue;
+    for (const [en, zh, caseSensitive] of domain.terms) {
+      if (terms.length >= MAX_GLOSSARY_TERMS) break;
+      if (hasTerm(src, en, caseSensitive === true)) add(en, zh);
+    }
+  }
   return terms;
 }
 
 // 官方 instTrans 结构化槽位模板：单条 user 消息，严格对齐训练与评测格式
 export function buildInstTransPrompt(text, context = {}) {
-  const isSummary = context.kind === 'summary';
+  const isSummaryRefine = context.kind === 'summary-refine';
+  const isSummary = context.kind === 'summary' || isSummaryRefine;
   const maskedText = String(text || '').trim();
   const constraints = [];
 
+  if (isSummaryRefine) {
+    const hints = [];
+    if (context.category) hints.push(`所属领域 ${context.category}`);
+    if (context.lang && context.lang !== '—') hints.push(`主要语言 ${context.lang}`);
+    const hint = hints.length ? `（${hints.join('；')}）` : '';
+    return [
+      `请将以下开源项目中文简介精炼为一句简洁说明${hint}：`,
+      '1. 只保留核心项目名称与主要用途，省略冗长的工具/格式枚举清单、版本号、广告套话和表情符号；',
+      '2. 浓缩为一句不超过 38 字的客观书面简体中文，以句号结尾，不使用省略号截断，严禁使用敬语“您”，不杜撰源文没有的功能；',
+      '3. 只输出精炼后的一句话简介，不要有任何额外解释或引号。',
+      '',
+      maskedText,
+    ].join('\n');
+  }
+
   if (isSummary) {
     const repoName = String(context.repoName || '').trim();
-    if (repoName.length >= 3) {
-      constraints.push(`【硬性要求】专名/术语对照: ${repoName}→${repoName}`);
+    const terms = pickGlossaryTerms(maskedText, context);
+    const repoPair = repoName.length >= 3 ? `${repoName}→${repoName}` : null;
+    if (repoPair && !terms.includes(repoPair)) terms.unshift(repoPair);
+    if (terms.length) {
+      constraints.push(`【硬性要求】专名/术语对照: ${terms.join('、')}`);
     }
     constraints.push('【硬性要求】保留源文中的项目名称与官方专名原样，不要翻译');
-    constraints.push('【注意】译成自然简洁的一句简体中文说明，准确传达项目用途，消除翻译腔，不添加源文没有的信息');
+    const hints = [];
+    if (context.category) hints.push(`所属领域 ${context.category}`);
+    if (context.lang && context.lang !== '—') hints.push(`主要语言 ${context.lang}`);
+    const hint = hints.length ? `结合（${hints.join('；')}）语境，` : '';
+    constraints.push(`【注意】${hint}译成一句自然、精炼、完整的简体中文项目说明（控制在 15–45 字，准确点明核心用途，不要省略号截断，不要加“这是一个”等废话，严禁使用敬语“您”）`);
     return [
       '请将以下开源项目简介翻译成简体中文，并且严格遵循所有约束要求。',
       '',
@@ -202,11 +307,15 @@ export function buildInstTransPrompt(text, context = {}) {
   }
   const ctxParts = [];
   if (context.repoFull) ctxParts.push(`项目 ${context.repoFull}`);
+  if (context.category) ctxParts.push(`所属领域 ${context.category}`);
   if (context.lang && context.lang !== '—') ctxParts.push(`主要语言 ${context.lang}`);
   if (context.summary) ctxParts.push(`项目简介 ${context.summary}`);
   const domainHint = ctxParts.length ? `（${ctxParts.join('；')}）` : '';
   constraints.push(`【注意】消除歧义——本文为开源软件版本更新日志${domainHint}，请结合该软件领域语境准确翻译专业概念，避免字面生硬直译`);
-  constraints.push('【注意】术语跨句一致（全文统一译法），采用自然、简洁、地道的中文技术更新日志表达，按中文语序重组长句，消除英语翻译腔，不遗漏也不自行杜撰技术细节');
+  constraints.push('【注意】语境消歧：配置文件/YAML 中的 `key` 译为“配置项/键”，仅在加密、认证或安全语境下才译为“密钥”');
+  constraints.push('【硬性要求】保持客观精炼的技术日志语气：优先使用无主句（如“新增…、修复…、支持…”）或第二人称“你”，严禁使用敬语“您”');
+  constraints.push('【注意】术语跨句一致（全文统一译法），按中文语序重组长句，消除英语翻译腔，不遗漏也不自行杜撰技术细节');
+  constraints.push('【注意】去翻译腔与风格统一：配置/偏好/权限语境下的 respect / honor 译为“遵循/沿用/生效”，绝不直译为“尊重”；UI 词汇优先用现代简体中文习惯（如“标签页”“右键菜单”“预热”）；英文章节标题（如 `## BUG & Fix`、`## Maintenance`）均译为自然中文');
 
   return [
     '请将以下开源软件版本更新日志翻译成简体中文，并且严格遵循所有约束要求。',
@@ -340,7 +449,7 @@ export function createTranslator({
     const body = JSON.stringify({
       model: targetModel,
       messages: [{ role: 'user', content: buildInstTransPrompt(promptText, context) }],
-      temperature: 0.0,
+      temperature: context.kind === 'summary-refine' ? 0.2 : 0.0,
       max_tokens: 4096,
       stream: true,
       chat_template_kwargs: { enable_thinking: false },
@@ -388,7 +497,7 @@ export function createTranslator({
     const { masked, blocks } = maskCodeBlocks(text.slice(0, maxChars));
     const isLongRelease = context.kind !== 'summary' && masked.length > LONG_RELEASE_CHARS;
     const models = unique(isLongRelease
-      ? [longModel, model, fallbackModel]
+      ? [model, fallbackModel, longModel]
       : [model, fallbackModel]);
 
     for (const targetModel of models) {
@@ -422,14 +531,14 @@ export function createTranslator({
     return null;
   }
 
-  async function translateSmart(state, key, text, label = '', context = {}) {
+  async function translateSmart(state, key, text, label = '', context = {}, { forceRefresh = false } = {}) {
     if (!text || !text.trim()) return null;
-    if (isChineseDominant(text)) return null;
+    if (context.kind !== 'summary-refine' && isChineseDominant(text)) return null;
 
     const hash = simpleHash(text);
     const cache = (state.translations ||= {});
     const hit = cache[key];
-    if (hit && hit.hash === hash) {
+    if (forceRefresh !== true && hit && hit.hash === hash) {
       if (isTranslationValid(text, hit.zh)) return { zh: hit.zh, cached: true, model: hit.model || null };
       console.warn(`  缓存翻译质量不达标(${label})，重新翻译`);
     }
@@ -437,9 +546,13 @@ export function createTranslator({
 
     const result = await serialize(() => translateUncached(text, label, context));
     if (!result) return null;
-    const zh = normalizeNote(result.zh);
+    // 仅对机器译文统一第二人称（保护代码块与行内代码），避免模型偶发输出敬语“您”
+    const rawZh = normalizeNote(result.zh);
+    const zh = rawZh.split(/(```[\s\S]*?```|`[^`\n]+`)/g)
+      .map((seg, i) => (i % 2 === 1 ? seg : seg.replace(/您/g, '你')))
+      .join('');
     if (!zh || !isTranslationValid(text, zh)) return null;
-    cache[key] = { zh, hash, model: result.model };
+    cache[key] = { zh, hash, model: result.model, v: PROMPT_VERSION };
     return { zh, cached: false, model: result.model };
   }
 

@@ -7,9 +7,13 @@ import {
   isPrerelease,
   isTranslationValid,
   needsTranslation,
+  needsSummaryRefinement,
   normalizeNote,
+  plainProjectDescription,
+  shortProjectDescription,
   simpleHash,
   splitBilingual,
+  stripDonation,
   stripTechnicalTokens,
   stripThirdLangMirror,
   truncateAtLineBoundary,
@@ -20,6 +24,7 @@ import {
   DEFAULT_FALLBACK_MODEL,
   DEFAULT_LONG_MODEL,
   DEFAULT_MODEL,
+  PROMPT_VERSION,
   buildInstTransPrompt,
   createTranslator,
   maskCodeBlocks,
@@ -28,7 +33,7 @@ import {
   stripThink,
 } from './lib/translate.mjs';
 import { filterTelegramProjects } from './lib/telegram.mjs';
-import { curatedProjectSummary } from './lib/summaries.mjs';
+import { curatedProjectSummary, prepareProjectSummaries } from './lib/summaries.mjs';
 import { buildSiteData } from './lib/site.mjs';
 
 // 1. 中文主导与翻译需求判定（含中英技术混排与日文样本）
@@ -250,6 +255,10 @@ assert.equal('zh' in siteData.all[0], false);
 assert.equal('body' in siteData.all[0], false);
 
 // 8. B 站 Index-Translate 翻译管线单元测试（无网络 mock SSE）
+assert.equal(DEFAULT_MODEL, 'Index-Translate-35B-A3B');
+assert.equal(DEFAULT_FALLBACK_MODEL, 'Index-Translate-9B');
+assert.equal(DEFAULT_LONG_MODEL, 'Index-Nailong-9B');
+assert.equal(PROMPT_VERSION, 3);
 const frame = (s) => `data: ${JSON.stringify({ choices: [{ delta: { content: s } }] })}\n\n`;
 function sseResponse(parts) {
   let i = 0;
@@ -302,7 +311,7 @@ const summaryPrompt = buildInstTransPrompt('A fast local-first engine for creati
 });
 assert.match(summaryPrompt, /^请将以下开源项目简介翻译成简体中文，并且严格遵循所有约束要求。/);
 assert.match(summaryPrompt, /【硬性要求】专名\/术语对照: eros-engine→eros-engine/);
-assert.match(summaryPrompt, /【注意】译成自然简洁的一句简体中文说明/);
+assert.match(summaryPrompt, /译成一句自然、精炼、完整的简体中文项目说明（控制在 15–45 字，准确点明核心用途，不要省略号截断，不要加“这是一个”等废话，严禁使用敬语“您”）/);
 assert.ok(summaryPrompt.endsWith('只输出译文，不要有任何额外说明。'));
 
 const releasePrompt = buildInstTransPrompt('feat: add rate limit\n\n{v0}\n\nFixed memory leak.', {
@@ -379,6 +388,7 @@ assert.ok(releasePrompt.endsWith('只输出译文，不要有任何额外说明�
     },
   });
   const result = await translateSmart({}, 'rel:2', shortSrc, 'org/repo v2');
+  assert.deepEqual(models, ['Index-Translate-35B-A3B', 'Index-Translate-9B']);
   assert.deepEqual(models, [DEFAULT_MODEL, DEFAULT_FALLBACK_MODEL]);
   assert.equal(result.model, DEFAULT_FALLBACK_MODEL);
   assert.equal(result.zh, shortZh);
@@ -437,7 +447,7 @@ assert.ok(releasePrompt.endsWith('只输出译文，不要有任何额外说明�
   assert.equal(calls.length, 6, '单条内容质检失败不应拖垮后续翻译');
 }
 
-// 8f. 长文优先 Nailong 模型，并在失败时按段落切块重试
+// 8f. 常规与长文均优先 35B-A3B，失败依次降级 9B、长文再兜底 Nailong-9B；长文失败可按段落切块重试
 {
   const longSrc = Array.from({ length: 20 }, (_, i) =>
     `Paragraph ${i}: this release significantly improves the worker pool stability, graceful shutdown behavior, memory usage and startup performance of the application.`
@@ -453,8 +463,27 @@ assert.ok(releasePrompt.endsWith('只输出译文，不要有任何额外说明�
     },
   });
   const r = await trRoute.translateSmart({}, 'rel:long', longSrc, 'org/repo long');
-  assert.equal(calls[0], DEFAULT_LONG_MODEL, '长文应优先使用 Index-Nailong-9B');
+  assert.equal(calls[0], DEFAULT_MODEL, '长文也应优先使用 Index-Translate-35B-A3B');
+  assert.equal(r.model, DEFAULT_MODEL);
   assert.ok(r?.zh);
+
+  const fallbackCalls = [];
+  const trFallback = createTranslator({
+    requestIntervalMs: 0,
+    fetchImpl: async (_url, opts) => {
+      const body = JSON.parse(opts.body);
+      fallbackCalls.push(body.model);
+      if (body.model !== DEFAULT_LONG_MODEL) {
+        return sseResponse([frame('English only without Han characters.'), 'data: [DONE]\n\n']);
+      }
+      return sseResponse([frame('此版本显著改进了工作池稳定性与优雅退出行为。'), 'data: [DONE]\n\n']);
+    },
+  });
+  const rFallback = await trFallback.translateSmart({}, 'rel:long-fallback', longSrc, 'org/repo long');
+  assert.deepEqual([...new Set(fallbackCalls)], [
+    'Index-Translate-35B-A3B', 'Index-Translate-9B', 'Index-Nailong-9B',
+  ], '长文应按 35B → 9B → Nailong-9B 顺序降级兜底');
+  assert.equal(rFallback?.model, DEFAULT_LONG_MODEL);
 
   const chunkCalls = [];
   const trChunk = createTranslator({
@@ -731,6 +760,444 @@ assert.equal(
     pickGlossaryTerms('Thank you for using daisyUI!', { repoName: 'daisyui' }).includes('daisyUI→daisyUI'),
     '项目品牌术语应保留源文大小写（daisyUI 而非小写 daisyui）'
   );
+}
+
+// 10. 模型路由、forceRefresh、术语表与去翻译腔 Prompt 回归
+{
+  const newTerms = pickGlossaryTerms(
+    'Support pull requests, prewarm, prewarming, context menu, inbound, outbound, text-to-speech, speech-to-text, contact sheet.'
+  );
+  for (const pair of [
+    'pull requests→PR', 'prewarm→预热', 'prewarming→预热', 'context menu→右键菜单',
+    'inbound→入站', 'outbound→出站', 'text-to-speech→文本转语音',
+    'speech-to-text→语音转文本', 'contact sheet→缩略图索引表',
+  ]) {
+    assert.ok(newTerms.includes(pair), `新词表应命中 ${pair}`);
+  }
+  assert.ok(!pickGlossaryTerms('Fixed a startup crash.').includes('prewarm→预热'), '未命中的术语不应注入');
+
+  const prompt = buildInstTransPrompt('## BUG & Fix\n## Maintenance\n- respect system settings with `key` in config.yaml');
+  assert.match(prompt, /配置文件\/YAML 中的 `key` 译为“配置项\/键”/);
+  assert.match(prompt, /仅在加密、认证或安全语境下才译为“密钥”/);
+  assert.match(prompt, /respect \/ honor 译为“遵循\/沿用\/生效”/);
+  assert.match(prompt, /绝不直译为“尊重”/);
+  assert.match(prompt, /“标签页”“右键菜单”“预热”/);
+  assert.match(prompt, /“新增…、修复…、支持…”/);
+  assert.match(prompt, /【硬性要求】保持客观精炼的技术日志语气：优先使用无主句（如“新增…、修复…、支持…”）或第二人称“你”，严禁使用敬语“您”/);
+  assert.match(prompt, /## BUG & Fix/);
+  assert.match(prompt, /## Maintenance/);
+}
+
+{
+  const oldZh = '旧译文：已修复启动崩溃并提升了工作池稳定性。';
+  const newZh = '新译文：修复启动崩溃并提升工作池稳定性。';
+  const hash = simpleHash(shortSrc);
+  const oldHit = { zh: oldZh, hash, model: DEFAULT_FALLBACK_MODEL, v: PROMPT_VERSION - 1 };
+  let calls = 0;
+  const { translateSmart } = createTranslator({
+    requestIntervalMs: 0,
+    fetchImpl: async () => { calls++; return sseResponse([frame(newZh), 'data: [DONE]\n\n']); },
+  });
+  const state = { translations: { 'rel:refresh': { ...oldHit } } };
+  const res = await translateSmart(state, 'rel:refresh', shortSrc, 'org/repo v1', {}, { forceRefresh: true });
+  assert.equal(calls, 1, 'forceRefresh 应跳过缓存直接调用翻译');
+  assert.equal(res.zh, newZh);
+  assert.equal(res.cached, false);
+  assert.deepEqual(state.translations['rel:refresh'], {
+    zh: newZh, hash, model: DEFAULT_MODEL, v: PROMPT_VERSION,
+  }, '刷新成功应覆写缓存并写入 PROMPT_VERSION');
+
+  const keptHit = { ...oldHit };
+  const failState = { translations: { 'rel:refresh-fail': keptHit } };
+  const { translateSmart: failTr } = createTranslator({
+    requestIntervalMs: 0,
+    fetchImpl: async () => failResponse(500),
+  });
+  assert.equal(
+    await failTr(failState, 'rel:refresh-fail', shortSrc, 'org/repo v1', {}, { forceRefresh: true }),
+    null,
+    '刷新失败应返回 null'
+  );
+  assert.deepEqual(failState.translations['rel:refresh-fail'], keptHit, '刷新失败时原有效旧缓存必须完好保留');
+}
+
+// 11. 译前清洗补漏：空壳链接、加密/NFT 捐款墙、冗长致谢名单与标题多余空格
+{
+  const emptyLink = '## Release\n- 修复启动崩溃 [](https://opensea.io/collection/vless)\n[](https://example.com/badge)';
+  assert.doesNotMatch(cleanBody(emptyLink), /\[\s*\]\(https?:\/\//, 'stripNoise 应清掉空文本 Markdown 链接');
+  assert.doesNotMatch(normalizeNote('### 修复\n[](https://opensea.io/item/1)\n- 修复崩溃。'), /\[\s*\]\(https?:\/\//);
+
+  // XTLS/Xray-core 真实捐款墙样本
+  const xrayWall = [
+    '紧急安全更新：由于 Linux 内核刚被爆出监听 IPv4 MPTCP 极易被远程拿 root，本版本默认关闭了 MPTCP 以显著减小攻击面，用户应尽快升级到该版本。',
+    '',
+    '### Collect a Project X NFT to support the development of Project X!',
+    '',
+    '[](https://opensea.io/item/ethereum/0x5ee362866001613093361eb8569d59c4141b76d1/1)',
+    '',
+    '- **TRX(Tron)/USDT/USDC: `TNrDh5VSfwd4RPrwsohr6poyNTfFefNYan`**',
+    '- **TON: `UQApeV-u2gm43aC1uP76xAC1m6vCylstaN1gpfBmre_5IyTH`**',
+    '- **BTC: `1JpqcziZZuqv3QQJhZGNGBVdCBrGgkL6cT`**',
+    '- **ETH/USDT/USDC: `0xDc3Fe44F0f25D13CACb1C4896CD0D321df3146Ee`**',
+    '- **Project X NFT: https://opensea.io/item/ethereum/0x5ee362866001613093361eb8569d59c4141b76d1/1**',
+    '- **Related links: VLESS Post-Quantum Encryption, XHTTP: Beyond REALITY**',
+  ].join('\n');
+  const xrayClean = cleanBody(xrayWall);
+  assert.match(xrayClean, /MPTCP/, '捐款墙清洗不得误伤正文');
+  assert.doesNotMatch(xrayClean, /Collect a Project X NFT|opensea|TNrDh5VS|1JpqcziZ|0xDc3Fe44|Related links/i);
+  assert.doesNotMatch(stripDonation(xrayWall), /Collect a Project X NFT|TNrDh5VS|opensea/i);
+  const walletNote = '## Wallet support\n- Added support for ETH and BTC wallets in the settings dialog.\n- `0xDc3Fe44F0f25D13CACb1C4896CD0D321df3146Ee` is an example address in the docs.';
+  assert.equal(stripDonation(walletNote), walletNote, '普通讨论钱包功能的正文不应被误删');
+
+  // openGym 真实冗长致谢名单（>= 8 个 @username）
+  const openGym = [
+    '# openGym 1.4.7',
+    '',
+    '## Highlights',
+    '- **Training max plans.** 5/3/1 and accumulation / intensification per exercise.',
+    '',
+    '## Before you update (self-hosting)',
+    '- Nothing to change. New optional `REAL_IP_FROM` lets nginx trust X-Forwarded-For.',
+    '',
+    '## Thank you',
+    '1.4.7 is built on your ideas, reports, translations and pull requests. Everyone is named in the changelog next to what they did:',
+    '',
+    '@00ReI0, @Abdaishere, @Alex-Keyes, @bash-hike, @Be-Woodw, @Borgna02, @casungo, @cdkooistra, @cestivan, @crazyserver',
+    '',
+    '- **Which one?** Not sure: Standard.',
+  ].join('\n');
+  assert.match(cleanBody(openGym), /Training max plans/);
+  assert.match(cleanBody(openGym), /REAL_IP_FROM/);
+  assert.doesNotMatch(cleanBody(openGym), /Thank you|@00ReI0|Which one\?/);
+  assert.doesNotMatch(normalizeNote(openGym), /Thank you|@00ReI0/);
+  assert.match(normalizeNote(openGym), /Training max plans/);
+
+  // open-notebook 真实孤立短致谢（无列表、<= 160 字、无代码）
+  const openNotebook = [
+    '##  Security',
+    '- Source processing now enforces the uploads-directory and URL checks in the background worker itself, so they apply on every path that processes a source.',
+    '',
+    '## Thanks',
+    'This release is mostly community work. Thank you:',
+  ].join('\n');
+  assert.match(cleanBody(openNotebook), /Source processing now enforces/);
+  assert.doesNotMatch(cleanBody(openNotebook), /## Thanks|Thank you:/);
+  assert.doesNotMatch(normalizeNote(openNotebook), /## Thanks/);
+
+  // Linkwarden 正常 ## Thanks!（> 160 字且 @ < 8）应保留
+  const linkwarden = [
+    '### Much better search',
+    'Search is improved, a lot.',
+    '',
+    '## Thanks!',
+    "Thanks to everyone using Linkwarden, reporting bugs, suggesting improvements, contributing to the project, responsibly disclosing security issues, and supporting its development.",
+    '',
+    "If you'd like to try Linkwarden without dealing with server setup and maintenance, our **Cloud offering** is the easiest way to get started.",
+    '',
+    'We hope you enjoy the latest Linkwarden updates!',
+  ].join('\n');
+  assert.match(cleanBody(linkwarden), /## Thanks!/);
+  assert.match(cleanBody(linkwarden), /Cloud offering/);
+  assert.match(normalizeNote(linkwarden), /## Thanks!/);
+
+  assert.equal(normalizeNote('###  错误修复\n- 修复启动崩溃。'), '### 错误修复\n- 修复启动崩溃。');
+}
+
+// 12. 双语拆分补漏：yetone/magpie、zjssun/TradeMirror 与 TikTools 反向保护
+{
+  const magpie = [
+    '### Usage',
+    '- In usage, showing a line again or hiding a row no longer shifts the next one from where it was.',
+    '',
+    '### Install',
+    '',
+    'Download from usemagpie.ai, or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.',
+    '',
+    '- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`',
+    '- **Windows:** `magpie-windows-amd64.exe`',
+    '',
+    '### 用量',
+    '- 在使用中，再次显示一行或隐藏一行不再使下一行偏离原本位置（#2276、#3414）。',
+    '',
+    '### 安装',
+    '',
+    '从 usemagpie.ai 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。',
+    '',
+    '---',
+    'The same release, and the feed magpie updates from: https://github.com/yetone/magpie-releases/releases/tag/v0.1.7917',
+  ].join('\n');
+  const mp = splitBilingual(magpie);
+  assert.ok(mp, 'yetone/magpie v0.1.7917 式短上下双语镜像应成功拆分');
+  assert.match(mp.zh, /### 用量/, '应保留紧邻中文正文的中文标题');
+  assert.match(mp.zh, /### 安装/);
+  assert.match(mp.zh, /再次显示一行或隐藏一行/);
+  assert.doesNotMatch(mp.zh, /### Usage|### Install|showing a line again/);
+  assert.match(mp.en, /### Usage/);
+}
+{
+  const tradeMirror = [
+    '- **2026-08-04 — 整体优化与功能增强 / General Improvements and Feature Enhancements**',
+    '  - 复盘图表增加指标功能，目前支持指标有SMA、EMA、BOLL、RSI、MACD、ATR。',
+    '    Added indicator functionality to replay charts, currently supporting indicators such as SMA, EMA, BOLL, RSI, MACD, and ATR.',
+    '  - 用户可以选择图表时区，以适配不同经纪商的服务器时区。',
+    '    Users can select the chart timezone to accommodate different broker server timezones.',
+    '  - 优化复盘图表中的交易标签样式。',
+    '    Improved the styling of trade labels in replay charts.',
+    '  - 在“交易记录”中新增“复盘全部”和“删除全部”按钮。',
+    '    Added “Review All” and “Delete All” buttons to Trade Records.',
+  ].join('\n');
+  const tm = splitBilingual(tradeMirror);
+  assert.ok(tm, 'zjssun/TradeMirror v1.2 式逐条缩进英中对照应成功拆分');
+  assert.match(tm.zh, /- \*\*2026-08-04 — 整体优化与功能增强\*\*/, '加粗双语标题应只保留中文侧');
+  assert.match(tm.zh, /复盘图表增加指标功能/);
+  assert.doesNotMatch(tm.zh, /Added indicator functionality|Review All|General Improvements/);
+  assert.equal(tm.en, tradeMirror);
+}
+{
+  const tikTools = [
+    '## English settings / 英文设置',
+    '',
+    'TikTools **0.4.1 / versionCode 6** addresses #1.',
+    '',
+    '- Open **Overview → App language** and choose **Follow system**, **English**, or **简体中文**. This also syncs with Android 13+ system app-language settings.',
+    '- Settings pages, the map, 23 region names, 46 city names, device preset labels and validation messages support English and Simplified Chinese.',
+    '- Existing module parameters, custom names, TikTok locale overrides and translation target settings are preserved.',
+    '',
+    '在“概览 → 界面语言”切换跟随系统、English 或简体中文。设置页、地图、预设名称和校验提示支持中英双语；原参数和功能开关保留。',
+    '',
+    'Tested on Redmi K40 / Android 17: all six English pages, the language picker in both directions, restart persistence, English preset dialogs and city search, map selection after locale changes, and 1.3× font size.',
+    '',
+    'This update covers the settings app and map. It adds no new target-app support. Online map loading, media saving and long-term operation were not revalidated in this run. See testing notes.',
+    '',
+    'Source and usage · Privacy',
+  ].join('\n');
+  assert.equal(splitBilingual(tikTools), null, 'TikTools 式 1 段短中文摘要 + 大段英文说明不应被误拆');
+}
+
+// 13. 垂类领域动态微词表与禁“您”硬约束
+{
+  const proxyCtx = { category: '代理 / 客户端', categoryKey: 'proxy', topics: ['mihomo', 'clash'] };
+  const proxySrc = 'Support fake-ip, dialer-proxy, split-tunnel and tailnet with inbound/outbound rules.';
+  const proxyTerms = pickGlossaryTerms(proxySrc, proxyCtx);
+  for (const pair of [
+    'fake-ip→Fake-IP', 'dialer-proxy→前置代理(dialer-proxy)', 'split-tunnel→分流',
+    'tailnet→Tailnet', 'inbound→入站', 'outbound→出站',
+  ]) {
+    assert.ok(proxyTerms.includes(pair), `代理领域应注入 ${pair}`);
+  }
+  const plainTerms = pickGlossaryTerms(proxySrc, { categoryKey: 'dev', lang: 'TypeScript', topics: ['cli'] });
+  for (const pair of [
+    'fake-ip→Fake-IP', 'dialer-proxy→前置代理(dialer-proxy)', 'split-tunnel→分流', 'tailnet→Tailnet',
+  ]) {
+    assert.ok(!plainTerms.includes(pair), `普通项目不应注入 ${pair}`);
+  }
+  assert.ok(pickGlossaryTerms('Enable fake-ip mode.', { topics: ['sing-box'] }).includes('fake-ip→Fake-IP'));
+  assert.ok(pickGlossaryTerms('Fix split-tunnel routing.', { categoryKey: 'network' }).includes('split-tunnel→分流'));
+
+  const rustTerms = pickGlossaryTerms('Publish the crate and update crates in the workspace.', { lang: 'Rust' });
+  assert.ok(rustTerms.includes('crate→crate') && rustTerms.includes('crates→crate'), 'Rust 项目应消灭“板条箱”');
+  assert.ok(!pickGlossaryTerms('Publish the crate.', { lang: 'TypeScript' }).includes('crate→crate'));
+
+  const androidTerms = pickGlossaryTerms('Room database with Material You and a splash screen.', {
+    lang: 'Kotlin', topics: ['android'],
+  });
+  assert.ok(androidTerms.includes('Room→Room'), '大写 Jetpack Room 应注入');
+  assert.ok(androidTerms.includes('Material You→Material You') && androidTerms.includes('splash screen→启动页'));
+  assert.ok(!pickGlossaryTerms('Book a room in the app.', { lang: 'Kotlin', topics: ['android'] }).includes('Room→Room'), '小写 room 不应触发 Room→Room');
+  assert.doesNotMatch(buildInstTransPrompt('Fix lowercase room layout.', { lang: 'Kotlin', topics: ['android'] }), /Room→Room/);
+  assert.match(buildInstTransPrompt('Fix Room database migrations.', { lang: 'Kotlin', topics: ['android'] }), /Room→Room/);
+
+  const aiTerms = pickGlossaryTerms('Improve prompt handling, embedding quality and agent tool calling.', {
+    categoryKey: 'ai', topics: ['llm'],
+  });
+  for (const pair of ['prompt→提示词', 'embedding→向量嵌入', 'agent→智能体', 'tool calling→工具调用']) {
+    assert.ok(aiTerms.includes(pair), `AI 领域应注入 ${pair}`);
+  }
+  assert.ok(!pickGlossaryTerms('Improve prompt handling.', { categoryKey: 'dev', lang: 'Go', topics: ['cli'] }).includes('prompt→提示词'));
+  assert.ok(pickGlossaryTerms('Share stories with friends.', { categoryKey: 'social' }).includes('stories→快拍'));
+  assert.ok(proxyTerms.length <= 18, '术语注入总数不得超过 MAX_GLOSSARY_TERMS');
+
+  const relPrompt = buildInstTransPrompt('新增功能', { category: '代理 / 客户端', repoFull: 'org/mihomo', lang: 'Go' });
+  assert.match(relPrompt, /所属领域 代理 \/ 客户端/);
+  assert.match(relPrompt, /【硬性要求】保持客观精炼的技术日志语气.*严禁使用敬语“您”/);
+  assert.match(relPrompt, /第二人称“你”/);
+  assert.doesNotMatch(relPrompt, /您可以…您的…请您…/);
+
+  const sumPrompt = buildInstTransPrompt('A proxy client with fake-ip and split-tunnel support.', {
+    kind: 'summary', repoFull: 'org/mihomo', repoName: 'mihomo',
+    category: '代理 / 客户端', lang: 'Go', topics: ['mihomo'],
+  });
+  assert.match(sumPrompt, /所属领域 代理 \/ 客户端；主要语言 Go/);
+  assert.match(sumPrompt, /严禁使用敬语“您”/);
+  assert.match(sumPrompt, /fake-ip→Fake-IP/);
+
+  const refinePrompt = buildInstTransPrompt('一个开源自托管的个人 AI 卡片笔记工具，支持多端同步，欢迎 Star 收藏……', {
+    kind: 'summary-refine', repoFull: 'blinkospace/blinko', repoName: 'blinko',
+    category: '笔记 / 随手记与日记', lang: 'TypeScript', topics: [],
+  });
+  assert.match(refinePrompt, /中文简介精炼为一句简洁说明/);
+  assert.match(refinePrompt, /不超过 38 字/);
+  assert.match(refinePrompt, /核心项目名称与主要用途/);
+  assert.match(refinePrompt, /省略冗长的工具\/格式枚举清单/);
+  assert.match(refinePrompt, /严禁使用敬语“您”/);
+  assert.match(refinePrompt, /不杜撰源文没有的功能/);
+}
+
+// 13a. summary-refine 模式允许中文进入 translateSmart 并产出精炼一句
+{
+  const zhSource = 'QD [v20261108] —— HTTP请求定时任务自动执行框架 base on HAR Editor and Tornado Server，欢迎 Star 收藏……';
+  const zhRefined = '基于 HAR 模板自动执行 HTTP 定时与签到任务的框架。';
+  const calls = [];
+  const { translateSmart } = createTranslator({
+    requestIntervalMs: 0,
+    fetchImpl: async (_url, opts) => {
+      const body = JSON.parse(opts.body);
+      calls.push(body.messages[0].content);
+      return sseResponse([frame(zhRefined), 'data: [DONE]\n\n']);
+    },
+  });
+  const result = await translateSmart({}, 'site-desc:qd-today/qd', zhSource, 'qd-today/qd/site-desc', {
+    kind: 'summary-refine', repoFull: 'qd-today/qd', repoName: 'qd', lang: 'Python',
+  });
+  assert.equal(result?.zh, zhRefined, 'summary-refine 应允许中文源文进入模型精炼');
+  assert.equal(calls.length, 1);
+  assert.match(calls[0], /不超过 38 字/);
+  const skipped = await translateSmart({}, 'site-desc:qd-today/qd-ordinary', zhSource, 'qd-today/qd/site-desc', {
+    kind: 'summary', repoFull: 'qd-today/qd', repoName: 'qd',
+  });
+  assert.equal(skipped, null, '普通 summary 模式仍应跳过中文主导文本');
+}
+
+// 14. 首页简介：完整英文先译后截断、Emoji 清洗与旧版缓存自动刷新/失败回退
+{
+  assert.equal(
+    plainProjectDescription('⚡️⚡️⚡️ Fast 🌼 🌼 🚀 proxy toolkit'),
+    'Fast proxy toolkit',
+    'plainProjectDescription 应清洗开头与正文中的 Emoji'
+  );
+  assert.doesNotMatch(
+    plainProjectDescription('⚡️⚡️⚡️ Fast 🌼 🌼 🚀 proxy toolkit'),
+    /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE00}-\u{FE0F}]/u
+  );
+  assert.equal(
+    plainProjectDescription('  QD  [v20261108]  ——   HTTP请求定时任务自动执行框架  '),
+    'QD —— HTTP请求定时任务自动执行框架',
+    'plainProjectDescription 应移除方括号版本号并收敛连续空白'
+  );
+  assert.equal(needsSummaryRefinement('轻量、快速的开源自托管书签管理工具。'), false);
+  assert.equal(needsSummaryRefinement('一个开源自托管的个人 AI 卡片笔记与知识管理工具，支持多端同步、语义搜索、标签归档与团队协作。'), true);
+  assert.equal(needsSummaryRefinement('批量下载微信公众号文章…'), true);
+  assert.equal(needsSummaryRefinement('HTTP请求定时任务自动执行框架 base on HAR Editor'), true);
+  assert.equal(needsSummaryRefinement('基于 HAR 模板的自动签到框架，base on Python 与 Tornado Server'), true);
+
+  const desc = 'A lightweight local-first toolkit for creative coding and generative art, offering a fast preview canvas, deterministic rendering, GPU-accelerated shaders, instant hot reload, and a tiny plugin API for building interactive visual experiments on desktop and web.';
+  assert.ok(desc.length > 150);
+  const full = 'zzz-probe/summary-refresh';
+  assert.equal(curatedProjectSummary(full), undefined);
+  const project = { full, desc, lang: 'TypeScript', topics: ['cli', 'web'] };
+  const zhResult = '一个面向创意编程与生成艺术的本地轻量工具箱，提供快速预览画布、确定性渲染与着色器加速。';
+  const calls = [];
+  const spyTr = async (_s, key, text, _label, context, options) => {
+    calls.push({ key, text, context, options });
+    return { zh: zhResult, cached: false, model: DEFAULT_MODEL };
+  };
+
+  const freshState = { siteSummaries: {}, translations: {} };
+  const p1 = { ...project };
+  await prepareProjectSummaries([p1], freshState, { translateSmart: spyTr });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].key, `site-desc:${full}`);
+  assert.equal(calls[0].text, desc, '150+ 字符英文简介应完整传入，不得提前按 100 字符硬切加 …');
+  assert.doesNotMatch(calls[0].text, /…/);
+  assert.equal(calls[0].options.forceRefresh, true, '无 v 版本号的英文简介同样满足 needsRefresh');
+  assert.equal(calls[0].context.kind, 'summary');
+  assert.equal(calls[0].context.lang, 'TypeScript');
+  assert.ok(calls[0].context.category && calls[0].context.categoryKey && Array.isArray(calls[0].context.topics));
+  assert.equal(freshState.siteSummaries[full].v, PROMPT_VERSION);
+  assert.doesNotMatch(p1.summary, /…/);
+
+  const staleCache = { description: desc, summary: '旧版截断机翻简介…', refreshAfter: Date.now() + 86400000 };
+  const staleState = { siteSummaries: { [full]: { ...staleCache } }, translations: {} };
+  calls.length = 0;
+  const p2 = { ...project };
+  await prepareProjectSummaries([p2], staleState, { translateSmart: spyTr });
+  assert.equal(calls.length, 1, '旧版缺 v 缓存应自动触发刷新');
+  assert.equal(calls[0].options.forceRefresh, true, '旧版缺 v 缓存必须传入 forceRefresh');
+  assert.equal(staleState.siteSummaries[full].v, PROMPT_VERSION);
+  assert.notEqual(p2.summary, staleCache.summary);
+
+  const failState = { siteSummaries: { [full]: { ...staleCache } }, translations: {} };
+  const p3 = { ...project };
+  await prepareProjectSummaries([p3], failState, { translateSmart: async () => null });
+  assert.equal(p3.summary, staleCache.summary, '刷新失败应回退保留原 cached.summary');
+  assert.deepEqual(failState.siteSummaries[full], staleCache, '刷新失败不应覆写旧缓存');
+
+  const zhCalls = [];
+  const pZh = {
+    full: 'zzz-probe/zh-summary',
+    desc: '⚡️⚡️⚡️ 一个面向本地开发的轻量代理客户端，🌼 🌼 🚀 支持多协议分流与规则订阅，提供简洁的桌面界面与自动更新能力。',
+    lang: 'TypeScript', topics: [],
+  };
+  await prepareProjectSummaries([pZh], { siteSummaries: {}, translations: {} }, {
+    translateSmart: async (...args) => { zhCalls.push(args); return null; },
+  });
+  assert.equal(zhCalls.length, 1, '超长中文简介应触发 summary-refine 精炼');
+  assert.equal(zhCalls[0][4].kind, 'summary-refine');
+  assert.equal(zhCalls[0][2], plainProjectDescription(pZh.desc), '应传入完整源文而非短截断');
+  assert.doesNotMatch(pZh.summary, /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}]/u);
+
+  const shortZhCalls = [];
+  const pShortZh = {
+    full: 'zzz-probe/zh-short-summary',
+    desc: '轻量、快速的开源自托管书签管理工具。',
+    lang: 'Python', topics: [],
+  };
+  await prepareProjectSummaries([pShortZh], { siteSummaries: {}, translations: {} }, {
+    translateSmart: async (...args) => { shortZhCalls.push(args); return null; },
+  });
+  assert.equal(shortZhCalls.length, 0, '简洁中文主导简介不应触发精炼或翻译');
+
+  const longZhDesc = '一个开源自托管的个人 AI 卡片笔记与知识管理工具，支持多端同步、语义搜索与标签归档，欢迎 Star 收藏……';
+  const pRefine = { full: 'zzz-probe/zh-refine', desc: longZhDesc, lang: 'TypeScript', topics: [] };
+  const refineCalls = [];
+  const refined = '开源自托管的个人 AI 卡片笔记与知识管理工具。';
+  const refineState = { siteSummaries: {}, translations: {} };
+  await prepareProjectSummaries([pRefine], refineState, {
+    translateSmart: async (...args) => { refineCalls.push(args); return { zh: refined, cached: false, model: DEFAULT_MODEL }; },
+  });
+  assert.equal(refineCalls.length, 1);
+  assert.equal(refineCalls[0][4].kind, 'summary-refine');
+  assert.equal(pRefine.summary, refined);
+
+  const pRefineFail = { full: 'zzz-probe/zh-refine-fail', desc: longZhDesc, lang: 'TypeScript', topics: [] };
+  await prepareProjectSummaries([pRefineFail], { siteSummaries: {}, translations: {} }, {
+    translateSmart: async () => null,
+  });
+  assert.equal(pRefineFail.summary, shortProjectDescription(plainProjectDescription(longZhDesc)), '精炼失败应安全回退到 shortProjectDescription(source)');
+}
+
+// 15. 译前/译后闭单标记、纯署名归因括号与尾部署名清洗
+{
+  const cases = [
+    ['- 修复启动崩溃 (ba4a328), closes #2284', /修复启动崩溃/, /(?:ba4a328|closes|#2284)/],
+    ['- feat(ui): add dark mode (#18766, #18781, @ntindle)', /- feat(?:\(ui\))?: add dark mode/, /#18766|#18781|@ntindle/],
+    ['- 支持快捷设置磁贴 (#197, by @huecoder)', /支持快捷设置磁贴/, /#197|@huecoder/],
+    ['- Fix startup crash by @Karim Masmoudi', /Fix startup crash/, /Karim|Masmoudi/],
+    ['- 优化性能 by @肆意妄为', /优化性能/, /肆意妄为/],
+    ['- 修复崩溃 (closes #19) fixes #123', /修复崩溃/, /closes|fixes|#19|#123/],
+    ['- 优化同步逻辑，关闭了 #2284，解决了 #19', /优化同步逻辑/, /关闭了|解决了|#2284|#19/],
+    ['- 重构配置 (#180 by @the-phuctran, #345 by @suningnet; feedback #144, #251)', /重构配置/, /the-phuctran|suningnet|feedback|#180|#345|#144|#251/],
+    ['- 新增快拍（#18766、#18781、@ntindle）', /新增快拍/, /#18766|@ntindle/],
+  ];
+  for (const [src, keep, drop] of cases) {
+    assert.match(cleanBody(src), keep, `cleanBody 应保留实质内容: ${src}`);
+    assert.doesNotMatch(cleanBody(src), drop, `cleanBody 应清理元信息: ${src}`);
+    assert.match(normalizeNote(src), keep, `normalizeNote 应保留实质内容: ${src}`);
+    assert.doesNotMatch(normalizeNote(src), drop, `normalizeNote 应清理元信息: ${src}`);
+  }
+  const technical = '- 支持 (ARM: 平台架构，needs GTK 3) 与 `示例 (#123)` 及 `by @Karim Masmoudi`';
+  assert.equal(cleanBody(technical), technical, '技术说明括号与反引号内代码不得误伤');
+  assert.equal(normalizeNote(technical), technical);
 }
 
 console.log('核心单元测试通过：中文判定、译文质检、噪音清洗、双语拆分、nightly 过滤、状态裁剪 GC、数据瘦身与 B 站 SSE 翻译管线');

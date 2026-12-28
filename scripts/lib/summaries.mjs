@@ -1,11 +1,29 @@
 import { readFileSync } from 'node:fs';
+import { CAT_LABELS, classifyProject } from '../categories.mjs';
 import { fetchTimeout, pool } from './github.mjs';
 import {
   describesProject,
   isChineseDominant,
+  needsSummaryRefinement,
   plainProjectDescription,
   shortProjectDescription,
 } from './text.mjs';
+import { PROMPT_VERSION } from './translate.mjs';
+
+// 先译后截断：按句/词优雅裁到上限，不产生硬切省略号残片
+function limitSummarySource(text, maxChars = 320) {
+  const s = String(text || '').trim();
+  if (s.length <= maxChars) return s;
+  const window = s.slice(0, maxChars);
+  const min = Math.floor(maxChars * 0.7);
+  const sentence = Math.max(
+    window.lastIndexOf('. '), window.lastIndexOf('! '), window.lastIndexOf('? '),
+    window.lastIndexOf('。'), window.lastIndexOf('！'), window.lastIndexOf('？')
+  );
+  if (sentence >= min) return window.slice(0, sentence + 1).trim();
+  const space = window.lastIndexOf(' ');
+  return (space >= min ? window.slice(0, space) : window).trim();
+}
 
 const rawSummaries = JSON.parse(readFileSync(new URL('../project-summaries.json', import.meta.url), 'utf8'));
 // 大小写不敏感索引，防止仓库改名大小写变化导致精选简介失效
@@ -27,8 +45,12 @@ export function cachedProjectSummary(project, state) {
 
 async function updateProjectSummary(project, state, { translateSmart, ghClient }) {
   const description = (project.desc || '').trim();
+  state.siteSummaries ||= {};
   const cached = state.siteSummaries[project.full];
-  if (cached?.description === description && cached.refreshAfter > Date.now()) {
+  const plainDesc = plainProjectDescription(description);
+  const needsRefresh = (cached?.v || 0) < PROMPT_VERSION
+    && (!isChineseDominant(plainDesc) || needsSummaryRefinement(plainDesc));
+  if (cached?.description === description && cached.refreshAfter > Date.now() && !needsRefresh) {
     return cached.summary;
   }
 
@@ -57,21 +79,35 @@ async function updateProjectSummary(project, state, { translateSmart, ghClient }
     }
   }
 
-  const short = shortProjectDescription(source);
-  const translated = short && !isChineseDominant(short) && translateSmart
-    ? await translateSmart(state, `site-desc:${project.full}`, short, `${project.full}/site-desc`, {
-      kind: 'summary',
+  const isZh = isChineseDominant(source);
+  const shouldRefine = isZh && needsSummaryRefinement(source) && Boolean(translateSmart);
+  // 英文等外语简介与中文超长简介：把完整源文（最多 320 字符，不切出省略号）交给模型，译回/精炼后再收敛长度
+  const input = shouldRefine || !isZh ? limitSummarySource(source) : shortProjectDescription(source);
+  const cat = classifyProject(project.full, source, project.lang, project.topics);
+  const category = `${CAT_LABELS[cat.primary]}${cat.secondary ? ' / ' + cat.secondary : ''}`;
+  const translated = (shouldRefine || !isZh) && input && translateSmart
+    ? await translateSmart(state, `site-desc:${project.full}`, input, `${project.full}/site-desc`, {
+      kind: shouldRefine ? 'summary-refine' : 'summary',
       repoFull: project.full,
       repoName: project.full.split('/')[1] || project.full,
-    })
+      lang: project.lang,
+      category,
+      categoryKey: cat.primary,
+      topics: project.topics,
+    }, { forceRefresh: Boolean(needsRefresh) })
     : null;
-  const summary = translated ? shortProjectDescription(plainProjectDescription(translated.zh)) : short;
-  const retry = !summary || (!translated && !isChineseDominant(short));
+  // 旧版缓存刷新失败时保留原简介与旧版本号，避免空白并留待下轮重试
+  if (!translated && !isZh && needsRefresh && cached?.summary) return cached.summary;
+  const summary = translated
+    ? shortProjectDescription(plainProjectDescription(translated.zh))
+    : shortProjectDescription(source);
+  const retry = !summary || (!translated && (!isZh || shouldRefine));
   const refreshDays = retry ? 1 : usesReadme ? 7 : 365;
   state.siteSummaries[project.full] = {
     description,
     summary,
     refreshAfter: Date.now() + refreshDays * 86400000,
+    v: PROMPT_VERSION,
   };
   return summary;
 }

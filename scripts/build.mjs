@@ -8,6 +8,7 @@
 import { appendFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { CAT_LABELS, classifyProject } from './categories.mjs';
 import { createGitHubClient, pool } from './lib/github.mjs';
 import { buildSiteData, renderSite, serializeSiteData, writeSiteBundle } from './lib/site.mjs';
 import {
@@ -37,6 +38,7 @@ import {
   DEFAULT_FALLBACK_MODEL,
   DEFAULT_LONG_MODEL,
   DEFAULT_MODEL,
+  PROMPT_VERSION,
   createTranslator,
 } from './lib/translate.mjs';
 
@@ -69,7 +71,7 @@ const T_MODEL = process.env.TRANSLATE_MODEL || DEFAULT_MODEL;
 const T_LONG_MODEL = process.env.TRANSLATE_LONG_MODEL || DEFAULT_LONG_MODEL;
 const T_FALLBACK_MODEL = process.env.TRANSLATE_FALLBACK_MODEL || DEFAULT_FALLBACK_MODEL;
 const MAX_TRANSLATED_RELEASES = Math.max(0, parseInt(process.env.MAX_TRANSLATED_RELEASES_PER_REPO || String(DEFAULT_MAX_TRANSLATED_RELEASES), 10));
-const TRANSLATE_BACKFILL_LIMIT = Math.max(0, parseInt(process.env.TRANSLATE_BACKFILL_LIMIT || '15', 10));
+const TRANSLATE_BACKFILL_LIMIT = Math.max(0, parseInt(process.env.TRANSLATE_BACKFILL_LIMIT || '10', 10));
 const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TG_CHAT = process.env.TELEGRAM_CHAT_ID || '';
 const TG_USE_RICH = process.env.TG_USE_RICH !== '0';
@@ -286,6 +288,9 @@ async function main() {
     r.releases = releases;
     r.latest = releases[0] || null;
     r.zh = r.latest?.zh || null;
+    const cat = classifyProject(r.full, r.desc, r.lang, topics);
+    r.category = `${CAT_LABELS[cat.primary]}${cat.secondary ? ' / ' + cat.secondary : ''}`;
+    r.categoryKey = cat.primary;
     state.repos[r.full] = {
       ...prev,
       key: curKey,
@@ -319,6 +324,15 @@ async function main() {
 
     for (const r of okResults) {
       const repoName = r.full.split('/')[1] || r.full;
+      const context = {
+        repoFull: r.full,
+        repoName,
+        summary: r.summary,
+        lang: r.lang,
+        category: r.category,
+        categoryKey: r.categoryKey,
+        topics: r.topics,
+      };
       const releases = r.releases || [];
       for (let idx = 0; idx < Math.min(MAX_TRANSLATED_RELEASES, releases.length); idx++) {
         const L = releases[idx];
@@ -334,13 +348,21 @@ async function main() {
             if (f) f.zh = zh;
           }
           cacheHits++;
+          const needsUpgrade = hit.model !== T_MODEL || (hit.v || 0) < PROMPT_VERSION;
+          if (needsUpgrade) {
+            queue.push({
+              priority: 3,
+              forceRefresh: true,
+              publishedAt: Date.parse(L.published_at || '') || 0,
+              r, L, idx, tKey, context,
+            });
+          }
           continue;
         }
         queue.push({
           priority: (idx === 0 && newFulls.has(r.full)) ? 0 : (idx === 0 ? 1 : 2),
           publishedAt: Date.parse(L.published_at || '') || 0,
-          r, L, idx, tKey,
-          context: { repoFull: r.full, repoName, summary: r.summary, lang: r.lang },
+          r, L, idx, tKey, context,
         });
       }
     }
@@ -357,7 +379,10 @@ async function main() {
         if (backfillUsed >= TRANSLATE_BACKFILL_LIMIT) continue;
         backfillUsed++;
       }
-      const res = await translateSmart(state, item.tKey, item.L.body, `${item.r.full} ${item.L.tag}`, item.context);
+      const res = await translateSmart(
+        state, item.tKey, item.L.body, `${item.r.full} ${item.L.tag}`, item.context,
+        { forceRefresh: Boolean(item.forceRefresh) }
+      );
       if (res?.zh) {
         const zh = res.zh.slice(0, MAX_ZH_CHARS);
         item.L.zh = zh;
