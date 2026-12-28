@@ -10,7 +10,9 @@ import { renderSite, buildSiteData, serializeSiteData } from './build.mjs';
 const now = new Date('2026-12-09T05:30:00Z');
 const latest = {
   tag: 'v2-beta.1', prerelease: true, published_at: '2026-12-09T04:00:00Z',
-  url: 'https://example.com/releases/beta', zh: '- 中文发布说明，支持 `dns --fast` 参数', body: 'Original beta notes'
+  url: 'https://example.com/releases/beta',
+  zh: '- 中文发布说明，支持 `dns --fast` 参数\n- **`dns-tool` 取代 `old-tool`**\n- 2bd7083 fix: 修复启动超时\n- `148bb6b3` feat: 新增快速重试',
+  body: 'Original beta notes'
 };
 const previous = {
   tag: 'v1', prerelease: false, published_at: '2026-11-12T03:30:00Z',
@@ -210,7 +212,16 @@ try {
       assert.equal(await releases.count(), 3);
       assert.equal(await releases.first().getAttribute('open'), '');
       assert.match(await releases.first().textContent(), /2026-12-09 12:00 UTC\+8.*中文发布说明/);
-      assert.equal(await releases.first().locator('.inline-code').textContent(), 'dns --fast', '行内反引号应渲染为轻代码标签');
+      const note = releases.first().locator('.release-note');
+      assert.ok((await note.locator('.inline-code').allTextContents()).includes('dns --fast'), '行内反引号应渲染为轻代码标签');
+      assert.deepEqual(
+        await note.locator('strong code.inline-code').allTextContents(),
+        ['dns-tool', 'old-tool'],
+        '加粗包裹的行内代码应正确渲染'
+      );
+      assert.doesNotMatch(await note.textContent(), /\*\*/, '不应泄露裸 **');
+      assert.equal(await note.locator('.conv-tag.conv-fix').textContent(), '修复', '带短哈希前缀的 fix 行应亮出修复标签');
+      assert.equal(await note.locator('.conv-tag.conv-feat').textContent(), '新增', '反引号短哈希前缀的 feat 行应亮出新增标签');
       assert.equal(await detailRoot.locator('.sheet-raw pre').isVisible(), false);
       await detailRoot.getByText('查看原文', { exact: true }).click();
       assert.equal(await detailRoot.getByText('Original beta notes', { exact: true }).isVisible(), true);

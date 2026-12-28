@@ -27,9 +27,9 @@
   --beta-bg: rgba(229, 147, 58, 0.10);
   --beta-fg: #fbbf24;
   --beta-border: rgba(229, 147, 58, 0.28);
-  --code-bg: rgba(255, 255, 255, 0.065);
-  --code-fg: #e4e7ed;
-  --code-border: rgba(255, 255, 255, 0.11);
+  --code-bg: rgba(56, 189, 248, 0.12);
+  --code-fg: #7dd3fc;
+  --code-border: rgba(56, 189, 248, 0.30);
   --codeblock-bg: #0c0d0f;
   --tok-kw: #b4b4ff;
   --tok-str: #6ee7b7;
@@ -74,9 +74,9 @@
   --beta-bg: #ffedd5;
   --beta-fg: #b45309;
   --beta-border: #fdba74;
-  --code-bg: #e8ecf3;
-  --code-fg: #1e293b;
-  --code-border: #c2cad8;
+  --code-bg: #e0f2fe;
+  --code-fg: #0369a1;
+  --code-border: #7dd3fc;
   --codeblock-bg: #edf0f5;
   --tok-kw: #5b21b6;
   --tok-str: #047857;
@@ -871,6 +871,8 @@ button { cursor: pointer; }
   overflow-wrap: anywhere;
   margin: 12px 0;
 }
+.release-note strong { color: var(--fg); font-weight: 600; }
+.release-note strong .inline-code { color: var(--code-fg); font-weight: 500; }
 .sheet-raw pre {
   color: var(--fg-body);
   font: 13px/1.65 inherit;

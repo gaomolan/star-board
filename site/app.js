@@ -492,35 +492,36 @@
   }
 
   function formatInlineSegment(text) {
-    return escape(text)
-      .split(/(`[^`\n]+`)/g)
-      .map((part) => {
-        if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
-          return '<code class="inline-code">' + part.slice(1, -1) + '</code>';
-        }
-        let html = part
-          .replace(/^#{1,6}\s+(.+)$/gm, '<strong class="note-heading">$1</strong>')
-          .replace(/^&gt;\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/gim, (_, kind) => {
-            const labels = { NOTE: '注', TIP: '提示', IMPORTANT: '重要', WARNING: '注意', CAUTION: '警告' };
-            return '<span class="note-callout-label">' + (labels[kind.toUpperCase()] || kind) + '</span>';
-          })
-          .replace(/^&gt;\s*#{1,6}\s+(.+)$/gm, '<span class="note-quote"><strong class="note-heading">$1</strong></span>')
-          .replace(/^&gt;\s?(.*)$/gm, '<span class="note-quote">$1</span>')
-          .replace(/^\s*---+\s*$/gm, '<hr class="note-hr">')
-          .replace(/^[ \t]{2,}[-*]\s+/gm, '    ◦ ')
-          .replace(/^[-*]\s+/gm, '• ')
-          .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-        html = html.replace(
-          /^([ \t]*(?:[•◦]\s+)?)(feat|fix|perf|refactor|docs|chore|ci|build|style|test|revert|新增|修复|优化|性能|重构|文档|维护|构建|样式|测试|回退|壮举|杂务|琐事)\s*[:：]\s*/gim,
-          (_, prefix, type) => {
-            const [label, cls] = CONV_TYPES[type.toLowerCase()] || [type, 'conv-other'];
-            return prefix + '<span class="conv-tag ' + cls + '">' + label + '</span> ';
-          }
-        );
-        html = html.replace(/(<span class="conv-tag [^"]+">([^<]+)<\/span>) \2(?=[：:\s]|[\u4e00-\u9fff])/g, '$1 ');
-        return linkifyUrls(html);
+    const codes = [];
+    let html = escape(text).replace(/`([^`\n]+)`/g, (_, code) => {
+      const idx = codes.push(code) - 1;
+      return '\u0000CODE' + idx + '\u0000';
+    });
+    html = html
+      .replace(/^#{1,6}\s+(.+)$/gm, '<strong class="note-heading">$1</strong>')
+      .replace(/^&gt;\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/gim, (_, kind) => {
+        const labels = { NOTE: '注', TIP: '提示', IMPORTANT: '重要', WARNING: '注意', CAUTION: '警告' };
+        return '<span class="note-callout-label">' + (labels[kind.toUpperCase()] || kind) + '</span>';
       })
-      .join('');
+      .replace(/^&gt;\s*#{1,6}\s+(.+)$/gm, '<span class="note-quote"><strong class="note-heading">$1</strong></span>')
+      .replace(/^&gt;\s?(.*)$/gm, '<span class="note-quote">$1</span>')
+      .replace(/^\s*---+\s*$/gm, '<hr class="note-hr">')
+      .replace(/^[ \t]{2,}[-*]\s+/gm, '    ◦ ')
+      .replace(/^[-*]\s+/gm, '• ')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    html = html.replace(
+      /^([ \t]*(?:[•◦]\s+)?)(?:(\u0000CODE(\d+)\u0000|[0-9a-f]{7,10})\s+)?(feat|fix|perf|refactor|docs|chore|ci|build|style|test|revert|新增|修复|优化|性能|重构|文档|维护|构建|样式|测试|回退|壮举|杂务|琐事)\s*[:：]\s*/gim,
+      (match, prefix, hash, codeIdx, type) => {
+        if (codeIdx !== undefined && !/^[0-9a-f]{7,10}$/i.test(codes[Number(codeIdx)] || '')) return match;
+        const [label, cls] = CONV_TYPES[type.toLowerCase()] || [type, 'conv-other'];
+        return prefix + (hash ? hash + ' ' : '') + '<span class="conv-tag ' + cls + '">' + label + '</span> ';
+      }
+    );
+    html = html.replace(/(<span class="conv-tag [^"]+">([^<]+)<\/span>) \2(?=[：:\s]|[\u4e00-\u9fff])/g, '$1 ');
+    html = linkifyUrls(html);
+    return html.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) =>
+      '<code class="inline-code">' + codes[Number(idx)] + '</code>'
+    );
   }
 
   function renderMarkdownTable(block) {
