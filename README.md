@@ -13,7 +13,7 @@ GitHub Star 项目动态双语看板与 Telegram 富消息推送
 用于跟踪个人 GitHub Star 项目的版本动态：每 3 小时自动抓取最新 Release，清洗噪音并规整排版，生成极简静态看板，同时将有价值的更新汇总推送到 Telegram。
 
 - **极简看板**：按更新时间倒序与时间分组浏览，支持深浅双主题、新更新提示、多维检索与单项目链接直达
-- **内容清洗**：自动过滤下载表、校验哈希、贡献者名单与冗余标签，保留代码块、语义微标与对比表格排版；双语仓库自动提取作者中文，纯英文仓库直接展示干净原文
+- **内容清洗与双语展示**：自动过滤下载表、校验哈希、贡献者名单与冗余标签，保留代码块、语义微标与对比表格排版；内置免配置的哔哩哔哩开源 `Index-Translate` 免费模型，默认翻译每个项目最近 3 个英文版本，保留「查看原文」折叠，异常时优雅回退清洗后的英文原文
 - **自动分类**：老项目沿用人工核对词表，新 Star 自动识别一级与高频二级分类，无需手工打理
 - **更新推送**：Telegram 仅做清爽的版本更新通知（倒序汇总、分类标签与一键直达看板/仓库），跳过高频自动构建并在夜间静音
 
@@ -36,7 +36,7 @@ GitHub Star 项目动态双语看板与 Telegram 富消息推送
 ### 抓取、清洗与双语展示
 
 - **低开销抓取**：通过 GitHub API 的 ETag 机制复用缓存，未更新的仓库不消耗配额；每轮自动清理已取消 Star 的仓库与孤立缓存，将 `state.json` 保持在紧凑体积。
-- **原文优先与双语拆分**：不对英文 Release 正文做低质量机器翻译，直接展示清洗排版后的干净原文；对作者自带中英双语的 Release 自动拆分出中文展示、原文折叠备用。新 Star 的一句话项目简介仍支持按需自动翻译。
+- **免费模型翻译与双语拆分**：默认调用哔哩哔哩开源 `Index-Translate` 免费公网接口（`https://index-translate.bilibili.com/v1`，免 API Key），主力 `Index-Translate-9B`、长文 `Index-Nailong-9B`、备选 `Index-Translate-35B-A3B`；仅翻译每个项目最近 3 个英文版本，并温和补翻存量，保留「查看原文」折叠；翻译失败或校验不通过时不回退劣质机翻，直接展示清洗后的英文原文。作者自带中英双语的 Release 自动拆分出中文展示、原文折叠备用，新 Star 的一句话简介同样由该模型翻译。
 
 ### 分类机制
 
@@ -53,13 +53,13 @@ GitHub Star 项目动态双语看板与 Telegram 富消息推送
 
 ### Actions Secrets
 
-在仓库 Settings → Secrets and variables → Actions 中按需配置（全部为可选，缺省时优雅降级）：
+翻译默认免配置，无需填写任何翻译相关 Secret；以下均为可选，缺省时优雅降级：
 
-| Secret | 说明 |
+| Secret / Variable | 说明 |
 | :--- | :--- |
-| `TRANSLATE_API_KEY` | 主翻译源密钥（可选，仅用于补译新 Star 项目的英文简介；默认 `https://api.life-pulse.io/v1`） |
-| `TRANSLATE_API_URL` | 自定义主翻译源地址（不填使用默认值） |
-| `DEEPL_API_KEY` | 兜底 DeepL 密钥（`:fx` 免费密钥自动走 `api-free.deepl.com`） |
+| `TRANSLATE_API_URL` | 自定义 OpenAI 兼容 SSE 翻译接口地址（留空或旧 `life-pulse.io` 自动改用默认 `https://index-translate.bilibili.com/v1`） |
+| `TRANSLATE_API_KEY` | 自定义接口所需密钥（默认 B 站公网接口无需提供且自动忽略，仅自定义接口时附带 `Authorization` 请求头） |
+| `TRANSLATE_MODEL` | 可选主翻译模型名（默认 `Index-Translate-9B`；长文优先 `Index-Nailong-9B`，备选 `Index-Translate-35B-A3B`） |
 | `TELEGRAM_BOT_TOKEN` | Telegram Bot Token（不填则跳过推送） |
 | `TELEGRAM_CHAT_ID` | 接收推送的 Chat ID（不填则跳过推送） |
 

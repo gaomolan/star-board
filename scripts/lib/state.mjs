@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { normalizeNote, simpleHash } from './text.mjs';
 
 export const DEFAULT_MAX_RELEASES_PER_REPO = 15;
+export const DEFAULT_MAX_TRANSLATED_RELEASES = 3;
 
 export function loadState(path) {
   const state = existsSync(path)
@@ -37,7 +38,11 @@ export function sortAndCapReleases(releases, maxReleases = DEFAULT_MAX_RELEASES_
 }
 
 // 自动清理已取消 Star 的仓库、超过上限的历史 Release 以及孤立翻译/摘要/Tag 缓存
-export function pruneState(state, activeFullNames, { maxReleases = DEFAULT_MAX_RELEASES_PER_REPO, now = Date.now() } = {}) {
+export function pruneState(state, activeFullNames, {
+  maxReleases = DEFAULT_MAX_RELEASES_PER_REPO,
+  maxTranslatedReleases = DEFAULT_MAX_TRANSLATED_RELEASES,
+  now = Date.now(),
+} = {}) {
   const activeSet = activeFullNames instanceof Set ? activeFullNames : new Set(activeFullNames);
   const stats = {
     removedRepos: 0,
@@ -50,6 +55,7 @@ export function pruneState(state, activeFullNames, { maxReleases = DEFAULT_MAX_R
   };
 
   const liveReleaseIds = new Set();
+  const liveTranslatedIds = new Set();
 
   for (const full of Object.keys(state.repos || {})) {
     if (!activeSet.has(full)) {
@@ -92,8 +98,12 @@ export function pruneState(state, activeFullNames, { maxReleases = DEFAULT_MAX_R
       for (const rel of rec.cachedReleases) {
         if (rel.id != null) liveReleaseIds.add(`rel:${rel.id}`);
       }
+      for (const rel of rec.cachedReleases.slice(0, Math.max(0, maxTranslatedReleases))) {
+        if (rel.id != null) liveTranslatedIds.add(`rel:${rel.id}`);
+      }
     } else if (rec.cachedLatest?.id != null) {
       liveReleaseIds.add(`rel:${rec.cachedLatest.id}`);
+      if (maxTranslatedReleases > 0) liveTranslatedIds.add(`rel:${rec.cachedLatest.id}`);
     }
   }
 
@@ -115,9 +125,11 @@ export function pruneState(state, activeFullNames, { maxReleases = DEFAULT_MAX_R
 
   for (const key of Object.keys(state.translations || {})) {
     if (key.startsWith('rel:')) {
-      // 不再对英文 Release 做机器翻译，统一清理历史 rel:* 机翻缓存（作者双语中文保留在 rel.authorZh）
-      delete state.translations[key];
-      stats.removedTranslations++;
+      // 仅保留活跃仓库最近 maxTranslatedReleases 个版本的翻译缓存，清理过期/取消 Star 的 rel:*
+      if (!liveTranslatedIds.has(key)) {
+        delete state.translations[key];
+        stats.removedTranslations++;
+      }
     } else if (key.startsWith('site-desc:')) {
       const repo = key.slice('site-desc:'.length);
       if (!activeSet.has(repo)) {

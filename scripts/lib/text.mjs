@@ -186,6 +186,8 @@ export function normalizeNote(s) {
 
   // 1) 再次清理译文或旧缓存中残留的 HTML 标签、下载表格、贡献者章节与完整变更链接
   t = stripSafeHtmlTags(t);
+  // 清理模型直译或保留的无意义孤立语种标题行（如 ## English / ## 英文 / ### 中文）
+  t = t.replace(/^\s*#{1,4}\s*(?:English|英文|简体中文|中文)\s*$/gim, '');
   t = t.replace(/^\|.*\|[ \t]*\n\|[\s\-|:]+\|[ \t]*\n(\|.*\|[ \t]*\n?)+/gm, (m) => {
     const header = m.split('\n')[0] || '';
     const isDlTable = /\.(apk|exe|msi|dmg|pkg|zip|tar\.gz|deb|rpm|appimage)(\s|\||$)/i.test(m) ||
@@ -358,7 +360,7 @@ export function languageProfile(text) {
 export function isChineseDominant(text) {
   if (!text || !String(text).trim()) return true;
   const { cjk, kana, otherForeign, en } = languageProfile(text);
-  if (kana >= 4) return false;
+  if (kana >= 4 && (cjk === 0 || kana / (cjk + kana) >= 0.08)) return false;
   if (cjk === 0) return en === 0 && otherForeign === 0;
   const foreign = en + otherForeign;
   if (foreign === 0) return true;
@@ -383,17 +385,20 @@ export function isMixedForTranslation(text) {
   return cjk >= 10 && cjk / Math.max(1, cjk + en) > 0.08;
 }
 
-// 翻译结果校验：防止翻译机原样返回、空输出或日文漏翻
+// 翻译结果校验：防止翻译机原样返回、空输出、日文漏翻、代码密集误杀与模型对话式废话
 export function isTranslationValid(src, zh) {
   if (!zh || !zh.trim()) return false;
-  if (zh.trim() === src.trim()) return false;
-  const zhHan = (zh.match(/\p{Script=Han}/gu) || []).length;
+  const z = zh.trim();
+  if (z === src.trim()) return false;
+  if (/^(?:好的[，,。！!]?\s*(?:请提供|请发送|我来)|请提供需要翻译|抱歉[，,。]?\s*(?:我无法|无法翻译|没有提供)|以下是(?:您的)?(?:翻译|译文)[：:]?\s*$)/i.test(z)) return false;
+  const zhHan = (z.match(/\p{Script=Han}/gu) || []).length;
   if (zhHan === 0) return false;
-  const zhKana = (zh.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu) || []).length;
+  const zhKana = (z.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu) || []).length;
   if (zhKana >= 6 && zhKana > zhHan * 0.25) return false;
-  const srcEn = (src.match(/[A-Za-z]/g) || []).length;
-  const zhEn = (zh.match(/[A-Za-z]/g) || []).length;
-  if (srcEn > 200 && zhEn > srcEn * 0.7) return false;
+  // 先剥离代码块、URL、命令、版本号、文件名等非自然语言 token，避免代码密集型高质量译文被误杀
+  const srcNlEn = (stripTechnicalTokens(src).match(/[A-Za-z]/g) || []).length;
+  const zhNlEn = (stripTechnicalTokens(z).match(/[A-Za-z]/g) || []).length;
+  if (srcNlEn > 120 && zhNlEn > srcNlEn * 0.72) return false;
   return true;
 }
 

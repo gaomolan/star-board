@@ -2,7 +2,7 @@
 /**
  * star-board 主构建脚本
  * 抓取 GitHub star 列表 -> 每个仓库最近 N 个 Release（含测试版区分）
- * -> 噪音过滤 + 双语拆分 + 智能主备翻译（含自动温和补翻）
+ * -> 噪音过滤 + 双语拆分 + B 站 Index-Translate 免费模型翻译（含自动温和补翻）
  * -> 裁剪并紧凑保存 state.json -> 生成精简静态站包 -> Telegram 汇总推送
  */
 import { appendFileSync } from 'node:fs';
@@ -10,7 +10,14 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createGitHubClient, pool } from './lib/github.mjs';
 import { buildSiteData, renderSite, serializeSiteData, writeSiteBundle } from './lib/site.mjs';
-import { DEFAULT_MAX_RELEASES_PER_REPO, loadState, pruneState, saveState, sortAndCapReleases } from './lib/state.mjs';
+import {
+  DEFAULT_MAX_RELEASES_PER_REPO,
+  DEFAULT_MAX_TRANSLATED_RELEASES,
+  loadState,
+  pruneState,
+  saveState,
+  sortAndCapReleases,
+} from './lib/state.mjs';
 import { cachedProjectSummary, curatedProjectSummary, prepareProjectSummaries } from './lib/summaries.mjs';
 import { buildTelegramDigest, filterTelegramProjects, isQuietHours, releasePushId, sendDigest } from './lib/telegram.mjs';
 import {
@@ -18,10 +25,19 @@ import {
   MAX_ZH_CHARS,
   cleanBody,
   isPrerelease,
+  isTranslationValid,
+  needsTranslation,
+  simpleHash,
   splitBilingual,
   stripDonation,
 } from './lib/text.mjs';
-import { createTranslator } from './lib/translate.mjs';
+import {
+  DEFAULT_API_URL,
+  DEFAULT_FALLBACK_MODEL,
+  DEFAULT_LONG_MODEL,
+  DEFAULT_MODEL,
+  createTranslator,
+} from './lib/translate.mjs';
 
 export {
   buildSiteData,
@@ -44,10 +60,15 @@ const MAX_RELEASES = Math.max(1, parseInt(process.env.MAX_RELEASES_PER_REPO || S
 const TEST_LIMIT = parseInt(process.env.TEST_LIMIT || '0', 10);
 const CONCURRENCY = 5;
 
-const T_API_URL = process.env.TRANSLATE_API_URL || 'https://api.life-pulse.io/v1';
-const T_API_KEY = process.env.TRANSLATE_API_KEY || '';
-const T_MODEL = process.env.TRANSLATE_MODEL || 'tencent/Hy-MT2-30B-A3B';
-const DEEPL_KEY = process.env.DEEPL_API_KEY || '';
+const rawApiUrl = (process.env.TRANSLATE_API_URL || '').trim();
+const T_API_URL = (!rawApiUrl || /life-pulse\.io/i.test(rawApiUrl)) ? DEFAULT_API_URL : rawApiUrl;
+// 默认 B 站公网接口免 Key，忽略旧 Secret 防止历史第三方密钥被意外发送
+const T_API_KEY = /index-translate\.bilibili\.com/i.test(T_API_URL) ? '' : (process.env.TRANSLATE_API_KEY || '');
+const T_MODEL = process.env.TRANSLATE_MODEL || DEFAULT_MODEL;
+const T_LONG_MODEL = process.env.TRANSLATE_LONG_MODEL || DEFAULT_LONG_MODEL;
+const T_FALLBACK_MODEL = process.env.TRANSLATE_FALLBACK_MODEL || DEFAULT_FALLBACK_MODEL;
+const MAX_TRANSLATED_RELEASES = Math.max(0, parseInt(process.env.MAX_TRANSLATED_RELEASES_PER_REPO || String(DEFAULT_MAX_TRANSLATED_RELEASES), 10));
+const TRANSLATE_BACKFILL_LIMIT = Math.max(0, parseInt(process.env.TRANSLATE_BACKFILL_LIMIT || '15', 10));
 const TG_TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const TG_CHAT = process.env.TELEGRAM_CHAT_ID || '';
 const TG_USE_RICH = process.env.TG_USE_RICH !== '0';
@@ -69,7 +90,8 @@ async function main() {
     apiUrl: T_API_URL,
     apiKey: T_API_KEY,
     model: T_MODEL,
-    deeplKey: DEEPL_KEY,
+    longModel: T_LONG_MODEL,
+    fallbackModel: T_FALLBACK_MODEL,
   });
 
   const isFirstRun = Object.keys(state.repos).length === 0;
@@ -147,9 +169,10 @@ async function main() {
           if (tm) rawBody = tm;
         }
         const cleaned = cleanBody(rawBody);
-        const bi = splitBilingual(cleaned);
-        const authorZh = bi ? bi.zh.slice(0, MAX_BODY_CHARS) : '';
-        const body = (bi ? bi.en : cleaned).slice(0, MAX_BODY_CHARS);
+        // normalizeNote 会清理孤立语言头，先对原文尝试双语拆分以保留 ## English 结构
+        const bi = splitBilingual(rawBody) || splitBilingual(cleaned);
+        const authorZh = bi ? cleanBody(bi.zh).slice(0, MAX_BODY_CHARS) : '';
+        const body = (bi ? cleanBody(bi.en) : cleaned).slice(0, MAX_BODY_CHARS);
         releases.push({
           id: L.id,
           tag: L.tag_name,
@@ -204,8 +227,9 @@ async function main() {
   });
   console.log(`ETag 缓存命中 ${etagHits} 次（304，不消耗配额）`);
 
-  // 3. 判定新增 + 整理 Release 正文（仅使用作者自带中文，纯英文直接保留清洗后原文，不做机器翻译）
+  // 3. 判定新增 + 整理 Release 正文（作者自带中文直接用，其余进入后续翻译管线）
   const fresh = [];
+  const newFulls = new Set();
 
   for (const r of results) {
     if (r.__error) {
@@ -241,7 +265,7 @@ async function main() {
         const tm = await gh.getTagMessage(r.full, L.tag, state);
         if (tm) {
           const cleaned = cleanBody(tm);
-          const bi = splitBilingual(cleaned);
+          const bi = splitBilingual(tm) || splitBilingual(cleaned);
           if (bi) {
             L.authorZh = bi.zh.slice(0, MAX_BODY_CHARS);
             L.body = bi.en.slice(0, MAX_BODY_CHARS);
@@ -271,17 +295,89 @@ async function main() {
       lang: r.lang,
       desc: r.desc,
     };
-    if (isNew) fresh.push({ ...r, zh: r.zh });
+    if (isNew) {
+      fresh.push({ ...r, zh: r.zh });
+      newFulls.add(r.full);
+    }
   }
 
   console.log(`新增 ${fresh.length} 条`);
 
-  // 4. 补齐项目简介 + 清理过期/已取消 Star 状态并保存紧凑 state.json
   const okResults = results.filter((r) => !r.__error);
+
+  // 4. 先补齐项目一句话中文简介，供 Release Notes 翻译时做领域消歧
   await prepareProjectSummaries(okResults, state, { translateSmart, ghClient: gh, concurrency: CONCURRENCY });
 
+  // 5. Release Notes 翻译：每项目最近 MAX_TRANSLATED_RELEASES 个版本 + 温和存量补翻
+  let translatedNow = 0;
+  let cacheHits = 0;
+  let pendingBackfill = 0;
+  if (MAX_TRANSLATED_RELEASES > 0) {
+    const freshByFull = new Map(fresh.map((r) => [r.full, r]));
+    const queue = [];
+
+    for (const r of okResults) {
+      const repoName = r.full.split('/')[1] || r.full;
+      const releases = r.releases || [];
+      for (let idx = 0; idx < Math.min(MAX_TRANSLATED_RELEASES, releases.length); idx++) {
+        const L = releases[idx];
+        if (L.authorZh || !needsTranslation(L.body)) continue;
+        const tKey = `rel:${L.id}`;
+        const hit = state.translations[tKey];
+        if (hit && hit.hash === simpleHash(L.body) && isTranslationValid(L.body, hit.zh)) {
+          const zh = hit.zh.slice(0, MAX_ZH_CHARS);
+          L.zh = zh;
+          if (idx === 0) {
+            r.zh = zh;
+            const f = freshByFull.get(r.full);
+            if (f) f.zh = zh;
+          }
+          cacheHits++;
+          continue;
+        }
+        queue.push({
+          priority: (idx === 0 && newFulls.has(r.full)) ? 0 : (idx === 0 ? 1 : 2),
+          publishedAt: Date.parse(L.published_at || '') || 0,
+          r, L, idx, tKey,
+          context: { repoFull: r.full, repoName, summary: r.summary, lang: r.lang },
+        });
+      }
+    }
+
+    queue.sort((a, b) => a.priority - b.priority || b.publishedAt - a.publishedAt);
+    const NEW_RELEASE_CAP = 30;
+    let newUsed = 0;
+    let backfillUsed = 0;
+    for (const item of queue) {
+      if (item.priority === 0) {
+        if (newUsed >= NEW_RELEASE_CAP) continue;
+        newUsed++;
+      } else {
+        if (backfillUsed >= TRANSLATE_BACKFILL_LIMIT) continue;
+        backfillUsed++;
+      }
+      const res = await translateSmart(state, item.tKey, item.L.body, `${item.r.full} ${item.L.tag}`, item.context);
+      if (res?.zh) {
+        const zh = res.zh.slice(0, MAX_ZH_CHARS);
+        item.L.zh = zh;
+        if (item.idx === 0) {
+          item.r.zh = zh;
+          const f = freshByFull.get(item.r.full);
+          if (f) f.zh = zh;
+        }
+        translatedNow++;
+      }
+    }
+    pendingBackfill = queue.length - (newUsed + backfillUsed);
+  }
+  console.log(`Release 翻译：新译 ${translatedNow} 条，缓存命中 ${cacheHits} 条，剩余待补 ${pendingBackfill} 条`);
+
+  // 6. 清理过期/已取消 Star 状态并保存紧凑 state.json
   if (TEST_LIMIT === 0) {
-    const gc = pruneState(state, activeFullNames, { maxReleases: MAX_RELEASES });
+    const gc = pruneState(state, activeFullNames, {
+      maxReleases: MAX_RELEASES,
+      maxTranslatedReleases: MAX_TRANSLATED_RELEASES,
+    });
     console.log(
       `状态清理：移除取消 Star ${gc.removedRepos} 个，裁剪历史 Release ${gc.trimmedReleases} 条，清理孤立译文 ${gc.removedTranslations} 条`
     );
@@ -289,13 +385,13 @@ async function main() {
   saveState(STATE_PATH, state);
   console.log(`已写入紧凑 ${STATE_PATH}`);
 
-  // 5. 生成精简静态网站打包目录（由工作流原子推送至 gh-pages）
+  // 7. 生成精简静态网站打包目录（由工作流原子推送至 gh-pages）
   const siteData = buildSiteData(okResults, fresh, startedAt);
   const siteFiles = serializeSiteData(siteData);
   writeSiteBundle(SITE_OUT_DIR, { repoSlug: REPO_SLUG, siteFiles });
   console.log(`已生成静态站资源到 ${SITE_OUT_DIR}/（data.json ${(Buffer.byteLength(siteFiles['data.json']) / 1024).toFixed(1)} KB）`);
 
-  // 6. Telegram 推送（正式版 + 测试版，跳过高频 nightly/canary 自动构建与已推送项）
+  // 8. Telegram 推送（正式版 + 测试版，跳过高频 nightly/canary 自动构建与已推送项）
   const { eligible, skippedCommitOnly, skippedNoisy, skippedDuplicate } = filterTelegramProjects(fresh, state, {
     pushCommitOnly: PUSH_COMMIT_ONLY,
     skipNoisy: SKIP_NOISY_TG,
@@ -326,7 +422,7 @@ async function main() {
     console.log(`Telegram 跳过 ${fresh.length} 条（重复 ${skippedDuplicate} / 仅提交 ${skippedCommitOnly} / 高频构建 ${skippedNoisy}）`);
   }
 
-  // 7. 在 GitHub Actions 运行页输出简洁战报，一眼查看运行健康度与待复核新分类
+  // 9. 在 GitHub Actions 运行页输出简洁战报，一眼查看运行健康度与待复核新分类
   const summaryFile = process.env.GITHUB_STEP_SUMMARY;
   if (summaryFile) {
     const reviewItems = siteData.all.filter((item) => item.primary === 'other').map((item) => `\`${item.full}\``);
@@ -335,6 +431,7 @@ async function main() {
       '',
       `- 监控仓库：**${okResults.length}** 个（ETag 304 命中 **${etagHits}** 次）`,
       `- 本轮新增：**${fresh.length}** 条`,
+      `- 翻译统计：本轮新译 **${translatedNow}** 条 / 缓存命中 **${cacheHits}** 条 / 剩余待补 **${pendingBackfill}** 条`,
       `- Telegram 推送：**${pushedCount}** 条（跳过高频构建 ${skippedNoisy} / 仅提交 ${skippedCommitOnly} / 重复 ${skippedDuplicate}）`,
       `- 站点首屏数据：\`data.json\` **${(Buffer.byteLength(siteFiles['data.json']) / 1024).toFixed(1)} KB**`,
       reviewItems.length ? `- 待复核分类（归入「其他」）：${reviewItems.join('、')}` : '- 分类健康度：全部项目均已命中明确业务分类',

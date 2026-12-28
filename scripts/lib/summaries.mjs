@@ -59,7 +59,11 @@ async function updateProjectSummary(project, state, { translateSmart, ghClient }
 
   const short = shortProjectDescription(source);
   const translated = short && !isChineseDominant(short) && translateSmart
-    ? await translateSmart(state, `site-desc:${project.full}`, short, `${project.full}/site-desc`)
+    ? await translateSmart(state, `site-desc:${project.full}`, short, `${project.full}/site-desc`, {
+      kind: 'summary',
+      repoFull: project.full,
+      repoName: project.full.split('/')[1] || project.full,
+    })
     : null;
   const summary = translated ? shortProjectDescription(plainProjectDescription(translated.zh)) : short;
   const retry = !summary || (!translated && !isChineseDominant(short));
