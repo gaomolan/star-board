@@ -30,6 +30,14 @@ const latest = {
     ' * 单空格列表条目',
     '- [新增]拦截广告域名',
     '- [iOS] 平台专项优化',
+    '- `已更改` 回收站多选逻辑统一',
+    '- **修复源码模式键入 ` ``` ` 回车闪退**，支持 ```` ```markmap ```` 卡片',
+    '',
+    '模块变更：',
+    '- luci-app-ssr-plus：版本升至 v198.9',
+    '- ci：为发布标签构建并发布 NetBird 和 LuCI',
+    '- netbird：更新至 0.86.1',
+    '- xray-core：复用 UPX 输出',
     '',
     '```bash',
     '# 刷新 DNS 缓存',
@@ -346,7 +354,7 @@ try {
       assert.ok((await note.locator('.inline-code').allTextContents()).includes('dns --fast'), '行内反引号应渲染为轻代码标签');
       assert.deepEqual(
         await note.locator('strong code.inline-code').allTextContents(),
-        ['dns-tool', 'old-tool'],
+        ['dns-tool', 'old-tool', '```'],
         '加粗包裹的行内代码应正确渲染'
       );
       assert.doesNotMatch(await note.textContent(), /\*\*/, '不应泄露裸 **');
@@ -393,12 +401,19 @@ try {
         return tag ? tag.textContent + '|' + tag.nextSibling.textContent.split('\n')[0] : '';
       });
       assert.equal(bracketTag, '新增| 拦截广告域名', '[新增]紧贴正文应渲染标签并恒保留单空格');
-      assert.equal(await note.locator('.conv-tag').count(), 10, '[iOS] 平台标签不应误判为变更类型标签');
+      assert.equal(await note.locator('.conv-tag').count(), 11, '[iOS] 平台标签与模块名列表中的 ci 不应误判为变更类型标签');
       assert.deepEqual(
         await note.locator('.conv-tag').allTextContents(),
-        ['修复', '新增', '新增', '修复', '维护', '修复', '语言', '新增', 'CI', '新增'],
-        'scope、译名与中括号标签应统一映射为 2 字中文或 CI'
+        ['修复', '新增', '新增', '修复', '维护', '修复', '语言', '新增', 'CI', '新增', '变更'],
+        'scope、译名、中括号与反引号状态标签应统一映射为 2 字中文或 CI'
       );
+      const codeTexts = await note.locator('.inline-code').allTextContents();
+      assert.ok(codeTexts.includes('```'), '` ``` ` 应渲染为包含三个反引号的单枚行内代码');
+      assert.ok(codeTexts.includes('```markmap'), '多反引号代码跨度应正确渲染');
+      assert.ok(codeTexts.every((t) => t.trim().length > 0), '不应产生空白行内代码框');
+      assert.match(await note.textContent(), /• ci：为发布标签构建并发布 NetBird 和 LuCI/, '模块名列表中的 ci：应保持原样而非转成孤立徽章');
+      assert.equal(await releases.first().locator('summary time').textContent(), '2026-12-09 12:00 UTC+8', '完整时间戳应置于版本摘要栏内');
+      assert.equal(await releases.first().locator('.release-meta-bar time').count(), 0, '展开内容区不应重复显示第二个时间戳');
       assert.deepEqual(
         await note.locator('em').allTextContents(),
         ['(Android、iOS)', '本次更新由 Claude 协作完成'],

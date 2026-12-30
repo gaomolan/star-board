@@ -30,9 +30,8 @@
   --beta-bg: rgba(229, 147, 58, 0.10);
   --beta-fg: #fbbf24;
   --beta-border: rgba(229, 147, 58, 0.28);
-  --code-bg: rgba(56, 189, 248, 0.12);
-  --code-fg: #7dd3fc;
-  --code-border: rgba(56, 189, 248, 0.30);
+  --code-bg: rgba(224, 130, 95, 0.11);
+  --code-fg: #e28c6c;
   --codeblock-bg: #0c0d0f;
   --tok-accent: #e0825f;
   --tok-cmt: #7e848f;
@@ -77,9 +76,8 @@
   --beta-bg: #ffedd5;
   --beta-fg: #b45309;
   --beta-border: #fdba74;
-  --code-bg: #e0f2fe;
-  --code-fg: #0369a1;
-  --code-border: #7dd3fc;
+  --code-bg: rgba(174, 71, 36, 0.08);
+  --code-fg: #a34322;
   --codeblock-bg: #edf0f5;
   --tok-accent: #ae4724;
   --tok-cmt: #596170;
@@ -926,7 +924,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .sheet-rel > summary::before { content: "▸"; color: var(--subtle); font-size: 11px; }
 .sheet-rel[open] > summary::before { content: "▾"; color: var(--accent); }
 .sheet-rel > summary time {
-  margin-inline-start: auto;
+  margin-inline-start: 2px;
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--subtle);
@@ -936,17 +934,10 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .release-meta-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 6px 10px;
-  padding-top: 8px;
-}
-.release-meta-bar time {
-  margin-inline-start: 0;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--subtle);
-  font-variant-numeric: tabular-nums;
+  padding-top: 6px;
 }
 .note-lang-switch {
   display: inline-flex;
@@ -1047,27 +1038,28 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
   justify-content: center;
   min-width: 36px;
   padding: 0 6px;
+  margin-inline-end: 4px;
   border-radius: 4px;
   font-size: 11px;
   font-weight: 600;
-  line-height: 1.6;
-  vertical-align: 1px;
-  border: 1px solid var(--line);
-  background: var(--subtle-bg);
+  line-height: 1.42;
+  vertical-align: 0.5px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
   color: var(--muted);
 }
 .conv-feat {
-  background: var(--stable-bg);
+  background: transparent;
   border-color: var(--stable-border);
   color: var(--stable-fg);
 }
 .conv-fix {
-  background: var(--beta-bg);
+  background: transparent;
   border-color: var(--beta-border);
   color: var(--beta-fg);
 }
 .conv-perf, .conv-refactor {
-  background: var(--accent-soft);
+  background: transparent;
   border-color: var(--accent-border);
   color: var(--accent);
 }
@@ -1097,9 +1089,8 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 }
 .note-table tr:last-child td { border-bottom: 0; }
 .inline-code {
-  padding: 0.08em 0.42em;
+  padding: 0.1em 0.42em;
   border-radius: 4px;
-  border: 1px solid var(--code-border);
   background: var(--code-bg);
   color: var(--code-fg);
   font: 500 0.86em/1.4 var(--mono);

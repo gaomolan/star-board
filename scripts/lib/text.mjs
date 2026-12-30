@@ -262,7 +262,7 @@ export function stripNoise(s) {
   t = t.replace(/!\[([^\]\n]*)\]\([^)\n]+\)/g, '');
   t = t.replace(/\[\s*\]\([^)\n]+\)/g, '');
   // 4) 语言切换导航行（如 [简体中文](...) · [繁体中文](...)）
-  t = t.replace(/^\s*(?:\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語)\]?(?:\([^)\n]*\))?\s*[·|/]\s*){1,4}\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語)\]?(?:\([^)\n]*\))?\s*$/gim, '');
+  t = t.replace(/^\s*(?:\*{0,2}\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語|한국어|Español|Deutsch|Français|Русский|Türkçe|Italiano|Português(?:\s*\([^)\n]+\))?|Tiếng Việt|Polski|Nederlands|العربية|فارسی|Bahasa Indonesia)\]?(?:\([^)\n]*\))?\*{0,2}\s*[·|/]\s*){1,20}\*{0,2}\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語|한국어|Español|Deutsch|Français|Русский|Türkçe|Italiano|Português(?:\s*\([^)\n]+\))?|Tiếng Việt|Polski|Nederlands|العربية|فارسی|Bahasa Indonesia)\]?(?:\([^)\n]*\))?\*{0,2}\s*$/gim, '');
   // 5) 引用式链接定义：[label]: https://...
   t = t.replace(/^\s*\[[^\]\n]+\]:\s*https?:\/\/\S+\s*$/gm, '');
   // 6) 内联链接只留文本：[text](url) -> text（支持一层嵌套方括号，如 @[dependabot[bot]](...)），[text][ref] -> text
@@ -483,7 +483,7 @@ export function normalizeNote(s) {
       /(?:官方下载|下载地址|下载链接|安装包|\bdownload\b|\binstaller\b|\bchecksum\b|\bsha256\b)/i.test(header);
     return isDlTable ? '' : m;
   });
-  t = t.replace(/^\s*(?:\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語)\]?(?:\([^)\n]*\))?\s*[·|/]\s*){1,4}\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語)\]?(?:\([^)\n]*\))?\s*$/gim, '');
+  t = t.replace(/^\s*(?:\*{0,2}\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語|한국어|Español|Deutsch|Français|Русский|Türkçe|Italiano|Português(?:\s*\([^)\n]+\))?|Tiếng Việt|Polski|Nederlands|العربية|فارسی|Bahasa Indonesia)\]?(?:\([^)\n]*\))?\*{0,2}\s*[·|/]\s*){1,20}\*{0,2}\[?(?:简体中文|繁体中文|繁體中文|中文|English|日本語|한국어|Español|Deutsch|Français|Русский|Türkçe|Italiano|Português(?:\s*\([^)\n]+\))?|Tiếng Việt|Polski|Nederlands|العربية|فارسی|Bahasa Indonesia)\]?(?:\([^)\n]*\))?\*{0,2}\s*$/gim, '');
   t = t.replace(/^#{1,6}\s*\*{0,2}(?:\b(?:new\s+)?contributors?\b|thanks\s+to\s+our\s+contributors|(?:新|首次)?贡献者)\*{0,2}\s*\n[\s\S]*?(?=^#{1,6}\s|\s*$)/gim, '');
   t = stripThanksSection(t);
   t = t.replace(/^\s*\*?\*?(?:full changelog|完整变更记录|完整变更|完整更新日志|完整改动)\*?\*?\s*(?:[:：]?\s*(?:https?:\/\/\S+|v?\d[\w.-]*\.\.\.v?\d[\w.-]*))?\s*$/gim, '');
@@ -506,8 +506,9 @@ export function normalizeNote(s) {
     });
     const restoreCodes = (s) => s.replace(/\u0000NCODE(\d+)\u0000/g, (_, idx) => codes[Number(idx)]);
 
-    // 清理 emoji 剥离后残余的不可见修饰符
+    // 清理 emoji 剥离后残余的不可见修饰符与正文行首 GitHub emoji 短码（如 :warning:）
     l = l.replace(/[\u200D\uFE0F\u20E3]/g, '');
+    l = l.replace(/^([ \t]*(?:[-*•]\s+)?):[a-z0-9_+-]{2,24}:[ \t]+/i, '$1');
     // 清理翻译后的 GitHub 自动提交元数据行
     if (/^\s*源码提交\s*[:：]\s*[0-9a-f]{40}\s*$/i.test(l)) return '';
     // 收敛标题多余空格（如 "###  错误修复"）与残留空文本链接
@@ -607,13 +608,14 @@ function chineseSideOfBilingualHeading(line) {
   const m = hm || lm;
   if (!m) return null;
   const [, prefix, a, b] = m;
+  if (/[（(][^）)]*$/.test(a)) return null;
   const head = hm ? `${prefix} ` : prefix;
   const tail = lm ? '**' : '';
   const aHan = countHan(a), bHan = countHan(b), aEn = countEn(a), bEn = countEn(b);
-  const aCN = aHan >= 2 && aHan * 2 >= aEn;
-  const bCN = bHan >= 2 && bHan * 2 >= bEn;
-  if (aCN && !bCN && bEn >= 3) return `${head}${a}${tail}`;
-  if (bCN && !aCN && aEn >= 3) return `${head}${b}${tail}`;
+  const aCN = aHan >= 2 && (bHan === 0 || aHan * 2 >= aEn);
+  const bCN = bHan >= 2 && (aHan === 0 || bHan * 2 >= bEn);
+  if (aCN && bHan === 0 && bEn >= 3) return `${head}${a}${tail}`;
+  if (bCN && aHan === 0 && aEn >= 3) return `${head}${b}${tail}`;
   return null;
 }
 

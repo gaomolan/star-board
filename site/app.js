@@ -517,20 +517,27 @@
   const CONV_TYPES = {
     feat: ['新增', 'conv-feat'],
     feature: ['新增', 'conv-feat'],
+    added: ['新增', 'conv-feat'],
     新增: ['新增', 'conv-feat'],
+    已新增: ['新增', 'conv-feat'],
     功能新增: ['新增', 'conv-feat'],
     新功能: ['新增', 'conv-feat'],
     壮举: ['新增', 'conv-feat'],
     fix: ['修复', 'conv-fix'],
+    fixed: ['修复', 'conv-fix'],
     修复: ['修复', 'conv-fix'],
+    已修复: ['修复', 'conv-fix'],
     错误修复: ['修复', 'conv-fix'],
     问题修复: ['修复', 'conv-fix'],
     缺陷修复: ['修复', 'conv-fix'],
     perf: ['优化', 'conv-perf'],
+    improved: ['优化', 'conv-perf'],
     优化: ['优化', 'conv-perf'],
+    已优化: ['优化', 'conv-perf'],
     性能: ['优化', 'conv-perf'],
     性能优化: ['优化', 'conv-perf'],
     改进: ['优化', 'conv-perf'],
+    已改进: ['优化', 'conv-perf'],
     refactor: ['重构', 'conv-refactor'],
     重构: ['重构', 'conv-refactor'],
     docs: ['文档', 'conv-docs'],
@@ -541,6 +548,8 @@
     琐事: ['维护', 'conv-other'],
     清理: ['维护', 'conv-other'],
     移除: ['维护', 'conv-other'],
+    已移除: ['维护', 'conv-other'],
+    removed: ['维护', 'conv-other'],
     ci: ['CI', 'conv-other'],
     build: ['构建', 'conv-other'],
     构建: ['构建', 'conv-other'],
@@ -556,20 +565,30 @@
     语言: ['语言', 'conv-other'],
     调整: ['变更', 'conv-other'],
     变更: ['变更', 'conv-other'],
+    已变更: ['变更', 'conv-other'],
+    已更改: ['变更', 'conv-other'],
+    changed: ['变更', 'conv-other'],
   };
   const BRACKET_CONV = {
-    新增: '新增', 修复: '修复', 改进: '优化', 优化: '优化',
+    新增: '新增', 已新增: '新增', 修复: '修复', 已修复: '修复',
+    改进: '优化', 已改进: '优化', 优化: '优化', 已优化: '优化',
     清理: '维护', 调整: '变更', 重构: '重构', 安全: '安全',
-    变更: '变更', 移除: '维护',
+    变更: '变更', 已变更: '变更', 已更改: '变更', 移除: '维护', 已移除: '维护',
   };
+  const BACKTICK_CONV = new Set([
+    '新增', '已新增', '修复', '已修复', '优化', '已优化', '改进', '已改进',
+    '变更', '已变更', '已更改', '移除', '已移除', 'added', 'fixed', 'changed', 'improved', 'removed',
+  ]);
   const CONV_TYPE_RE = Object.keys(CONV_TYPES).sort((a, b) => b.length - a.length).join('|');
   const HASH_LINE_RE = /^([ \t]*(?:[•◦]\s+)?)(?:\u0000CODE(\d+)\u0000|([0-9a-f]{7,10}))(?![0-9a-f])[ \t]+/gim;
   const CONV_LINE_RE = new RegExp(
     '^([ \\t]*(?:[•◦]\\s+)?(?:<span class="commit-hash">[0-9a-f]{7,10}<\\/span>\\s+)?)' +
     '(?:(\\u0000CODE(\\d+)\\u0000|(?=[0-9a-f]*\\d)[0-9a-f]{7,10})\\s+)?' +
-    '(' + CONV_TYPE_RE + ')(?:\\([^)\\n]+\\))?\\s*[:：]\\s*', 'gim'
+    '(' + CONV_TYPE_RE + ')(?:\\([^)\\n]+\\))?\\s*[:：]\\s*', 'i'
   );
-  const BRACKET_LINE_RE = /^([ \t]*(?:[•◦]\s+)?(?:<span class="commit-hash">[0-9a-f]{7,10}<\/span>\s+)?)\[(新增|修复|改进|优化|清理|调整|重构|安全|变更|移除)\][ \t]*/gm;
+  const MODULE_PREFIX_RE = /^[ \t]*[•◦]\s+[a-z][a-z0-9._/-]{1,32}\s*[:：]/i;
+  const BRACKET_LINE_RE = /^([ \t]*(?:[•◦]\s+)?(?:<span class="commit-hash">[0-9a-f]{7,10}<\/span>\s+)?)\[(已?(?:新增|修复|改进|优化|变更|移除)|已更改|清理|调整|重构|安全)\][ \t]*/gm;
+  const BACKTICK_CONV_RE = /^([ \t]*(?:[•◦]\s+)?(?:<span class="commit-hash">[0-9a-f]{7,10}<\/span>\s+)?)\u0000CODE(\d+)\u0000[ \t]+/gm;
   const CONV_DEDUP_RE = /(<span class="conv-tag [^"]+">(新增|修复|优化|重构|维护|清理|调整)<\/span>) \2(?:了)?(?:[：:][ \t]*|[ \t]+|(?![的中后时前器])(?=[\u4e00-\u9fffA-Za-z0-9\u0000「“]))/g;
 
   function shortUrlLabel(href) {
@@ -600,14 +619,93 @@
     });
   }
 
+  function extractInlineCodes(escapedText, codes) {
+    // Support author shorthand like ` ``` ` (single backtick wrapping spaced multi-backticks)
+    const pre = escapedText.replace(/`[ \t]+(`{2,})[ \t]+`/g, (_, ticks) => {
+      const idx = codes.push(ticks) - 1;
+      return '\u0000CODE' + idx + '\u0000';
+    });
+    let out = '';
+    let i = 0;
+    while (i < pre.length) {
+      if (pre[i] !== '`') { out += pre[i++]; continue; }
+      let n = 0;
+      while (i + n < pre.length && pre[i + n] === '`') n++;
+      let j = i + n;
+      let close = -1;
+      while (j < pre.length && pre[j] !== '\n') {
+        if (pre[j] === '`') {
+          let m = 0;
+          while (j + m < pre.length && pre[j + m] === '`') m++;
+          if (m === n) { close = j; break; }
+          j += m;
+          continue;
+        }
+        j++;
+      }
+      if (close > i + n) {
+        let inner = pre.slice(i + n, close);
+        const validMulti = n === 1 || inner.includes('`');
+        if (validMulti) {
+          if (inner.length >= 2 && inner.startsWith(' ') && inner.endsWith(' ') && /[^ ]/.test(inner)) {
+            inner = inner.slice(1, -1);
+          }
+          if (inner.trim()) {
+            const idx = codes.push(inner) - 1;
+            out += '\u0000CODE' + idx + '\u0000';
+            i = close + n;
+            continue;
+          }
+        }
+      }
+      out += pre.slice(i, i + n);
+      i += n;
+    }
+    return out;
+  }
+
+  function applyConvLineTags(html, codes) {
+    const lines = html.split('\n');
+    const isBullet = (line) => /^[ \t]*[•◦]\s+/.test(line);
+    const convertLine = (line) => line.replace(CONV_LINE_RE, (match, prefix, hash, codeIdx, type) => {
+      if (codeIdx !== undefined &&
+          (!/^[0-9a-f]{7,10}$/i.test(codes[Number(codeIdx)] || '') || !/\d/.test(codes[Number(codeIdx)]))) {
+        return match;
+      }
+      const [label, cls] = CONV_TYPES[type.toLowerCase()] || [type, 'conv-other'];
+      return prefix + (hash ? '<span class="commit-hash">' + hash + '</span> ' : '') +
+        '<span class="conv-tag ' + cls + '">' + label + '</span> ';
+    });
+    for (let i = 0; i < lines.length;) {
+      if (!isBullet(lines[i])) {
+        lines[i] = convertLine(lines[i]);
+        i++;
+        continue;
+      }
+      let end = i;
+      while (end < lines.length && isBullet(lines[end])) end++;
+      let skipModuleList = false;
+      if (end - i >= 3) {
+        let convHits = 0;
+        let moduleHits = 0;
+        for (let k = i; k < end; k++) {
+          if (CONV_LINE_RE.test(lines[k])) convHits++;
+          else if (MODULE_PREFIX_RE.test(lines[k])) moduleHits++;
+        }
+        skipModuleList = moduleHits > convHits;
+      }
+      if (!skipModuleList) {
+        for (let k = i; k < end; k++) lines[k] = convertLine(lines[k]);
+      }
+      i = end;
+    }
+    return lines.join('\n');
+  }
+
   function formatInlineSegment(text) {
     const codes = [];
     const urls = [];
-    let html = escape(text)
-      .replace(/`([^`\n]+)`/g, (_, code) => {
-        const idx = codes.push(code) - 1;
-        return '\u0000CODE' + idx + '\u0000';
-      })
+    let html = extractInlineCodes(escape(text), codes)
       .replace(/https?:\/\/[^\s<>"'）】，。；！？]+/g, (raw) => {
         const idx = urls.push(raw) - 1;
         return '\u0000URL' + idx + '\u0000';
@@ -618,8 +716,8 @@
         const labels = { NOTE: '注', TIP: '提示', IMPORTANT: '重要', WARNING: '注意', CAUTION: '警告' };
         return '<span class="note-callout-label">' + (labels[kind.toUpperCase()] || kind) + '</span>';
       })
-      .replace(/^&gt;\s*#{1,6}\s+(.+)$/gm, '<span class="note-quote"><strong class="note-heading">$1</strong></span>')
-      .replace(/^&gt;\s?(.*)$/gm, '<span class="note-quote">$1</span>')
+      .replace(/^(?:&gt;[ \t]*)+#{1,6}\s+(.+)$/gm, '<span class="note-quote"><strong class="note-heading">$1</strong></span>')
+      .replace(/^(?:&gt;[ \t]*)+(.*)$/gm, '<span class="note-quote">$1</span>')
       .replace(/^\s*---+\s*$/gm, '<hr class="note-hr">')
       .replace(/^[ \t]{2,}[-*]\s+/gm, '    ◦ ')
       .replace(/^[ \t]?[-*]\s+/gm, '• ')
@@ -631,17 +729,15 @@
       if (!/^[0-9a-f]{7,10}$/i.test(hash || '') || !/\d/.test(hash)) return match;
       return prefix + '<span class="commit-hash">' + hash + '</span> ';
     });
-    html = html.replace(CONV_LINE_RE, (match, prefix, hash, codeIdx, type) => {
-      if (codeIdx !== undefined &&
-          (!/^[0-9a-f]{7,10}$/i.test(codes[Number(codeIdx)] || '') || !/\d/.test(codes[Number(codeIdx)]))) {
-        return match;
-      }
-      const [label, cls] = CONV_TYPES[type.toLowerCase()] || [type, 'conv-other'];
-      return prefix + (hash ? '<span class="commit-hash">' + hash + '</span> ' : '') +
-        '<span class="conv-tag ' + cls + '">' + label + '</span> ';
-    });
+    html = applyConvLineTags(html, codes);
     html = html.replace(BRACKET_LINE_RE, (match, prefix, raw) => {
       const [label, cls] = CONV_TYPES[BRACKET_CONV[raw]] || [BRACKET_CONV[raw], 'conv-other'];
+      return prefix + '<span class="conv-tag ' + cls + '">' + label + '</span> ';
+    });
+    html = html.replace(BACKTICK_CONV_RE, (match, prefix, codeIdx) => {
+      const raw = (codes[Number(codeIdx)] || '').trim();
+      if (!BACKTICK_CONV.has(raw.toLowerCase())) return match;
+      const [label, cls] = CONV_TYPES[raw.toLowerCase()] || [raw, 'conv-other'];
       return prefix + '<span class="conv-tag ' + cls + '">' + label + '</span> ';
     });
     html = html.replace(CONV_DEDUP_RE, '$1 ');
@@ -683,9 +779,9 @@
 
   function releaseText(text) {
     return convergeBlockNewlines(String(text || '')
-      .split(/(```[^\n]*\n[\s\S]*?```)/g)
+      .split(/(^[ \t]*```[^\n]*\n[\s\S]*?^[ \t]*```[ \t]*$)/gm)
       .map((segment) => {
-        const match = segment.match(/^```[^\n]*\n([\s\S]*?)```$/);
+        const match = segment.match(/^[ \t]*```[^\n]*\n([\s\S]*?)^[ \t]*```[ \t]*$/m);
         if (match) return '<pre class="code-block" tabindex="0" role="region" aria-label="代码块"><code>' +
           highlightCodeBlock(match[1].replace(/\n$/, '')) + '</code></pre>';
         return formatInlineText(segment);
@@ -717,22 +813,23 @@
   }
 
   function applyLoadedNote(details, release) {
-    const bar = details.querySelector('.release-meta-bar');
-    bar?.querySelector('.note-lang-switch')?.remove();
-    if (hasBilingualNote(release)) bar?.insertAdjacentHTML('beforeend', renderLangSwitch());
+    const content = details.querySelector('.release-content');
+    content?.querySelector('.release-meta-bar')?.remove();
+    if (hasBilingualNote(release)) {
+      content?.insertAdjacentHTML('afterbegin', '<div class="release-meta-bar">' + renderLangSwitch() + '</div>');
+    }
     const slot = details.querySelector('.note-slot');
     if (slot) slot.innerHTML = renderNote(release);
   }
 
   function renderRelease(release, index) {
     const exact = dateTime.format(new Date(release.published_at));
-    const shortTime = '<time datetime="' + escape(release.published_at) + '">' + exact.slice(0, 10) + '</time>';
     const fullTime = '<time datetime="' + escape(release.published_at) + '">' + exact + ' UTC+8</time>';
     const url = httpsUrl(release.release_url);
-    const metaBar = '<div class="release-meta-bar">' + fullTime + (hasBilingualNote(release) ? renderLangSwitch() : '') + '</div>';
+    const metaBar = hasBilingualNote(release) ? '<div class="release-meta-bar">' + renderLangSwitch() + '</div>' : '';
     const note = release.hasNote ? '<div class="release-note" data-note>正在加载发布说明…</div>' : renderNote(release);
     return '<details class="sheet-rel" name="release-history" data-version="' + escape(release.tag) + '"' + (index === 0 ? ' open' : '') + '>' +
-      '<summary>' + versionTagBadge(release.tag) + versionBadge(release) + shortTime + '</summary>' +
+      '<summary>' + versionTagBadge(release.tag) + versionBadge(release) + fullTime + '</summary>' +
       '<div class="release-content">' + metaBar + '<div class="note-slot">' + note + '</div>' +
       (url ? '<a class="sheet-link" href="' + escape(url) + '" target="_blank" rel="noopener">查看原始 Release ↗</a>' : '') +
       '</div></details>';

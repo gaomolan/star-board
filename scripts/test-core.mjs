@@ -1470,6 +1470,20 @@ assert.equal(
   }], [], new Date('2026-12-09T05:30:00Z'));
   assert.equal(fallback.all[0].releases[0].zh, null, '纯英文安装包列表不应作为中文译文缓存');
   assert.equal(fallback.all[0].releases[0].body, 'Install package', '回退后应展示清洗后的原文');
+
+  const passwallAndArgus = normalizeNote([
+    '**简体中文** · 繁體中文 · **English** · Español · Deutsch · 日本語 · 한국어 · Français · Русский · Türkçe · Português (Brasil) · Italiano',
+    '',
+    '### OpenWrtAction —— 集成 Passwall 的 CI 固件 / Ready-to-use firmware with Passwall',
+    '- 支持官方 OpenWrt 固件，刷入即用，提供稳定的多协议分流能力与在线升级支持。',
+    ':warning: 请将 /path/to/package 替换为实际下载的软件包路径。',
+    '### eBPF 透明入站（Linux / Android）',
+    '- 放行的私有网段自动从路由中排除。',
+  ].join('\n'));
+  assert.doesNotMatch(passwallAndArgus, /Español|Português/, '多语种切换导航行应整行清理');
+  assert.match(passwallAndArgus, /### OpenWrtAction —— 集成 Passwall 的 CI 固件\n/, '含英文专有名词的双语标题应收窄为中文侧');
+  assert.doesNotMatch(passwallAndArgus, /Ready-to-use|:warning:/, '英文镜像侧与正文 :warning: 短码应清理');
+  assert.match(passwallAndArgus, /### eBPF 透明入站（Linux \/ Android）/, '括号内平台斜杠不应被误判为双语标题');
 }
 
 console.log('核心单元测试通过：中文判定、译文质检、噪音清洗、双语拆分、nightly 过滤、状态裁剪 GC、数据瘦身、排版精修与 B 站 SSE 翻译管线');
