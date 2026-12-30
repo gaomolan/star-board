@@ -92,7 +92,7 @@ function classifyProject(full, desc, lang, topics = [], aliases = []) {
   else if (/mihomo|clash|sing.?box|shadowsocks|v2ray|xray|hysteria|edgetunnel/.test(text)) primary = 'proxy';
   else if (/openwrt|immortalwrt|\becmp\b|tcp\s*source\s*port/.test(text) && !/mihomo|clash|sing.?box|shadowsocks|v2ray|xray|hysteria|passwall|edgetunnel|proxy/.test(text)) primary = 'network';
   else if (/proxy|vpn|passwall|network|dns|tunnel|代理|网络工具|域名解析/.test(text)) primary = 'network';
-  else if (/android system|system enhancement|permission|appops|shizuku|xposed|patcher|location spoof|系统管理|权限管理|系统增强|定位模拟/.test(text)) primary = 'system';
+  else if (/android system|system enhancement|permission|appops|shizuku|dhizuku|xposed|lsposed|lspatch|npatch|magisk|kernelsu|zygisk|thanox|patcher|location spoof|系统管理|权限管理|系统增强|定位模拟/.test(text)) primary = 'system';
   else if (/framework|library|sdk|api client|developer tool|debugger|compiler|programming language|开发框架|开发库|调试工具|开发工具/.test(text)) primary = 'dev';
   else if (/browser|浏览器/.test(text)) primary = 'efficiency';
   else if (/android|system|permission|device management|设备管理|系统工具/.test(text)) primary = 'system';
@@ -187,8 +187,8 @@ function inferSecondary(primary, text, topicText, tags) {
       return undefined;
     case 'system':
       if (/spoof|location|gps|定位/.test(text)) return '模拟定位';
-      if (/shizuku|appops|permission|权限/.test(text)) return '权限';
-      if (/xposed|lsposed|magisk|npatch|模块|界面|电池/.test(text)) return '模块与增强';
+      if (/xposed|lsposed|lspatch|npatch|magisk|kernelsu|zygisk|appops|thanox|模块|界面|电池/.test(text)) return '模块与增强';
+      if (/shizuku|dhizuku|permission|权限/.test(text)) return '权限';
       if (/file manager|files|文件管理/.test(text)) return '文件管理';
       if (/system|设备控制|进程监控|应用检查|任务栏|菜单|工具/.test(text)) return '系统工具';
       return undefined;

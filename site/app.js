@@ -143,7 +143,7 @@
     themeButton.querySelector('[data-icon="sun"]').toggleAttribute('hidden', !dark);
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
-    if (themeColorMeta) themeColorMeta.content = dark ? '#08090a' : '#e4e7ec';
+    if (themeColorMeta) themeColorMeta.content = dark ? '#090a0b' : '#fcfcfd';
     if (colorSchemeMeta) colorSchemeMeta.content = dark ? 'dark' : 'light';
     return dark;
   }
@@ -422,9 +422,13 @@
 
   function formatDisplayTag(tag) {
     const s = String(tag || '');
-    if (s.length <= 24) return s;
-    const short = s.replace(/(?:[.\-_]\d{9,}(?:[.\-_]\d+)?(?:[.\-_]g?[0-9a-f]{7,16})?|[.\-_]g[0-9a-f]{7,16})$/, '');
-    return short.length >= 6 ? short : s;
+    if (s.length <= 22) return s;
+    let short = s.replace(/(?:[.\-_]\d{9,}(?:[.\-_]\d+)?(?:[.\-_]g?[0-9a-f]{7,16})?|[.\-_]g[0-9a-f]{7,16})$/, '');
+    if (short.length > 22) {
+      const stripped = short.replace(/^[a-z0-9][a-z0-9._-]*?-(?=(?:(?:alpha|beta|rc|nightly|canary|stable|dev|preview)[.\-_])?v?\d+\.\d+)/i, '');
+      if (stripped.length >= 4 && stripped.length < short.length) short = stripped;
+    }
+    return short.length >= 4 ? short : s;
   }
 
   function versionTagBadge(tag) {
@@ -441,7 +445,7 @@
       ? '<span class="new-badge" aria-label="上次访问后有新更新">新</span>'
       : '';
     const version = latest
-      ? versionBadge(latest) + category + versionTagBadge(latest.tag) +
+      ? category + versionTagBadge(latest.tag) +
         '<time class="' + freshnessClass(latest.published_at) + '" datetime="' + escape(latest.published_at) +
         '" title="最近更新：' + escape(exactDate(latest.published_at)) + '">' + ago(latest.published_at) + '</time>'
       : '<span class="no-release">暂无 Release</span>' + category;
@@ -824,7 +828,7 @@
 
   function renderRelease(release, index) {
     const exact = dateTime.format(new Date(release.published_at));
-    const fullTime = '<time datetime="' + escape(release.published_at) + '">' + exact + ' UTC+8</time>';
+    const fullTime = '<time datetime="' + escape(release.published_at) + '">' + exact + '</time>';
     const url = httpsUrl(release.release_url);
     const metaBar = hasBilingualNote(release) ? '<div class="release-meta-bar">' + renderLangSwitch() + '</div>' : '';
     const note = release.hasNote ? '<div class="release-note" data-note>正在加载发布说明…</div>' : renderNote(release);

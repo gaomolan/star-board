@@ -67,7 +67,7 @@ const ciNightly = {
   zh: '中文 CI 构建说明。', body: 'CI nightly build notes'
 };
 const ciNightlyOld = {
-  tag: 'v0.7.0-nightly.20261228', prerelease: true, published_at: '2026-10-09T03:30:00Z',
+  tag: 'autogpt-platform-beta-v0.12.28', prerelease: true, published_at: '2026-10-09T03:30:00Z',
   url: 'https://example.com/releases/ci-nightly-old',
   zh: '历史中文 CI 说明。', body: 'Historical CI notes'
 };
@@ -191,8 +191,9 @@ try {
         assert.equal(await cards.first().getAttribute('aria-haspopup'), 'dialog', '非分屏卡片应声明 aria-haspopup="dialog"');
       }
       assert.equal(await page.title(), 'Star 动态看板', '列表页标题应为默认标题');
-      assert.match(await cards.first().textContent(), /^dns-tool.*1,200.*测试版.*v2-beta.1.*1 小时前/);
-      assert.deepEqual(await cards.first().locator('.pc-meta .badge').allTextContents(), ['测试版', '网络检测', 'v2-beta.1']);
+      assert.match(await cards.first().textContent(), /^dns-tool.*1,200.*v2-beta.1.*1 小时前/);
+      assert.deepEqual(await cards.first().locator('.pc-meta .badge').allTextContents(), ['网络检测', 'v2-beta.1'], '首页卡片不展示正式版/测试版，保留分类与版本号');
+      assert.equal(await cards.first().locator('.badge-stable, .badge-beta').count(), 0, '首页卡片不应渲染版本类型标记');
       assert.equal(await cards.nth(1).locator('.pc-head strong').textContent(), 'another');
       assert.equal(await page.locator('.pc-owner').count(), 0, '卡片不应显示作者名');
       assert.equal(await cards.first().locator('.pc-title strong').textContent(), 'dns-tool');
@@ -214,20 +215,30 @@ try {
         const s = getComputedStyle(document.documentElement);
         return ['--fresh-recent', '--fresh-mid', '--fresh-stale'].map((k) => s.getPropertyValue(k).trim());
       });
-      assert.deepEqual(await freshVars(), ['#5cc993', '#d6a15c', '#7e848f'], '深色主题时间着色变量');
-      assert.equal(await recentTime.evaluate((el) => getComputedStyle(el).color), 'rgb(92, 201, 147)');
+      assert.deepEqual(await freshVars(), ['#aeb5c2', '#878e9b', '#7c8390'], '深色主题克制灰度时间层级变量');
+      assert.equal(await recentTime.evaluate((el) => getComputedStyle(el).color), 'rgb(174, 181, 194)');
       const tokVars = () => page.evaluate(() => {
         const s = getComputedStyle(document.documentElement);
         return ['--tok-accent', '--tok-cmt'].map((k) => s.getPropertyValue(k).trim());
       });
-      assert.deepEqual(await tokVars(), ['#e0825f', '#7e848f'], '深色代码块暖橙克制双色变量');
+      assert.deepEqual(await tokVars(), ['#e0825f', '#7c8390'], '深色代码块暖橙克制双色变量');
       await page.locator('#themeToggle').click();
       assert.equal(await page.locator('meta[name="color-scheme"]').getAttribute('content'), 'light', '浅色主题应同步 color-scheme');
-      assert.deepEqual(await freshVars(), ['#146c35', '#9a4606', '#596170'], '浅色主题时间着色变量');
-      assert.equal(await recentTime.evaluate((el) => getComputedStyle(el).color), 'rgb(20, 108, 53)');
-      assert.deepEqual(await tokVars(), ['#ae4724', '#596170'], '浅色代码块暖橙克制双色变量');
+      assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#fcfcfd', '浅色主题应同步 theme-color');
+      const lightSurfaces = await page.evaluate(() => {
+        const s = getComputedStyle(document.documentElement);
+        return ['--bg', '--surface', '--sheet-bg', '--scrollbar-thumb'].map((k) => s.getPropertyValue(k).trim());
+      });
+      assert.deepEqual(lightSurfaces, ['#fcfcfd', '#f4f5f7', '#f8f9fb', '#848d9d'], '浅色主题应保持清晰纸白内容层与柔和中性导航层');
+      assert.deepEqual(await freshVars(), ['#3b4252', '#575f6e', '#5c6473'], '浅色主题克制灰度时间层级变量');
+      assert.equal(await recentTime.evaluate((el) => getComputedStyle(el).color), 'rgb(59, 66, 82)');
+      assert.deepEqual(await tokVars(), ['#ae4724', '#5c6473'], '浅色代码块暖橙克制双色变量');
       await page.locator('#themeToggle').click();
       assert.equal(await page.locator('meta[name="color-scheme"]').getAttribute('content'), 'dark', '切回深色应同步 color-scheme');
+      assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#090a0b', '切回深色应同步 theme-color');
+      if (isSplit) {
+        assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollbarGutter), 'auto', '桌面分屏 html 不应保留多余滚动条留白槽');
+      }
 
       // 自定义排序面板交互（焦点隔离、方向键导航与焦点归还）
       await page.locator('#sortBtn').click();
@@ -349,7 +360,7 @@ try {
       const releases = detailRoot.locator('.sheet-rel');
       assert.equal(await releases.count(), 3);
       assert.equal(await releases.first().getAttribute('open'), '');
-      assert.match(await releases.first().textContent(), /2026-12-09 12:00 UTC\+8.*中文发布说明/);
+      assert.match(await releases.first().textContent(), /v2-beta\.1.*测试版.*2026-12-09 12:00.*中文发布说明/);
       const note = releases.first().locator('.release-note');
       assert.ok((await note.locator('.inline-code').allTextContents()).includes('dns --fast'), '行内反引号应渲染为轻代码标签');
       assert.deepEqual(
@@ -412,7 +423,13 @@ try {
       assert.ok(codeTexts.includes('```markmap'), '多反引号代码跨度应正确渲染');
       assert.ok(codeTexts.every((t) => t.trim().length > 0), '不应产生空白行内代码框');
       assert.match(await note.textContent(), /• ci：为发布标签构建并发布 NetBird 和 LuCI/, '模块名列表中的 ci：应保持原样而非转成孤立徽章');
-      assert.equal(await releases.first().locator('summary time').textContent(), '2026-12-09 12:00 UTC+8', '完整时间戳应置于版本摘要栏内');
+      assert.equal(await releases.first().locator('summary .badge-beta').textContent(), '测试版', '详情页应保留版本类型标记');
+      assert.equal(await releases.first().locator('summary time').textContent(), '2026-12-09 12:00', '详情时间戳应省略 UTC+8 并置于版本摘要栏内');
+      const summarySizes = await releases.first().locator('summary').evaluate((el) => ({
+        ver: getComputedStyle(el.querySelector('.version-mono')).fontSize,
+        time: getComputedStyle(el.querySelector('time')).fontSize,
+      }));
+      assert.equal(summarySizes.time, summarySizes.ver, '详情时间戳字号应与版本号字号一致');
       assert.equal(await releases.first().locator('.release-meta-bar time').count(), 0, '展开内容区不应重复显示第二个时间戳');
       assert.deepEqual(
         await note.locator('em').allTextContents(),
@@ -503,11 +520,15 @@ try {
       const ciCardTag = cards.nth(2).locator('.pc-meta .version-mono');
       assert.equal(await ciCardTag.textContent(), 'v0.7.0-nightly.20261229', '卡片超长 CI 版本号应显示精简版');
       assert.equal(await ciCardTag.getAttribute('title'), longCiTag, '卡片 title 应保留完整原始 tag');
+      assert.equal(await ciCardTag.evaluate((el) => getComputedStyle(el).display), 'block', '版本号标签作为 flex 子项应块化为 block 而非 flex，保证省略号生效');
       const ciSummaryTag = detailRoot.locator('.sheet-rel > summary .version-mono').first();
       assert.equal(await ciSummaryTag.textContent(), 'v0.7.0-nightly.20261229', '详情超长 CI 版本号应显示精简版');
       assert.equal(await ciSummaryTag.getAttribute('title'), longCiTag, '详情 title 应保留完整原始 tag');
       const ciHistory = detailRoot.locator('.sheet-rel').nth(1);
-      assert.equal(await ciHistory.getAttribute('data-version'), 'v0.7.0-nightly.20261228', '历史版本应保留原始 data-version');
+      assert.equal(await ciHistory.getAttribute('data-version'), 'autogpt-platform-beta-v0.12.28', '历史版本应保留原始 data-version');
+      const prefixedTag = ciHistory.locator('summary .version-mono');
+      assert.equal(await prefixedTag.textContent(), 'beta-v0.12.28', '带冗余前缀的超长标签应剥离前缀保留真实版本号');
+      assert.equal(await prefixedTag.getAttribute('title'), 'autogpt-platform-beta-v0.12.28', '精简前缀标签的 title 应保留原始完整 tag');
       await ciHistory.locator('summary').click();
       await ciHistory.locator('.note-lang-switch').waitFor();
       assert.match(await ciHistory.locator('.release-note').textContent(), /历史中文 CI 说明/, '点击历史版本应按原始 data-version 正常加载');

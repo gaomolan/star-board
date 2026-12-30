@@ -56,8 +56,9 @@ async function updateProjectSummary(project, state, { translateSmart, ghClient }
   state.siteSummaries ||= {};
   const cached = state.siteSummaries[project.full];
   const plainDesc = plainProjectDescription(description);
-  const needsRefresh = (cached?.v || 0) < PROMPT_VERSION
-    && (!isChineseDominant(plainDesc) || needsSummaryRefinement(plainDesc));
+  const cachedSummaryBroken = Boolean(cached?.summary && /…|\.{3}/.test(cached.summary));
+  const needsRefresh = cachedSummaryBroken || ((cached?.v || 0) < PROMPT_VERSION
+    && (!isChineseDominant(plainDesc) || needsSummaryRefinement(plainDesc)));
   if (cached?.description === description && cached.refreshAfter > Date.now() && !needsRefresh) {
     return cached.summary;
   }
@@ -106,8 +107,21 @@ async function updateProjectSummary(project, state, { translateSmart, ghClient }
     : null;
   // 旧版缓存刷新失败时保留原简介与旧版本号，避免空白并留待下轮重试
   if (!translated && !isZh && needsRefresh && cached?.summary) return cached.summary;
-  const summary = translated
-    ? shortProjectDescription(plainProjectDescription(translated.zh))
+  let finalZh = translated ? plainProjectDescription(translated.zh) : '';
+  if (finalZh && !shouldRefine && needsSummaryRefinement(finalZh) && translateSmart) {
+    const refined = await translateSmart(state, `site-desc-refine:${project.full}`, finalZh, `${project.full}/site-desc-refine`, {
+      kind: 'summary-refine',
+      repoFull: project.full,
+      repoName: project.full.split('/')[1] || project.full,
+      lang: project.lang,
+      category,
+      categoryKey: cat.primary,
+      topics: project.topics,
+    }, { forceRefresh: Boolean(needsRefresh) });
+    if (refined?.zh) finalZh = plainProjectDescription(refined.zh);
+  }
+  const summary = finalZh
+    ? shortProjectDescription(finalZh)
     : shortProjectDescription(source);
   const retry = !summary || (!translated && (!isZh || shouldRefine));
   const refreshDays = retry ? 1 : usesReadme ? 7 : 365;

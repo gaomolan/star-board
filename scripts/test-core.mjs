@@ -1484,6 +1484,11 @@ assert.equal(
   assert.match(passwallAndArgus, /### OpenWrtAction —— 集成 Passwall 的 CI 固件\n/, '含英文专有名词的双语标题应收窄为中文侧');
   assert.doesNotMatch(passwallAndArgus, /Ready-to-use|:warning:/, '英文镜像侧与正文 :warning: 短码应清理');
   assert.match(passwallAndArgus, /### eBPF 透明入站（Linux \/ Android）/, '括号内平台斜杠不应被误判为双语标题');
+
+  const phoneboxLong = 'phonebox 将旧安卓手机变为 Windows、Linux 和 macOS 的桌面控制面板与触控台，提供 160 多个小组件和 35 个模板，涵盖 PC 状态、AI 编码配额与会话、媒体、智能家居与自动化功能，支持 25 种语言。';
+  const cutSummary = shortProjectDescription(phoneboxLong);
+  assert.ok(cutSummary.endsWith('…') && !cutSummary.includes('智能家…'), `中文长简介截断应在分句标点收口，不得半截切词：${cutSummary}`);
+  assert.equal(cutSummary, 'phonebox 将旧安卓手机变为 Windows、Linux 和 macOS 的桌面控制面板与触控台，提供 160 多个小组件和 35 个模板，涵盖 PC 状态、AI 编码配额与会话、媒体…');
 }
 
 console.log('核心单元测试通过：中文判定、译文质检、噪音清洗、双语拆分、nightly 过滤、状态裁剪 GC、数据瘦身、排版精修与 B 站 SSE 翻译管线');

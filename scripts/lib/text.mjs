@@ -1000,5 +1000,13 @@ export function shortProjectDescription(text) {
   const sentence = text.match(/^.+?(?:[。！？](?=\s*.)|[.!?](?=\s))/)?.[0] || text;
   if (sentence.length <= 100) return sentence;
   const cut = sentence.slice(0, 99);
-  return (/\p{Script=Han}/u.test(cut) ? cut : cut.replace(/\s+\S*$/, '')) + '…';
+  if (/\p{Script=Han}/u.test(cut)) {
+    const clause = Math.max(
+      cut.lastIndexOf('；'), cut.lastIndexOf('，'), cut.lastIndexOf('：'),
+      cut.lastIndexOf('、'), cut.lastIndexOf('; '), cut.lastIndexOf(', ')
+    );
+    if (clause >= 45) return cut.slice(0, clause).replace(/[，、；：,:;\s]+$/, '') + '…';
+    return cut + '…';
+  }
+  return cut.replace(/\s+\S*$/, '') + '…';
 }

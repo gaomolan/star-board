@@ -69,6 +69,8 @@ const newStarCases = [
   ['togg53192-cmd/jailbreaks', 'ai', '提示词'],
   ['Ikaleio/dubias', 'ai', '模型'],
   ['Water-Run/deepseek-harness-uncensored', 'ai', '提示词'],
+  ['1zumiii/AppOpsNext', 'system', '模块与增强'],
+  ['sunilxsk/lockperm', 'system', '模块与增强'],
 ];
 for (const [full, primary, secondary] of newStarCases) {
   const repo = repos[full];
@@ -76,6 +78,18 @@ for (const [full, primary, secondary] of newStarCases) {
   const result = classifyProject(full, repo.desc || '', repo.lang || '', repo.topics || []);
   assert.equal(result.primary, primary, `${full} 预期一级分类 ${primary}，实际为 ${result.primary}`);
   assert.equal(result.secondary, secondary, `${full} 预期二级分类 ${secondary}，实际为 ${result.secondary}`);
+}
+
+// 验证未人工标注的安卓玩机模块能自动归入「系统 / 模块与增强」，纯权限基础设施归入「系统 / 权限」
+for (const [full, desc, expectedSecondary] of [
+  ['example/my-kernelsu-mod', 'KernelSU and Zygisk module for Android enhancement', '模块与增强'],
+  ['example/lsposed-perm-guard', 'LSPosed module for Android app permission isolation', '模块与增强'],
+  ['example/appops-helper', 'Modern Android AppOps manager powered by Shizuku', '模块与增强'],
+  ['example/dhizuku-core', 'Share Android device owner permission via Dhizuku API', '权限'],
+]) {
+  const res = classifyProject(full, desc, 'Kotlin', ['android']);
+  assert.equal(res.primary, 'system', `${full} 应自动识别为 system`);
+  assert.equal(res.secondary, expectedSecondary, `${full} 应自动归入 ${expectedSecondary}`);
 }
 
 // 精选分类表与精选简介表不得残留已取消 Star 的死条目（大小写不敏感）
