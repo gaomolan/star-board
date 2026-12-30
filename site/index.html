@@ -4,10 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090a">
+<meta name="color-scheme" content="dark">
+<script>
+try {
+  var theme = localStorage.getItem('star-board-theme');
+  document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+  document.querySelector('meta[name="color-scheme"]').content = theme === 'light' ? 'light' : 'dark';
+  if (theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#e4e7ec';
+} catch (e) {
+  document.documentElement.dataset.theme = 'dark';
+}
+</script>
 <title>Star 动态看板</title>
 <link rel="stylesheet" href="./app.css">
 </head>
 <body>
+<a class="skip-link" href="#feedMain">跳至项目列表</a>
+<div class="scroll-sentinel" id="scrollSentinel" aria-hidden="true"></div>
+<div class="scroll-sentinel scroll-sentinel-far" id="toTopSentinel" aria-hidden="true"></div>
 <div id="feed" class="app-shell">
   <header class="topbar" id="topbar">
     <div class="brand-block">
@@ -36,18 +50,20 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       </button>
     </div>
-    <label class="search" id="searchWrap">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" aria-label="搜索项目名称、简介、语言或标签" placeholder="搜索" autocomplete="off" disabled>
-      <kbd class="search-kbd" aria-hidden="true">/</kbd>
-    </label>
+    <search class="search-region">
+      <label class="search" id="searchWrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" aria-label="搜索项目名称、简介、语言或标签" placeholder="搜索" autocomplete="off" disabled>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </label>
+    </search>
   </header>
   <div class="workspace">
     <aside class="cat-rail" id="catRail" aria-label="分类导航">
       <div class="cat-rail-head">分类</div>
       <nav class="cat-rail-list" id="catRailList"></nav>
     </aside>
-    <main class="main" id="feedMain">
+    <main class="main" id="feedMain" tabindex="-1">
       <section class="feed-panel" aria-labelledby="feedTitle">
         <div class="feed-panel-head">
           <h2 id="feedTitle"><svg class="feed-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>项目动态</span></h2>
@@ -95,7 +111,11 @@
             <h2 id="detailTitle"></h2>
             <p id="detailMeta" class="sheet-meta" hidden></p>
             <p id="detailDesc" hidden></p>
-            <a id="detailRepo" target="_blank" rel="noopener">打开仓库 ↗</a>
+            <p id="detailDescRaw" class="sheet-desc-raw" hidden></p>
+            <div class="sheet-head-actions">
+              <a id="detailRepo" target="_blank" rel="noopener">打开仓库 ↗</a>
+              <button class="desc-toggle" id="detailDescToggle" type="button" aria-expanded="false" hidden>原描述</button>
+            </div>
           </div>
           <button class="icon-btn" id="detailClose" type="button" aria-label="关闭详情" title="关闭详情 (Esc)">✕</button>
         </div>
@@ -115,13 +135,17 @@
   </div>
   <div class="picker-menu-body" id="pickerList" role="listbox"></div>
 </div>
-<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle" closedby="any">
   <div class="sheet-head">
     <div class="sheet-head-info">
       <h2 id="sheetTitle"></h2>
       <p id="sheetMeta" class="sheet-meta" hidden></p>
       <p id="sheetDesc" hidden></p>
-      <a id="sheetRepo" target="_blank" rel="noopener">打开仓库 ↗</a>
+      <p id="sheetDescRaw" class="sheet-desc-raw" hidden></p>
+      <div class="sheet-head-actions">
+        <a id="sheetRepo" target="_blank" rel="noopener">打开仓库 ↗</a>
+        <button class="desc-toggle" id="sheetDescToggle" type="button" aria-expanded="false" hidden>原描述</button>
+      </div>
     </div>
     <button class="icon-btn" id="sheetClose" type="button" aria-label="关闭详情" autofocus>✕</button>
   </div>

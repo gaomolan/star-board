@@ -3,6 +3,7 @@
   'use strict';
 
   const PAGE_SIZE = 20;
+  const PAGE_TITLE = 'Star 动态看板';
   const LAST_VISIT_KEY = 'star-board-last-visit';
   const CHECK_SVG = '<svg class="picker-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
   const STAR_SVG = '<svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.55 5.17 5.7.83-4.12 4.02.97 5.68L12 16.52 6.9 19.2l.97-5.68-4.12-4.02 5.7-.83L12 3.5Z"/></svg>';
@@ -15,12 +16,17 @@
   });
   const starCount = new Intl.NumberFormat('zh-CN');
   const byId = (id) => document.getElementById(id);
+  const feed = byId('feed');
+  const feedMain = byId('feedMain');
   const topbar = byId('topbar');
   const toTop = byId('toTop');
+  const scrollSentinel = byId('scrollSentinel');
+  const toTopSentinel = byId('toTopSentinel');
   const search = byId('q');
   const searchToggle = byId('searchToggle');
   const themeButton = byId('themeToggle');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
   const categoryBtn = byId('categoryBtn');
   const sortBtn = byId('sortBtn');
   const pickerBackdrop = byId('pickerBackdrop');
@@ -67,17 +73,29 @@
     // Ignore storage errors in restricted environments.
   }
 
-  function updateScrollUI() {
-    const y = window.scrollY;
-    topbar?.classList.toggle('is-scrolled', y > 4);
-    if (toTop) toTop.hidden = y < 420;
+  window.addEventListener('scroll', () => {
     if (activePicker && window.innerWidth >= 600) positionPickerPopover();
+  }, { passive: true });
+  if ('IntersectionObserver' in window && scrollSentinel && toTopSentinel) {
+    new IntersectionObserver(([entry]) => {
+      topbar?.classList.toggle('is-scrolled', !entry.isIntersecting);
+    }).observe(scrollSentinel);
+    new IntersectionObserver(([entry]) => {
+      if (toTop) toTop.hidden = entry.isIntersecting;
+    }).observe(toTopSentinel);
+  } else {
+    const updateScrollUI = () => {
+      const y = window.scrollY;
+      topbar?.classList.toggle('is-scrolled', y > 4);
+      if (toTop) toTop.hidden = y < 420;
+    };
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
   }
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
-  updateScrollUI();
   toTop?.addEventListener('click', () => {
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    if (document.activeElement === toTop) feedMain?.focus({ preventScroll: true });
   });
 
   function setMobileSearchOpen(open) {
@@ -126,6 +144,7 @@
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
     if (themeColorMeta) themeColorMeta.content = dark ? '#08090a' : '#e4e7ec';
+    if (colorSchemeMeta) colorSchemeMeta.content = dark ? 'dark' : 'light';
     return dark;
   }
   themeButton.addEventListener('click', () => {
@@ -138,12 +157,29 @@
       // Keep the selected theme for the current page.
     }
   });
+  window.addEventListener('storage', (event) => {
+    if (event.key !== 'star-board-theme') return;
+    document.documentElement.dataset.theme = event.newValue === 'light' ? 'light' : 'dark';
+    updateThemeButton();
+  });
   updateThemeButton();
   themeButton.hidden = false;
 
   const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
+
+  function isEnglishDominant(text) {
+    const value = String(text || '');
+    const chinese = (value.match(/[\u3400-\u9fff]/g) || []).length;
+    const latin = (value.match(/[A-Za-z]/g) || []).length;
+    return latin > chinese;
+  }
+  function setEnglishLang(el, text) {
+    if (!el) return;
+    if (isEnglishDominant(text)) el.setAttribute('lang', 'en');
+    else el.removeAttribute('lang');
+  }
 
   function httpsUrl(value) {
     try {
@@ -163,6 +199,17 @@
     if (days < 30) return days + ' 天前';
     if (days < 365) return Math.floor(days / 30) + ' 个月前';
     return Math.floor(days / 365) + ' 年前';
+  }
+
+  function freshnessClass(ts) {
+    const elapsedDays = (Date.now() - Date.parse(ts)) / 86400000;
+    if (!Number.isFinite(elapsedDays) || elapsedDays > 365) return 'fresh-stale';
+    return elapsedDays <= 30 ? 'fresh-recent' : 'fresh-mid';
+  }
+
+  function exactDate(ts) {
+    const ms = Date.parse(ts);
+    return Number.isFinite(ms) ? dateTime.format(new Date(ms)).slice(0, 10) : '';
   }
 
   function timeBucket(ts) {
@@ -260,6 +307,7 @@
     pickerBackdrop.hidden = true;
     pickerMenu.hidden = true;
     document.documentElement.classList.remove('picker-open');
+    if (feed) feed.inert = false;
     if (restoreFocus) trigger.focus({ preventScroll: true });
   }
 
@@ -293,11 +341,13 @@
 
     pickerBackdrop.hidden = false;
     pickerMenu.hidden = false;
+    if (feed) feed.inert = true;
     if (window.innerWidth < 600) {
       document.documentElement.classList.add('picker-open');
     }
     positionPickerPopover();
     const selectedEl = pickerList.querySelector('.picker-option.is-selected') || pickerList.querySelector('.picker-option');
+    selectedEl?.focus({ preventScroll: true });
     selectedEl?.scrollIntoView({ block: 'nearest' });
   }
 
@@ -305,6 +355,20 @@
   sortBtn.addEventListener('click', () => openPicker('sort'));
   pickerBackdrop.addEventListener('click', () => closePicker(true));
   pickerClose.addEventListener('click', () => closePicker(true));
+  pickerList.addEventListener('keydown', (event) => {
+    const options = [...pickerList.querySelectorAll('.picker-option')];
+    if (!options.length) return;
+    const index = options.indexOf(document.activeElement);
+    let next = -1;
+    if (event.key === 'ArrowDown') next = Math.min(options.length - 1, index + 1);
+    else if (event.key === 'ArrowUp') next = Math.max(0, index <= 0 ? 0 : index - 1);
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = options.length - 1;
+    else return;
+    event.preventDefault();
+    options[next].focus({ preventScroll: true });
+    options[next].scrollIntoView({ block: 'nearest' });
+  });
   pickerList.addEventListener('click', (event) => {
     const option = event.target.closest('.picker-option');
     if (!option || !activePicker) return;
@@ -330,6 +394,7 @@
   function clearDesktopDetail() {
     activeProject = null;
     activeCard = null;
+    document.title = PAGE_TITLE;
     if (detailView) detailView.hidden = true;
     if (detailEmpty) detailEmpty.hidden = false;
     updateSelectedCardHighlight();
@@ -337,6 +402,10 @@
   }
 
   window.addEventListener('resize', () => {
+    cards.querySelectorAll('.pcard').forEach((card) => {
+      if (isDesktopSplit()) card.removeAttribute('aria-haspopup');
+      else card.setAttribute('aria-haspopup', 'dialog');
+    });
     if (activePicker) {
       document.documentElement.classList.toggle('picker-open', window.innerWidth < 600);
       positionPickerPopover();
@@ -355,19 +424,18 @@
     const latest = project.releases[0];
     const description = project.summary ? '<span class="pc-desc">' + escape(project.summary) + '</span>' : '';
     const category = project.secondary ? '<span class="badge version-tag">' + escape(project.secondary) + '</span>' : '';
-    const owner = project.owner && project.owner.toLowerCase() !== project.name.toLowerCase()
-      ? '<span class="pc-owner">' + escape(project.owner) + '</span>'
-      : '';
     const freshBadge = isNewSinceLastVisit(project)
       ? '<span class="new-badge" aria-label="上次访问后有新更新">新</span>'
       : '';
     const version = latest
       ? versionBadge(latest) + category + '<span class="badge version-tag version-mono">' + escape(latest.tag) + '</span>' +
-        '<time datetime="' + escape(latest.published_at) + '">' + ago(latest.published_at) + '</time>'
+        '<time class="' + freshnessClass(latest.published_at) + '" datetime="' + escape(latest.published_at) +
+        '" title="最近更新：' + escape(exactDate(latest.published_at)) + '">' + ago(latest.published_at) + '</time>'
       : '<span class="no-release">暂无 Release</span>' + category;
     const starLabel = starCount.format(project.stars || 0);
-    return '<button type="button" class="pcard" data-project="' + escape(project.full) + '" aria-haspopup="dialog">' +
-      '<span class="pc-head"><span class="pc-title"><strong>' + escape(project.name) + '</strong>' + owner + freshBadge + '</span>' +
+    return '<button type="button" class="pcard" data-project="' + escape(project.full) + '"' +
+      (isDesktopSplit() ? '' : ' aria-haspopup="dialog"') + '>' +
+      '<span class="pc-head"><span class="pc-title"><strong>' + escape(project.name) + '</strong>' + freshBadge + '</span>' +
       '<span class="pc-stars" aria-label="' + starLabel + ' 个 Star">' + STAR_SVG + starLabel + '</span></span>' +
       description + '<span class="pc-meta">' + version + '</span></button>';
   }
@@ -437,13 +505,21 @@
 
   const CONV_TYPES = {
     feat: ['新增', 'conv-feat'],
+    feature: ['新增', 'conv-feat'],
     新增: ['新增', 'conv-feat'],
+    功能新增: ['新增', 'conv-feat'],
+    新功能: ['新增', 'conv-feat'],
     壮举: ['新增', 'conv-feat'],
     fix: ['修复', 'conv-fix'],
     修复: ['修复', 'conv-fix'],
+    错误修复: ['修复', 'conv-fix'],
+    问题修复: ['修复', 'conv-fix'],
+    缺陷修复: ['修复', 'conv-fix'],
     perf: ['优化', 'conv-perf'],
     优化: ['优化', 'conv-perf'],
     性能: ['优化', 'conv-perf'],
+    性能优化: ['优化', 'conv-perf'],
+    改进: ['优化', 'conv-perf'],
     refactor: ['重构', 'conv-refactor'],
     重构: ['重构', 'conv-refactor'],
     docs: ['文档', 'conv-docs'],
@@ -452,6 +528,8 @@
     维护: ['维护', 'conv-other'],
     杂务: ['维护', 'conv-other'],
     琐事: ['维护', 'conv-other'],
+    清理: ['维护', 'conv-other'],
+    移除: ['维护', 'conv-other'],
     ci: ['CI', 'conv-other'],
     build: ['构建', 'conv-other'],
     构建: ['构建', 'conv-other'],
@@ -461,7 +539,27 @@
     测试: ['测试', 'conv-other'],
     revert: ['回退', 'conv-other'],
     回退: ['回退', 'conv-other'],
+    security: ['安全', 'conv-fix'],
+    安全: ['安全', 'conv-fix'],
+    i18n: ['语言', 'conv-other'],
+    语言: ['语言', 'conv-other'],
+    调整: ['变更', 'conv-other'],
+    变更: ['变更', 'conv-other'],
   };
+  const BRACKET_CONV = {
+    新增: '新增', 修复: '修复', 改进: '优化', 优化: '优化',
+    清理: '维护', 调整: '变更', 重构: '重构', 安全: '安全',
+    变更: '变更', 移除: '维护',
+  };
+  const CONV_TYPE_RE = Object.keys(CONV_TYPES).sort((a, b) => b.length - a.length).join('|');
+  const HASH_LINE_RE = /^([ \t]*(?:[•◦]\s+)?)(?:\u0000CODE(\d+)\u0000|([0-9a-f]{7,10}))(?![0-9a-f])[ \t]+/gim;
+  const CONV_LINE_RE = new RegExp(
+    '^([ \\t]*(?:[•◦]\\s+)?(?:<span class="commit-hash">[0-9a-f]{7,10}<\\/span>\\s+)?)' +
+    '(?:(\\u0000CODE(\\d+)\\u0000|(?=[0-9a-f]*\\d)[0-9a-f]{7,10})\\s+)?' +
+    '(' + CONV_TYPE_RE + ')(?:\\([^)\\n]+\\))?\\s*[:：]\\s*', 'gim'
+  );
+  const BRACKET_LINE_RE = /^([ \t]*(?:[•◦]\s+)?(?:<span class="commit-hash">[0-9a-f]{7,10}<\/span>\s+)?)\[(新增|修复|改进|优化|清理|调整|重构|安全|变更|移除)\][ \t]*/gm;
+  const CONV_DEDUP_RE = /(<span class="conv-tag [^"]+">(新增|修复|优化|重构|维护|清理|调整)<\/span>) \2(?:了)?(?:[：:][ \t]*|[ \t]+|(?![的中后时前器])(?=[\u4e00-\u9fffA-Za-z0-9\u0000「“]))/g;
 
   function shortUrlLabel(href) {
     try {
@@ -493,10 +591,16 @@
 
   function formatInlineSegment(text) {
     const codes = [];
-    let html = escape(text).replace(/`([^`\n]+)`/g, (_, code) => {
-      const idx = codes.push(code) - 1;
-      return '\u0000CODE' + idx + '\u0000';
-    });
+    const urls = [];
+    let html = escape(text)
+      .replace(/`([^`\n]+)`/g, (_, code) => {
+        const idx = codes.push(code) - 1;
+        return '\u0000CODE' + idx + '\u0000';
+      })
+      .replace(/https?:\/\/[^\s<>"'）】，。；！？]+/g, (raw) => {
+        const idx = urls.push(raw) - 1;
+        return '\u0000URL' + idx + '\u0000';
+      });
     html = html
       .replace(/^#{1,6}\s+(.+)$/gm, '<strong class="note-heading">$1</strong>')
       .replace(/^&gt;\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/gim, (_, kind) => {
@@ -507,17 +611,30 @@
       .replace(/^&gt;\s?(.*)$/gm, '<span class="note-quote">$1</span>')
       .replace(/^\s*---+\s*$/gm, '<hr class="note-hr">')
       .replace(/^[ \t]{2,}[-*]\s+/gm, '    ◦ ')
-      .replace(/^[-*]\s+/gm, '• ')
-      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-    html = html.replace(
-      /^([ \t]*(?:[•◦]\s+)?)(?:(\u0000CODE(\d+)\u0000|[0-9a-f]{7,10})\s+)?(feat|fix|perf|refactor|docs|chore|ci|build|style|test|revert|新增|修复|优化|性能|重构|文档|维护|构建|样式|测试|回退|壮举|杂务|琐事)\s*[:：]\s*/gim,
-      (match, prefix, hash, codeIdx, type) => {
-        if (codeIdx !== undefined && !/^[0-9a-f]{7,10}$/i.test(codes[Number(codeIdx)] || '')) return match;
-        const [label, cls] = CONV_TYPES[type.toLowerCase()] || [type, 'conv-other'];
-        return prefix + (hash ? hash + ' ' : '') + '<span class="conv-tag ' + cls + '">' + label + '</span> ';
+      .replace(/^[ \t]?[-*]\s+/gm, '• ')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/~~([^~\n]+)~~/g, '<del>$1</del>')
+      .replace(/(?<![A-Za-z0-9*])\*([^\s*](?:[^\n*]*[^\s*])?)\*(?![A-Za-z0-9*])/g, '<em>$1</em>');
+    html = html.replace(HASH_LINE_RE, (match, prefix, codeIdx, bare) => {
+      const hash = codeIdx !== undefined ? codes[Number(codeIdx)] : bare;
+      if (!/^[0-9a-f]{7,10}$/i.test(hash || '') || !/\d/.test(hash)) return match;
+      return prefix + '<span class="commit-hash">' + hash + '</span> ';
+    });
+    html = html.replace(CONV_LINE_RE, (match, prefix, hash, codeIdx, type) => {
+      if (codeIdx !== undefined &&
+          (!/^[0-9a-f]{7,10}$/i.test(codes[Number(codeIdx)] || '') || !/\d/.test(codes[Number(codeIdx)]))) {
+        return match;
       }
-    );
-    html = html.replace(/(<span class="conv-tag [^"]+">([^<]+)<\/span>) \2(?=[：:\s]|[\u4e00-\u9fff])/g, '$1 ');
+      const [label, cls] = CONV_TYPES[type.toLowerCase()] || [type, 'conv-other'];
+      return prefix + (hash ? '<span class="commit-hash">' + hash + '</span> ' : '') +
+        '<span class="conv-tag ' + cls + '">' + label + '</span> ';
+    });
+    html = html.replace(BRACKET_LINE_RE, (match, prefix, raw) => {
+      const [label, cls] = CONV_TYPES[BRACKET_CONV[raw]] || [BRACKET_CONV[raw], 'conv-other'];
+      return prefix + '<span class="conv-tag ' + cls + '">' + label + '</span> ';
+    });
+    html = html.replace(CONV_DEDUP_RE, '$1 ');
+    html = html.replace(/\u0000URL(\d+)\u0000/g, (_, idx) => urls[Number(idx)]);
     html = linkifyUrls(html);
     return html.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) =>
       '<code class="inline-code">' + codes[Number(idx)] + '</code>'
@@ -531,7 +648,7 @@
     if (rows.length < 2) return formatInlineSegment(block);
     const headers = rows[0];
     const bodyRows = rows.slice(2);
-    const thead = '<thead><tr>' + headers.map((cell) => '<th>' + formatInlineSegment(cell) + '</th>').join('') + '</tr></thead>';
+    const thead = '<thead><tr>' + headers.map((cell) => '<th scope="col">' + formatInlineSegment(cell) + '</th>').join('') + '</tr></thead>';
     const tbody = '<tbody>' + bodyRows.map((row) => (
       '<tr>' + headers.map((_, i) => '<td>' + formatInlineSegment(row[i] || '') + '</td>').join('') + '</tr>'
     )).join('') + '</tbody>';
@@ -555,30 +672,55 @@
       .split(/(```[^\n]*\n[\s\S]*?```)/g)
       .map((segment) => {
         const match = segment.match(/^```[^\n]*\n([\s\S]*?)```$/);
-        if (match) return '<pre class="code-block"><code>' + highlightCodeBlock(match[1].replace(/\n$/, '')) + '</code></pre>';
+        if (match) return '<pre class="code-block" tabindex="0" role="region" aria-label="代码块"><code>' +
+          highlightCodeBlock(match[1].replace(/\n$/, '')) + '</code></pre>';
         return formatInlineText(segment);
       })
       .join('');
   }
 
+  function hasBilingualNote(release) {
+    const original = String(release.body || '').trim();
+    const chinese = String(release.zh || '').trim();
+    return Boolean(chinese && original && chinese !== original);
+  }
+
+  function renderLangSwitch() {
+    return '<div class="note-lang-switch" role="group" aria-label="切换译文与原文">' +
+      '<button type="button" data-lang="zh" class="is-active" aria-pressed="true">译文</button>' +
+      '<button type="button" data-lang="raw" aria-pressed="false">原文</button>' +
+      '</div>';
+  }
+
   function renderNote(release) {
-    const original = release.body && release.body.trim();
-    const chinese = release.zh && release.zh.trim();
-    const raw = chinese && original && chinese !== original
-      ? '<details class="sheet-raw"><summary>查看原文</summary><pre>' + escape(original) + '</pre></details>'
+    const original = String(release.body || '').trim();
+    const chinese = String(release.zh || '').trim();
+    const text = '<div class="release-note">' + (chinese || original ? releaseText(chinese || original) : '暂无发布说明') + '</div>';
+    const raw = hasBilingualNote(release)
+      ? '<pre class="release-raw"' + (isEnglishDominant(original) ? ' lang="en"' : '') + ' hidden>' + escape(original) + '</pre>'
       : '';
-    return '<div class="release-note">' + (chinese || original ? releaseText(chinese || original) : '暂无发布说明') + '</div>' + raw;
+    return text + raw;
+  }
+
+  function applyLoadedNote(details, release) {
+    const bar = details.querySelector('.release-meta-bar');
+    bar?.querySelector('.note-lang-switch')?.remove();
+    if (hasBilingualNote(release)) bar?.insertAdjacentHTML('beforeend', renderLangSwitch());
+    const slot = details.querySelector('.note-slot');
+    if (slot) slot.innerHTML = renderNote(release);
   }
 
   function renderRelease(release, index) {
     const exact = dateTime.format(new Date(release.published_at));
-    const time = '<time datetime="' + escape(release.published_at) + '">' + exact.slice(0, 10) + '</time>';
+    const shortTime = '<time datetime="' + escape(release.published_at) + '">' + exact.slice(0, 10) + '</time>';
+    const fullTime = '<time datetime="' + escape(release.published_at) + '">' + exact + ' UTC+8</time>';
     const url = httpsUrl(release.release_url);
+    const metaBar = '<div class="release-meta-bar">' + fullTime + (hasBilingualNote(release) ? renderLangSwitch() : '') + '</div>';
     const note = release.hasNote ? '<div class="release-note" data-note>正在加载发布说明…</div>' : renderNote(release);
     return '<details class="sheet-rel" name="release-history" data-version="' + escape(release.tag) + '"' + (index === 0 ? ' open' : '') + '>' +
-      '<summary><span class="badge version-tag version-mono">' + escape(release.tag) + '</span>' + versionBadge(release) + time + '</summary>' +
-      '<div class="release-content"><time datetime="' + escape(release.published_at) + '">' + exact + ' UTC+8</time>' +
-      note + (url ? '<a class="sheet-link" href="' + escape(url) + '" target="_blank" rel="noopener">查看原始 Release ↗</a>' : '') +
+      '<summary><span class="badge version-tag version-mono">' + escape(release.tag) + '</span>' + versionBadge(release) + shortTime + '</summary>' +
+      '<div class="release-content">' + metaBar + '<div class="note-slot">' + note + '</div>' +
+      (url ? '<a class="sheet-link" href="' + escape(url) + '" target="_blank" rel="noopener">查看原始 Release ↗</a>' : '') +
       '</div></details>';
   }
 
@@ -586,7 +728,6 @@
     byId(prefix + 'Title').textContent = project.name;
     const metaEl = byId(prefix + 'Meta');
     const metaParts = [
-      project.owner,
       '★ ' + starCount.format(project.stars || 0),
       project.lang && project.lang !== '—' ? project.lang : '',
       project.secondary || categoryLabels[project.primary] || '',
@@ -595,8 +736,20 @@
     metaEl.textContent = metaParts.join(' · ');
     metaEl.hidden = !metaParts.length;
     const desc = byId(prefix + 'Desc');
+    const summary = String(project.summary || '').trim();
+    const rawDesc = String(project.desc || '').trim();
+    const hasRawDesc = Boolean(rawDesc && rawDesc !== summary);
     desc.textContent = project.summary || '';
     desc.hidden = !project.summary;
+    desc.title = hasRawDesc ? rawDesc : '';
+    const descRaw = byId(prefix + 'DescRaw');
+    descRaw.textContent = hasRawDesc ? rawDesc : '';
+    setEnglishLang(descRaw, rawDesc);
+    descRaw.hidden = true;
+    const descToggle = byId(prefix + 'DescToggle');
+    descToggle.hidden = !hasRawDesc;
+    descToggle.textContent = '原描述';
+    descToggle.setAttribute('aria-expanded', 'false');
     const repo = byId(prefix + 'Repo');
     const url = httpsUrl(project.url);
     repo.hidden = !url;
@@ -606,6 +759,17 @@
       ? project.releases.map(renderRelease).join('')
       : '<p class="notice">暂无 Release</p>';
     body.scrollTop = 0;
+  }
+
+  for (const prefix of ['detail', 'sheet']) {
+    const toggle = byId(prefix + 'DescToggle');
+    const raw = byId(prefix + 'DescRaw');
+    toggle?.addEventListener('click', () => {
+      const open = raw.hidden;
+      raw.hidden = !open;
+      toggle.textContent = open ? '收起原描述' : '原描述';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
   }
 
   function openProjectSheet(project, card = null) {
@@ -618,6 +782,7 @@
 
     activeCard = card;
     activeProject = project;
+    document.title = project.name + ' · ' + PAGE_TITLE;
     if (isDesktopSplit() && detailView && detailEmpty) {
       if (sheet.open) sheet.close();
       populateProjectDetail('detail', project);
@@ -645,7 +810,7 @@
       if (!target || !project || !/^release-notes-[0-7]\.json$/.test(project.historyFile)) return;
       const filename = project.historyFile;
       if (!historyRequests.has(filename)) {
-        historyRequests.set(filename, fetch('./' + filename, { cache: 'no-store' }).then((response) => {
+        historyRequests.set(filename, fetch('./' + filename, { cache: 'no-cache' }).then((response) => {
           if (!response.ok) throw new Error('HTTP ' + response.status);
           return response.json();
         }).catch((error) => {
@@ -658,13 +823,30 @@
         const notes = (await historyRequests.get(filename))[project.full];
         const tag = details.dataset.version;
         if (!notes || !Object.hasOwn(notes, tag)) throw new Error('发布说明暂不可用');
-        target.outerHTML = renderNote(notes[tag]);
+        applyLoadedNote(details, notes[tag]);
       } catch {
         target.textContent = '发布说明加载失败。重新展开可重试，或打开原始 Release。';
       }
     }, true);
 
     container.addEventListener('click', (event) => {
+      const langBtn = event.target.closest('.note-lang-switch button');
+      if (langBtn) {
+        const details = langBtn.closest('.sheet-rel');
+        const slot = details?.querySelector('.note-slot');
+        const zh = slot?.querySelector('.release-note');
+        const raw = slot?.querySelector('.release-raw');
+        if (!zh || !raw) return;
+        const showRaw = langBtn.dataset.lang === 'raw';
+        zh.hidden = showRaw;
+        raw.hidden = !showRaw;
+        langBtn.parentElement.querySelectorAll('button').forEach((btn) => {
+          const active = btn === langBtn;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        return;
+      }
       const summary = event.target.closest('.sheet-rel > summary');
       if (!summary || summary.parentElement.open) return;
       requestAnimationFrame(() => {
@@ -695,25 +877,42 @@
     activeProject = null;
     syncUrl();
   });
-  sheet.addEventListener('click', (event) => {
-    if (event.target !== sheet) return;
-    const bounds = sheet.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX >= bounds.right ||
-        event.clientY < bounds.top || event.clientY >= bounds.bottom) {
-      activeProject = null;
-      syncUrl();
-      sheet.close();
-    }
-  });
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    let downOutside = false;
+    sheet.addEventListener('pointerdown', (event) => {
+      const bounds = sheet.getBoundingClientRect();
+      downOutside = event.clientX < bounds.left || event.clientX >= bounds.right ||
+        event.clientY < bounds.top || event.clientY >= bounds.bottom;
+    });
+    sheet.addEventListener('pointerup', (event) => {
+      if (!downOutside) return;
+      downOutside = false;
+      const bounds = sheet.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX >= bounds.right ||
+          event.clientY < bounds.top || event.clientY >= bounds.bottom) {
+        sheet.close();
+      }
+    });
+  }
   sheet.addEventListener('close', () => {
-    if (document.activeElement === document.body || sheet.contains(document.activeElement)) {
-      activeCard?.focus({ preventScroll: true });
-    }
+    if (activeProject && isDesktopSplit()) return;
+    const card = activeCard;
     activeCard = null;
     activeProject = null;
+    document.title = PAGE_TITLE;
+    syncUrl();
+    if (document.activeElement === document.body && card) card.focus({ preventScroll: true });
+  });
+  let composing = false;
+  search.addEventListener('compositionstart', () => { composing = true; });
+  search.addEventListener('compositionend', () => {
+    composing = false;
+    visible = PAGE_SIZE;
+    renderCards();
     syncUrl();
   });
   search.addEventListener('input', () => {
+    if (composing) return;
     visible = PAGE_SIZE;
     renderCards();
     syncUrl();
@@ -773,7 +972,7 @@
     byId('loading').hidden = false;
     byId('errorBox').hidden = true;
     try {
-      const response = await fetch('./data.json', { cache: 'no-store' });
+      const response = await fetch('./data.json', { cache: 'no-cache' });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const data = await response.json();
       categoryLabels = data.categoryLabels || {};

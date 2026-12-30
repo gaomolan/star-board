@@ -9,7 +9,7 @@ const projects = Object.values(state.starredPages || {}).flatMap((page) => page.
   const cached = state.repos[full] || {};
   const releases = (cached.cachedReleases || (cached.cachedLatest ? [cached.cachedLatest] : [])).map((release) => ({
     ...release,
-    zh: release.authorZh || null,
+    zh: release.authorZh || state.translations?.[`rel:${release.id}`]?.zh || null,
   }));
   releases.sort((a, b) => (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
   const project = {
