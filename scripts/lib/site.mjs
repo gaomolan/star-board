@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { CAT_LABELS, CAT_ORDER, classifyProject } from '../categories.mjs';
-import { plainProjectDescription, shortProjectDescription, simpleHash } from './text.mjs';
+import { normalizeNote, plainProjectDescription, shortProjectDescription, simpleHash } from './text.mjs';
 
 const SITE_TEMPLATE = new URL('../../site/index.html', import.meta.url);
 const SITE_CSS = new URL('../../site/app.css', import.meta.url);
@@ -17,13 +17,13 @@ export function buildSiteData(results, _fresh = [], startedAt = new Date()) {
 
   const all = sorted.map((r) => {
     const ts = r.latest?.published_at || r.commit?.date || null;
-    const category = classifyProject(r.full, r.desc, r.lang, r.topics);
+    const category = classifyProject(r.full, r.desc, r.lang, r.topics, r.aliases);
     const releases = (r.releases || []).map((L) => ({
       tag: L.tag,
       prerelease: !!L.prerelease,
       published_at: L.published_at,
-      zh: L.zh || null,
-      body: L.body || null,
+      zh: L.zh ? normalizeNote(L.zh) : null,
+      body: L.body ? (L.zh ? L.body : normalizeNote(L.body)) : null,
       release_url: L.url || null,
     }));
     return {

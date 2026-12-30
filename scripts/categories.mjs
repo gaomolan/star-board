@@ -30,7 +30,7 @@ const CAT_TAG_LABELS = {
   linux: 'Linux', cli: 'CLI', web: 'Web', dataset: '数据集', ebook: '电子书', adblock: '广告过滤',
 };
 
-function classifyProject(full, desc, lang, topics = []) {
+function classifyProject(full, desc, lang, topics = [], aliases = []) {
   const name = String(full || '').toLowerCase();
   const topicText = (Array.isArray(topics) ? topics.join(' ') : '').toLowerCase();
   const text = `${name} ${String(desc || '')} ${topicText}`.toLowerCase();
@@ -54,9 +54,19 @@ function classifyProject(full, desc, lang, topics = []) {
   if (/adblock|广告过滤|广告规则/.test(text)) addTag('adblock');
   if (/mihomo|clash|sing.?box|shadowsocks|v2ray|xray|hysteria|passwall|edgetunnel/.test(text)) addTag('proxy');
 
-  // 人工审核过的单源映射优先。
-  if (Object.hasOwn(reviewed, name)) {
-    const [primary, secondary] = reviewed[name];
+  // 人工审核过的单源映射优先；改名项目可依次通过曾用名继承人工分类。
+  let reviewedHit = Object.hasOwn(reviewed, name) ? reviewed[name] : null;
+  if (!reviewedHit && Array.isArray(aliases)) {
+    for (const alias of aliases) {
+      const key = String(alias || '').toLowerCase();
+      if (key && Object.hasOwn(reviewed, key)) {
+        reviewedHit = reviewed[key];
+        break;
+      }
+    }
+  }
+  if (reviewedHit) {
+    const [primary, secondary] = reviewedHit;
     return { primary, secondary, tags, confidence: 'reviewed' };
   }
 

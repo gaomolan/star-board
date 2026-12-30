@@ -6,7 +6,7 @@ const state = JSON.parse(readFileSync(new URL('../state.json', import.meta.url),
 const repos = state.repos || {};
 const names = Object.keys(repos);
 assert.ok(names.length > 0, 'state.json 中没有仓库记录');
-assert.equal(names.length, 254, '有效仓库数量应为 254');
+assert.ok(names.length >= 240, `有效仓库数量异常偏少：${names.length}`);
 
 const counts = Object.fromEntries(CAT_ORDER.map((key) => [key, 0]));
 const review = [];

@@ -90,7 +90,7 @@ export function buildTelegramDigest(projects, state, dashboard = '', { rich = tr
   for (const [index, project] of ordered.entries()) {
     const { latest, commit, full } = project;
     const name = escHtml(full.split('/').pop());
-    const cat = classifyProject(full, project.desc, project.lang, project.topics);
+    const cat = classifyProject(full, project.desc, project.lang, project.topics, project.aliases);
     const catLabel = cat.secondary || (cat.primary !== 'other' ? CAT_LABELS[cat.primary] : '');
     const titleLine = catLabel ? `${name} · ${escHtml(catLabel)}` : name;
 

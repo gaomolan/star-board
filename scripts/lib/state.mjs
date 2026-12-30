@@ -37,6 +37,53 @@ export function sortAndCapReleases(releases, maxReleases = DEFAULT_MAX_RELEASES_
   return maxReleases > 0 ? deduped.slice(0, maxReleases) : deduped;
 }
 
+// 仓库改名迁移：以 GitHub 稳定数字 ID 关联旧记录，静默继承缓存与人工分类依据
+export function migrateRenamedRepos(state, starred) {
+  const activeFullNames = new Set((Array.isArray(starred) ? starred : []).map((r) => r.full_name));
+  const migrations = [];
+  const repos = (state.repos ||= {});
+  const summaries = (state.siteSummaries ||= {});
+  const translations = (state.translations ||= {});
+  const tagMsgCache = (state.tagMsgCache ||= {});
+
+  for (const repo of starred || []) {
+    const newFull = repo?.full_name;
+    const repoId = repo?.id;
+    if (!newFull || repoId == null || Object.hasOwn(repos, newFull)) continue;
+    const oldFull = Object.keys(repos).find((key) =>
+      !activeFullNames.has(key) && repos[key]?.repoId === repoId
+    );
+    if (!oldFull) continue;
+
+    const rec = repos[oldFull];
+    delete repos[oldFull];
+    const aliases = [...(Array.isArray(rec.aliases) ? rec.aliases : []), oldFull]
+      .filter((name, idx, arr) => name && arr.indexOf(name) === idx);
+    rec.aliases = aliases;
+    rec.repoId = repoId;
+    repos[newFull] = rec;
+
+    if (Object.hasOwn(summaries, oldFull)) {
+      summaries[newFull] = summaries[oldFull];
+      delete summaries[oldFull];
+    }
+    const oldDescKey = `site-desc:${oldFull}`;
+    if (Object.hasOwn(translations, oldDescKey)) {
+      translations[`site-desc:${newFull}`] = translations[oldDescKey];
+      delete translations[oldDescKey];
+    }
+    for (const key of Object.keys(tagMsgCache)) {
+      if (key.startsWith(`${oldFull}:`)) {
+        const nextKey = `${newFull}${key.slice(oldFull.length)}`;
+        if (!Object.hasOwn(tagMsgCache, nextKey)) tagMsgCache[nextKey] = tagMsgCache[key];
+        delete tagMsgCache[key];
+      }
+    }
+    migrations.push({ repoId, from: oldFull, to: newFull });
+  }
+  return migrations;
+}
+
 // 自动清理已取消 Star 的仓库、超过上限的历史 Release 以及孤立翻译/摘要/Tag 缓存
 export function pruneState(state, activeFullNames, {
   maxReleases = DEFAULT_MAX_RELEASES_PER_REPO,

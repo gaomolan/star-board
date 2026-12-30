@@ -177,6 +177,25 @@ function cleanInlineMeta(line) {
 // 行尾署名（支持英文多词名与中文用户名，仅匹配行尾）
 const BY_AUTHOR_TAIL_RE = /(?:[ \t]*[-–—][ \t]*|[ \t]+)by[ \t]+@[\p{L}\p{N}_.-]+(?:[ \t]+[\p{L}\p{N}_.-]+){0,2}(?:[ \t]+and[ \t]+[^(\n]{1,45})?(?:[ \t]+in[ \t]+https?:\/\/\S+)?[ \t]*\*?[ \t]*$/iu;
 
+// 行尾残留的短哈希括号、via/by 署名与裸 PR/Issue 编号串联（保护非哈希反引号代码）
+function cleanTrailingMeta(line) {
+  let s = line;
+  for (let i = 0; i < 6; i++) {
+    const prev = s;
+    s = s.replace(/[ \t]*[（(]\s*`?(?:[0-9a-f]{7,10}|(?=[0-9a-f]{5,6}\b)(?=.*\d)(?=.*[a-f])[0-9a-f]{5,6})`?\s*[）)][ \t]*$/i, '');
+    s = s.replace(/[ \t]*(?:[-–—][ \t]*)?via[ \t]+@[\p{L}\p{N}_.-]+(?:[ \t]+@[\p{L}\p{N}_.-]+)*[ \t]*$/iu, '');
+    if (/\p{Script=Han}/u.test(s)) s = s.replace(/[ \t]+by[ \t]+[A-Za-z0-9][A-Za-z0-9_-]{1,38}$/, '');
+    s = s.replace(BY_AUTHOR_TAIL_RE, '');
+    s = s.replace(/([ \t]*[·、,，:：]+)?[ \t]*(?:#\d+(?:[ \t]+|$))+$/, (m) => {
+      const head = s.slice(0, s.length - m.length);
+      if (head.trim().length < 8 || /(?:issue|prs?|pull(?:\s+request)?|#)\s*$/i.test(head)) return m;
+      return '';
+    });
+    if (s === prev) break;
+  }
+  return s.replace(/[ \t]+$/g, '');
+}
+
 // 正文已有 >= 80 字符内容时，删除紧随其后的独立非中英第三语种镜像章节
 export function stripThirdLangMirror(s) {
   let lines = String(s || '').replace(/\r\n?/g, '\n').split('\n');
@@ -367,13 +386,27 @@ export function normalizeNote(s) {
   t = t.replace(/^\s*\*?\*?(?:full changelog|完整变更记录|完整变更|完整更新日志|完整改动)\*?\*?\s*(?:[:：]?\s*(?:https?:\/\/\S+|v?\d[\w.-]*\.\.\.v?\d[\w.-]*))?\s*$/gim, '');
   t = t.replace(/^\s*https?:\/\/github\.com\/[^\s]+\/compare\/\S+\s*$/gim, '');
 
-  // 2) 行级清洗（保护代码块内部不动）
+  // 2) 行级清洗（保护代码块与反引号代码不动）
   let inFence = false;
   const lines = t.split('\n').map((line) => {
     let l = line.replace(/[ \t]+$/g, '');
     if (/^\s*```/.test(l)) { inFence = !inFence; return l; }
     if (inFence) return l;
 
+    // 保护非哈希反引号代码，避免空白/修饰符/署名清理误伤代码内部
+    const codes = [];
+    l = l.replace(/`[^`\n]+`/g, (m) => {
+      const inner = m.slice(1, -1);
+      if (/^[0-9a-f]{7,10}$/i.test(inner) && /\d/.test(inner)) return m;
+      const idx = codes.push(m) - 1;
+      return '\u0000NCODE' + idx + '\u0000';
+    });
+    const restoreCodes = (s) => s.replace(/\u0000NCODE(\d+)\u0000/g, (_, idx) => codes[Number(idx)]);
+
+    // 清理 emoji 剥离后残余的不可见修饰符
+    l = l.replace(/[\u200D\uFE0F\u20E3]/g, '');
+    // 清理翻译后的 GitHub 自动提交元数据行
+    if (/^\s*源码提交\s*[:：]\s*[0-9a-f]{40}\s*$/i.test(l)) return '';
     // 收敛标题多余空格（如 "###  错误修复"）与残留空文本链接
     l = l.replace(/^([ \t]*#{1,6})[ \t]{2,}/, '$1 ');
     l = l.replace(/\[\s*\]\([^)\n]+\)/g, '');
@@ -389,21 +422,21 @@ export function normalizeNote(s) {
     }
     // 无空格标题：###新功能 -> ### 新功能（避免把 #123 当标题）
     l = l.replace(/^(\s*#{1,6})([^\s#\d])/, '$1 $2');
-    // 清理行内/句末全半角 PR/Issue 编号，如 (#11686) / （#36） / (#11408, #11460)（保护反引号内代码）
-    l = l.split(/(`[^`\n]+`)/g).map((seg, idx) => {
-      if (idx % 2 === 1) return seg;
-      return seg
-        .replace(/[ \t]*[\(（]\s*#\d+(?:\s*[,，]\s*#\d+)*\s*[\)）]/g, '')
-        .replace(/[ \t]+([，。；：！？,.;:!?])/g, '$1');
-    }).join('');
+    // 清理列表符与引用符后的连续多空格
+    l = l.replace(/^([ \t]*(?:[-*•]|\d+[.)]))[ \t]{2,}/, '$1 ');
+    l = l.replace(/^([ \t]*>)[ \t]{2,}/, '$1 ');
+    // 清理非列表/非引用/非表格行首的孤立单空格
+    if (/^ (?=\S)(?![-*+•>|]|\d+[.)])/.test(l)) l = l.slice(1);
+    // 收敛非表格行正文内部的连续多空格（保留行首缩进与反引号代码）
+    if (!/^\s*\|/.test(l)) l = l.replace(/(?<=\S)[ \t]{2,}(?=\S)/g, ' ');
+    // 清理行内/句末全半角 PR/Issue 编号，如 (#11686) / （#36） / (#11408, #11460)
+    l = l
+      .replace(/[ \t]*[\(（]\s*#\d+(?:\s*[,，]\s*#\d+)*\s*[\)）]/g, '')
+      .replace(/[ \t]+([，。；：！？,.;:!?])/g, '$1');
     // 清理闭单标记、纯署名/PR 归因括号与露出的尾部短哈希
     l = cleanInlineMeta(l);
-    // 清理尾部短 commit 哈希（7-10 位十六进制，或含数字+字母的 5-6 位短哈希）
-    l = l.replace(/[ \t]*[\(（]\s*(?:[0-9a-f]{7,10}|(?=[0-9a-f]{5,6}\b)(?=.*\d)(?=.*[a-f])[0-9a-f]{5,6})\s*[\)）][ \t]*$/i, '');
-    // 清理尾部署名残片：- by @user / by @Karim Masmoudi / by @肆意妄为 / by @user and **Bot** in https://...
-    l = l.replace(BY_AUTHOR_TAIL_RE, '');
-    // 再次清理署名剥离后可能露出的尾部短哈希
-    l = l.replace(/[ \t]*[\(（]\s*(?:[0-9a-f]{7,10}|(?=[0-9a-f]{5,6}\b)(?=.*\d)(?=.*[a-f])[0-9a-f]{5,6})\s*[\)）][ \t]*$/i, '');
+    // 清理尾部短哈希括号、via/by 署名残片与裸 PR/Issue 编号串联
+    l = cleanTrailingMeta(l);
     // 清理孤立的 "**" 行或空列表项
     if (/^\s*\*{2,3}\s*$/.test(l) || /^\s*[-*•]\s*$/.test(l)) return '';
     // 修复翻译机把 **加粗** 拆成 ** 加粗 ** 的情况；若整行仅剩 1 个孤立未闭合 ** 则清除
@@ -430,11 +463,25 @@ export function normalizeNote(s) {
       }
       l = rebuilt;
     }
-    return l.replace(/[ \t]+$/g, '');
+    return restoreCodes(l.replace(/[ \t]+$/g, ''));
   });
 
+  // 2b) Markdown 标题前补齐空行（前一行非空、非标题、非分隔线、非代码块围栏）
+  const spaced = [];
+  let fence = false;
+  for (const line of lines) {
+    if (/^\s*```/.test(line)) { fence = !fence; spaced.push(line); continue; }
+    if (!fence && /^#{1,6}\s+\S/.test(line) && spaced.length) {
+      const prev = spaced[spaced.length - 1];
+      if (prev.trim() && !/^#{1,6}\s+\S/.test(prev) && !/^\s*---+\s*$/.test(prev) && !/^\s*```/.test(prev)) {
+        spaced.push('');
+      }
+    }
+    spaced.push(line);
+  }
+
   // 3) 清理空标题
-  t = stripEmptyHeadings(lines.join('\n'));
+  t = stripEmptyHeadings(spaced.join('\n'));
   // 4) 清理首尾孤立分隔线与连续分隔线、收敛空行
   t = t.replace(/^(?:\s*---+\s*\n)+/, '');
   t = t.replace(/(?:\n\s*---+\s*)+$/, '');

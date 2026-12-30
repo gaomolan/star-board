@@ -73,6 +73,25 @@ const OSS_GLOSSARY = [
   ['text-to-speech', '文本转语音'],
   ['speech-to-text', '语音转文本'],
   ['contact sheet', '缩略图索引表'],
+  ['pre-release', '预发布版'],
+  ['workflow', '工作流'],
+  ['workflows', '工作流'],
+  ['runner', '运行器'],
+  ['runners', '运行器'],
+  ['artifact', '构建产物'],
+  ['artifacts', '构建产物'],
+  ['rebase', '变基'],
+  ['cherry-pick', '挑拣'],
+  ['security advisory', '安全公告'],
+  ['advisory', '安全公告'],
+  ['vulnerability', '漏洞'],
+  ['vulnerabilities', '漏洞'],
+  ['dependency', '依赖项'],
+  ['dependencies', '依赖项'],
+  ['checksum', '校验和'],
+  ['checksums', '校验和'],
+  ['submodule', '子模块'],
+  ['submodules', '子模块'],
 ];
 
 // 按项目领域动态激活的垂类微词表：仅在项目符合领域且源文命中术语时注入，避免跨领域误伤
@@ -316,6 +335,7 @@ export function buildInstTransPrompt(text, context = {}) {
   constraints.push('【硬性要求】保持客观精炼的技术日志语气：优先使用无主句（如“新增…、修复…、支持…”）或第二人称“你”，严禁使用敬语“您”');
   constraints.push('【注意】术语跨句一致（全文统一译法），按中文语序重组长句，消除英语翻译腔，不遗漏也不自行杜撰技术细节');
   constraints.push('【注意】去翻译腔与风格统一：配置/偏好/权限语境下的 respect / honor 译为“遵循/沿用/生效”，绝不直译为“尊重”；UI 词汇优先用现代简体中文习惯（如“标签页”“右键菜单”“预热”）；英文章节标题（如 `## BUG & Fix`、`## Maintenance`）均译为自然中文');
+  constraints.push('【注意】标点与排版：使用标准全角中文标点，纯英文缩写括号用半角 () 且中英文间适度留白；原文标题或短条无句末标点时，译文不强行补句号');
 
   return [
     '请将以下开源软件版本更新日志翻译成简体中文，并且严格遵循所有约束要求。',

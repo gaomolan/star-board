@@ -18,7 +18,8 @@ import {
   stripThirdLangMirror,
   truncateAtLineBoundary,
 } from './lib/text.mjs';
-import { pruneState, sortAndCapReleases } from './lib/state.mjs';
+import { migrateRenamedRepos, pruneState, sortAndCapReleases } from './lib/state.mjs';
+import { classifyProject } from './categories.mjs';
 import {
   DEFAULT_API_URL,
   DEFAULT_FALLBACK_MODEL,
@@ -33,7 +34,7 @@ import {
   stripThink,
 } from './lib/translate.mjs';
 import { filterTelegramProjects } from './lib/telegram.mjs';
-import { curatedProjectSummary, prepareProjectSummaries } from './lib/summaries.mjs';
+import { cachedProjectSummary, curatedProjectSummary, prepareProjectSummaries } from './lib/summaries.mjs';
 import { buildSiteData } from './lib/site.mjs';
 
 // 1. 中文主导与翻译需求判定（含中英技术混排与日文样本）
@@ -235,6 +236,86 @@ assert.ok(!('rel:100' in mockState.translations) && !('rel:999' in mockState.tra
 assert.ok('site-desc:org/keep' in mockState.translations, '活跃仓库的简介翻译缓存应保留');
 assert.ok(!('org/unstarred' in mockState.repos));
 
+// 6b. 仓库改名迁移（数字 ID 静默关联，缓存/摘要/Tag 消息与 aliases 继承）
+{
+  const state = {
+    repos: {
+      'org/old-name': { repoId: 424242, aliases: ['org/older-name'], key: 'rel:7', cachedReleases: [{ id: 7, tag: 'v1' }] },
+      'org/still-active': { repoId: 555, key: 'rel:8' },
+      'org/without-id': { key: 'rel:9' },
+    },
+    siteSummaries: {
+      'org/old-name': { description: 'Old', summary: '旧简介' },
+      'org/still-active': { description: 'Active', summary: '活跃简介' },
+    },
+    translations: {
+      'site-desc:org/old-name': { zh: '旧简介', hash: 'h' },
+      'site-desc:org/still-active': { zh: '活跃简介', hash: 'h2' },
+    },
+    tagMsgCache: {
+      'org/old-name:v1': 'tag v1',
+      'org/old-name:v2': 'tag v2',
+      'org/still-active:v1': 'active tag',
+    },
+  };
+  const starred = [
+    { id: 424242, full_name: 'org/new-name' },
+    { id: 555, full_name: 'org/still-active' },
+    { full_name: 'org/without-id' },
+    { id: 777, full_name: 'org/fresh' },
+  ];
+  assert.deepEqual(migrateRenamedRepos(state, starred), [
+    { repoId: 424242, from: 'org/old-name', to: 'org/new-name' },
+  ]);
+  assert.equal('org/old-name' in state.repos, false);
+  assert.deepEqual(state.repos['org/new-name'], {
+    repoId: 424242,
+    aliases: ['org/older-name', 'org/old-name'],
+    key: 'rel:7',
+    cachedReleases: [{ id: 7, tag: 'v1' }],
+  });
+  assert.deepEqual(state.siteSummaries['org/new-name'], { description: 'Old', summary: '旧简介' });
+  assert.equal('org/old-name' in state.siteSummaries, false);
+  assert.deepEqual(state.translations['site-desc:org/new-name'], { zh: '旧简介', hash: 'h' });
+  assert.equal('site-desc:org/old-name' in state.translations, false);
+  assert.equal(state.tagMsgCache['org/new-name:v1'], 'tag v1');
+  assert.equal(state.tagMsgCache['org/new-name:v2'], 'tag v2');
+  assert.equal('org/old-name:v1' in state.tagMsgCache, false);
+  assert.equal(state.tagMsgCache['org/still-active:v1'], 'active tag');
+  assert.deepEqual(migrateRenamedRepos(state, starred), [], '重复调用应幂等');
+
+  // 旧名仍在活跃 star 列表中，即使 id 重复也不应误迁
+  const dupState = { repos: { 'org/a': { repoId: 999 } } };
+  assert.deepEqual(migrateRenamedRepos(dupState, [
+    { id: 999, full_name: 'org/a' }, { id: 999, full_name: 'org/b' },
+  ]), []);
+  assert.equal('org/a' in dupState.repos, true);
+}
+
+// 6c. aliases 继承人工分类与精选简介（改写名前先匹配现名）
+{
+  const cat = classifyProject('org/renamed-tool', 'Some random description', 'Rust', [], ['gedoor/legado']);
+  assert.equal(cat.primary, 'reading');
+  assert.equal(cat.secondary, '电子书');
+  assert.equal(cat.confidence, 'reviewed');
+  assert.equal(classifyProject('GEDOOR/LEGADO', 'Some random description', 'Rust', [], []).confidence, 'reviewed');
+  assert.equal(classifyProject('org/renamed-tool', 'Some random description', 'Rust', [], ['gedoor/legado']).primary,
+    classifyProject('gedoor/legado', 'Some random description', 'Rust', [], []).primary);
+
+  const curated = curatedProjectSummary('org/renamed-bookmark', ['sissbruecker/linkding']);
+  assert.equal(curated, curatedProjectSummary('sissbruecker/linkding'));
+  assert.equal(curatedProjectSummary('org/unknown', ['org/another-unknown']), undefined);
+  const renamed = { full: 'org/renamed-bookmark', aliases: ['sissbruecker/linkding'], desc: 'Old description', lang: 'Python', topics: [] };
+  assert.equal(cachedProjectSummary(renamed, { siteSummaries: {} }), curated);
+  let calls = 0;
+  const prepared = [{ ...renamed }];
+  await prepareProjectSummaries(prepared, { siteSummaries: {}, translations: {} }, {
+    translateSmart: async () => { calls++; return null; },
+  });
+  assert.equal(calls, 0, '命中曾用名精选简介无需调用翻译服务');
+  assert.equal(prepared[0].summary, curated);
+}
+
 // 7. 精选简介大小写不敏感匹配 + 站点数据瘦身检查
 assert.ok(curatedProjectSummary('1zumiii/appopsnext'));
 assert.equal(curatedProjectSummary('1ZUMIII/APPOPSNEXT'), curatedProjectSummary('1zumiii/AppOpsNext'));
@@ -253,6 +334,19 @@ assert.equal('stats' in siteData, false);
 assert.equal('gaps' in siteData, false);
 assert.equal('zh' in siteData.all[0], false);
 assert.equal('body' in siteData.all[0], false);
+
+const privateSiteData = buildSiteData([{
+  id: 9001, repoId: 9001, aliases: ['star/old'],
+  full: 'star/demo', url: 'https://github.com/star/demo', desc: 'Demo', lang: 'Rust', topics: ['cli'], stars: 10,
+  latest: { id: 77, tag: 'v1', prerelease: false, published_at: '2026-12-09T00:00:00Z', url: 'https://github.com/star/demo/releases/tag/v1', zh: '中文', body: 'EN' },
+  releases: [{ id: 77, tag: 'v1', prerelease: false, published_at: '2026-12-09T00:00:00Z', url: 'https://github.com/star/demo/releases/tag/v1', zh: '中文', body: 'EN' }],
+}], [], new Date('2026-12-09T05:30:00Z'));
+const serialized = JSON.stringify(privateSiteData);
+assert.doesNotMatch(serialized, /"repoId"|"aliases"|"id":|"id"/, 'buildSiteData 严禁向前端输出 repoId / id / aliases');
+assert.equal('id' in privateSiteData.all[0], false);
+assert.equal('repoId' in privateSiteData.all[0], false);
+assert.equal('aliases' in privateSiteData.all[0], false);
+assert.equal('id' in privateSiteData.all[0].releases[0], false);
 
 // 8. B 站 Index-Translate 翻译管线单元测试（无网络 mock SSE）
 assert.equal(DEFAULT_MODEL, 'Index-Translate-35B-A3B');
@@ -788,6 +882,40 @@ assert.equal(
   assert.match(prompt, /## Maintenance/);
 }
 
+// 10a. GitHub 生态高频术语与 Release 标点排版规范
+{
+  const ghTermsA = pickGlossaryTerms(
+    'pre-release workflow workflows runner runners artifact artifacts rebase cherry-pick security advisory advisory'
+  );
+  const ghTermsB = pickGlossaryTerms(
+    'vulnerability vulnerabilities dependency dependencies checksum checksums submodule submodules'
+  );
+  for (const pair of [
+    'pre-release→预发布版', 'workflow→工作流', 'workflows→工作流',
+    'runner→运行器', 'runners→运行器', 'artifact→构建产物', 'artifacts→构建产物',
+    'rebase→变基', 'cherry-pick→挑拣', 'security advisory→安全公告', 'advisory→安全公告',
+    'vulnerability→漏洞', 'vulnerabilities→漏洞', 'dependency→依赖项', 'dependencies→依赖项',
+    'checksum→校验和', 'checksums→校验和', 'submodule→子模块', 'submodules→子模块',
+  ]) {
+    assert.ok([...ghTermsA, ...ghTermsB].includes(pair), `GitHub 术语表应命中 ${pair}`);
+  }
+  assert.equal(ghTermsA.filter((t) => t.endsWith('→安全公告')).length, 2, 'security advisory 与 advisory 应分别命中且不重复');
+  assert.ok(ghTermsA.indexOf('security advisory→安全公告') < ghTermsA.indexOf('advisory→安全公告'), '长短语应优先于单词');
+  assert.ok(!pickGlossaryTerms('Fixed startup crash.').some((t) => t.startsWith('workflow→')), '未命中的新词不应注入');
+  assert.equal(PROMPT_VERSION, 3, '词表扩充不应递增 PROMPT_VERSION');
+
+  const fmtPrompt = buildInstTransPrompt('## Fixes\n- Update CI (PNG) dependencies');
+  assert.match(fmtPrompt, /使用标准全角中文标点/);
+  assert.match(fmtPrompt, /纯英文缩写括号用半角 \(\)/);
+  assert.match(fmtPrompt, /中英文间适度留白/);
+  assert.match(fmtPrompt, /原文标题或短条无句末标点时，译文不强行补句号/);
+  assert.doesNotMatch(
+    buildInstTransPrompt('A fast local-first engine.', { kind: 'summary' }),
+    /使用标准全角中文标点/,
+    '标点排版规范仅属 Release 更新日志约束'
+  );
+}
+
 {
   const oldZh = '旧译文：已修复启动崩溃并提升了工作池稳定性。';
   const newZh = '新译文：修复启动崩溃并提升工作池稳定性。';
@@ -1198,6 +1326,66 @@ assert.equal(
   const technical = '- 支持 (ARM: 平台架构，needs GTK 3) 与 `示例 (#123)` 及 `by @Karim Masmoudi`';
   assert.equal(cleanBody(technical), technical, '技术说明括号与反引号内代码不得误伤');
   assert.equal(normalizeNote(technical), technical);
+}
+
+// 16. 译后排版精修：不可见修饰符、空白收敛、尾注哈希/署名/裸编号、标题前空行与站点展示清洗
+{
+  assert.equal(normalizeNote('- 修复启动崩溃\u200D\uFE0F\u20E3'), '- 修复启动崩溃', '应清理 emoji 剥离后残余的不可见修饰符');
+  assert.equal(
+    normalizeNote('-  新增功能\n>  引用说明\n1.  有序条目\n  -  缩进条目'),
+    '- 新增功能\n> 引用说明\n1. 有序条目\n  - 缩进条目',
+    '列表符与引用符后的连续多空格应收敛为单空格并保留缩进'
+  );
+  assert.equal(
+    normalizeNote(' 新增功能\n 网站 |  Discord'),
+    '新增功能\n网站 | Discord',
+    '行首孤立单空格与正文内部连续多空格应清理'
+  );
+  const codeAndTable = [
+    '```js',
+    'const a = 1;   // 保留多余空格',
+    '```',
+    '| 名称 |  说明 |',
+    '| --- | --- |',
+    '| `a  b` | 值 |',
+  ].join('\n');
+  assert.equal(normalizeNote(codeAndTable), codeAndTable, '代码块与 Markdown 表格及反引号代码不得被空白收敛破坏');
+  assert.equal(normalizeNote('- 修复启动崩溃 (`4f44962`)'), '- 修复启动崩溃', '应清理行尾反引号短哈希括号');
+  assert.equal(normalizeNote('- 修复启动崩溃（`4f44962`）'), '- 修复启动崩溃');
+  assert.equal(
+    normalizeNote('- 修复启动崩溃 (2703370e) (a04b7553) (4f6cd60e)'),
+    '- 修复启动崩溃',
+    '应清理行尾连续多个短哈希括号'
+  );
+  assert.equal(normalizeNote('- 优化同步逻辑 via @PandaQuQ @NEORUAA'), '- 优化同步逻辑', '应清理行尾串联 via @user');
+  assert.equal(normalizeNote('- 修复了启动崩溃 #221'), '- 修复了启动崩溃', '应清理行尾裸 PR/Issue 编号');
+  assert.equal(normalizeNote('- 修复了启动崩溃 #195 #197'), '- 修复了启动崩溃', '应清理行尾串联裸编号');
+  assert.equal(normalizeNote('更新说明 · 详情 · #6'), '更新说明 · 详情', '清理裸编号后不得残留悬空分隔符');
+  assert.equal(normalizeNote('1. 修复了 Issue #3'), '1. 修复了 Issue #3', '不得误伤 Issue #3 主语');
+  assert.equal(normalizeNote('支持 PR #105 的合并流程'), '支持 PR #105 的合并流程');
+  assert.equal(normalizeNote('- 修复启动崩溃 by alice'), '- 修复启动崩溃', '应清理中文行尾无 @ 署名');
+  assert.equal(normalizeNote('Fixed startup crash by alice'), 'Fixed startup crash by alice', '英文句子不得误删 by 署名');
+  const sha40 = 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2';
+  assert.equal(normalizeNote(`- 修复启动崩溃\n源码提交：${sha40}`), '- 修复启动崩溃', '应清理 GitHub 自动提交元数据行');
+  assert.equal(
+    normalizeNote('- 修复启动崩溃\n### 新增功能\n- 新增快捷设置'),
+    '- 修复启动崩溃\n\n### 新增功能\n- 新增快捷设置',
+    '紧接正文的 Markdown 标题前应自动补空行'
+  );
+  assert.equal(normalizeNote('### 标题一\n- 内容\n### 标题二\n- 内容'), '### 标题一\n- 内容\n\n### 标题二\n- 内容');
+
+  const displayCleaned = buildSiteData([{
+    full: 'star/clean', url: 'https://github.com/star/clean', desc: 'Demo', lang: 'Rust', topics: [], stars: 1,
+    latest: { tag: 'v1', published_at: '2026-12-09T00:00:00Z', zh: ' 新增功能\n### 标题\n- 内容', body: 'EN  RAW' },
+    releases: [
+      { tag: 'v1', published_at: '2026-12-09T00:00:00Z', zh: ' 新增功能\n### 标题\n- 内容', body: 'EN  RAW' },
+      { tag: 'v0', published_at: '2026-11-09T00:00:00Z', body: '  Raw  note  ' },
+    ],
+  }], [], new Date('2026-12-09T05:30:00Z'));
+  const [r1, r0] = displayCleaned.all[0].releases;
+  assert.equal(r1.zh, '新增功能\n\n### 标题\n- 内容', 'buildSiteData 应清洗输出译文');
+  assert.equal(r1.body, 'EN  RAW', '双语项目原文内容应原样保留');
+  assert.equal(r0.body, 'Raw note', '仅原文日志也应应用展示清洗');
 }
 
 console.log('核心单元测试通过：中文判定、译文质检、噪音清洗、双语拆分、nightly 过滤、状态裁剪 GC、数据瘦身与 B 站 SSE 翻译管线');

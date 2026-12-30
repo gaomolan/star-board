@@ -31,12 +31,20 @@ const curatedSummaries = Object.fromEntries(
   Object.entries(rawSummaries).map(([key, value]) => [key.toLowerCase(), value])
 );
 
-export function curatedProjectSummary(full) {
-  return curatedSummaries[String(full || '').toLowerCase()];
+export function curatedProjectSummary(full, aliases = []) {
+  const name = String(full || '').toLowerCase();
+  if (Object.hasOwn(curatedSummaries, name)) return curatedSummaries[name];
+  if (Array.isArray(aliases)) {
+    for (const alias of aliases) {
+      const key = String(alias || '').toLowerCase();
+      if (key && Object.hasOwn(curatedSummaries, key)) return curatedSummaries[key];
+    }
+  }
+  return undefined;
 }
 
 export function cachedProjectSummary(project, state) {
-  const curated = curatedProjectSummary(project.full);
+  const curated = curatedProjectSummary(project.full, project.aliases);
   if (curated) return curated;
   const cached = state.siteSummaries?.[project.full];
   if (cached?.description === (project.desc || '').trim()) return cached.summary;
@@ -83,7 +91,7 @@ async function updateProjectSummary(project, state, { translateSmart, ghClient }
   const shouldRefine = isZh && needsSummaryRefinement(source) && Boolean(translateSmart);
   // 英文等外语简介与中文超长简介：把完整源文（最多 320 字符，不切出省略号）交给模型，译回/精炼后再收敛长度
   const input = shouldRefine || !isZh ? limitSummarySource(source) : shortProjectDescription(source);
-  const cat = classifyProject(project.full, source, project.lang, project.topics);
+  const cat = classifyProject(project.full, source, project.lang, project.topics, project.aliases);
   const category = `${CAT_LABELS[cat.primary]}${cat.secondary ? ' / ' + cat.secondary : ''}`;
   const translated = (shouldRefine || !isZh) && input && translateSmart
     ? await translateSmart(state, `site-desc:${project.full}`, input, `${project.full}/site-desc`, {
@@ -116,7 +124,7 @@ export async function prepareProjectSummaries(projects, state, { translateSmart,
   state.siteSummaries ||= {};
   state.translations ||= {};
   await pool(projects, concurrency, async (project) => {
-    project.summary = curatedProjectSummary(project.full)
+    project.summary = curatedProjectSummary(project.full, project.aliases)
       ?? await updateProjectSummary(project, state, { translateSmart, ghClient });
   });
 }

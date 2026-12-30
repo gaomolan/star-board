@@ -15,6 +15,7 @@ import {
   DEFAULT_MAX_RELEASES_PER_REPO,
   DEFAULT_MAX_TRANSLATED_RELEASES,
   loadState,
+  migrateRenamedRepos,
   pruneState,
   saveState,
   sortAndCapReleases,
@@ -113,6 +114,7 @@ async function main() {
       batch = cached.items;
     } else {
       batch = res.json.map((r) => ({
+        id: r.id,
         full_name: r.full_name,
         html_url: r.html_url,
         description: r.description,
@@ -129,6 +131,11 @@ async function main() {
     if (parseInt(k.slice(1), 10) > maxPage) delete state.starredPages[k];
   }
   const activeFullNames = new Set(starred.map((r) => r.full_name));
+  const migrations = migrateRenamedRepos(state, starred);
+  if (migrations.length) {
+    console.log(`检测到仓库改名 ${migrations.length} 个，已静默迁移历史记录：` +
+      migrations.map((m) => `${m.from} → ${m.to}`).join('、'));
+  }
   if (TEST_LIMIT > 0) starred = starred.slice(0, TEST_LIMIT);
   console.log(`共 ${starred.length} 个 star`);
 
@@ -226,6 +233,8 @@ async function main() {
       latest,
       releases,
       commit,
+      repoId: repo.id ?? prev.repoId ?? null,
+      aliases: Array.isArray(prev.aliases) ? prev.aliases : [],
     };
   });
   console.log(`ETag 缓存命中 ${etagHits} 次（304，不消耗配额）`);
@@ -288,10 +297,11 @@ async function main() {
     r.releases = releases;
     r.latest = releases[0] || null;
     r.zh = r.latest?.zh || null;
-    const cat = classifyProject(r.full, r.desc, r.lang, r.topics);
+    const cat = classifyProject(r.full, r.desc, r.lang, r.topics, r.aliases);
     r.category = `${CAT_LABELS[cat.primary]}${cat.secondary ? ' / ' + cat.secondary : ''}`;
     r.categoryKey = cat.primary;
-    state.repos[r.full] = {
+    const repoId = r.repoId ?? prev.repoId ?? null;
+    const nextRec = {
       ...prev,
       key: curKey,
       tag: r.latest?.tag || null,
@@ -301,6 +311,9 @@ async function main() {
       lang: r.lang,
       desc: r.desc,
     };
+    if (repoId != null) nextRec.repoId = repoId;
+    if (Array.isArray(prev.aliases) && prev.aliases.length) nextRec.aliases = prev.aliases;
+    state.repos[r.full] = nextRec;
     if (isNew) {
       fresh.push({ ...r, zh: r.zh });
       newFulls.add(r.full);
