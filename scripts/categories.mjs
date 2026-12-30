@@ -82,10 +82,10 @@ function classifyProject(full, desc, lang, topics = [], aliases = []) {
   else if (/password manager|two.factor|\b2fa\b|security audit|vulnerability|privacy (?:check|audit|leak|test)|指纹检测.*隐私|隐私检测|漏洞|安全审计|密码管理/.test(text) && !/proxy|mihomo|clash/.test(text)) primary = 'security';
   else if (/\b(?:quant|quantitative|trading|trade|stock|finance|financial|tushare|chanlun)\b|缠论|量化|证券|金融|股票|回测|market data/.test(text)) primary = 'finance';
   else if (/crawler|spider|scraper|爬虫|采集|数据抓取|数据解析|data ingestion|data pipeline|数据集|数据接口|微信公众号文章|公众号.*下载/.test(text)) primary = 'data';
-  else if (/ebook|e-book|reader|reading|novel|book source|\brss\b.*(?:资讯|新闻|阅读|app)|(?:资讯|新闻).*\brss\b|rss.*订阅|rss.*源|rss-recom|电子书|阅读器|书源|小说阅读/.test(text)) primary = 'reading';
+  else if (/ebook|e-book|reader|reading|novel|book source|\brss\b.*(?:资讯|新闻|阅读|app)|(?:资讯|新闻).*\brss\b|rss.*订阅|rss.*源|rss-recom|rsshub|电子书|阅读器|书源|小说阅读/.test(text)) primary = 'reading';
   else if (/obsidian|notebook|bookmark|knowledge management|note-taking|notes app|markdown\s*editor|wysiwyg.*markdown|markdown\s*编辑器|note\s*tool|ai\s*note|书签|知识管理|笔记|知识库/.test(text)) primary = 'knowledge';
   else if (/automation|workflow|sign-?in|scheduled|clipboard|productivity|startpage|homepage|application dashboard|launcher|task manager|stardock\s*fences|desktop\s*fences|桌面围栏|桌面整理|自动化|工作流|自动签到|签到助手|定时任务|剪贴板|效率工具|导航页/.test(text) && !/\b(?:mcp|llm|gpt|ai agents?)\b/.test(text)) primary = 'efficiency';
-  else if (/\b(?:gpt|llm|ollama|diffusion|whisper|gemini|agent|agents|claude|codex|mcp|artificial intelligence|machine learning|large language model)\b|人工智能|大模型|智能体|模型推理|\bai\b.*(?:无人值守|助手|增强)/.test(text)) primary = 'ai';
+  else if (/\b(?:gpt|llm|ollama|diffusion|whisper|gemini|deepseek|agent|agents|claude|codex|mcp|artificial intelligence|machine learning|large language model)\b|人工智能|大模型|智能体|模型推理|提示词|\bai\b.*(?:无人值守|助手|增强)/.test(text)) primary = 'ai';
   else if (/video|music|player|m3u8|douyin|iptv|tvbox|live stream|media server|nas-tools|bilibili|\bb\s*站|视频|音乐|播放器|直播|影视|媒体库/.test(text)) primary = 'media';
   else if (/telegram|wechat|weixin|v2ex|forum|community|social|聊天|社交|论坛|社区客户端|微信|电报/.test(text)) primary = 'social';
   else if (/\b(?:tutorial|guide|awesome|book|course|learning)\b|指南|教程|学习资源|精选列表|入门/.test(text)) primary = 'learning';
