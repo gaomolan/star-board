@@ -996,6 +996,18 @@ export function describesProject(text) {
     !/^(?:welcome\b|official (?:repo|repository)\b|work in progress\b|coming soon\b|欢迎使用|官方仓库)/i.test(text);
 }
 
+// 与前端一致的超长版本号精简规则（剥离尾部 CI 构建号与冗余仓库前缀）
+export function formatDisplayTag(tag) {
+  const s = String(tag || '').trim();
+  if (s.length <= 22) return s;
+  let short = s.replace(/(?:[.\-_]\d{9,}(?:[.\-_]\d+)?(?:[.\-_]g?[0-9a-f]{7,16})?|[.\-_]g[0-9a-f]{7,16})$/, '');
+  if (short.length > 22) {
+    const stripped = short.replace(/^[a-z0-9][a-z0-9._-]*?-(?=(?:(?:alpha|beta|rc|nightly|canary|stable|dev|preview)[.\-_])?v?\d+\.\d+)/i, '');
+    if (stripped.length >= 4 && stripped.length < short.length) short = stripped;
+  }
+  return short.length >= 4 ? short : s;
+}
+
 export function shortProjectDescription(text) {
   const sentence = text.match(/^.+?(?:[。！？](?=\s*.)|[.!?](?=\s))/)?.[0] || text;
   if (sentence.length <= 100) return sentence;

@@ -1,10 +1,32 @@
 import { CAT_LABELS, classifyProject } from '../categories.mjs';
 import { fetchTimeout, sleep } from './github.mjs';
 import { cachedProjectSummary } from './summaries.mjs';
-import { escHtml, isNoisyBuild } from './text.mjs';
+import { escHtml, formatDisplayTag, isNoisyBuild } from './text.mjs';
 
 const RICH_MAX_CHARS = 28000;
 const LEGACY_MAX_CHARS = 4000;
+const TG_SUMMARY_MAX_CHARS = 56;
+
+export function compactTelegramSummary(text, maxChars = TG_SUMMARY_MAX_CHARS) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!s || s.length <= maxChars) return s;
+  const head = s.slice(0, maxChars);
+  const sentence = Math.max(
+    head.lastIndexOf('。'), head.lastIndexOf('！'), head.lastIndexOf('？'),
+    head.lastIndexOf('. '), head.lastIndexOf('! '), head.lastIndexOf('? ')
+  );
+  if (sentence >= 16) return head.slice(0, sentence + 1).trim();
+  const majorClause = Math.max(
+    head.lastIndexOf('；'), head.lastIndexOf('，'), head.lastIndexOf('：'),
+    head.lastIndexOf('; '), head.lastIndexOf(', ')
+  );
+  if (majorClause >= 20) return head.slice(0, majorClause).replace(/[，、；：,:;\s]+$/, '') + '…';
+  const minorClause = head.lastIndexOf('、');
+  if (minorClause >= 28) return head.slice(0, minorClause).replace(/[，、；：,:;\s]+$/, '') + '…';
+  if (/\p{Script=Han}/u.test(head)) return head.slice(0, maxChars - 1).replace(/[，、；：,:;\s]+$/, '') + '…';
+  const space = head.lastIndexOf(' ');
+  return (space >= 22 ? head.slice(0, space) : head.slice(0, maxChars - 1)).trim() + '…';
+}
 
 export function telegramUrl(value) {
   try {
@@ -94,11 +116,12 @@ export function buildTelegramDigest(projects, state, dashboard = '', { rich = tr
     const catLabel = cat.secondary || (cat.primary !== 'other' ? CAT_LABELS[cat.primary] : '');
     const titleLine = catLabel ? `${name} · ${escHtml(catLabel)}` : name;
 
-    const description = escHtml((project.summary ?? cachedProjectSummary(project, state)).trim());
+    const description = escHtml(compactTelegramSummary(project.summary ?? cachedProjectSummary(project, state)));
     const typeLabel = latest
-      ? (latest.prerelease ? '🟠 <b>测试版</b>' : '🟢 <b>正式版</b>')
-      : '📝 <b>仅提交</b>';
-    const version = escHtml(latest?.tag || commit?.sha?.slice(0, 7) || '查看更新');
+      ? (latest.prerelease ? '<b>测试版</b>' : '正式版')
+      : '仅提交';
+    const rawVersion = latest?.tag ? formatDisplayTag(latest.tag) : (commit?.sha?.slice(0, 7) || '查看更新');
+    const version = escHtml(rawVersion);
     const url = telegramUrl(latest?.url || commit?.url);
     const detailUrl = boardUrl ? `${boardUrl}?project=${encodeURIComponent(full)}` : '';
     const time = date ? stamps[index].slice(11) : stamps[index].slice(5).replace('T', ' ');
@@ -140,38 +163,61 @@ export function buildTelegramDigest(projects, state, dashboard = '', { rich = tr
   return batches;
 }
 
+async function parseTelegramJson(res) {
+  const raw = await res.text();
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return { ok: false, description: raw.replace(/\s+/g, ' ').trim().slice(0, 160) || '非 JSON 响应' };
+  }
+}
+
 export async function sendDigest(projects, state, {
   token,
   chatId,
   dashboard = '',
   useRich = true,
   silent = isQuietHours(),
+  fetchImpl = fetchTimeout,
+  sleepImpl = sleep,
 } = {}) {
   const sent = [];
-  const post = (method, body) => fetchTimeout(`https://api.telegram.org/bot${token}/${method}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: chatId,
-      ...(silent ? { disable_notification: true } : {}),
-      ...body,
-    }),
-  });
+  const postOnce = async (method, body) => {
+    const res = await fetchImpl(`https://api.telegram.org/bot${token}/${method}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        ...(silent ? { disable_notification: true } : {}),
+        ...body,
+      }),
+    });
+    const result = await parseTelegramJson(res);
+    return { res, result };
+  };
+  const post = async (method, body, label) => {
+    const first = await postOnce(method, body);
+    if (first.res.status !== 429) return first;
+    const waitSec = Math.min(Math.max(1, Number(first.result?.parameters?.retry_after) || 2), 10);
+    console.warn(`Telegram 触发限流(429)，${label}，${waitSec}s 后重试一次`);
+    await sleepImpl(waitSec * 1000);
+    return postOnce(method, body);
+  };
+  const reasonOf = (result) => (result?.description ? `（${result.description}）` : '');
 
   const sendLegacy = async (subset, batchLabel) => {
     for (const fallback of buildTelegramDigest(subset, state, dashboard, { rich: false })) {
-      const res = await post('sendMessage', {
+      const { res, result } = await post('sendMessage', {
         text: fallback.text,
         parse_mode: 'HTML',
         link_preview_options: { is_disabled: true },
         reply_markup: fallback.replyMarkup,
-      });
-      const result = await res.json();
+      }, batchLabel);
       if (res.ok && result.ok) {
         sent.push(...fallback.projects);
         console.log(`Telegram 普通消息已发送，项目数 ${fallback.projects.length}${silent ? '（夜间静音）' : ''}`);
       } else {
-        console.warn(`Telegram 推送失败: HTTP ${res.status}，${batchLabel}`);
+        console.warn(`Telegram 推送失败: HTTP ${res.status}${reasonOf(result)}，${batchLabel}`);
       }
     }
   };
@@ -179,29 +225,27 @@ export async function sendDigest(projects, state, {
   if (!useRich) {
     try {
       await sendLegacy(projects, '标准模式');
-    } catch {
-      console.warn('Telegram 推送请求失败（标准模式）');
+    } catch (error) {
+      console.warn(`Telegram 推送请求失败（标准模式）: ${error?.message || error}`);
     }
     return sent;
   }
 
   const batches = buildTelegramDigest(projects, state, dashboard, { rich: true, nestedButtons: true });
   for (const [index, batch] of batches.entries()) {
-    if (index > 0) await sleep(1100);
+    if (index > 0) await sleepImpl(1100);
     const label = `批次 ${index + 1}`;
     try {
-      let res = await post('sendRichMessage', { rich_message: { html: batch.text } });
-      let result = await res.json();
+      let { res, result } = await post('sendRichMessage', { rich_message: { html: batch.text } }, label);
       if (res.ok && result.ok) {
         sent.push(...batch.projects);
         console.log(`Telegram 富消息已发送，项目数 ${batch.projects.length}${silent ? '（夜间静音）' : ''}`);
         continue;
       }
       if (res.status === 400) {
-        console.warn(`Telegram 拒绝内嵌按钮富消息: HTTP 400，${label}，改用链接版富消息重试`);
+        console.warn(`Telegram 拒绝内嵌按钮富消息: HTTP 400${reasonOf(result)}，${label}，改用链接版富消息重试`);
         const [plainRich] = buildTelegramDigest(batch.projects, state, dashboard, { rich: true, nestedButtons: false });
-        res = await post('sendRichMessage', { rich_message: { html: plainRich.text } });
-        result = await res.json();
+        ({ res, result } = await post('sendRichMessage', { rich_message: { html: plainRich.text } }, label));
         if (res.ok && result.ok) {
           sent.push(...plainRich.projects);
           console.log(`Telegram 富消息（链接版）已发送，项目数 ${plainRich.projects.length}${silent ? '（夜间静音）' : ''}`);
@@ -209,13 +253,13 @@ export async function sendDigest(projects, state, {
         }
       }
       if ([400, 404].includes(res.status)) {
-        console.warn(`Telegram 拒绝富消息: HTTP ${res.status}，${label}，回退普通消息`);
+        console.warn(`Telegram 拒绝富消息: HTTP ${res.status}${reasonOf(result)}，${label}，回退普通消息`);
         await sendLegacy(batch.projects, label);
       } else {
-        console.warn(`Telegram 推送失败: HTTP ${res.status}，${label}`);
+        console.warn(`Telegram 推送失败: HTTP ${res.status}${reasonOf(result)}，${label}`);
       }
-    } catch {
-      console.warn(`Telegram 推送请求失败，${label}`);
+    } catch (error) {
+      console.warn(`Telegram 推送请求失败，${label}: ${error?.message || error}`);
     }
   }
   return sent;
