@@ -1388,4 +1388,88 @@ assert.equal(
   assert.equal(r0.body, 'Raw note', '仅原文日志也应应用展示清洗');
 }
 
-console.log('核心单元测试通过：中文判定、译文质检、噪音清洗、双语拆分、nightly 过滤、状态裁剪 GC、数据瘦身与 B 站 SSE 翻译管线');
+// 17. 译后中文日志排版精修：松散列表、校验哈希/孤立残词、中英镜像与无效中文缓存回退
+{
+  assert.equal(
+    normalizeNote('- 修复启动崩溃\n\n- 新增缓存开关\n\n\n- 优化同步速度'),
+    '- 修复启动崩溃\n- 新增缓存开关\n- 优化同步速度',
+    '相邻无序列表项之间仅有空行时应收紧'
+  );
+  assert.equal(
+    normalizeNote('1. 第一步\n\n2. 第二步\n\n3. 第三步'),
+    '1. 第一步\n2. 第二步\n3. 第三步',
+    '相邻有序列表项之间仅有空行时应收紧'
+  );
+  const fencedList = '```md\n- 条目一\n\n- 条目二\n```';
+  assert.equal(normalizeNote(fencedList), fencedList, '代码块内松散列表不得收紧');
+
+  assert.equal(
+    normalizeNote('修复启动崩溃。\n**SHA-256:** `c5ad5fba759facc3f992890324f352f3cb92a361298bc35636ad91d93dd75767`\nFull comparison'),
+    '修复启动崩溃。',
+    '整行 SHA-256 与孤立 Full comparison 应清除'
+  );
+  assert.doesNotMatch(
+    normalizeNote([
+      '更新说明。',
+      'APK SHA-256：a68d6925bd0d040aa60b7de170a511c4eafea8665a36f688be170ff828e02108',
+      'NIGHTLY.json SHA256：8af46e79f7c2a0d94c7c8819a2347d5e65d62e67f1a0b2c3d4e5f60718293a4',
+      '- `sha256:ac1a9ead4567890abcdef1234567890abcdef1234567890abcdef1234567890abcd`',
+      'Compare changes',
+      'View full changelog',
+    ].join('\n')),
+    /a68d6925|8af46e79|ac1a9ead|Compare changes|View full changelog/,
+    '各类单行校验哈希与孤立对比残词应清除'
+  );
+
+  const financeMcp = [
+    '## 5.6.0 · 历史数据、财报版本和行情口径',
+    '',
+    '- **按时间重放财报。** `finance-snapshot append` 将获准留存的版本追加到本地加密档案。',
+    '',
+    '### 迁移提示 / Migration',
+    '',
+    'A 股日线省略 `adjust` 恢复 v5.0.1 行为：Tushare 因子齐全才前复权，聚源返回原价，Qveris 标明未知。需要前复权的调用请显式传入 `adjust: "qfq"`。默认不启用付费扩展或自动采集。',
+    '',
+    'For A-share daily prices, request `adjust: "qfq"` explicitly when forward-adjusted prices are required. Unspecified adjustment restores v5.0.1 source defaults. Backward adjustment starts at the first visible session. See the English README.',
+    '',
+    '### Validation',
+    '',
+    'Node 20 and 22: 518 tests passed on each. Evaluation and coverage separate public filing and constituent replays from live provider checks.',
+    '',
+    '**SHA-256:** `c5ad5fba759facc3f992890324f352f3cb92a361298bc35636ad91d93dd75767`',
+    '',
+    'Full comparison',
+  ].join('\n');
+  const financeOut = normalizeNote(financeMcp);
+  assert.match(financeOut, /### 迁移提示\n/, '双语标题应收窄为中文侧');
+  assert.doesNotMatch(financeOut, /Migration|For A-share daily prices/);
+  assert.match(financeOut, /### Validation\n\nNode 20 and 22: 518 tests passed/, '独立英文标题章节必须完整保留');
+  assert.doesNotMatch(financeOut, /c5ad5fba|Full comparison/);
+
+  const astrBot = [
+    '本次更新修复了 OneBot v11 重连、历史消息缺失与流式响应截断问题，并优化了启动性能与敏感信息脱敏，改进插件卡片与详情页体验。',
+    '',
+    'v4.30.0 introduced many changes to improve stability, plugin management, startup performance and sensitive information redaction across the dashboard and provider layers.',
+    '',
+    '- 修复个人微信二维码登录时的数字验证码校验。',
+  ].join('\n');
+  assert.doesNotMatch(normalizeNote(astrBot), /v4\.30\.0 introduced many changes/, '中文主日志后的英文镜像段应剔除');
+  assert.match(normalizeNote(astrBot), /修复个人微信二维码登录/);
+
+  const winShun = 'Win顺 0.99.34 可以用桌面快捷方式的名字找到合并后的应用。桌面盒子可选用文件管理器打开子文件夹，截图时拖动选区里的空心圆就能调圆角。WinShun 0.99.34 keeps shortcut names searchable, lets Desktop Boxes open subfolders in your file manager and adds draggable corner controls to screenshots.';
+  assert.equal(
+    normalizeNote(winShun),
+    'Win顺 0.99.34 可以用桌面快捷方式的名字找到合并后的应用。桌面盒子可选用文件管理器打开子文件夹，截图时拖动选区里的空心圆就能调圆角。',
+    '单行同行英文镜像摘要应截除，保留中文摘要'
+  );
+
+  const fallback = buildSiteData([{
+    full: 'star/chordvox', url: 'https://github.com/star/chordvox', desc: 'Demo', lang: 'Rust', topics: [], stars: 1,
+    latest: { tag: 'v1', published_at: '2026-12-09T00:00:00Z', zh: 'Installer package list\nApp-x64.exe', body: '  Install package  ' },
+    releases: [{ tag: 'v1', published_at: '2026-12-09T00:00:00Z', zh: 'Installer package list\nApp-x64.exe', body: '  Install package  ' }],
+  }], [], new Date('2026-12-09T05:30:00Z'));
+  assert.equal(fallback.all[0].releases[0].zh, null, '纯英文安装包列表不应作为中文译文缓存');
+  assert.equal(fallback.all[0].releases[0].body, 'Install package', '回退后应展示清洗后的原文');
+}
+
+console.log('核心单元测试通过：中文判定、译文质检、噪音清洗、双语拆分、nightly 过滤、状态裁剪 GC、数据瘦身、排版精修与 B 站 SSE 翻译管线');

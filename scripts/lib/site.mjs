@@ -18,14 +18,18 @@ export function buildSiteData(results, _fresh = [], startedAt = new Date()) {
   const all = sorted.map((r) => {
     const ts = r.latest?.published_at || r.commit?.date || null;
     const category = classifyProject(r.full, r.desc, r.lang, r.topics, r.aliases);
-    const releases = (r.releases || []).map((L) => ({
-      tag: L.tag,
-      prerelease: !!L.prerelease,
-      published_at: L.published_at,
-      zh: L.zh ? normalizeNote(L.zh) : null,
-      body: L.body ? (L.zh ? L.body : normalizeNote(L.body)) : null,
-      release_url: L.url || null,
-    }));
+    const releases = (r.releases || []).map((L) => {
+      const zh = L.zh ? normalizeNote(L.zh) : null;
+      const validZh = zh && /\p{Script=Han}/u.test(zh) ? zh : null;
+      return {
+        tag: L.tag,
+        prerelease: !!L.prerelease,
+        published_at: L.published_at,
+        zh: validZh,
+        body: L.body ? (validZh ? L.body : normalizeNote(L.body)) : null,
+        release_url: L.url || null,
+      };
+    });
     return {
       full: r.full,
       url: r.url,

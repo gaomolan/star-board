@@ -34,18 +34,15 @@
   --code-fg: #7dd3fc;
   --code-border: rgba(56, 189, 248, 0.30);
   --codeblock-bg: #0c0d0f;
-  --tok-kw: #b4b4ff;
-  --tok-str: #6ee7b7;
-  --tok-num: #fbbf24;
-  --tok-flag: #7dd3fc;
-  --tok-cmt: #6b7280;
+  --tok-accent: #e0825f;
+  --tok-cmt: #7e848f;
   --shadow-sm: var(--specular);
   --shadow-hover: var(--specular), 0 8px 24px rgb(0 0 0 / 38%);
   --shadow-pop: var(--specular), 0 16px 40px rgb(0 0 0 / 56%);
   --backdrop: rgb(0 0 0 / 64%);
   --pad: clamp(14px, 3vw, 24px);
   --column: 45rem;
-  --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+  --mono: "JetBrains Mono", "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", SFMono-Regular, Menlo, ui-monospace, monospace;
 }
 
 /* HDR-calibrated Linear Precision Light */
@@ -84,11 +81,8 @@
   --code-fg: #0369a1;
   --code-border: #7dd3fc;
   --codeblock-bg: #edf0f5;
-  --tok-kw: #5b21b6;
-  --tok-str: #047857;
-  --tok-num: #b45309;
-  --tok-flag: #0369a1;
-  --tok-cmt: #64748b;
+  --tok-accent: #ae4724;
+  --tok-cmt: #596170;
   --shadow-sm: 0 1px 2px rgb(15 23 42 / 8%);
   --shadow-hover: 0 4px 12px rgb(15 23 42 / 14%);
   --shadow-pop: 0 12px 32px rgb(15 23 42 / 18%);
@@ -688,6 +682,13 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
   color: var(--fg-body);
   background: var(--subtle-bg);
 }
+.pc-meta .version-mono,
+.sheet-rel > summary .version-mono {
+  max-width: min(24ch, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .badge.badge-stable,
 .badge.badge-beta {
   background: transparent;
@@ -1114,10 +1115,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
   white-space: pre;
   overflow-x: auto;
 }
-.code-block .tok-kw { color: var(--tok-kw); font-weight: 500; }
-.code-block .tok-str { color: var(--tok-str); }
-.code-block .tok-num { color: var(--tok-num); }
-.code-block .tok-flag { color: var(--tok-flag); }
+.code-block .tok-accent { color: var(--tok-accent); }
 .code-block .tok-cmt { color: var(--tok-cmt); font-style: italic; }
 .sheet-link { display: inline-block; font-size: 12.5px; font-weight: 500; padding: 4px 0; }
 

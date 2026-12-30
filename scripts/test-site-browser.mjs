@@ -32,7 +32,8 @@ const latest = {
     '- [iOS] 平台专项优化',
     '',
     '```bash',
-    'dns --flush',
+    '# 刷新 DNS 缓存',
+    'dns --flush --mode "fast" -m \'cache\'',
     '```',
     '',
     '| 参数 | 说明 |',
@@ -51,7 +52,17 @@ const releaseWithoutNotes = {
   tag: 'v0.9', prerelease: false, published_at: '2026-10-10T03:30:00Z',
   url: 'https://example.com/releases/v09'
 };
-const midOld = { ...releaseWithoutNotes, body: 'Mid-age release notes' };
+const longCiTag = 'v0.7.0-nightly.20261229.52473718903.1.g58eb759543b0';
+const ciNightly = {
+  tag: longCiTag, prerelease: true, published_at: '2026-10-10T03:30:00Z',
+  url: 'https://example.com/releases/ci-nightly',
+  zh: '中文 CI 构建说明。', body: 'CI nightly build notes'
+};
+const ciNightlyOld = {
+  tag: 'v0.7.0-nightly.20261228', prerelease: true, published_at: '2026-10-09T03:30:00Z',
+  url: 'https://example.com/releases/ci-nightly-old',
+  zh: '历史中文 CI 说明。', body: 'Historical CI notes'
+};
 const staleOld = {
   tag: 'v0.1', prerelease: false, published_at: '2025-06-01T03:30:00Z',
   url: 'https://example.com/releases/v01', body: 'Ancient release notes'
@@ -73,7 +84,7 @@ const results = [
   ...Array.from({ length: 43 }, (_, index) => project(
     'star/archive-' + index,
     '整理归档文件',
-    [index === 0 ? midOld : staleOld],
+    index === 0 ? [ciNightly, ciNightlyOld] : [staleOld],
     index + 1,
     index === 0 ? { desc: '整理归档文件' } : {}
   ))
@@ -197,10 +208,16 @@ try {
       });
       assert.deepEqual(await freshVars(), ['#5cc993', '#d6a15c', '#7e848f'], '深色主题时间着色变量');
       assert.equal(await recentTime.evaluate((el) => getComputedStyle(el).color), 'rgb(92, 201, 147)');
+      const tokVars = () => page.evaluate(() => {
+        const s = getComputedStyle(document.documentElement);
+        return ['--tok-accent', '--tok-cmt'].map((k) => s.getPropertyValue(k).trim());
+      });
+      assert.deepEqual(await tokVars(), ['#e0825f', '#7e848f'], '深色代码块暖橙克制双色变量');
       await page.locator('#themeToggle').click();
       assert.equal(await page.locator('meta[name="color-scheme"]').getAttribute('content'), 'light', '浅色主题应同步 color-scheme');
       assert.deepEqual(await freshVars(), ['#146c35', '#9a4606', '#596170'], '浅色主题时间着色变量');
       assert.equal(await recentTime.evaluate((el) => getComputedStyle(el).color), 'rgb(20, 108, 53)');
+      assert.deepEqual(await tokVars(), ['#ae4724', '#596170'], '浅色代码块暖橙克制双色变量');
       await page.locator('#themeToggle').click();
       assert.equal(await page.locator('meta[name="color-scheme"]').getAttribute('content'), 'dark', '切回深色应同步 color-scheme');
 
@@ -393,6 +410,11 @@ try {
       assert.equal(await codeBlock.getAttribute('tabindex'), '0', '可横向滚动代码块应可聚焦');
       assert.equal(await codeBlock.getAttribute('role'), 'region');
       assert.equal(await codeBlock.getAttribute('aria-label'), '代码块');
+      assert.match(await codeBlock.locator('.tok-cmt').first().textContent(), /# 刷新 DNS 缓存/, '注释应命中 .tok-cmt');
+      const accentTokens = await codeBlock.locator('.tok-accent').allTextContents();
+      assert.ok(accentTokens.some((s) => s.includes('--flush')), '命令行参数应命中 .tok-accent');
+      assert.ok(accentTokens.some((s) => s.includes('"fast"')), '字符串字面量应命中 .tok-accent');
+      assert.equal(await codeBlock.locator('.tok-kw, .tok-num, .tok-str, .tok-flag').count(), 0, '不应残留旧多色 token 类名');
       const tableHeaders = note.locator('.note-table th');
       assert.ok((await tableHeaders.count()) >= 2, 'Markdown 表格应渲染表头');
       for (let i = 0; i < await tableHeaders.count(); i++) {
@@ -463,6 +485,17 @@ try {
       await cards.nth(2).click();
       assert.equal(await page.locator(descToggleSel).isVisible(), false, '简介与原描述一致时不应显示切换按钮');
       assert.equal(await page.locator(descSel).getAttribute('title'), '');
+      const ciCardTag = cards.nth(2).locator('.pc-meta .version-mono');
+      assert.equal(await ciCardTag.textContent(), 'v0.7.0-nightly.20261229', '卡片超长 CI 版本号应显示精简版');
+      assert.equal(await ciCardTag.getAttribute('title'), longCiTag, '卡片 title 应保留完整原始 tag');
+      const ciSummaryTag = detailRoot.locator('.sheet-rel > summary .version-mono').first();
+      assert.equal(await ciSummaryTag.textContent(), 'v0.7.0-nightly.20261229', '详情超长 CI 版本号应显示精简版');
+      assert.equal(await ciSummaryTag.getAttribute('title'), longCiTag, '详情 title 应保留完整原始 tag');
+      const ciHistory = detailRoot.locator('.sheet-rel').nth(1);
+      assert.equal(await ciHistory.getAttribute('data-version'), 'v0.7.0-nightly.20261228', '历史版本应保留原始 data-version');
+      await ciHistory.locator('summary').click();
+      await ciHistory.locator('.note-lang-switch').waitFor();
+      assert.match(await ciHistory.locator('.release-note').textContent(), /历史中文 CI 说明/, '点击历史版本应按原始 data-version 正常加载');
       await closeDetail();
       await cards.nth(3).click();
       await page.locator(descToggleSel).click();

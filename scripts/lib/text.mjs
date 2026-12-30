@@ -363,6 +363,109 @@ export function truncateAtLineBoundary(text, maxChars = MAX_BODY_CHARS) {
   return stripEmptyHeadings(s.slice(0, cut).trimEnd()).trimEnd();
 }
 
+const UL_ITEM_RE = /^[ \t]*[-*•]\s+\S/;
+const OL_ITEM_RE = /^[ \t]*\d+[.)]\s+\S/;
+const ORPHAN_COMPARE_RE = /^\s*\*{0,2}(?:Full comparison|Compare changes|View full changelog)\*{0,2}\s*$/i;
+const CHECKSUM_HEX_RE = /[0-9a-fA-F]{32,128}/;
+
+function listKind(line) {
+  if (UL_ITEM_RE.test(line)) return 'ul';
+  if (OL_ITEM_RE.test(line)) return 'ol';
+  return '';
+}
+
+// 整行仅为 SHA-256 / SHA-512 / MD5 等校验值（含标签/反引号/文件名）且无实质中文描述
+function isChecksumOnlyLine(line) {
+  const t = String(line || '').trim();
+  if (!CHECKSUM_HEX_RE.test(t)) return false;
+  const rest = t.replace(CHECKSUM_HEX_RE, ' ')
+    .replace(/\*\*|`|\[|\]|\(|\)/g, ' ')
+    .replace(/(?:SHA-?256|SHA-?512|MD5|checksum|digest|hash|来源|校验值?|哈希)/gi, ' ')
+    .replace(/[\s:：·|,.=_\-]+/g, ' ')
+    .trim();
+  return !/\p{Script=Han}/u.test(rest) && rest.length <= 60;
+}
+
+// 单行中文摘要后紧跟纯英文镜像总结时截去英文后半段
+function stripInlineEnglishMirror(line) {
+  if (/^\s*(?:```|\||#{1,6}\s|[-*•]\s|\d+[.)]\s)/.test(line)) return line;
+  for (const m of [...line.matchAll(/[。！？]/g)].reverse()) {
+    const pos = m.index + 1;
+    const zh = line.slice(0, pos);
+    const tail = line.slice(pos).trim();
+    if (countHan(zh) < 25 || !tail) continue;
+    const plain = tail.replace(/`[^`\n]+`/g, ' ').replace(/https?:\/\/\S+/g, ' ');
+    if (countHan(plain) === 0 && countEn(plain) >= 60) return zh.trim();
+  }
+  return line;
+}
+
+// 中文主导正文排版精修：收紧松散列表、剔除单行校验哈希与孤立对比残词、收窄双语标题与英文镜像段
+function refineChineseNote(lines) {
+  let hanOutsideFences = '';
+  let inFence = false;
+  for (const line of lines) {
+    if (/^\s*```/.test(line)) { inFence = !inFence; continue; }
+    if (!inFence) hanOutsideFences += line + '\n';
+  }
+  const chineseDominant = countHan(hanOutsideFences) >= 40;
+
+  // 1) 相邻同类列表项之间仅隔空行时折叠（代码块内不动）
+  const tightened = [];
+  inFence = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^\s*```/.test(line)) { inFence = !inFence; tightened.push(line); continue; }
+    if (!inFence && !line.trim()) {
+      let j = i + 1;
+      while (j < lines.length && !lines[j].trim()) j++;
+      const kind = listKind(tightened[tightened.length - 1] || '');
+      if (kind && listKind(lines[j] || '') === kind) { i = j - 1; continue; }
+    }
+    tightened.push(line);
+  }
+
+  // 2) 行级过滤（保护代码块与表格内部）与中文主导时的双语标题收窄、同行英文镜像截除
+  const cleaned = [];
+  inFence = false;
+  for (const line of tightened) {
+    if (/^\s*```/.test(line)) { inFence = !inFence; cleaned.push(line); continue; }
+    if (inFence || /^\s*\|/.test(line)) { cleaned.push(line); continue; }
+    if (ORPHAN_COMPARE_RE.test(line) || isChecksumOnlyLine(line)) continue;
+    if (!chineseDominant) { cleaned.push(line); continue; }
+    const head = chineseSideOfBilingualHeading(line);
+    cleaned.push(head || stripInlineEnglishMirror(line));
+  }
+  if (!chineseDominant) return cleaned;
+
+  // 3) 剔除紧接中文段落之后的纯英文镜像段（标题/表格/列表/代码块阻隔则保留）
+  const out = [];
+  inFence = false;
+  let prevChinese = false;
+  for (let i = 0; i < cleaned.length; i++) {
+    const line = cleaned[i];
+    if (/^\s*```/.test(line)) { inFence = !inFence; out.push(line); prevChinese = false; continue; }
+    if (inFence) { out.push(line); continue; }
+    if (/^\s*#{1,6}\s+\S/.test(line) || /^\s*\|/.test(line) || listKind(line)) {
+      out.push(line);
+      prevChinese = false;
+      continue;
+    }
+    if (!line.trim()) { out.push(line); continue; }
+    const start = i;
+    while (i + 1 < cleaned.length && cleaned[i + 1].trim() &&
+      !/^\s*```/.test(cleaned[i + 1]) && !/^\s*#{1,6}\s+\S/.test(cleaned[i + 1]) &&
+      !/^\s*\|/.test(cleaned[i + 1]) && !listKind(cleaned[i + 1])) i++;
+    const chunk = cleaned.slice(start, i + 1);
+    const text = chunk.join('\n');
+    const plainEn = text.replace(/`[^`\n]+`/g, ' ').replace(/https?:\/\/\S+/g, ' ');
+    if (prevChinese && countHan(text) === 0 && countEn(plainEn) >= 50) continue;
+    out.push(...chunk);
+    prevChinese = countHan(text) >= 4;
+  }
+  return out;
+}
+
 // 统一正文与译后排版修复：清理残留元数据/HTML/下载表/PR号/提交哈希/署名残片/空标题/孤立星号，不改语义
 export function normalizeNote(s) {
   let t = String(s || '').replace(/\r\n?/g, '\n');
@@ -480,8 +583,8 @@ export function normalizeNote(s) {
     spaced.push(line);
   }
 
-  // 3) 清理空标题
-  t = stripEmptyHeadings(spaced.join('\n'));
+  // 3) 中文主导正文排版精修与空标题清理
+  t = stripEmptyHeadings(refineChineseNote(spaced).join('\n'));
   // 4) 清理首尾孤立分隔线与连续分隔线、收敛空行
   t = t.replace(/^(?:\s*---+\s*\n)+/, '');
   t = t.replace(/(?:\n\s*---+\s*)+$/, '');

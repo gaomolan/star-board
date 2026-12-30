@@ -420,6 +420,19 @@
     }
   });
 
+  function formatDisplayTag(tag) {
+    const s = String(tag || '');
+    if (s.length <= 24) return s;
+    const short = s.replace(/(?:[.\-_]\d{9,}(?:[.\-_]\d+)?(?:[.\-_]g?[0-9a-f]{7,16})?|[.\-_]g[0-9a-f]{7,16})$/, '');
+    return short.length >= 6 ? short : s;
+  }
+
+  function versionTagBadge(tag) {
+    const display = formatDisplayTag(tag);
+    return '<span class="badge version-tag version-mono"' +
+      (display !== tag || String(tag || '').length > 20 ? ' title="' + escape(tag) + '"' : '') + '>' + escape(display) + '</span>';
+  }
+
   function renderCard(project) {
     const latest = project.releases[0];
     const description = project.summary ? '<span class="pc-desc">' + escape(project.summary) + '</span>' : '';
@@ -428,7 +441,7 @@
       ? '<span class="new-badge" aria-label="上次访问后有新更新">新</span>'
       : '';
     const version = latest
-      ? versionBadge(latest) + category + '<span class="badge version-tag version-mono">' + escape(latest.tag) + '</span>' +
+      ? versionBadge(latest) + category + versionTagBadge(latest.tag) +
         '<time class="' + freshnessClass(latest.published_at) + '" datetime="' + escape(latest.published_at) +
         '" title="最近更新：' + escape(exactDate(latest.published_at)) + '">' + ago(latest.published_at) + '</time>'
       : '<span class="no-release">暂无 Release</span>' + category;
@@ -492,14 +505,12 @@
 
   function highlightCodeBlock(rawCode) {
     const escaped = escape(rawCode);
-    const tokenRe = /((?:^|\n)[ \t]*(?:#|\/\/)[^\n]*|&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;|&#39;(?:\\.|[^&]|&(?!#39;))*?&#39;|(?:^|[\s(=])--?[a-zA-Z][\w-]*|\b(?:const|let|var|function|return|import|from|export|async|await|if|else|for|while|def|class|pip|npm|pnpm|docker|git|curl|brew|cargo|go|python|node|sudo|true|false|null|None)\b|\b\d+(?:\.\d+)*\b)/g;
+    const tokenRe = /((?:^|\n)[ \t]*(?:#|\/\/)[^\n]*|&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;|&#39;(?:\\.|[^&]|&(?!#39;))*?&#39;|(?:^|[\s(=])--?[a-zA-Z][\w-]*)/g;
     return escaped.replace(tokenRe, (match) => {
       const trimmed = match.trimStart();
       if (trimmed.startsWith('#') || trimmed.startsWith('//')) return '<span class="tok-cmt">' + match + '</span>';
-      if (trimmed.startsWith('&quot;') || trimmed.startsWith('&#39;')) return '<span class="tok-str">' + match + '</span>';
-      if (trimmed.startsWith('-')) return match.replace(/(--?[a-zA-Z][\w-]*)$/, '<span class="tok-flag">$1</span>');
-      if (/^\d/.test(trimmed)) return '<span class="tok-num">' + match + '</span>';
-      return '<span class="tok-kw">' + match + '</span>';
+      if (trimmed.startsWith('&quot;') || trimmed.startsWith('&#39;')) return '<span class="tok-accent">' + match + '</span>';
+      return match.replace(/(--?[a-zA-Z][\w-]*)$/, '<span class="tok-accent">$1</span>');
     });
   }
 
@@ -655,20 +666,23 @@
     return '<div class="note-table-wrap"><table class="note-table">' + thead + tbody + '</table></div>';
   }
 
+  function convergeBlockNewlines(html) {
+    return html
+      .replace(/\n+(?=<pre class="code-block"|<div class="note-table-wrap"|<hr class="note-hr")/g, '')
+      .replace(/(<\/pre>|<\/div>|<hr class="note-hr">)\n+/g, '$1');
+  }
+
   function formatInlineText(text) {
     const tableRe = /((?:^|\n)\|[ \t]*[^\n]+\|[ \t]*\n\|[\s\-|:]+\|[ \t]*(?:\n\|[ \t]*[^\n]+\|[ \t]*)+)/g;
-    return text.split(tableRe).map((chunk) => {
+    return convergeBlockNewlines(text.split(tableRe).map((chunk) => {
       const trimmed = chunk.trim();
-      if (/^\|[^\n]+\|\n\|[\s\-|:]+\|\n\|/.test(trimmed)) {
-        const leading = chunk.startsWith('\n') ? '\n' : '';
-        return leading + renderMarkdownTable(trimmed);
-      }
+      if (/^\|[^\n]+\|\n\|[\s\-|:]+\|\n\|/.test(trimmed)) return renderMarkdownTable(trimmed);
       return formatInlineSegment(chunk);
-    }).join('');
+    }).join(''));
   }
 
   function releaseText(text) {
-    return String(text || '')
+    return convergeBlockNewlines(String(text || '')
       .split(/(```[^\n]*\n[\s\S]*?```)/g)
       .map((segment) => {
         const match = segment.match(/^```[^\n]*\n([\s\S]*?)```$/);
@@ -676,7 +690,7 @@
           highlightCodeBlock(match[1].replace(/\n$/, '')) + '</code></pre>';
         return formatInlineText(segment);
       })
-      .join('');
+      .join(''));
   }
 
   function hasBilingualNote(release) {
@@ -718,7 +732,7 @@
     const metaBar = '<div class="release-meta-bar">' + fullTime + (hasBilingualNote(release) ? renderLangSwitch() : '') + '</div>';
     const note = release.hasNote ? '<div class="release-note" data-note>正在加载发布说明…</div>' : renderNote(release);
     return '<details class="sheet-rel" name="release-history" data-version="' + escape(release.tag) + '"' + (index === 0 ? ' open' : '') + '>' +
-      '<summary><span class="badge version-tag version-mono">' + escape(release.tag) + '</span>' + versionBadge(release) + shortTime + '</summary>' +
+      '<summary>' + versionTagBadge(release.tag) + versionBadge(release) + shortTime + '</summary>' +
       '<div class="release-content">' + metaBar + '<div class="note-slot">' + note + '</div>' +
       (url ? '<a class="sheet-link" href="' + escape(url) + '" target="_blank" rel="noopener">查看原始 Release ↗</a>' : '') +
       '</div></details>';
@@ -870,11 +884,13 @@
 
   byId('sheetClose').addEventListener('click', () => {
     activeProject = null;
+    document.title = PAGE_TITLE;
     syncUrl();
     sheet.close();
   });
   sheet.addEventListener('cancel', () => {
     activeProject = null;
+    document.title = PAGE_TITLE;
     syncUrl();
   });
   if (!('closedBy' in HTMLDialogElement.prototype)) {
